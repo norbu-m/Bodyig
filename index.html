@@ -1,1635 +1,1098 @@
 <!DOCTYPE html>
-<html lang="bo">
+<html lang="bo" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>བོད་ཀྱི་སྐད་ཡིག་སློབ་སྦྱོང་རྩེད་ཆས།</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts for Crisp Tibetan Rendering -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tibetan:wght@400;500;600;700&family=Noto+Serif+Tibetan:wght@500;600;700&display=swap" rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>བོད་ཡིག་དྲ་བ། | bodyig.one</title>
+    
+    <!-- Google Fonts: Tibetan (Noto Sans Tibetan, Noto Serif Tibetan, Jomolhari) & Latin (Inter, Lora) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jomolhari&family=Lora:ital,wght@0,500;0,600;1,400&family=Noto+Sans+Tibetan:wght@300;400;500;600;700&family=Noto+Serif+Tibetan:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#FAF8F5',
+                        paper: '#FFFFFF',
+                        ink: '#1E1C1A',
+                        muted: '#5C5752',
+                        maroon: {
+                            DEFAULT: '#8B1E24',
+                            dark: '#6A1419',
+                            light: '#F7ECEC'
+                        },
+                        saffron: {
+                            DEFAULT: '#C8963E',
+                            light: '#FBF5E8'
+                        },
+                        borderwarm: '#E6E0D6'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans Tibetan"', '"Inter"', 'sans-serif'],
+                        serif: ['"Noto Serif Tibetan"', '"Lora"', 'serif'],
+                        jomolhari: ['"Jomolhari"', '"Noto Serif Tibetan"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
-  <style>
-    :root {
-      --parchment-bg: #FBF6EC;
-      --parchment-card: #FFFDF8;
-      --parchment-border: #E5D3B3;
-      --crimson: #7E191B;
-      --crimson-dark: #5A1012;
-      --gold: #C8963E;
-      --gold-light: #F4E6C3;
-      --lapis: #1D4E89;
-      --lapis-light: #E6EFF8;
-      --ink: #2A1E17;
-      --ink-muted: #6B574B;
-    }
+    <!-- Custom Typography & Tibetan Diacritic Spacing Rules -->
+    <style>
+        /* Monlam Web Fonts loaded from server so they render even if not installed locally */
+        @font-face {
+            font-family: 'Monlam Web OuChan2';
+            src: url('https://ai.tibet-corner.ch/Monlam_Uni_OuChan2-2.ttf') format('truetype');
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Monlam Web Lakdi';
+            src: url('https://ai.tibet-corner.ch/Monlam_Uni_Lakdi_Ouchen.ttf') format('truetype');
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Monlam Web Sans';
+            src: url('https://ai.tibet-corner.ch/Monlam_Uni_Sans_Serif.ttf') format('truetype');
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Monlam Web Soryang';
+            src: url('https://ai.tibet-corner.ch/MonlamUniSoryang-Variable.ttf') format('truetype');
+            font-display: swap;
+        }
 
-    * {
-      box-sizing: border-box;
-    }
+        :root {
+            --base-font-size: 16px;
+            --active-font-family: 'Monlam Uni OuChan1', 'Monlam Web OuChan2', 'Noto Serif Tibetan', serif;
+        }
 
-    body {
-      font-family: 'Noto Sans Tibetan', sans-serif;
-      background-color: var(--parchment-bg);
-      color: var(--ink);
-      line-height: 1.9;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(200, 150, 62, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(126, 25, 27, 0.06) 0%, transparent 45%);
-      min-height: 100vh;
-    }
+        html {
+            font-size: var(--base-font-size);
+            font-family: var(--active-font-family);
+            background-color: #FAF8F5;
+            color: #1E1C1A;
+        }
 
-    .font-serif-tibetan {
-      font-family: 'Noto Serif Tibetan', serif;
-    }
+        body {
+            font-family: var(--active-font-family);
+            line-height: 1.9; /* Generous line-height for Tibetan upper/lower vowels */
+            overflow-x: hidden;
+            transition: font-size 0.2s ease-in-out;
+        }
 
-    /* Prevent vertical clipping of Tibetan subjoined & superscribed stacks and vowel signs */
-    .tibetan-glyph {
-      line-height: 2.15 !important;
-      padding-top: 0.15em;
-      padding-bottom: 0.15em;
-      display: inline-block;
-    }
+        /* Ensure Tibetan subjoined letters and vowels never get clipped */
+        h1, h2, h3, h4, p, a, button, span, input, textarea, select {
+            line-height: 1.85;
+            padding-top: 0.1em;
+            padding-bottom: 0.1em;
+        }
 
-    .tibetan-text {
-      line-height: 1.95;
-    }
+        /* Monlam & Standard Tibetan Font Classes toggled via JS */
+        .font-mode-monlam-ouchan1 { --active-font-family: 'Monlam Uni OuChan1', 'Monlam Web OuChan2', 'Noto Serif Tibetan', serif; }
+        .font-mode-monlam-ouchan2 { --active-font-family: 'Monlam Uni OuChan2', 'Monlam Web OuChan2', 'Noto Serif Tibetan', serif; }
+        .font-mode-monlam-ouchan3 { --active-font-family: 'Monlam Uni OuChan3', 'Monlam Web Lakdi', 'Noto Serif Tibetan', serif; }
+        .font-mode-monlam-ouchan4 { --active-font-family: 'Monlam Uni OuChan4', 'Monlam Web Sans', 'Noto Sans Tibetan', sans-serif; }
+        .font-mode-monlam-ouchan5 { --active-font-family: 'Monlam Uni OuChan5', 'Monlam Web Soryang', 'Noto Serif Tibetan', serif; }
+        .font-mode-monlam-tsugring { --active-font-family: 'Monlam Uni TsugRing', 'Monlam Web Soryang', 'Noto Serif Tibetan', serif; }
+        .font-mode-monlam-tsugtung { --active-font-family: 'Monlam Uni TsugTung', 'Monlam Web Lakdi', 'Noto Serif Tibetan', serif; }
+        .font-mode-monlam-tsugmakhyug { --active-font-family: 'Monlam Uni TsugMaKhyug', 'Monlam Web Soryang', 'Noto Serif Tibetan', serif; }
+        .font-mode-monlam-khyug { --active-font-family: 'Monlam Uni Khyug', 'Monlam Web Soryang', 'Noto Serif Tibetan', serif; }
+        .font-mode-monlam-drutsa { --active-font-family: 'Monlam Uni DruTsa', 'Monlam Web Lakdi', 'Noto Serif Tibetan', serif; }
+        .font-mode-monlam-petsug { --active-font-family: 'Monlam Uni PeTsug', 'Monlam Web OuChan2', 'Noto Serif Tibetan', serif; }
+        .font-mode-serif { --active-font-family: 'Monlam Web OuChan2', 'Noto Serif Tibetan', 'Lora', serif; }
+        .font-mode-sans { --active-font-family: 'Monlam Web Sans', 'Noto Sans Tibetan', 'Inter', sans-serif; }
+        .font-mode-jomolhari { --active-font-family: 'Jomolhari', 'Noto Serif Tibetan', serif; }
 
-    /* Traditional Tibetan decorative frame border */
-    .tibetan-border {
-      border: 2px solid var(--parchment-border);
-      box-shadow: 0 6px 20px rgba(42, 30, 23, 0.06), inset 0 0 0 3px rgba(255, 253, 248, 0.9);
-    }
+        /* Subtle traditional paper texture pattern */
+        .bg-tibetan-subtle {
+            background-image: radial-gradient(#C8963E 0.6px, transparent 0.6px);
+            background-size: 24px 24px;
+            background-color: #FAF8F5;
+        }
 
-    .tibetan-header-bar {
-      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
-      border-bottom: 4px solid var(--gold);
-    }
-
-    .gold-divider {
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--crimson), var(--gold), transparent);
-    }
-
-    /* Interactive Game Card Hover & Press Effects */
-    .game-card {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .game-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      box-shadow: 0 12px 28px rgba(126, 25, 27, 0.12);
-    }
-
-    .game-card:active {
-      transform: translateY(-1px);
-    }
-
-    /* Tile Button Styling */
-    .tile-btn {
-      transition: all 0.18s ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .tile-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(200, 150, 62, 0.28);
-    }
-
-    .tile-btn:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
-    /* Animations */
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-
-    @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 150, 62, 0.45); }
-      50% { box-shadow: 0 0 0 8px rgba(200, 150, 62, 0); }
-    }
-
-    .animate-pop {
-      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .animate-shake {
-      animation: shake 0.4s ease-in-out;
-    }
-
-    .animate-gold-pulse {
-      animation: pulseGold 2s infinite;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F3E9D2;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C8963E;
-      border-radius: 999px;
-    }
-  </style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4CBBF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B1E24;
+        }
+    </style>
 </head>
-<body class="flex flex-col justify-between antialiased selection:bg-[#C8963E]/30">
+<body class="font-mode-sans antialiased selection:bg-maroon selection:text-white flex flex-col min-h-screen">
 
-  <!-- Top Navigation & Score Bar -->
-  <header class="tibetan-header-bar text-white sticky top-0 z-30 shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand / Home Button -->
-      <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
-        <div class="w-11 h-11 rounded-2xl bg-[#FFFDF8] text-[#7E191B] flex items-center justify-center shadow-md border-2 border-[#C8963E] group-hover:scale-105 transition-transform">
-          <!-- Traditional Endless Knot / Lotus-inspired SVG -->
-          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M18 4L24 10L18 16L12 10L18 4Z" fill="#C8963E" fill-opacity="0.25"/>
-            <path d="M10 12L16 18L10 24L4 18L10 12Z"/>
-            <path d="M26 12L32 18L26 24L20 18L26 12Z"/>
-            <path d="M18 20L24 26L18 32L12 26L18 20Z" fill="#C8963E" fill-opacity="0.25"/>
-            <circle cx="18" cy="18" r="2.5" fill="#7E191B"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="font-serif-tibetan text-lg sm:text-xl md:text-2xl font-bold tracking-wide text-[#FFFDF8] leading-snug">
-            བོད་ཀྱི་སྐད་ཡིག་སློབ་སྦྱོང་རྩེད་ཆས།
-          </h1>
-          <p class="text-xs sm:text-sm text-[#F4E6C3] opacity-90">
-            ༄༅། །བོད་ཀྱི་སྐད་ཡིག་སྲོལ་རྒྱུན་དང་དེང་རབས་ཟུང་འབྲེལ་གྱི་སློབ་སྦྱོང་སྟེགས་བུ།
-          </p>
-        </div>
-      </button>
+    <!-- =====================================================================
+         TOP UTILITY BAR: Language Switcher, Tibetan Font Selector, Text Size
+    ====================================================================== -->
+    <div class="bg-[#0f172a] text-white border-b border-slate-700 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Left: Trilingual Language Switcher (བོད་ཡིག / Deutsch / English) -->
+            <div class="flex items-center space-x-1 sm:space-x-2" role="group" aria-label="Language Selector">
+                <span class="text-white/90 font-medium hidden md:inline mr-1" data-i18n="utility.langLabel">སྐད་ཡིག:</span>
+                <button onclick="setLanguage('bo')" id="lang-btn-bo" class="lang-btn px-2.5 py-1 rounded-md font-medium transition-colors bg-maroon text-white">
+                    བོད་ཡིག
+                </button>
+                <button onclick="setLanguage('de')" id="lang-btn-de" class="lang-btn px-2.5 py-1 rounded-md font-medium transition-colors text-white hover:bg-[#1e293b]">
+                    Deutsch
+                </button>
+                <button onclick="setLanguage('en')" id="lang-btn-en" class="lang-btn px-2.5 py-1 rounded-md font-medium transition-colors text-white hover:bg-[#1e293b]">
+                    English
+                </button>
+            </div>
 
-      <!-- Stats & Reference Chart Trigger -->
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-        <!-- Total Score Pill -->
-        <div class="bg-[#5A1012]/90 border border-[#C8963E]/60 px-3 py-1.5 rounded-xl flex items-center gap-2 text-sm sm:text-base">
-          <span class="text-[#F4E6C3]">སྐར་གྲངས།</span>
-          <span id="total-score-display" class="font-bold text-[#FFD57E] text-base sm:text-lg">༠</span>
-        </div>
+            <!-- Right: Tibetan Font Style & Font Size Controls -->
+            <div class="flex items-center flex-wrap gap-2 sm:gap-4 ml-auto">
+                
+                <!-- Tibetan Font Selector (སྨོན་ལམ་བོད་ཡིག་ཚང་མ་དང་ཡིག་གཟུགས་གཞན་གྱི་འདེམས་ཐོ།) -->
+                <div class="flex items-center space-x-1.5" title="སྨོན་ལམ་ཡིག་གཟུགས་རྣམས་གློག་ཀླད་དང་ཁ་པར་ནང་སྒྲིག་འཇུག་བྱས་ཡོད་ན་ཐད་ཀར་འཆར་ཐུབ།">
+                    <label for="font-selector" class="text-white/90 font-medium hidden sm:inline" data-i18n="utility.fontLabel">ཡིག་གཟུགས:</label>
+                    <select id="font-selector" onchange="setFontFamily(this.value)" class="bg-[#1e293b] text-white border border-slate-600 rounded-md px-2.5 py-1 text-xs sm:text-sm focus:outline-none focus:border-saffron cursor-pointer max-w-[200px] sm:max-w-none">
+                        <optgroup label="སྨོན་ལམ་བོད་ཡིག (Monlam Fonts)" data-i18n-group="fonts.groupMonlam" class="bg-[#0f172a] text-white">
+                            <option value="monlam-ouchan1" data-i18n="fonts.ouchan1" class="bg-[#1e293b] text-white">སྨོན་ལམ་དབུ་ཅན་དང་པོ། (OuChan1)</option>
+                            <option value="monlam-ouchan2" data-i18n="fonts.ouchan2" class="bg-[#1e293b] text-white">སྨོན་ལམ་དབུ་ཅན་གཉིས་པ། (OuChan2)</option>
+                            <option value="monlam-ouchan3" data-i18n="fonts.ouchan3" class="bg-[#1e293b] text-white">སྨོན་ལམ་དབུ་ཅན་གསུམ་པ། (OuChan3)</option>
+                            <option value="monlam-ouchan4" data-i18n="fonts.ouchan4" class="bg-[#1e293b] text-white">སྨོན་ལམ་དབུ་ཅན་བཞི་པ། (OuChan4)</option>
+                            <option value="monlam-ouchan5" data-i18n="fonts.ouchan5" class="bg-[#1e293b] text-white">སྨོན་ལམ་དབུ་ཅན་ལྔ་པ། (OuChan5)</option>
+                            <option value="monlam-tsugring" data-i18n="fonts.tsugring" class="bg-[#1e293b] text-white">སྨོན་ལམ་ཚུགས་རིང་། (TsugRing)</option>
+                            <option value="monlam-tsugtung" data-i18n="fonts.tsugtung" class="bg-[#1e293b] text-white">སྨོན་ལམ་ཚུགས་ཐུང་། (TsugTung)</option>
+                            <option value="monlam-tsugmakhyug" data-i18n="fonts.tsugmakhyug" class="bg-[#1e293b] text-white">སྨོན་ལམ་ཚུགས་མ་འཁྱུག (TsugMaKhyug)</option>
+                            <option value="monlam-khyug" data-i18n="fonts.khyug" class="bg-[#1e293b] text-white">སྨོན་ལམ་འཁྱུག་ཡིག (Khyug)</option>
+                            <option value="monlam-drutsa" data-i18n="fonts.drutsa" class="bg-[#1e293b] text-white">སྨོན་ལམ་འབྲུ་ཚ། (DruTsa)</option>
+                            <option value="monlam-petsug" data-i18n="fonts.petsug" class="bg-[#1e293b] text-white">སྨོན་ལམ་དཔེ་ཚུགས། (PeTsug)</option>
+                        </optgroup>
+                        <optgroup label="དྲ་ཐོག་ཡིག་གཟུགས། (Web Fonts)" data-i18n-group="fonts.groupWeb" class="bg-[#0f172a] text-white">
+                            <option value="serif" data-i18n="fonts.serif" class="bg-[#1e293b] text-white">སྨོན་ལམ་སྤྱི། / Noto Serif Tibetan</option>
+                            <option value="sans" data-i18n="fonts.sans" class="bg-[#1e293b] text-white">དེང་རབས་དབུ་ཅན། (Noto Sans)</option>
+                            <option value="jomolhari" data-i18n="fonts.jomolhari" class="bg-[#1e293b] text-white">ཇོ་མོ་ལྷ་རི། (Jomolhari)</option>
+                        </optgroup>
+                    </select>
+                </div>
 
-        <!-- Streak Counter Pill -->
-        <div class="bg-[#5A1012]/90 border border-[#C8963E]/60 px-3 py-1.5 rounded-xl flex items-center gap-2 text-sm sm:text-base">
-          <span class="text-[#F4E6C3]">བསྟུད་མར་འགྲིག་ཚད།</span>
-          <span id="streak-display" class="font-bold text-[#7EE081] text-base sm:text-lg">༠</span>
-        </div>
+                <!-- Divider -->
+                <span class="text-slate-600 hidden sm:inline">|</span>
 
-        <!-- Reference Chart Button -->
-        <button onclick="openReferenceModal()" class="bg-[#C8963E] hover:bg-[#b5832f] text-[#2A1E17] font-bold px-3.5 py-2 rounded-xl shadow-md transition flex items-center gap-1.5 text-sm sm:text-base cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-          </svg>
-          <span>གསལ་བྱེད་དང་དབྱངས་ཀྱི་རེའུ་མིག</span>
-        </button>
-      </div>
+                <!-- Font Size Adjuster (ཡིག་འབྲུ་ཆེ་ཆུང་།) -->
+                <div class="flex items-center space-x-1" role="group" aria-label="Text Size Selector">
+                    <span class="text-white/90 font-medium hidden md:inline mr-1" data-i18n="utility.sizeLabel">ཆེ་ཆུང་།:</span>
+                    <button onclick="setFontSize('small')" id="size-btn-small" class="size-btn px-2 py-0.5 rounded bg-[#1e293b] text-white hover:bg-slate-700 border border-slate-600 text-xs transition" title="ཆུང་བ། / Small">
+                        <span data-i18n="sizes.small">ཆུང་།</span>
+                    </button>
+                    <button onclick="setFontSize('medium')" id="size-btn-medium" class="size-btn px-2 py-0.5 rounded bg-saffron text-ink font-semibold border border-saffron text-xs transition" title="འབྲིང་བ། / Medium">
+                        <span data-i18n="sizes.medium">འབྲིང་།</span>
+                    </button>
+                    <button onclick="setFontSize('large')" id="size-btn-large" class="size-btn px-2 py-0.5 rounded bg-[#1e293b] text-white hover:bg-slate-700 border border-slate-600 text-xs transition" title="ཆེ་བ། / Large">
+                        <span data-i18n="sizes.large">ཆེ།</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- =====================================================================
+         MAIN HEADER: Custom Cultural Logo, Bilingual Site Name, Navigation
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-borderwarm shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo & Bilingual Title (ཚོན་རྟགས་གསར་པ་དང་མིང་བོད་དབྱིན་གཉིས།) -->
+                <!-- Brand Logo & Bilingual Title (ཚོན་རྟགས་གསར་པ་ "བོད" དང་མིང་བོད་དབྱིན་གཉིས།) -->
+                <a href="#home" onclick="navigateTo('all')" class="flex items-center space-x-3.5 group focus:outline-none">
+                    <!-- Custom Cultural Emblem SVG Logo: Sun-Moon Crest (ཉི་ཟླ་ནོར་བུ།), Golden Ring, Central "བོད" & Lotus/Scroll Accents -->
+                    <div class="w-13 h-13 w-[52px] h-[52px] rounded-2xl bg-gradient-to-br from-[#7f1d1d] to-[#520f13] flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-[1.03] transition-all duration-300 border-2 border-[#d97706]/85 shrink-0 relative overflow-hidden">
+                        <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="བོད">
+                            <!-- Outer Golden Halo & Inner Sacred Ring -->
+                            <circle cx="32" cy="34" r="24" stroke="#d97706" stroke-width="1.6"/>
+                            <circle cx="32" cy="34" r="21" stroke="#FAF8F5" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.45"/>
 
-    <!-- DASHBOARD VIEW -->
-    <section id="dashboard-view" class="animate-pop">
-      <!-- Welcome Banner -->
-      <div class="bg-[#FFFDF8] tibetan-border rounded-3xl p-5 sm:p-7 mb-7 relative overflow-hidden">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4E6C3] text-[#7E191B] text-sm font-semibold">
-              <span>བཀྲ་ཤིས་བདེ་ལེགས།</span>
-              <span>•</span>
-              <span>སྐད་ཡིག་སྦྱོང་བརྡར།</span>
+                            <!-- Traditional Sun-Moon Jewel Crest (ཉི་ཟླ་ནོར་བུ) at Top -->
+                            <path d="M25.5 9.5C27.2 12 29.4 13.2 32 13.2C34.6 13.2 36.8 12 38.5 9.5C37.1 13.8 34.8 15.4 32 15.4C29.2 15.4 26.9 13.8 25.5 9.5Z" fill="#d97706"/>
+                            <circle cx="32" cy="8.6" r="2.3" fill="#FAF8F5"/>
+                            <path d="M32 3.8L33.1 5.7H30.9L32 3.8Z" fill="#d97706"/>
+
+                            <!-- Prominent Artistic Central Tibetan Word "བོད" -->
+                            <text x="32" y="38.5" text-anchor="middle" fill="#FAF8F5" font-size="22" font-weight="700" style="font-family: 'Monlam Uni OuChan1', 'Monlam Web OuChan2', 'Noto Serif Tibetan', serif; letter-spacing: -0.5px;">བོད</text>
+
+                            <!-- Lotus & Scroll Flourish Accents at Bottom -->
+                            <path d="M21 48.5C24.5 50.8 28.2 51.8 32 51.8C35.8 51.8 39.5 50.8 43 48.5" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M27.5 47.8C29 46.2 31 45.6 32 45.6C33 45.6 35 46.2 36.5 47.8C34.8 49.1 33.2 49.5 32 49.5C30.8 49.5 29.2 49.1 27.5 47.8Z" fill="#d97706"/>
+                            <circle cx="20" cy="47.5" r="1.1" fill="#FAF8F5" opacity="0.8"/>
+                            <circle cx="44" cy="47.5" r="1.1" fill="#FAF8F5" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Bilingual Title Stack -->
+                    <div class="flex flex-col">
+                        <span class="text-xl sm:text-2xl font-bold text-[#7f1d1d] tracking-wide leading-tight">
+                            བོད་ཡིག་དྲ་བ།
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-widest uppercase text-muted font-sans">
+                            bodyig.one
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu (ལེ་ཚན་ལྔ།) -->
+                <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label="Main Navigation">
+                    <a href="#home" onclick="navigateTo('all')" class="nav-link px-4 py-2 rounded-lg font-medium text-ink hover:text-maroon hover:bg-maroon-light/60 transition" data-nav="home">
+                        <span data-i18n="nav.home">གཙོ་ངོས།</span>
+                    </a>
+                    <a href="#software" onclick="navigateTo('software')" class="nav-link px-4 py-2 rounded-lg font-medium text-ink hover:text-maroon hover:bg-maroon-light/60 transition" data-nav="software">
+                        <span data-i18n="nav.software">མཉེན་ཆས།</span>
+                    </a>
+                    <a href="#games" onclick="navigateTo('games')" class="nav-link px-4 py-2 rounded-lg font-medium text-ink hover:text-maroon hover:bg-maroon-light/60 transition" data-nav="games">
+                        <span data-i18n="nav.games">རྩེད་རིགས།</span>
+                    </a>
+                    <a href="#links" onclick="navigateTo('links')" class="nav-link px-4 py-2 rounded-lg font-medium text-ink hover:text-maroon hover:bg-maroon-light/60 transition" data-nav="links">
+                        <span data-i18n="nav.links">འབྲེལ་ཡོད་དྲ་ཐག</span>
+                    </a>
+                    <a href="#contact" onclick="navigateTo('contact')" class="nav-link px-4 py-2 rounded-lg font-medium bg-maroon text-white hover:bg-maroon-dark shadow-sm transition ml-2" data-nav="contact">
+                        <span data-i18n="nav.contact">འབྲེལ་ལམ།</span>
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Menu Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" type="button" class="p-2.5 rounded-xl text-ink hover:text-maroon hover:bg-maroon-light focus:outline-none border border-borderwarm" aria-expanded="false" aria-label="Toggle Menu">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
-            <h2 class="font-serif-tibetan text-2xl sm:text-3xl font-bold text-[#7E191B]">
-              རང་གི་སྐད་ཡིག་ལ་སྤྲོ་སྣང་གིས་སློབ་སྦྱོང་བྱེད།
-            </h2>
-            <p class="text-[#6B574B] text-base sm:text-lg max-w-2xl tibetan-text">
-              གཤམ་གྱི་རྩེད་རིགས་བཞི་ལས་གང་རུང་ཞིག་བདམས་ཏེ་བོད་ཡིག་གི་གསལ་བྱེད་སུམ་ཅུ་དང་། དབྱངས་བཞི། མིང་ཚིག་སྦྱོར་སྟངས། དག་ཆ། གཏམ་དཔེ་བཅས་ལ་སྦྱོང་བརྡར་གནང་རོགས།
-            </p>
-          </div>
-
-          <!-- Difficulty Level Selector -->
-          <div class="bg-[#FBF6EC] border-2 border-[#E5D3B3] rounded-2xl p-3.5 w-full md:w-auto shrink-0">
-            <p class="text-sm font-bold text-[#6B574B] mb-2 text-center">དཀའ་ཚད་འདེམས་པ།</p>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="diff-btn-1" onclick="setDifficulty(1)" class="px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition cursor-pointer bg-[#7E191B] text-white shadow">
-                རིམ་པ་དང་པོ།
-              </button>
-              <button id="diff-btn-2" onclick="setDifficulty(2)" class="px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition cursor-pointer bg-white text-[#2A1E17] border border-[#E5D3B3] hover:bg-[#F4E6C3]/50">
-                རིམ་པ་གཉིས་པ།
-              </button>
-            </div>
-          </div>
         </div>
-        <div class="gold-divider mt-5 rounded-full"></div>
-      </div>
 
-      <!-- 4 Mini-Game Selection Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-        <!-- Mode 1: 30 Consonants & Vowel Signs -->
-        <div onclick="startGame('consonants')" class="game-card bg-[#FFFDF8] tibetan-border rounded-3xl p-6 cursor-pointer flex flex-col justify-between relative overflow-hidden">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3.5 py-1 rounded-xl bg-[#7E191B]/10 text-[#7E191B] font-bold text-sm">
-                རྩེད་རིགས་དང་པོ།
-              </span>
-              <div id="stars-consonants" class="flex items-center gap-1 text-xl text-[#C8963E]" title="སྐར་མའི་གྲངས།">
-                ☆☆☆
-              </div>
+        <!-- Mobile Dropdown Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-paper border-t border-borderwarm px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#home" onclick="navigateTo('all'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-medium text-ink hover:bg-maroon-light hover:text-maroon transition">
+                <span data-i18n="nav.home">གཙོ་ངོས།</span>
+            </a>
+            <a href="#software" onclick="navigateTo('software'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-medium text-ink hover:bg-maroon-light hover:text-maroon transition">
+                <span data-i18n="nav.software">མཉེན་ཆས།</span>
+            </a>
+            <a href="#games" onclick="navigateTo('games'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-medium text-ink hover:bg-maroon-light hover:text-maroon transition">
+                <span data-i18n="nav.games">རྩེད་རིགས།</span>
+            </a>
+            <a href="#links" onclick="navigateTo('links'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-medium text-ink hover:bg-maroon-light hover:text-maroon transition">
+                <span data-i18n="nav.links">འབྲེལ་ཡོད་དྲ་ཐག</span>
+            </a>
+            <a href="#contact" onclick="navigateTo('contact'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-medium bg-maroon text-white text-center shadow-sm">
+                <span data-i18n="nav.contact">འབྲེལ་ལམ།</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT CONTAINER
+    ====================================================================== -->
+    <main class="flex-grow">
+
+        <!-- =================================================================
+             SECTION 1: HERO / HOME (གཙོ་ངོས།)
+             [OWNER NOTE: Edit hero title, subtitle, and welcome text below]
+        ================================================================== -->
+        <section id="home" class="relative bg-tibetan-subtle border-b border-borderwarm py-14 sm:py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-paper rounded-3xl border border-borderwarm shadow-sm p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+                    
+                    <!-- Decorative Top Border Strip (Traditional Maroon & Saffron) -->
+                    <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-maroon via-saffron to-maroon"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <!-- Hero Text Column -->
+                        <div class="lg:col-span-8 space-y-5">
+                            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-saffron-light border border-saffron/40 text-maroon text-xs sm:text-sm font-semibold">
+                                <span>༄༅།</span>
+                                <span data-i18n="hero.badge">བོད་ཀྱི་སྐད་ཡིག་དང་འཕྲུལ་རིག་གི་སྡིངས་ཆ།</span>
+                            </div>
+                            
+                            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight" data-i18n="hero.title">
+                                བོད་ཡིག་དྲ་བ་ (bodyig.one) ལ་ཕེབས་པར་དགའ་བསུ་ཞུ།
+                            </h1>
+                            
+                            <p class="text-base sm:text-lg text-muted max-w-3xl" data-i18n="hero.subtitle">
+                                འདི་ནི་བོད་ཡིག་གི་མཉེན་ཆས་དང་། རྩེད་རིགས། དེ་བཞིན་བོད་ཀྱི་རིག་གཞུང་དང་འབྲེལ་བའི་དྲ་ཚིགས་གལ་ཆེན་ཁག་ཕྱོགས་བསྡུས་བྱེད་སའི་དྲ་གནས་ཤིག་ཡིན། (ནང་དོན་འདི་ཁྱེད་རང་གིས་རྗེས་སུ་བཟོ་བཅོས་བྱེད་ཆོག)
+                            </p>
+
+                            <!-- Quick Section Jump Buttons -->
+                            <div class="pt-3 flex flex-wrap gap-3 sm:gap-4">
+                                <a href="#software" class="px-6 py-3 rounded-xl bg-maroon text-white font-medium hover:bg-maroon-dark shadow-sm transition inline-flex items-center space-x-2">
+                                    <span data-i18n="nav.software">མཉེན་ཆས།</span>
+                                    <span>→</span>
+                                </a>
+                                <a href="#games" class="px-6 py-3 rounded-xl bg-parchment text-ink border border-borderwarm font-medium hover:border-maroon hover:text-maroon transition inline-flex items-center space-x-2">
+                                    <span data-i18n="nav.games">རྩེད་རིགས།</span>
+                                </a>
+                                <a href="#links" class="px-6 py-3 rounded-xl bg-parchment text-ink border border-borderwarm font-medium hover:border-maroon hover:text-maroon transition inline-flex items-center space-x-2">
+                                    <span data-i18n="nav.links">འབྲེལ་ཡོད་དྲ་ཐག</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Hero Decorative Cultural Emblem Card -->
+                        <div class="lg:col-span-4 flex justify-center">
+                            <div class="w-full max-w-xs bg-parchment rounded-2xl border border-borderwarm p-6 text-center space-y-3 shadow-inner">
+                                <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-[#7f1d1d] to-[#520f13] border-2 border-[#d97706]/85 flex items-center justify-center shadow-md">
+                                    <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="བོད">
+                                        <circle cx="32" cy="34" r="24" stroke="#d97706" stroke-width="1.6"/>
+                                        <circle cx="32" cy="34" r="21" stroke="#FAF8F5" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.45"/>
+                                        <path d="M25.5 9.5C27.2 12 29.4 13.2 32 13.2C34.6 13.2 36.8 12 38.5 9.5C37.1 13.8 34.8 15.4 32 15.4C29.2 15.4 26.9 13.8 25.5 9.5Z" fill="#d97706"/>
+                                        <circle cx="32" cy="8.6" r="2.3" fill="#FAF8F5"/>
+                                        <path d="M32 3.8L33.1 5.7H30.9L32 3.8Z" fill="#d97706"/>
+                                        <text x="32" y="38.5" text-anchor="middle" fill="#FAF8F5" font-size="22" font-weight="700" style="font-family: 'Monlam Uni OuChan1', 'Monlam Web OuChan2', 'Noto Serif Tibetan', serif; letter-spacing: -0.5px;">བོད</text>
+                                        <path d="M21 48.5C24.5 50.8 28.2 51.8 32 51.8C35.8 51.8 39.5 50.8 43 48.5" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/>
+                                        <path d="M27.5 47.8C29 46.2 31 45.6 32 45.6C33 45.6 35 46.2 36.5 47.8C34.8 49.1 33.2 49.5 32 49.5C30.8 49.5 29.2 49.1 27.5 47.8Z" fill="#d97706"/>
+                                        <circle cx="20" cy="47.5" r="1.1" fill="#FAF8F5" opacity="0.8"/>
+                                        <circle cx="44" cy="47.5" r="1.1" fill="#FAF8F5" opacity="0.8"/>
+                                    </svg>
+                                </div>
+                                <h2 class="text-lg font-bold text-ink">བོད་ཡིག་དྲ་བ།</h2>
+                                <p class="text-sm text-muted font-sans">bodyig.one</p>
+                                <div class="pt-2 border-t border-borderwarm text-xs text-muted" data-i18n="hero.cardNote">
+                                    དཔར་ངོས་འདི་ནི་ནང་དོན་གསར་འཇུག་བྱེད་ཆོག་པའི་གཞི་རྩའི་བཟོ་བཀོད་ཡིན།
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="flex items-center gap-4 mb-3">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#7E191B] to-[#5A1012] text-[#FFD57E] flex items-center justify-center font-serif-tibetan text-3xl font-bold shadow-md shrink-0">
-                ཀི
-              </div>
-              <div>
-                <h3 class="font-serif-tibetan text-xl sm:text-2xl font-bold text-[#2A1E17]">
-                  གསལ་བྱེད་སུམ་ཅུ་དང་དབྱངས་བཞི།
-                </h3>
-                <p class="text-sm text-[#1D4E89] font-semibold">
-                  སྒྲ་གདངས་དང་། ཕོ་མོ་མ་ནིང་། དབྱངས་རྟགས་ངོས་འཛིན།
+        </section>
+
+        <!-- =================================================================
+             SECTION 2: SOFTWARE (མཉེན་ཆས།)
+             [OWNER NOTE: Copy/paste <article> blocks below to add your software]
+        ================================================================== -->
+        <section id="software" class="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-borderwarm">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-maroon" data-i18n="sections.softwareTag">ལེ་ཚན་དང་པོ། • SOFTWARE</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-1" data-i18n="nav.software">མཉེན་ཆས།</h2>
+                </div>
+                <p class="text-sm text-muted max-w-md" data-i18n="sections.softwareDesc">
+                    བོད་ཡིག་གཏག་ཐབས་དང་། ཡིག་གཟུགས། ཚིག་མཛོད་སོགས་མཉེན་ཆས་ཁག་འཇོག་སའི་ལེ་ཚན།
                 </p>
-              </div>
             </div>
-            <p class="text-[#6B574B] text-base tibetan-text mb-4">
-              བོད་ཡིག་གི་གསལ་བྱེད་སུམ་ཅུའི་སྒྲ་གདངས་དང་། ཕོ་མོ་མ་ནིང་གི་སྡེ་ཚན། གི་གུ་དང་ཞབས་ཀྱུ་སོགས་དབྱངས་བཞིའི་སྦྱོར་ཚུལ་བཅས་ལ་སྦྱོང་བརྡར་བྱེད་པ།
-            </p>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-[#E5D3B3]/70">
-            <span class="text-sm font-semibold text-[#6B574B]" id="best-consonants">མཐོ་ཤོས་སྐར་གྲངས། ༠</span>
-            <span class="inline-flex items-center gap-1.5 text-[#7E191B] font-bold text-base">
-              <span>རྩེད་འགོ་འཛུགས།</span>
-              <span>→</span>
-            </span>
-          </div>
-        </div>
 
-        <!-- Mode 2: Word Builder / Tile Assembly -->
-        <div onclick="startGame('wordbuilder')" class="game-card bg-[#FFFDF8] tibetan-border rounded-3xl p-6 cursor-pointer flex flex-col justify-between relative overflow-hidden">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3.5 py-1 rounded-xl bg-[#1D4E89]/10 text-[#1D4E89] font-bold text-sm">
-                རྩེད་རིགས་གཉིས་པ།
-              </span>
-              <div id="stars-wordbuilder" class="flex items-center gap-1 text-xl text-[#C8963E]">
-                ☆☆☆
-              </div>
+            <!-- Editable Grid of Software Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card Template 1 -->
+                <article class="bg-paper rounded-2xl border border-borderwarm p-6 shadow-sm hover:shadow-md hover:border-maroon/40 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-11 h-11 rounded-xl bg-maroon-light text-maroon flex items-center justify-center font-bold text-lg">
+                                ⌨
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-parchment border border-borderwarm text-xs text-muted" data-i18n="placeholders.tagExample">
+                                དཔེ་མཚོན་ལེ་ཚན།
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink mb-2" data-i18n="placeholders.soft1Title">
+                            མཉེན་ཆས་དང་པོའི་མིང་།
+                        </h3>
+                        <p class="text-sm text-muted mb-6" data-i18n="placeholders.soft1Desc">
+                            འདིར་མཉེན་ཆས་ཀྱི་ངོ་སྤྲོད་དང་བེད་སྤྱོད་གཏོང་སྟངས་སྐོར་གྱི་ནང་དོན་འབྲི་ཆོག དཔེར་ན་བོད་ཡིག་མཐེབ་གཞོང་ངམ་ཡིག་གཟུགས་སོགས།
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-borderwarm flex items-center justify-between">
+                        <span class="text-xs text-muted">v1.0 • Free</span>
+                        <a href="#software" class="text-sm font-semibold text-maroon hover:underline" data-i18n="placeholders.readMore">
+                            ཞིབ་ཕྲ་གཟིགས། →
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card Template 2 -->
+                <article class="bg-paper rounded-2xl border border-borderwarm p-6 shadow-sm hover:shadow-md hover:border-maroon/40 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-11 h-11 rounded-xl bg-saffron-light text-saffron flex items-center justify-center font-bold text-lg">
+                                ཀ
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-parchment border border-borderwarm text-xs text-muted" data-i18n="placeholders.tagExample">
+                                དཔེ་མཚོན་ལེ་ཚན།
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink mb-2" data-i18n="placeholders.soft2Title">
+                            མཉེན་ཆས་གཉིས་པའི་མིང་།
+                        </h3>
+                        <p class="text-sm text-muted mb-6" data-i18n="placeholders.soft2Desc">
+                            འདིར་ཁྱེད་རང་གི་མཉེན་ཆས་གཞན་ཞིག་གི་འགྲེལ་བཤད་དང་ཕབ་ལེན་བྱེད་སའི་དྲ་ཐག་འཇོག་ཆོག
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-borderwarm flex items-center justify-between">
+                        <span class="text-xs text-muted">Web / Desktop</span>
+                        <a href="#software" class="text-sm font-semibold text-maroon hover:underline" data-i18n="placeholders.readMore">
+                            ཞིབ་ཕྲ་གཟིགས། →
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card Template 3 (Add New Placeholder) -->
+                <article class="bg-parchment/70 rounded-2xl border-2 border-dashed border-borderwarm p-6 flex flex-col items-center justify-center text-center min-h-[240px]">
+                    <div class="w-11 h-11 rounded-full bg-paper border border-borderwarm flex items-center justify-center text-muted text-xl mb-3">
+                        +
+                    </div>
+                    <h3 class="text-base font-bold text-ink mb-1" data-i18n="placeholders.addSlotTitle">
+                        ནང་དོན་གསར་པ་འཇོག་ས།
+                    </h3>
+                    <p class="text-xs text-muted max-w-xs" data-i18n="placeholders.addSlotDesc">
+                        HTML ཡིག་ཆའི་ནང་དུ་མཉེན་ཆས་གསར་པ་ཁ་སྣོན་བྱེད་ཆོག
+                    </p>
+                </article>
+
             </div>
-            <div class="flex items-center gap-4 mb-3">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#1D4E89] to-[#13355E] text-[#FFFDF8] flex items-center justify-center font-serif-tibetan text-3xl font-bold shadow-md shrink-0">
-                བསྒྲིགས
-              </div>
-              <div>
-                <h3 class="font-serif-tibetan text-xl sm:text-2xl font-bold text-[#2A1E17]">
-                  མིང་ཚིག་སྦྱོར་བ།
-                </h3>
-                <p class="text-sm text-[#1D4E89] font-semibold">
-                  སྔོན་འཇུག་དང་མིང་གཞི། མགོ་འདོགས། རྗེས་འཇུག་སྒྲིག་པ།
+        </section>
+
+        <!-- =================================================================
+             SECTION 3: GAMES (རྩེད་རིགས།)
+             [OWNER NOTE: Add your Tibetan educational/word games here]
+        ================================================================== -->
+        <section id="games" class="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-borderwarm">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-maroon" data-i18n="sections.gamesTag">ལེ་ཚན་གཉིས་པ། • GAMES</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-1" data-i18n="nav.games">རྩེད་རིགས།</h2>
+                </div>
+                <p class="text-sm text-muted max-w-md" data-i18n="sections.gamesDesc">
+                    བོད་ཡིག་སྦྱོང་བརྡར་དང་རིག་རྩལ་གོང་འཕེལ་གཏོང་བའི་དྲ་ཐོག་རྩེད་རིགས་ཁག
                 </p>
-              </div>
             </div>
-            <p class="text-[#6B574B] text-base tibetan-text mb-4">
-              དོན་དང་སྡེ་ཚན་（རང་བྱུང་ཁམས། ཟས་རིགས། དུས་ཚོད། འཚོ་བའི་ཡོ་བྱད།）ལྟར་ཡི་གེའི་ཆ་ཤས་རྣམས་གོ་རིམ་བཞིན་བསྒྲིགས་ནས་མིང་ཚིག་དག་མ་བཟོ་བ།
-            </p>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-[#E5D3B3]/70">
-            <span class="text-sm font-semibold text-[#6B574B]" id="best-wordbuilder">མཐོ་ཤོས་སྐར་གྲངས། ༠</span>
-            <span class="inline-flex items-center gap-1.5 text-[#1D4E89] font-bold text-base">
-              <span>རྩེད་འགོ་འཛུགས།</span>
-              <span>→</span>
-            </span>
-          </div>
-        </div>
 
-        <!-- Mode 3: Spelling & Homophone Challenge -->
-        <div onclick="startGame('spelling')" class="game-card bg-[#FFFDF8] tibetan-border rounded-3xl p-6 cursor-pointer flex flex-col justify-between relative overflow-hidden">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3.5 py-1 rounded-xl bg-[#C8963E]/20 text-[#7E191B] font-bold text-sm">
-                རྩེད་རིགས་གསུམ་པ།
-              </span>
-              <div id="stars-spelling" class="flex items-center gap-1 text-xl text-[#C8963E]">
-                ☆☆☆
-              </div>
+            <!-- Editable Grid of Game Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Game Card 1 -->
+                <article class="bg-paper rounded-2xl border border-borderwarm p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-maroon/40 transition flex flex-col sm:flex-row gap-6 items-start">
+                    <div class="w-16 h-16 rounded-2xl bg-maroon text-saffron flex items-center justify-center text-2xl font-bold shrink-0 shadow-sm">
+                        🎲
+                    </div>
+                    <div class="flex-grow space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-ink" data-i18n="placeholders.game1Title">
+                                རྩེད་རིགས་དང་པོའི་མིང་།
+                            </h3>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-saffron-light text-maroon font-medium" data-i18n="placeholders.tagExample">
+                                དཔེ་མཚོན།
+                            </span>
+                        </div>
+                        <p class="text-sm text-muted" data-i18n="placeholders.game1Desc">
+                            འདིར་བོད་ཡིག་གི་ཚིག་རྩེད་དམ་དྲན་ཤེས་རྩེད་མོ་སོགས་རྩེད་རིགས་ཁག་གི་ངོ་སྤྲོད་འཇོག་ཆོག
+                        </p>
+                        <div class="pt-3">
+                            <a href="#games" class="inline-flex items-center px-4 py-2 rounded-xl bg-maroon text-white text-sm font-medium hover:bg-maroon-dark transition" data-i18n="placeholders.playBtn">
+                                རྩེད་མོ་རྩེ་བ། →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game Card 2 -->
+                <article class="bg-paper rounded-2xl border border-borderwarm p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-maroon/40 transition flex flex-col sm:flex-row gap-6 items-start">
+                    <div class="w-16 h-16 rounded-2xl bg-saffron-light text-maroon border border-saffron/40 flex items-center justify-center text-2xl font-bold shrink-0">
+                        🧩
+                    </div>
+                    <div class="flex-grow space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-ink" data-i18n="placeholders.game2Title">
+                                རྩེད་རིགས་གཉིས་པའི་མིང་།
+                            </h3>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-saffron-light text-maroon font-medium" data-i18n="placeholders.tagExample">
+                                དཔེ་མཚོན།
+                            </span>
+                        </div>
+                        <p class="text-sm text-muted" data-i18n="placeholders.game2Desc">
+                            འདིར་རྩེད་རིགས་གཞན་ཞིག་གི་ནང་དོན་དང་རྩེ་སྟངས་སྐོར་འབྲི་ཆོག
+                        </p>
+                        <div class="pt-3">
+                            <a href="#games" class="inline-flex items-center px-4 py-2 rounded-xl bg-parchment text-ink border border-borderwarm text-sm font-medium hover:border-maroon hover:text-maroon transition" data-i18n="placeholders.playBtn">
+                                རྩེད་མོ་རྩེ་བ། →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
             </div>
-            <div class="flex items-center gap-4 mb-3">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#C8963E] to-[#9E7022] text-[#2A1E17] flex items-center justify-center font-serif-tibetan text-3xl font-bold shadow-md shrink-0">
-                དག་ཆ།
-              </div>
-              <div>
-                <h3 class="font-serif-tibetan text-xl sm:text-2xl font-bold text-[#2A1E17]">
-                  དག་ཆ་འགྲན་བསྡུར།
-                </h3>
-                <p class="text-sm text-[#1D4E89] font-semibold">
-                  སྒྲ་འདྲ་དོན་མི་འདྲ་བའི་མིང་ཚིག་དབྱེ་འབྱེད།
+        </section>
+
+        <!-- =================================================================
+             SECTION 4: RELATED LINKS (འབྲེལ་ཡོད་དྲ་ཐག)
+             [OWNER NOTE: Add external Tibetan resources, dictionaries, blogs]
+        ================================================================== -->
+        <section id="links" class="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-borderwarm">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-maroon" data-i18n="sections.linksTag">ལེ་ཚན་གསུམ་པ། • RELATED LINKS</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-1" data-i18n="nav.links">འབྲེལ་ཡོད་དྲ་ཐག</h2>
+                </div>
+                <p class="text-sm text-muted max-w-md" data-i18n="sections.linksDesc">
+                    བོད་ཡིག་དང་འབྲེལ་བའི་དྲ་ཚིགས་དང་། དཔེ་མཛོད། ཤེས་ཡོན་སྡིངས་ཆ་ཁག་གི་དྲ་ཐག
                 </p>
-              </div>
             </div>
-            <p class="text-[#6B574B] text-base tibetan-text mb-4">
-              སྒྲ་གདངས་འདྲ་ཡང་དག་ཆ་དང་གོ་དོན་མི་འདྲ་བའི་མིང་ཚིག་（དཔེར་ན། བྱ་དང་ཕྱ། སྒྲ་དང་དགྲ། གྲོགས་དང་དྲོགས）རྣམས་ལ་གསལ་བཤད་དང་བཅས་དག་ཆ་འགྲན་པ།
-            </p>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-[#E5D3B3]/70">
-            <span class="text-sm font-semibold text-[#6B574B]" id="best-spelling">མཐོ་ཤོས་སྐར་གྲངས། ༠</span>
-            <span class="inline-flex items-center gap-1.5 text-[#7E191B] font-bold text-base">
-              <span>རྩེད་འགོ་འཛུགས།</span>
-              <span>→</span>
-            </span>
-          </div>
-        </div>
 
-        <!-- Mode 4: Proverb & Sentence Scramble -->
-        <div onclick="startGame('proverbs')" class="game-card bg-[#FFFDF8] tibetan-border rounded-3xl p-6 cursor-pointer flex flex-col justify-between relative overflow-hidden">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3.5 py-1 rounded-xl bg-[#2E6F40]/15 text-[#2E6F40] font-bold text-sm">
-                རྩེད་རིགས་བཞི་པ།
-              </span>
-              <div id="stars-proverbs" class="flex items-center gap-1 text-xl text-[#C8963E]">
-                ☆☆☆
-              </div>
+            <!-- Links List Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                
+                <!-- Link Item 1 -->
+                <a href="https://bodyig.one" target="_blank" rel="noopener noreferrer" class="group bg-paper rounded-2xl border border-borderwarm p-5 hover:border-maroon hover:shadow-sm transition flex items-center justify-between">
+                    <div class="pr-3">
+                        <h3 class="font-bold text-ink group-hover:text-maroon transition" data-i18n="placeholders.link1Title">
+                            དྲ་ཚིགས་དང་པོའི་མིང་།
+                        </h3>
+                        <p class="text-xs text-muted mt-1" data-i18n="placeholders.link1Desc">
+                            དྲ་ཐག་འདིའི་སྐོར་གྱི་འགྲེལ་བཤད་ཐུང་ངུ་ཞིག་འདིར་འཇོག་ཆོག
+                        </p>
+                    </div>
+                    <span class="w-9 h-9 rounded-xl bg-parchment group-hover:bg-maroon group-hover:text-white text-muted flex items-center justify-center transition shrink-0">
+                        ↗
+                    </span>
+                </a>
+
+                <!-- Link Item 2 -->
+                <a href="https://bodyig.one" target="_blank" rel="noopener noreferrer" class="group bg-paper rounded-2xl border border-borderwarm p-5 hover:border-maroon hover:shadow-sm transition flex items-center justify-between">
+                    <div class="pr-3">
+                        <h3 class="font-bold text-ink group-hover:text-maroon transition" data-i18n="placeholders.link2Title">
+                            དྲ་ཚིགས་གཉིས་པའི་མིང་།
+                        </h3>
+                        <p class="text-xs text-muted mt-1" data-i18n="placeholders.link2Desc">
+                            དཔེར་ན་བོད་ཡིག་ཚིག་མཛོད་དམ་དཔེ་མཛོད་ཁང་གི་དྲ་ཐག
+                        </p>
+                    </div>
+                    <span class="w-9 h-9 rounded-xl bg-parchment group-hover:bg-maroon group-hover:text-white text-muted flex items-center justify-center transition shrink-0">
+                        ↗
+                    </span>
+                </a>
+
+                <!-- Link Item 3 -->
+                <a href="https://bodyig.one" target="_blank" rel="noopener noreferrer" class="group bg-paper rounded-2xl border border-borderwarm p-5 hover:border-maroon hover:shadow-sm transition flex items-center justify-between">
+                    <div class="pr-3">
+                        <h3 class="font-bold text-ink group-hover:text-maroon transition" data-i18n="placeholders.link3Title">
+                            དྲ་ཚིགས་གསུམ་པའི་མིང་།
+                        </h3>
+                        <p class="text-xs text-muted mt-1" data-i18n="placeholders.link3Desc">
+                            འབྲེལ་ཡོད་དྲ་ཚིགས་གཞན་ཞིག་གི་འགྲེལ་བཤད་འདིར་འབྲི་ཆོག
+                        </p>
+                    </div>
+                    <span class="w-9 h-9 rounded-xl bg-parchment group-hover:bg-maroon group-hover:text-white text-muted flex items-center justify-center transition shrink-0">
+                        ↗
+                    </span>
+                </a>
+
             </div>
-            <div class="flex items-center gap-4 mb-3">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#2E6F40] to-[#1D4B2A] text-[#FFFDF8] flex items-center justify-center font-serif-tibetan text-2xl font-bold shadow-md shrink-0">
-                གཏམ་དཔེ།
-              </div>
-              <div>
-                <h3 class="font-serif-tibetan text-xl sm:text-2xl font-bold text-[#2A1E17]">
-                  གཏམ་དཔེ་དང་བརྗོད་པ་སྒྲིག་པ།
-                </h3>
-                <p class="text-sm text-[#1D4E89] font-semibold">
-                  ཚིག་དུམ་རྣམས་གོ་རིམ་བཞིན་བསྒྲིགས་ཏེ་བརྗོད་དོན་རྟོགས་པ།
-                </p>
-              </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 5: CONTACT (འབྲེལ་ལམ།)
+             [OWNER NOTE: Update your email address and social handles below]
+        ================================================================== -->
+        <section id="contact" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-paper rounded-3xl border border-borderwarm p-6 sm:p-10 lg:p-12 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                    
+                    <!-- Contact Information Column -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-maroon" data-i18n="sections.contactTag">ལེ་ཚན་བཞི་པ། • CONTACT</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-ink" data-i18n="nav.contact">འབྲེལ་ལམ།</h2>
+                        <p class="text-sm sm:text-base text-muted" data-i18n="sections.contactDesc">
+                            དྲ་ཚིགས་འདི་དང་འབྲེལ་བའི་བསམ་འཆར་དང་དྲི་བ་ཡོད་ཚེ་གཤམ་གྱི་འབྲེལ་ལམ་བརྒྱུད་ནས་འབྲེལ་བ་གནང་རོགས།
+                        </p>
+
+                        <div class="space-y-3 pt-2">
+                            <div class="flex items-center space-x-3 p-3.5 rounded-xl bg-parchment border border-borderwarm">
+                                <span class="text-maroon font-bold">✉</span>
+                                <div>
+                                    <div class="text-xs text-muted" data-i18n="contact.emailLabel">གློག་འཕྲིན། (Email)</div>
+                                    <div class="font-semibold text-ink font-sans">info@bodyig.one</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3.5 rounded-xl bg-parchment border border-borderwarm">
+                                <span class="text-maroon font-bold">🌐</span>
+                                <div>
+                                    <div class="text-xs text-muted" data-i18n="contact.webLabel">དྲ་གནས། (Website)</div>
+                                    <div class="font-semibold text-ink font-sans">https://bodyig.one</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Contact Form Template -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 bg-parchment/60 p-6 rounded-2xl border border-borderwarm">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block text-sm font-medium text-ink mb-1" data-i18n="contact.nameField">
+                                        ཁྱེད་ཀྱི་མཚན།
+                                    </label>
+                                    <input type="text" id="sender-name" required class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderwarm focus:outline-none focus:border-maroon text-ink" placeholder="བཀྲ་ཤིས། / Name">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-sm font-medium text-ink mb-1" data-i18n="contact.emailField">
+                                        གློག་འཕྲིན་ཁ་བྱང་།
+                                    </label>
+                                    <input type="email" id="sender-email" required class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderwarm focus:outline-none focus:border-maroon text-ink font-sans" placeholder="name@example.com">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-sm font-medium text-ink mb-1" data-i18n="contact.msgField">
+                                    འཕྲིན་ཡིག་ནང་དོན།
+                                </label>
+                                <textarea id="sender-message" rows="4" required class="w-full px-4 py-2.5 rounded-xl bg-paper border border-borderwarm focus:outline-none focus:border-maroon text-ink" placeholder="..."></textarea>
+                            </div>
+
+                            <div class="flex items-center justify-between flex-wrap gap-3 pt-1">
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-maroon text-white font-medium hover:bg-maroon-dark shadow-sm transition cursor-pointer" data-i18n="contact.submitBtn">
+                                    འཕྲིན་ཡིག་གཏོང་བ།
+                                </button>
+                                
+                                <!-- Custom Inline Status Notification (Replaces alert()) -->
+                                <div id="form-feedback" class="hidden text-sm font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" data-i18n="contact.successMsg">
+                                    ཐུགས་རྗེ་ཆེ། ཁྱེད་ཀྱི་འཕྲིན་ཡིག་འབྱོར་ཟིན།
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
             </div>
-            <p class="text-[#6B574B] text-base tibetan-text mb-4">
-              དཀྲུགས་པའི་ཚིག་དུམ་རྣམས་བོད་ཀྱི་བརྡ་སྤྲོད་ཀྱི་འགྲོས་དང་མཐུན་པར་བསྒྲིགས་ནས་རྒྱུན་སྤྱོད་བརྗོད་པ་དང་བོད་ཀྱི་ལེགས་བཤད་གཏམ་དཔེ་རྣམས་གོ་དོན་དང་བཅས་སྦྱོང་བ།
-            </p>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-[#E5D3B3]/70">
-            <span class="text-sm font-semibold text-[#6B574B]" id="best-proverbs">མཐོ་ཤོས་སྐར་གྲངས། ༠</span>
-            <span class="inline-flex items-center gap-1.5 text-[#2E6F40] font-bold text-base">
-              <span>རྩེད་འགོ་འཛུགས།</span>
-              <span>→</span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ACTIVE GAME ARENA VIEW (Hidden initially) -->
-    <section id="game-view" class="hidden animate-pop">
-      <!-- Game Top Bar -->
-      <div class="bg-[#FFFDF8] tibetan-border rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
-        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-[#FBF6EC] hover:bg-[#F4E6C3] text-[#7E191B] font-bold border border-[#E5D3B3] transition flex items-center gap-2 cursor-pointer">
-          <span>←</span>
-          <span>གཙོ་ངོས་སུ་ལོག་པ།</span>
-        </button>
+    </main>
 
-        <div class="text-center">
-          <h2 id="active-game-title" class="font-serif-tibetan text-xl sm:text-2xl font-bold text-[#7E191B]"></h2>
-          <p id="active-game-subtitle" class="text-xs sm:text-sm text-[#6B574B]"></p>
-        </div>
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="bg-ink text-stone-300 border-t border-stone-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- Footer Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#7f1d1d] to-[#520f13] flex items-center justify-center border border-[#d97706]/80 shrink-0">
+                        <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="བོད">
+                            <circle cx="32" cy="34" r="24" stroke="#d97706" stroke-width="1.6"/>
+                            <path d="M25.5 9.5C27.2 12 29.4 13.2 32 13.2C34.6 13.2 36.8 12 38.5 9.5C37.1 13.8 34.8 15.4 32 15.4C29.2 15.4 26.9 13.8 25.5 9.5Z" fill="#d97706"/>
+                            <circle cx="32" cy="8.6" r="2.3" fill="#FAF8F5"/>
+                            <path d="M32 3.8L33.1 5.7H30.9L32 3.8Z" fill="#d97706"/>
+                            <text x="32" y="38.5" text-anchor="middle" fill="#FAF8F5" font-size="22" font-weight="700" style="font-family: 'Monlam Uni OuChan1', 'Monlam Web OuChan2', 'Noto Serif Tibetan', serif; letter-spacing: -0.5px;">བོད</text>
+                            <path d="M21 48.5C24.5 50.8 28.2 51.8 32 51.8C35.8 51.8 39.5 50.8 43 48.5" stroke="#d97706" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M27.5 47.8C29 46.2 31 45.6 32 45.6C33 45.6 35 46.2 36.5 47.8C34.8 49.1 33.2 49.5 32 49.5C30.8 49.5 29.2 49.1 27.5 47.8Z" fill="#d97706"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white text-base">བོད་ཡིག་དྲ་བ།</span>
+                        <span class="text-stone-400 text-sm font-sans ml-1.5">| bodyig.one</span>
+                    </div>
+                </div>
 
-        <div class="flex items-center gap-3">
-          <div class="px-3.5 py-1.5 rounded-xl bg-[#E6EFF8] text-[#1D4E89] font-bold text-sm sm:text-base">
-            <span>དྲི་བ། </span>
-            <span id="question-progress">༡ / ༨</span>
-          </div>
-          <div class="px-3.5 py-1.5 rounded-xl bg-[#F4E6C3] text-[#7E191B] font-bold text-sm sm:text-base">
-            <span>རེས་འདིའི་སྐར་གྲངས། </span>
-            <span id="round-score">༠</span>
-          </div>
-        </div>
-      </div>
+                <!-- Footer Quick Links -->
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm">
+                    <a href="#home" class="hover:text-saffron transition" data-i18n="nav.home">གཙོ་ངོས།</a>
+                    <a href="#software" class="hover:text-saffron transition" data-i18n="nav.software">མཉེན་ཆས།</a>
+                    <a href="#games" class="hover:text-saffron transition" data-i18n="nav.games">རྩེད་རིགས།</a>
+                    <a href="#links" class="hover:text-saffron transition" data-i18n="nav.links">འབྲེལ་ཡོད་དྲ་ཐག</a>
+                    <a href="#contact" class="hover:text-saffron transition" data-i18n="nav.contact">འབྲེལ་ལམ།</a>
+                </div>
 
-      <!-- Progress Bar -->
-      <div class="w-full h-3 bg-[#E5D3B3]/60 rounded-full overflow-hidden mb-6">
-        <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-[#7E191B] via-[#C8963E] to-[#1D4E89] transition-all duration-500 rounded-full" style="width: 12.5%"></div>
-      </div>
-
-      <!-- Dynamic Game Board Container -->
-      <div id="game-board" class="bg-[#FFFDF8] tibetan-border rounded-3xl p-5 sm:p-8 shadow-md min-h-[380px] flex flex-col justify-between">
-        <!-- Injected via JS per mode -->
-      </div>
-    </section>
-
-    <!-- ROUND SUMMARY VIEW (Hidden initially) -->
-    <section id="summary-view" class="hidden animate-pop">
-      <div class="bg-[#FFFDF8] tibetan-border rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto text-center space-y-6">
-        <div class="inline-block px-4 py-1.5 rounded-full bg-[#F4E6C3] text-[#7E191B] font-bold text-base">
-          རྩེད་ཐེངས་མཇུག་སྒྲིལ།
-        </div>
-        <h2 id="summary-title" class="font-serif-tibetan text-2xl sm:text-3xl font-bold text-[#2A1E17]">
-          ལེགས་སོ། །ཁྱེད་ཀྱིས་སྦྱོང་བརྡར་ལེགས་པར་གྲུབ་སོང་།
-        </h2>
-
-        <!-- Stars Earned -->
-        <div id="summary-stars" class="text-5xl text-[#C8963E] tracking-widest py-2">
-          ★★★
-        </div>
-
-        <!-- Score Metrics -->
-        <div class="grid grid-cols-3 gap-3 sm:gap-4 bg-[#FBF6EC] border border-[#E5D3B3] rounded-2xl p-4">
-          <div>
-            <p class="text-xs sm:text-sm text-[#6B574B]">ཐོབ་པའི་སྐར་གྲངས།</p>
-            <p id="summary-score" class="text-2xl sm:text-3xl font-bold text-[#7E191B] mt-1">༠</p>
-          </div>
-          <div>
-            <p class="text-xs sm:text-sm text-[#6B574B]">འགྲིག་པའི་གྲངས།</p>
-            <p id="summary-accuracy" class="text-2xl sm:text-3xl font-bold text-[#1D4E89] mt-1">༠ / ༨</p>
-          </div>
-          <div>
-            <p class="text-xs sm:text-sm text-[#6B574B]">བསྟུད་མར་འགྲིག་ཚད།</p>
-            <p id="summary-streak" class="text-2xl sm:text-3xl font-bold text-[#2E6F40] mt-1">༠</p>
-          </div>
-        </div>
-
-        <p id="summary-encouragement" class="text-base sm:text-lg text-[#6B574B] tibetan-text">
-          བོད་ཀྱི་སྐད་ཡིག་ལ་བརྩོན་པ་ཆེན་པོས་སྦྱོང་བརྡར་གནང་བར་བསྔགས་བརྗོད་ཞུ།
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-          <button id="replay-btn" class="px-6 py-3 rounded-2xl bg-[#7E191B] hover:bg-[#5A1012] text-white font-bold text-base sm:text-lg shadow-md transition cursor-pointer">
-            ཡང་བསྐྱར་རྩེད་པ།
-          </button>
-          <button onclick="goHome()" class="px-6 py-3 rounded-2xl bg-[#F4E6C3] hover:bg-[#e7d3a3] text-[#2A1E17] font-bold text-base sm:text-lg border border-[#C8963E] transition cursor-pointer">
-            རྩེད་རིགས་གཞན་འདེམས་པ།
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="mt-10 border-t-2 border-[#E5D3B3] bg-[#FFFDF8]/90 py-5 px-4 text-center">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-sm sm:text-base text-[#6B574B]">
-      <p class="font-serif-tibetan">
-        ༄༅། །བོད་ཀྱི་སྐད་ཡིག་མི་ཉམས་གོང་འཕེལ་དང་ཉམས་པ་སོར་ཆུད་ཀྱི་ཆེད་དུ་བསྐྲུན།
-      </p>
-      <p class="font-bold text-[#7E191B] bg-[#F4E6C3]/60 px-4 py-1 rounded-full border border-[#C8963E]/50">
-        བཟོ་སྐྲུན་པ། བེ་རི་ནོར་བུ།
-      </p>
-    </div>
-  </footer>
-
-  <!-- INTERACTIVE TIBETAN REFERENCE CHART MODAL -->
-  <div id="reference-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-[#FFFDF8] tibetan-border rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl animate-pop overflow-hidden">
-      <!-- Modal Header -->
-      <div class="tibetan-header-bar px-5 py-4 flex items-center justify-between text-white shrink-0">
-        <div>
-          <h3 class="font-serif-tibetan text-xl sm:text-2xl font-bold">
-            གསལ་བྱེད་སུམ་ཅུ་དང་དབྱངས་བཞིའི་རེའུ་མིག
-          </h3>
-          <p class="text-xs sm:text-sm text-[#F4E6C3]">
-            ཡི་གེ་སོ་སོར་མནན་ནས་སྒྲ་གདངས་དང་རྟགས་ཀྱི་དབྱེ་བ་གཟིགས་ཐུབ།
-          </p>
-        </div>
-        <button onclick="closeReferenceModal()" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xl flex items-center justify-center cursor-pointer">
-          ✕
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="p-4 sm:p-6 overflow-y-auto space-y-6">
-        <!-- Selected Letter Inspector Banner -->
-        <div id="ref-inspector" class="bg-[#FBF6EC] border-2 border-[#C8963E] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div id="ref-char" class="w-16 h-16 rounded-2xl bg-[#7E191B] text-[#FFD57E] font-serif-tibetan text-4xl font-bold flex items-center justify-center shadow">
-              ཀ
+                <!-- Copyright -->
+                <div class="text-xs text-stone-400 text-center md:text-right">
+                    © <span id="current-year">2026</span> <span class="font-sans">bodyig.one</span> — <span data-i18n="footer.rights">བོད་ཡིག་དྲ་བ།</span>
+                </div>
             </div>
-            <div>
-              <p id="ref-wylie" class="text-lg sm:text-xl font-bold text-[#2A1E17]">
-                སྒྲ་གདངས། ka (ཀ)
-              </p>
-              <p id="ref-gender" class="text-sm sm:text-base text-[#1D4E89] font-semibold">
-                རྟགས་ཀྱི་དབྱེ་བ། ཕོ་ཡིག (སྒྲ་དྲག་པོ་དང་མཐོ་བ།)
-              </p>
+
+            <!-- Subtle Font Fallback Info Note -->
+            <div class="mt-6 pt-5 border-t border-stone-800/80 text-center text-xs text-stone-400" data-i18n="footer.fontNote">
+                མཆན། སྨོན་ལམ་བོད་ཡིག་གི་ཡིག་གཟུགས་རྣམས་ཁྱེད་ཀྱི་གློག་ཀླད་དང་ཁ་པར་ནང་སྒྲིག་འཇུག་བྱས་ཡོད་ཚེ་རང་བཞིན་གྱིས་འཆར་ཐུབ་ཅིང་། སྒྲིག་འཇུག་བྱས་མེད་ཚེ་དྲ་ཐོག་ཡིག་གཟུགས་ (Noto Serif Tibetan) ཐོག་ནས་གསལ་པོར་མཐོང་ཐུབ།
             </div>
-          </div>
-          <div id="ref-vowel-preview" class="flex items-center gap-2 sm:gap-3 bg-white px-4 py-2 rounded-xl border border-[#E5D3B3] text-2xl sm:text-3xl font-serif-tibetan text-[#7E191B]">
-            <span class="tibetan-glyph">ཀི</span>
-            <span class="tibetan-glyph">ཀུ</span>
-            <span class="tibetan-glyph">ཀེ</span>
-            <span class="tibetan-glyph">ཀོ</span>
-          </div>
         </div>
+    </footer>
 
-        <!-- 4 Vowel Signs Section -->
-        <div>
-          <h4 class="font-bold text-lg text-[#7E191B] mb-2">
-            ༡། དབྱངས་བཞི། (Vowel Signs)
-          </h4>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-[#FBF6EC] border border-[#E5D3B3] rounded-2xl p-3 text-center">
-              <div class="text-3xl font-serif-tibetan text-[#7E191B] tibetan-glyph">ཨི ( ི )</div>
-              <div class="font-bold text-base mt-1">གི་གུ།</div>
-              <div class="text-xs text-[#6B574B]">སྒྲ་གདངས། i</div>
-            </div>
-            <div class="bg-[#FBF6EC] border border-[#E5D3B3] rounded-2xl p-3 text-center">
-              <div class="text-3xl font-serif-tibetan text-[#7E191B] tibetan-glyph">ཨུ ( ུ )</div>
-              <div class="font-bold text-base mt-1">ཞབས་ཀྱུ།</div>
-              <div class="text-xs text-[#6B574B]">སྒྲ་གདངས། u</div>
-            </div>
-            <div class="bg-[#FBF6EC] border border-[#E5D3B3] rounded-2xl p-3 text-center">
-              <div class="text-3xl font-serif-tibetan text-[#7E191B] tibetan-glyph">ཨེ ( ེ )</div>
-              <div class="font-bold text-base mt-1">འགྲེང་བུ།</div>
-              <div class="text-xs text-[#6B574B]">སྒྲ་གདངས། e</div>
-            </div>
-            <div class="bg-[#FBF6EC] border border-[#E5D3B3] rounded-2xl p-3 text-center">
-              <div class="text-3xl font-serif-tibetan text-[#7E191B] tibetan-glyph">ཨོ ( ོ )</div>
-              <div class="font-bold text-base mt-1">ན་རོ།</div>
-              <div class="text-xs text-[#6B574B]">སྒྲ་གདངས། o</div>
-            </div>
-          </div>
-        </div>
+    <!-- =====================================================================
+         INTERACTIVE JAVASCRIPT: Trilingual Dictionary, Font & Size Controls
+    ====================================================================== -->
+    <script>
+        // 1. Trilingual Translation Dictionary (Tibetan 'bo', German 'de', English 'en')
+        const translations = {
+            bo: {
+                "utility.langLabel": "སྐད་ཡིག:",
+                "utility.fontLabel": "ཡིག་གཟུགས:",
+                "utility.sizeLabel": "ཆེ་ཆུང་།:",
+                "fonts.groupMonlam": "སྨོན་ལམ་བོད་ཡིག (Monlam Fonts)",
+                "fonts.groupWeb": "དྲ་ཐོག་ཡིག་གཟུགས། (Web Fonts)",
+                "fonts.ouchan1": "སྨོན་ལམ་དབུ་ཅན་དང་པོ། (OuChan1)",
+                "fonts.ouchan2": "སྨོན་ལམ་དབུ་ཅན་གཉིས་པ། (OuChan2)",
+                "fonts.ouchan3": "སྨོན་ལམ་དབུ་ཅན་གསུམ་པ། (OuChan3)",
+                "fonts.ouchan4": "སྨོན་ལམ་དབུ་ཅན་བཞི་པ། (OuChan4)",
+                "fonts.ouchan5": "སྨོན་ལམ་དབུ་ཅན་ལྔ་པ། (OuChan5)",
+                "fonts.tsugring": "སྨོན་ལམ་ཚུགས་རིང་། (TsugRing)",
+                "fonts.tsugtung": "སྨོན་ལམ་ཚུགས་ཐུང་། (TsugTung)",
+                "fonts.tsugmakhyug": "སྨོན་ལམ་ཚུགས་མ་འཁྱུག (TsugMaKhyug)",
+                "fonts.khyug": "སྨོན་ལམ་འཁྱུག་ཡིག (Khyug)",
+                "fonts.drutsa": "སྨོན་ལམ་འབྲུ་ཚ། (DruTsa)",
+                "fonts.petsug": "སྨོན་ལམ་དཔེ་ཚུགས། (PeTsug)",
+                "fonts.sans": "དེང་རབས་དབུ་ཅན། (Noto Sans)",
+                "fonts.serif": "སྨོན་ལམ་སྤྱི། / Noto Serif Tibetan",
+                "fonts.jomolhari": "ཇོ་མོ་ལྷ་རི། (Jomolhari)",
+                "sizes.small": "ཆུང་།",
+                "sizes.medium": "འབྲིང་།",
+                "sizes.large": "ཆེ།",
+                "nav.home": "གཙོ་ངོས།",
+                "nav.software": "མཉེན་ཆས།",
+                "nav.games": "རྩེད་རིགས།",
+                "nav.links": "འབྲེལ་ཡོད་དྲ་ཐག",
+                "nav.contact": "འབྲེལ་ལམ།",
+                "hero.badge": "བོད་ཀྱི་སྐད་ཡིག་དང་འཕྲུལ་རིག་གི་སྡིངས་ཆ།",
+                "hero.title": "བོད་ཡིག་དྲ་བ་ (bodyig.one) ལ་ཕེབས་པར་དགའ་བསུ་ཞུ།",
+                "hero.subtitle": "འདི་ནི་བོད་ཡིག་གི་མཉེན་ཆས་དང་། རྩེད་རིགས། དེ་བཞིན་བོད་ཀྱི་རིག་གཞུང་དང་འབྲེལ་བའི་དྲ་ཚིགས་གལ་ཆེན་ཁག་ཕྱོགས་བསྡུས་བྱེད་སའི་དྲ་གནས་ཤིག་ཡིན། (ནང་དོན་འདི་ཁྱེད་རང་གིས་རྗེས་སུ་བཟོ་བཅོས་བྱེད་ཆོག)",
+                "hero.cardNote": "དཔར་ངོས་འདི་ནི་ནང་དོན་གསར་འཇུག་བྱེད་ཆོག་པའི་གཞི་རྩའི་བཟོ་བཀོད་ཡིན།",
+                "sections.softwareTag": "ལེ་ཚན་དང་པོ། • SOFTWARE",
+                "sections.softwareDesc": "བོད་ཡིག་གཏག་ཐབས་དང་། ཡིག་གཟུགས། ཚིག་མཛོད་སོགས་མཉེན་ཆས་ཁག་འཇོག་སའི་ལེ་ཚན།",
+                "sections.gamesTag": "ལེ་ཚན་གཉིས་པ། • GAMES",
+                "sections.gamesDesc": "བོད་ཡིག་སྦྱོང་བརྡར་དང་རིག་རྩལ་གོང་འཕེལ་གཏོང་བའི་དྲ་ཐོག་རྩེད་རིགས་ཁག",
+                "sections.linksTag": "ལེ་ཚན་གསུམ་པ། • RELATED LINKS",
+                "sections.linksDesc": "བོད་ཡིག་དང་འབྲེལ་བའི་དྲ་ཚིགས་དང་། དཔེ་མཛོད། ཤེས་ཡོན་སྡིངས་ཆ་ཁག་གི་དྲ་ཐག",
+                "sections.contactTag": "ལེ་ཚན་བཞི་པ། • CONTACT",
+                "sections.contactDesc": "དྲ་ཚིགས་འདི་དང་འབྲེལ་བའི་བསམ་འཆར་དང་དྲི་བ་ཡོད་ཚེ་གཤམ་གྱི་འབྲེལ་ལམ་བརྒྱུད་ནས་འབྲེལ་བ་གནང་རོགས།",
+                "placeholders.tagExample": "དཔེ་མཚོན་ལེ་ཚན།",
+                "placeholders.readMore": "ཞིབ་ཕྲ་གཟིགས། →",
+                "placeholders.playBtn": "རྩེད་མོ་རྩེ་བ། →",
+                "placeholders.soft1Title": "མཉེན་ཆས་དང་པོའི་མིང་།",
+                "placeholders.soft1Desc": "འདིར་མཉེན་ཆས་ཀྱི་ངོ་སྤྲོད་དང་བེད་སྤྱོད་གཏོང་སྟངས་སྐོར་གྱི་ནང་དོན་འབྲི་ཆོག དཔེར་ན་བོད་ཡིག་མཐེབ་གཞོང་ངམ་ཡིག་གཟུགས་སོགས།",
+                "placeholders.soft2Title": "མཉེན་ཆས་གཉིས་པའི་མིང་།",
+                "placeholders.soft2Desc": "འདིར་ཁྱེད་རང་གི་མཉེན་ཆས་གཞན་ཞིག་གི་འགྲེལ་བཤད་དང་ཕབ་ལེན་བྱེད་སའི་དྲ་ཐག་འཇོག་ཆོག",
+                "placeholders.addSlotTitle": "ནང་དོན་གསར་པ་འཇོག་ས།",
+                "placeholders.addSlotDesc": "HTML ཡིག་ཆའི་ནང་དུ་མཉེན་ཆས་གསར་པ་ཁ་སྣོན་བྱེད་ཆོག",
+                "placeholders.game1Title": "རྩེད་རིགས་དང་པོའི་མིང་།",
+                "placeholders.game1Desc": "འདིར་བོད་ཡིག་གི་ཚིག་རྩེད་དམ་དྲན་ཤེས་རྩེད་མོ་སོགས་རྩེད་རིགས་ཁག་གི་ངོ་སྤྲོད་འཇོག་ཆོག",
+                "placeholders.game2Title": "རྩེད་རིགས་གཉིས་པའི་མིང་།",
+                "placeholders.game2Desc": "འདིར་རྩེད་རིགས་གཞན་ཞིག་གི་ནང་དོན་དང་རྩེ་སྟངས་སྐོར་འབྲི་ཆོག",
+                "placeholders.link1Title": "དྲ་ཚིགས་དང་པོའི་མིང་།",
+                "placeholders.link1Desc": "དྲ་ཐག་འདིའི་སྐོར་གྱི་འགྲེལ་བཤད་ཐུང་ངུ་ཞིག་འདིར་འཇོག་ཆོག",
+                "placeholders.link2Title": "དྲ་ཚིགས་གཉིས་པའི་མིང་།",
+                "placeholders.link2Desc": "དཔེར་ན་བོད་ཡིག་ཚིག་མཛོད་དམ་དཔེ་མཛོད་ཁང་གི་དྲ་ཐག",
+                "placeholders.link3Title": "དྲ་ཚིགས་གསུམ་པའི་མིང་།",
+                "placeholders.link3Desc": "འབྲེལ་ཡོད་དྲ་ཚིགས་གཞན་ཞིག་གི་འགྲེལ་བཤད་འདིར་འབྲི་ཆོག",
+                "contact.emailLabel": "གློག་འཕྲིན། (Email)",
+                "contact.webLabel": "དྲ་གནས། (Website)",
+                "contact.nameField": "ཁྱེད་ཀྱི་མཚན།",
+                "contact.emailField": "གློག་འཕྲིན་ཁ་བྱང་།",
+                "contact.msgField": "འཕྲིན་ཡིག་ནང་དོན།",
+                "contact.submitBtn": "འཕྲིན་ཡིག་གཏོང་བ།",
+                "contact.successMsg": "ཐུགས་རྗེ་ཆེ། ཁྱེད་ཀྱི་འཕྲིན་ཡིག་འབྱོར་ཟིན།",
+                "footer.rights": "བོད་ཡིག་དྲ་བ།",
+                "footer.fontNote": "མཆན། སྨོན་ལམ་བོད་ཡིག་གི་ཡིག་གཟུགས་རྣམས་ཁྱེད་ཀྱི་གློག་ཀླད་དང་ཁ་པར་ནང་སྒྲིག་འཇུག་བྱས་ཡོད་ཚེ་རང་བཞིན་གྱིས་འཆར་ཐུབ་ཅིང་། སྒྲིག་འཇུག་བྱས་མེད་ཚེ་དྲ་ཐོག་ཡིག་གཟུགས་ (Noto Serif Tibetan) ཐོག་ནས་གསལ་པོར་མཐོང་ཐུབ།"
+            },
+            de: {
+                "utility.langLabel": "Sprache:",
+                "utility.fontLabel": "Schriftart:",
+                "utility.sizeLabel": "Größe:",
+                "fonts.groupMonlam": "Monlam Tibetisch (Monlam Fonts)",
+                "fonts.groupWeb": "Web-Schriftarten (Web Fonts)",
+                "fonts.ouchan1": "Monlam Uni OuChan1 (དབུ་ཅན་༡)",
+                "fonts.ouchan2": "Monlam Uni OuChan2 (དབུ་ཅན་༢)",
+                "fonts.ouchan3": "Monlam Uni OuChan3 (དབུ་ཅན་༣)",
+                "fonts.ouchan4": "Monlam Uni OuChan4 (དབུ་ཅན་༤)",
+                "fonts.ouchan5": "Monlam Uni OuChan5 (དབུ་ཅན་༥)",
+                "fonts.tsugring": "Monlam Uni TsugRing (ཚུགས་རིང་།)",
+                "fonts.tsugtung": "Monlam Uni TsugTung (ཚུགས་ཐུང་།)",
+                "fonts.tsugmakhyug": "Monlam Uni TsugMaKhyug (ཚུགས་མ་འཁྱུག)",
+                "fonts.khyug": "Monlam Uni Khyug (འཁྱུག་ཡིག)",
+                "fonts.drutsa": "Monlam Uni DruTsa (འབྲུ་ཚ།)",
+                "fonts.petsug": "Monlam Uni PeTsug (དཔེ་ཚུགས།)",
+                "fonts.sans": "Modern Uchen (Noto Sans)",
+                "fonts.serif": "Monlam Fallback / Noto Serif Tibetan",
+                "fonts.jomolhari": "Jomolhari Kalligrafie",
+                "sizes.small": "Klein",
+                "sizes.medium": "Mittel",
+                "sizes.large": "Groß",
+                "nav.home": "Startseite",
+                "nav.software": "Software",
+                "nav.games": "Spiele",
+                "nav.links": "Links",
+                "nav.contact": "Kontakt",
+                "hero.badge": "Plattform für Tibetische Schrift & Technologie",
+                "hero.title": "Willkommen bei བོད་ཡིག་དྲ་བ། (bodyig.one)",
+                "hero.subtitle": "Ein digitaler Raum für tibetische Software, Lernspiele und ausgewählte Webseiten rund um die tibetische Sprache und Kultur. (Platzhaltertext – leicht anpassbar)",
+                "hero.cardNote": "Modulare Vorlage bereit für Ihre eigenen Inhalte und Artikel.",
+                "sections.softwareTag": "BEREICH 01 • SOFTWARE",
+                "sections.softwareDesc": "Tibetische Tastaturen, Schriftarten, Wörterbücher und nützliche digitale Werkzeuge.",
+                "sections.gamesTag": "BEREICH 02 • SPIELE",
+                "sections.gamesDesc": "Interaktive Wort- und Lernspiele zum Üben und Entdecken der tibetischen Schrift.",
+                "sections.linksTag": "BEREICH 03 • WEITERFÜHRENDE LINKS",
+                "sections.linksDesc": "Kuratierte Verweise zu tibetischen Bibliotheken, Nachschlagewerken und Projekten.",
+                "sections.contactTag": "BEREICH 04 • KONTAKT",
+                "sections.contactDesc": "Haben Sie Fragen, Anregungen oder Vorschläge? Schreiben Sie uns gerne eine Nachricht.",
+                "placeholders.tagExample": "Vorlage",
+                "placeholders.readMore": "Mehr erfahren →",
+                "placeholders.playBtn": "Jetzt spielen →",
+                "placeholders.soft1Title": "Software-Titel 1",
+                "placeholders.soft1Desc": "Hier können Sie eine Beschreibung Ihrer ersten Software oder Tastatur-App einfügen.",
+                "placeholders.soft2Title": "Software-Titel 2",
+                "placeholders.soft2Desc": "Platzhalter für ein weiteres Programm, Schriftpaket oder Online-Werkzeug.",
+                "placeholders.addSlotTitle": "Neuer Eintrag",
+                "placeholders.addSlotDesc": "Kopieren Sie einfach eine Karte im HTML-Code, um weitere Inhalte hinzuzufügen.",
+                "placeholders.game1Title": "Tibetisches Spiel 1",
+                "placeholders.game1Desc": "Beschreibung für ein tibetisches Wortsuch-, Gedächtnis- oder Buchstabierspiel.",
+                "placeholders.game2Title": "Tibetisches Spiel 2",
+                "placeholders.game2Desc": "Hier können Sie ein weiteres interaktives Lernspiel vorstellen.",
+                "placeholders.link1Title": "Empfohlene Webseite 1",
+                "placeholders.link1Desc": "Kurze Beschreibung der verlinkten Ressource oder Plattform.",
+                "placeholders.link2Title": "Empfohlene Webseite 2",
+                "placeholders.link2Desc": "Zum Beispiel ein digitales tibetisches Wörterbuch oder Archiv.",
+                "placeholders.link3Title": "Empfohlene Webseite 3",
+                "placeholders.link3Desc": "Platzhalter für weitere kulturelle oder sprachliche Webseiten.",
+                "contact.emailLabel": "E-Mail-Adresse",
+                "contact.webLabel": "Webseite",
+                "contact.nameField": "Ihr Name",
+                "contact.emailField": "Ihre E-Mail",
+                "contact.msgField": "Nachricht",
+                "contact.submitBtn": "Nachricht senden",
+                "contact.successMsg": "Vielen Dank! Ihre Nachricht wurde gesendet.",
+                "footer.rights": "Alle Rechte vorbehalten.",
+                "footer.fontNote": "Hinweis: Monlam-Schriftarten werden nativ angezeigt, wenn sie auf Ihrem Gerät installiert sind, und greifen ansonsten nahtlos auf Noto Serif Tibetan zurück."
+            },
+            en: {
+                "utility.langLabel": "Language:",
+                "utility.fontLabel": "Font:",
+                "utility.sizeLabel": "Size:",
+                "fonts.groupMonlam": "Monlam Tibetan Fonts",
+                "fonts.groupWeb": "Web Fonts",
+                "fonts.ouchan1": "Monlam Uni OuChan1 (དབུ་ཅན་༡)",
+                "fonts.ouchan2": "Monlam Uni OuChan2 (དབུ་ཅན་༢)",
+                "fonts.ouchan3": "Monlam Uni OuChan3 (དབུ་ཅན་༣)",
+                "fonts.ouchan4": "Monlam Uni OuChan4 (དབུ་ཅན་༤)",
+                "fonts.ouchan5": "Monlam Uni OuChan5 (དབུ་ཅན་༥)",
+                "fonts.tsugring": "Monlam Uni TsugRing (ཚུགས་རིང་།)",
+                "fonts.tsugtung": "Monlam Uni TsugTung (ཚུགས་ཐུང་།)",
+                "fonts.tsugmakhyug": "Monlam Uni TsugMaKhyug (ཚུགས་མ་འཁྱུག)",
+                "fonts.khyug": "Monlam Uni Khyug (འཁྱུག་ཡིག)",
+                "fonts.drutsa": "Monlam Uni DruTsa (འབྲུ་ཚ།)",
+                "fonts.petsug": "Monlam Uni PeTsug (དཔེ་ཚུགས།)",
+                "fonts.sans": "Modern Uchen (Noto Sans)",
+                "fonts.serif": "Monlam Fallback / Noto Serif Tibetan",
+                "fonts.jomolhari": "Jomolhari Script",
+                "sizes.small": "Small",
+                "sizes.medium": "Medium",
+                "sizes.large": "Large",
+                "nav.home": "Home",
+                "nav.software": "Software",
+                "nav.games": "Games",
+                "nav.links": "Related Links",
+                "nav.contact": "Contact",
+                "hero.badge": "Tibetan Script & Digital Culture Hub",
+                "hero.title": "Welcome to བོད་ཡིག་དྲ་བ། (bodyig.one)",
+                "hero.subtitle": "A dedicated hub for Tibetan software tools, educational games, and curated links celebrating Tibetan language and digital heritage. (Editable placeholder text)",
+                "hero.cardNote": "Clean template ready for you to add your own articles and resources.",
+                "sections.softwareTag": "SECTION 01 • SOFTWARE",
+                "sections.softwareDesc": "Tibetan input methods, fonts, dictionaries, and helpful digital utilities.",
+                "sections.gamesTag": "SECTION 02 • GAMES",
+                "sections.gamesDesc": "Interactive word games and puzzles designed for learning and enjoying Tibetan.",
+                "sections.linksTag": "SECTION 03 • RELATED LINKS",
+                "sections.linksDesc": "Curated external links to Tibetan libraries, dictionaries, and cultural portals.",
+                "sections.contactTag": "SECTION 04 • CONTACT",
+                "sections.contactDesc": "Have questions, feedback, or resources to share? Reach out using the details or form below.",
+                "placeholders.tagExample": "Template Card",
+                "placeholders.readMore": "View Details →",
+                "placeholders.playBtn": "Play Game →",
+                "placeholders.soft1Title": "Software Item One",
+                "placeholders.soft1Desc": "Add a clear summary of your software tool, Tibetan keyboard, or utility here.",
+                "placeholders.soft2Title": "Software Item Two",
+                "placeholders.soft2Desc": "Placeholder space for another application, font package, or download link.",
+                "placeholders.addSlotTitle": "Add New Content",
+                "placeholders.addSlotDesc": "Duplicate any card block in the HTML file to expand this section anytime.",
+                "placeholders.game1Title": "Tibetan Game One",
+                "placeholders.game1Desc": "Introduce your first Tibetan vocabulary, spelling, or memory game here.",
+                "placeholders.game2Title": "Tibetan Game Two",
+                "placeholders.game2Desc": "Add details and a launch link for a second interactive Tibetan game.",
+                "placeholders.link1Title": "Related Website One",
+                "placeholders.link1Desc": "Add a brief note describing this external Tibetan resource.",
+                "placeholders.link2Title": "Related Website Two",
+                "placeholders.link2Desc": "For example, an online Tibetan dictionary or digital archive.",
+                "placeholders.link3Title": "Related Website Three",
+                "placeholders.link3Desc": "Placeholder card for another useful community link.",
+                "contact.emailLabel": "Email",
+                "contact.webLabel": "Website",
+                "contact.nameField": "Your Name",
+                "contact.emailField": "Email Address",
+                "contact.msgField": "Message",
+                "contact.submitBtn": "Send Message",
+                "contact.successMsg": "Thank you! Your message has been received.",
+                "footer.rights": "All rights reserved.",
+                "footer.fontNote": "Note: Monlam Tibetan fonts render natively when installed on your device and gracefully fall back to Noto Serif Tibetan online."
+            }
+        };
 
-        <!-- 30 Consonants Grid -->
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h4 class="font-bold text-lg text-[#7E191B]">
-              ༢། གསལ་བྱེད་སུམ་ཅུ། (སྡེ་པ་ཕྱེད་དང་བརྒྱད།)
-            </h4>
-            <div class="flex flex-wrap gap-2 text-xs font-bold">
-              <span class="px-2.5 py-1 rounded-lg bg-[#7E191B]/10 text-[#7E191B]">ཕོ་ཡིག</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#1D4E89]/10 text-[#1D4E89]">མ་ནིང་།</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#2E6F40]/15 text-[#2E6F40]">མོ་ཡིག</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#C8963E]/25 text-[#2A1E17]">ཤིན་ཏུ་མོ།</span>
-            </div>
-          </div>
-          <div id="ref-consonants-grid" class="grid grid-cols-4 gap-2.5 sm:gap-3">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+        // 2. Switch Language Function
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            
+            document.documentElement.lang = lang;
+            const dict = translations[lang];
 
-  <!-- GAME LOGIC & TIBETAN EDUCATIONAL DATASET -->
-  <script>
-    // Convert standard digits to Tibetan numerals for authentic localized display
-    function toTibetanNum(num) {
-      const tibDigits = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
-      return String(num).split('').map(ch => (ch >= '0' && ch <= '9') ? tibDigits[parseInt(ch, 10)] : ch).join('');
-    }
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
 
-    // =========================================================================
-    // 1. COMPREHENSIVE TIBETAN LINGUISTIC DATA
-    // =========================================================================
+            // Update optgroup labels
+            document.querySelectorAll('[data-i18n-group]').forEach(group => {
+                const key = group.getAttribute('data-i18n-group');
+                if (dict[key]) {
+                    group.setAttribute('label', dict[key]);
+                }
+            });
 
-    const THIRTY_CONSONANTS = [
-      // ཀ་སྡེ།
-      { char: 'ཀ', wylie: 'ka', sound: 'ཀ་ (ka - སྒྲ་མཐོ་ལ་སྲོག་ཆུང་།)', group: 'ཕོ་ཡིག', row: 'ཀ་སྡེ།' },
-      { char: 'ཁ', wylie: 'kha', sound: 'ཁ་ (kha - སྒྲ་མཐོ་ལ་སྲོག་ཆེན།)', group: 'མ་ནིང་།', row: 'ཀ་སྡེ།' },
-      { char: 'ག', wylie: 'ga', sound: 'ག་ (ga - སྒྲ་དམའ་ལ་སྲོག་ཆེན།)', group: 'མོ་ཡིག', row: 'ཀ་སྡེ།' },
-      { char: 'ང', wylie: 'nga', sound: 'ང་ (nga - སྣ་སྒྲ་དམའ་བ།)', group: 'ཤིན་ཏུ་མོ།', row: 'ཀ་སྡེ།' },
-      // ཅ་སྡེ།
-      { char: 'ཅ', wylie: 'ca', sound: 'ཅ་ (ca - སྒྲ་མཐོ་ལ་སྲོག་ཆུང་།)', group: 'ཕོ་ཡིག', row: 'ཅ་སྡེ།' },
-      { char: 'ཆ', wylie: 'cha', sound: 'ཆ་ (cha - སྒྲ་མཐོ་ལ་སྲོག་ཆེན།)', group: 'མ་ནིང་།', row: 'ཅ་སྡེ།' },
-      { char: 'ཇ', wylie: 'ja', sound: 'ཇ་ (ja - སྒྲ་དམའ་ལ་སྲོག་ཆེན།)', group: 'མོ་ཡིག', row: 'ཅ་སྡེ།' },
-      { char: 'ཉ', wylie: 'nya', sound: 'ཉ་ (nya - སྣ་སྒྲ་དམའ་བ།)', group: 'ཤིན་ཏུ་མོ།', row: 'ཅ་སྡེ།' },
-      // ཏ་སྡེ།
-      { char: 'ཏ', wylie: 'ta', sound: 'ཏ་ (ta - སྒྲ་མཐོ་ལ་སྲོག་ཆུང་།)', group: 'ཕོ་ཡིག', row: 'ཏ་སྡེ།' },
-      { char: 'ཐ', wylie: 'tha', sound: 'ཐ་ (tha - སྒྲ་མཐོ་ལ་སྲོག་ཆེན།)', group: 'མ་ནིང་།', row: 'ཏ་སྡེ།' },
-      { char: 'ད', wylie: 'da', sound: 'ད་ (da - སྒྲ་དམའ་ལ་སྲོག་ཆེན།)', group: 'མོ་ཡིག', row: 'ཏ་སྡེ།' },
-      { char: 'ན', wylie: 'na', sound: 'ན་ (na - སྣ་སྒྲ་དམའ་བ།)', group: 'ཤིན་ཏུ་མོ།', row: 'ཏ་སྡེ།' },
-      // པ་སྡེ།
-      { char: 'པ', wylie: 'pa', sound: 'པ་ (pa - སྒྲ་མཐོ་ལ་སྲོག་ཆུང་།)', group: 'ཕོ་ཡིག', row: 'པ་སྡེ།' },
-      { char: 'ཕ', wylie: 'pha', sound: 'ཕ་ (pha - སྒྲ་མཐོ་ལ་སྲོག་ཆེན།)', group: 'མ་ནིང་།', row: 'པ་སྡེ།' },
-      { char: 'བ', wylie: 'ba', sound: 'བ་ (ba - སྒྲ་དམའ་ལ་སྲོག་ཆེན།)', group: 'མོ་ཡིག', row: 'པ་སྡེ།' },
-      { char: 'མ', wylie: 'ma', sound: 'མ་ (ma - སྣ་སྒྲ་དམའ་བ།)', group: 'ཤིན་ཏུ་མོ།', row: 'པ་སྡེ།' },
-      // ཙ་སྡེ།
-      { char: 'ཙ', wylie: 'tsa', sound: 'ཙ་ (tsa - སྒྲ་མཐོ་ལ་སྲོག་ཆུང་།)', group: 'ཕོ་ཡིག', row: 'ཙ་སྡེ།' },
-      { char: 'ཚ', wylie: 'tsha', sound: 'ཚ་ (tsha - སྒྲ་མཐོ་ལ་སྲོག་ཆེན།)', group: 'མ་ནིང་།', row: 'ཙ་སྡེ།' },
-      { char: 'ཛ', wylie: 'dza', sound: 'ཛ་ (dza - སྒྲ་དམའ་ལ་སྲོག་ཆེན།)', group: 'མོ་ཡིག', row: 'ཙ་སྡེ།' },
-      { char: 'ཝ', wylie: 'wa', sound: 'ཝ་ (wa - མཆུ་སྒྲ་དམའ་བ།)', group: 'མོ་ཡིག', row: 'ཙ་སྡེ།' },
-      // ཞ་སྡེ།
-      { char: 'ཞ', wylie: 'zha', sound: 'ཞ་ (zha - སྒྲ་དམའ་བ།)', group: 'མོ་ཡིག', row: 'ཞ་སྡེ།' },
-      { char: 'ཟ', wylie: 'za', sound: 'ཟ་ (za - སྒྲ་དམའ་བ།)', group: 'མོ་ཡིག', row: 'ཞ་སྡེ།' },
-      { char: 'འ', wylie: "'a", sound: 'འ་ (\'a - མགྲིན་སྒྲ་དམའ་བ།)', group: 'མོ་ཡིག', row: 'ཞ་སྡེ།' },
-      { char: 'ཡ', wylie: 'ya', sound: 'ཡ་ (ya - རྐན་སྒྲ་དམའ་བ།)', group: 'མོ་ཡིག', row: 'ཞ་སྡེ།' },
-      // ར་སྡེ།
-      { char: 'ར', wylie: 'ra', sound: 'ར་ (ra - ལྕེ་རྩེའི་སྒྲ།)', group: 'མོ་ཡིག', row: 'ར་སྡེ།' },
-      { char: 'ལ', wylie: 'la', sound: 'ལ་ (la - ལྕེ་འདབ་ཀྱི་སྒྲ།)', group: 'མོ་ཡིག', row: 'ར་སྡེ།' },
-      { char: 'ཤ', wylie: 'sha', sound: 'ཤ་ (sha - སྒྲ་མཐོ་བ།)', group: 'མོ་ཡིག', row: 'ར་སྡེ།' },
-      { char: 'ས', wylie: 'sa', sound: 'ས་ (sa - སྒྲ་མཐོ་བ།)', group: 'མོ་ཡིག', row: 'ར་སྡེ།' },
-      // ཧ་སྡེ། (སྡེ་པ་ཕྱེད་པ།)
-      { char: 'ཧ', wylie: 'ha', sound: 'ཧ་ (ha - དབུགས་སྒྲ་མཐོ་བ།)', group: 'ཕོ་ཡིག', row: 'ཧ་སྡེ།' },
-      { char: 'ཨ', wylie: 'a', sound: 'ཨ་ (a - མགྲིན་སྒྲ་མཐོ་བ།)', group: 'མོ་ཡིག', row: 'ཧ་སྡེ།' }
-    ];
+            // Update active button styling
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-maroon', 'text-white');
+                btn.classList.add('text-white', 'hover:bg-[#1e293b]');
+            });
+            const activeBtn = document.getElementById(`lang-btn-${lang}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('hover:bg-[#1e293b]');
+                activeBtn.classList.add('bg-maroon', 'text-white');
+            }
 
-    const VOWEL_QUESTIONS = [
-      {
-        prompt: 'གཤམ་གྱི་ཡི་གེ་ "ཀི" ལ་དབྱངས་གང་ཞུགས་ཡོད་དམ།',
-        display: 'ཀི',
-        options: ['གི་གུ། (i)', 'ཞབས་ཀྱུ། (u)', 'འགྲེང་བུ། (e)', 'ན་རོ། (o)'],
-        answer: 'གི་གུ། (i)',
-        explanation: 'ཡི་གེའི་སྟེང་དུ་བཀོད་པའི་དབྱངས་རྟགས་ " ི " ལ་གི་གུ་ཟེར་ཞིང་། སྒྲ་གདངས་ i འདོན།',
-        level: 1
-      },
-      {
-        prompt: 'གཤམ་གྱི་ཡི་གེ་ "ཆུ" ལ་དབྱངས་གང་ཞུགས་ཡོད་དམ།',
-        display: 'ཆུ',
-        options: ['ཞབས་ཀྱུ། (u)', 'གི་གུ། (i)', 'འགྲེང་བུ། (e)', 'ན་རོ། (o)'],
-        answer: 'ཞབས་ཀྱུ། (u)',
-        explanation: 'ཡི་གེའི་འོག་ཏུ་བཀོད་པའི་དབྱངས་རྟགས་ " ུ " ལ་ཞབས་ཀྱུ་ཟེར་ཞིང་། སྒྲ་གདངས་ u འདོན།',
-        level: 1
-      },
-      {
-        prompt: 'གཤམ་གྱི་ཡི་གེ་ "མེ" ལ་དབྱངས་གང་ཞུགས་ཡོད་དམ།',
-        display: 'མེ',
-        options: ['འགྲེང་བུ། (e)', 'ན་རོ། (o)', 'གི་གུ། (i)', 'ཞབས་ཀྱུ། (u)'],
-        answer: 'འགྲེང་བུ། (e)',
-        explanation: 'ཡི་གེའི་སྟེང་དུ་བཀོད་པའི་དབྱངས་རྟགས་ " ེ " ལ་འགྲེང་བུ་ཟེར་ཞིང་། སྒྲ་གདངས་ e འདོན།',
-        level: 1
-      },
-      {
-        prompt: 'གཤམ་གྱི་ཡི་གེ་ "བོ" ལ་དབྱངས་གང་ཞུགས་ཡོད་དམ།',
-        display: 'བོ',
-        options: ['ན་རོ། (o)', 'འགྲེང་བུ། (e)', 'ཞབས་ཀྱུ། (u)', 'གི་གུ། (i)'],
-        answer: 'ན་རོ། (o)',
-        explanation: 'ཡི་གེའི་སྟེང་དུ་བཀོད་པའི་དབྱངས་རྟགས་ " ོ " ལ་ན་རོ་ཟེར་ཞིང་། སྒྲ་གདངས་ o འདོན།',
-        level: 1
-      },
-      {
-        prompt: 'གསལ་བྱེད་ "ཁ" འདི་རྟགས་ཀྱི་དབྱེ་བ་གང་ཡིན་ནམ།',
-        display: 'ཁ',
-        options: ['མ་ནིང་།', 'ཕོ་ཡིག', 'མོ་ཡིག', 'ཤིན་ཏུ་མོ།'],
-        answer: 'མ་ནིང་།',
-        explanation: 'སུམ་ཅུ་པ་ལྟར་ན། ཁ་ཆ་ཐ་ཕ་ཚ་ལྔ་ནི་མ་ནིང་གི་ཡི་གེ་ཡིན།',
-        level: 2
-      },
-      {
-        prompt: 'གསལ་བྱེད་ "ང" འདི་རྟགས་ཀྱི་དབྱེ་བ་གང་ཡིན་ནམ།',
-        display: 'ང',
-        options: ['ཤིན་ཏུ་མོ།', 'ཕོ་ཡིག', 'མ་ནིང་།', 'མོ་ཡིག'],
-        answer: 'ཤིན་ཏུ་མོ།',
-        explanation: 'ང་ཉ་ན་མ་བཞི་ནི་སྣ་སྒྲ་དང་ལྡན་པའི་ཤིན་ཏུ་མོའི་ཡི་གེ་ཡིན།',
-        level: 2
-      },
-      {
-        prompt: 'གསལ་བྱེད་ "པ" འདི་རྟགས་ཀྱི་དབྱེ་བ་གང་ཡིན་ནམ།',
-        display: 'པ',
-        options: ['ཕོ་ཡིག', 'མ་ནིང་།', 'མོ་ཡིག', 'ཤིན་ཏུ་མོ།'],
-        answer: 'ཕོ་ཡིག',
-        explanation: 'ཀ་ཅ་ཏ་པ་ཙ་ཧ་དྲུག་ནི་སྒྲ་མཐོ་ཞིང་སྲོག་ཆུང་བའི་ཕོ་ཡིག་ཡིན།',
-        level: 2
-      },
-      {
-        prompt: 'གསལ་བྱེད་ "ཇ" འདི་རྟགས་ཀྱི་དབྱེ་བ་གང་ཡིན་ནམ།',
-        display: 'ཇ',
-        options: ['མོ་ཡིག', 'ཕོ་ཡིག', 'མ་ནིང་།', 'ཤིན་ཏུ་མོ།'],
-        answer: 'མོ་ཡིག',
-        explanation: 'ག་ཇ་ད་བ་ཛ་སོགས་ནི་སྒྲ་གདངས་དམའ་བའི་མོ་ཡིག་ཡིན།',
-        level: 2
-      }
-    ];
-
-    // Mode 2: Word Builder / Tile Assembly Puzzles
-    const WORD_BUILDER_PUZZLES = [
-      {
-        category: 'རང་བྱུང་ཁམས།',
-        meaning: 'ནམ་མཁའི་སྐར་མ་དང་འོད་སྣང་འགྱེད་པའི་ཉིན་མོའི་འོད་གོང་། (ཉི་མ)',
-        targetWord: 'ཉི་མ',
-        tiles: [
-          { text: 'ཉ', role: 'མིང་གཞི།' },
-          { text: ' ི', role: 'དབྱངས། (གི་གུ)' },
-          { text: 'མ', role: 'མིང་གཞི།' }
-        ],
-        distractors: [
-          { text: ' ུ', role: 'དབྱངས།' },
-          { text: 'ན', role: 'མིང་གཞི།' }
-        ],
-        breakdown: 'ཉ + གི་གུ (ི) + མ = ཉི་མ།',
-        level: 1
-      },
-      {
-        category: 'རང་བྱུང་ཁམས།',
-        meaning: 'རི་བོ་མཐོན་པོའི་རྩེ་མོར་ཆགས་པའི་གངས་དཀར། (གངས)',
-        targetWord: 'གངས',
-        tiles: [
-          { text: 'ག', role: 'མིང་གཞི།' },
-          { text: 'ང', role: 'རྗེས་འཇུག' },
-          { text: 'ས', role: 'ཡང་འཇུག' }
-        ],
-        distractors: [
-          { text: 'བ', role: 'སྔོན་འཇུག' },
-          { text: 'ད', role: 'རྗེས་འཇུག' }
-        ],
-        breakdown: 'མིང་གཞི་ "ག" + རྗེས་འཇུག་ "ང" + ཡང་འཇུག་ "ས" = གངས།',
-        level: 1
-      },
-      {
-        category: 'ཟས་རིགས།',
-        meaning: 'བོད་མིའི་རྒྱུན་ཟས་གཙོ་བོ་ནས་རྩམ། (རྩམ་པ)',
-        targetWord: 'རྩམ་པ',
-        tiles: [
-          { text: 'རྩ', role: 'ར་མགོ་ལྡན་པའི་མིང་གཞི།' },
-          { text: 'མ', role: 'རྗེས་འཇུག' },
-          { text: 'པ', role: 'མིང་མཐའ།' }
-        ],
-        distractors: [
-          { text: 'བ', role: 'མིང་མཐའ།' },
-          { text: 'སྩ', role: 'ས་མགོ།' }
-        ],
-        breakdown: 'ར་མགོ་ཅན་ "རྩ" + རྗེས་འཇུག་ "མ" + མིང་མཐའ་ "པ" = རྩམ་པ།',
-        level: 1
-      },
-      {
-        category: 'འཚོ་བའི་ཡོ་བྱད།',
-        meaning: 'ཡི་གེ་འབྲི་བྱེད་ཀྱི་ལག་ཆ། (སྨྱུ་གུ)',
-        targetWord: 'སྨྱུ་གུ',
-        tiles: [
-          { text: 'སྨྱ', role: 'ས་མགོ་དང་ཡ་བཏགས།' },
-          { text: ' ུ', role: 'དབྱངས། (ཞབས་ཀྱུ)' },
-          { text: 'ག', role: 'མིང་གཞི།' },
-          { text: ' ུ', role: 'དབྱངས། (ཞབས་ཀྱུ)' }
-        ],
-        distractors: [
-          { text: ' ི', role: 'དབྱངས།' },
-          { text: 'ཁ', role: 'མིང་གཞི།' }
-        ],
-        breakdown: 'སྨྱ + ཞབས་ཀྱུ (ུ) + ག + ཞབས་ཀྱུ (ུ) = སྨྱུ་གུ།',
-        level: 2
-      },
-      {
-        category: 'དུས་ཚོད།',
-        meaning: 'ཉིན་མོའི་སྔ་དྲོའི་དུས་ཚོད། (ཞོགས་པ)',
-        targetWord: 'ཞོགས་པ',
-        tiles: [
-          { text: 'ཞ', role: 'མིང་གཞི།' },
-          { text: ' ོ', role: 'དབྱངས། (ན་རོ)' },
-          { text: 'ག', role: 'རྗེས་འཇུག' },
-          { text: 'ས', role: 'ཡང་འཇུག' },
-          { text: 'པ', role: 'མིང་མཐའ།' }
-        ],
-        distractors: [
-          { text: 'གཞ', role: 'སྔོན་འཇུག' },
-          { text: ' ེ', role: 'དབྱངས།' }
-        ],
-        breakdown: 'ཞ + ན་རོ (ོ) + ག + ས + པ = ཞོགས་པ།',
-        level: 2
-      },
-      {
-        category: 'རང་བྱུང་ཁམས།',
-        meaning: 'དཔྱིད་དུས་སུ་བཞད་པའི་མཛེས་སྡུག་གི་ལྡུམ་བུ། (མེ་ཏོག)',
-        targetWord: 'མེ་ཏོག',
-        tiles: [
-          { text: 'མ', role: 'མིང་གཞི།' },
-          { text: ' ེ', role: 'དབྱངས། (འགྲེང་བུ)' },
-          { text: 'ཏ', role: 'མིང་གཞི།' },
-          { text: ' ོ', role: 'དབྱངས། (ན་རོ)' },
-          { text: 'ག', role: 'རྗེས་འཇུག' }
-        ],
-        distractors: [
-          { text: 'ཐ', role: 'མིང་གཞི།' },
-          { text: ' ི', role: 'དབྱངས།' }
-        ],
-        breakdown: 'མེ (མ+འགྲེང་བུ) + ཏོག (ཏ+ན་རོ+ག) = མེ་ཏོག',
-        level: 1
-      },
-      {
-        category: 'འཚོ་བའི་ཡོ་བྱད།',
-        meaning: 'ཤེས་བྱ་ཡོན་ཏན་སྦྱོང་སའི་གླེགས་བམ། (དཔེ་དེབ)',
-        targetWord: 'དཔེ་དེབ',
-        tiles: [
-          { text: 'ད', role: 'སྔོན་འཇུག' },
-          { text: 'པ', role: 'མིང་གཞི།' },
-          { text: ' ེ', role: 'དབྱངས། (འགྲེང་བུ)' },
-          { text: 'ད', role: 'མིང་གཞི།' },
-          { text: ' ེ', role: 'དབྱངས། (འགྲེང་བུ)' },
-          { text: 'བ', role: 'རྗེས་འཇུག' }
-        ],
-        distractors: [
-          { text: 'བ', role: 'སྔོན་འཇུག' },
-          { text: ' ོ', role: 'དབྱངས།' }
-        ],
-        breakdown: 'དཔེ (ད+པ+འགྲེང་བུ) + དེབ (ད+འགྲེང་བུ+བ) = དཔེ་དེབ།',
-        level: 2
-      },
-      {
-        category: 'ཟས་རིགས།',
-        meaning: 'འོ་མ་ལས་བསྲུབས་པའི་བཅུད་ལྡན་གྱི་ཟས། (མར)',
-        targetWord: 'མར',
-        tiles: [
-          { text: 'མ', role: 'མིང་གཞི།' },
-          { text: 'ར', role: 'རྗེས་འཇུག' }
-        ],
-        distractors: [
-          { text: 'དམ', role: 'སྔོན་འཇུག' },
-          { text: 'ལ', role: 'རྗེས་འཇུག' }
-        ],
-        breakdown: 'མིང་གཞི་ "མ" + རྗེས་འཇུག་ "ར" = མར། (དམར་ནི་ཚོན་མདོག་དམར་པོ་ཡིན།)',
-        level: 1
-      }
-    ];
-
-    // Mode 3: Spelling & Homophone Challenge
-    const SPELLING_QUESTIONS = [
-      {
-        context: 'ནམ་མཁར་འཕུར་བའི་འདབ་ཆགས་ཀྱི་མིང་ལ་དག་ཆ་གང་འབྲི་དགོས་སམ།',
-        options: ['བྱ།', 'ཕྱ།', 'བྱེ།', 'ཕྱེ།'],
-        answer: 'བྱ།',
-        explanation: '"བྱ" (བ་ཡ་བཏགས) ནི་ནམ་མཁར་འཕུར་བའི་འདབ་ཆགས་ཀྱི་མིང་ཡིན་ལ། "ཕྱ" ནི་ཕྱོགས་སམ་ཕྱ་གཡང་གི་དོན་ཡིན།',
-        level: 1
-      },
-      {
-        context: 'རྣ་བས་ཐོས་རྒྱུའི་སྐད་དམ་སྒྲ་དབྱངས་ཀྱི་དག་ཆ་གང་ཡིན་ནམ།',
-        options: ['སྒྲ།', 'དགྲ།', 'བགྲ།', 'སྐྲ།'],
-        answer: 'སྒྲ།',
-        explanation: '"སྒྲ" (ས་མགོ་ཅན) ནི་རྣ་བས་ཐོས་བྱའི་སྒྲ་དང་སྐད་ཡིག་གི་དོན་ཡིན། "དགྲ" (ད་སྔོན་འཇུག) ནི་དགྲ་བོའི་དོན་དང་། "སྐྲ" ནི་མགོའི་སྐྲ་ཡིན།',
-        level: 1
-      },
-      {
-        context: 'ཕན་ཚུན་མཛའ་བརྩེ་ལྡན་པའི་མཛའ་གྲོགས་ཀྱི་དག་ཆ་གང་ཡིན་ནམ།',
-        options: ['གྲོགས།', 'དྲོགས།', 'བགྲོགས།', 'སྒྲོགས།'],
-        answer: 'གྲོགས།',
-        explanation: '"གྲོགས" (ག་ར་བཏགས) ནི་མཛའ་གྲོགས་སམ་རོགས་པའི་དོན་ཡིན། "དྲོགས" ནི་རྟ་སོགས་འདྲོགས་པའི་དོན་དང་། "སྒྲོགས" ནི་སྐད་སྒྲོག་པའི་དོན་ཡིན།',
-        level: 1
-      },
-      {
-        context: 'ཁ་དོག་དམར་པོ་མཚོན་པའི་དག་ཆ་དག་མ་གང་ཡིན་ནམ།',
-        options: ['དམར་པོ།', 'མར་པོ།', 'རྨར་པོ།', 'སྨར་པོ།'],
-        answer: 'དམར་པོ།',
-        explanation: '"དམར་པོ" (ད་སྔོན་འཇུག་ཅན) ནི་ཚོན་མདོག་དམར་པོ་ཡིན་ལ། "མར" ནི་ཟས་རིགས་མར་དང་། "རྨ" ནི་ལུས་ཀྱི་རྨ་ཁ་ཡིན།',
-        level: 1
-      },
-      {
-        context: 'ལམ་ཁར་བསྐྱོད་པ་དང་འགྲོ་འོང་བྱེད་པའི་བྱ་ཚིག་གི་དག་ཆ་གང་ཡིན་ནམ།',
-        options: ['འགྲོ་བ།', 'དགྲོ་བ།', 'བགྲོ་བ།', 'སྒྲོ་བ།'],
-        answer: 'འགྲོ་བ།',
-        explanation: '"འགྲོ་བ" (འ་སྔོན་འཇུག) ནི་གནས་གཅིག་ནས་གཞན་དུ་འགྲོ་བའི་དོན་ཡིན། "བགྲོ་བ" ནི་གྲོས་བསྡུར་བྱེད་པའི་དོན་ཡིན།',
-        level: 2
-      },
-      {
-        context: 'ཡི་གེ་དང་རི་མོ་སོགས་ལག་པས་འབྲི་བའི་དག་ཆ་གང་ཡིན་ནམ།',
-        options: ['འབྲི་བ།', 'འདྲི་བ།', 'སྦྲི་བ།', 'དབྲི་བ།'],
-        answer: 'འབྲི་བ།',
-        explanation: '"འབྲི་བ" (འ་སྔོན་འཇུག་དང་བ་ར་བཏགས) ནི་ཡི་གེ་འབྲི་བའི་དོན་ཡིན། "འདྲི་བ" ནི་སྐད་ཆ་འདྲི་བའི་དོན་ཡིན།',
-        level: 2
-      },
-      {
-        context: 'སློབ་གཉེར་བྱེད་མཁན་གྱི་སློབ་ཕྲུག་གམ་སློབ་མའི་དག་ཆ་གང་ཡིན་ནམ།',
-        options: ['སློབ་ཕྲུག', 'བསློབ་ཕྲུག', 'ལོབ་ཕྲུག', 'སློབ་དྲུག'],
-        answer: 'སློབ་ཕྲུག',
-        explanation: '"སློབ་ཕྲུག" (ས་ལ་བཏགས་དང་ཕ་ར་བཏགས) ནི་སློབ་སྦྱོང་བྱེད་མཁན་གྱི་བྱིས་པའམ་སློབ་མའི་མིང་ཡིན།',
-        level: 2
-      },
-      {
-        context: 'དགེ་བའི་ལས་དང་བཀྲ་ཤིས་པའི་སྨོན་ལམ་འདེབས་པའི་ "བཀྲ་ཤིས" ཀྱི་དག་ཆ་གང་ཡིན་ནམ།',
-        options: ['བཀྲ་ཤིས།', 'དཀྲ་ཤིས།', 'སྐྲ་ཤིས།', 'བསྐྲ་ཤིས།'],
-        answer: 'བཀྲ་ཤིས།',
-        explanation: '"བཀྲ་ཤིས" (བ་སྔོན་འཇུག་དང་ཀ་ར་བཏགས) ནི་དགེ་ལེགས་ཕུན་སུམ་ཚོགས་པའི་དོན་ཡིན།',
-        level: 1
-      }
-    ];
-
-    // Mode 4: Proverb & Sentence Scramble
-    const PROVERB_PUZZLES = [
-      {
-        type: 'བོད་ཀྱི་གཏམ་དཔེ།',
-        hint: 'མཐུན་སྒྲིལ་གྱི་སྟོབས་ཤུགས་སྟོན་པའི་གཏམ་དཔེ་གྲགས་ཅན་ཞིག',
-        words: ['གཅིག་', 'སེམས་', 'གཅིག་', 'ལ་', 'བརྟེན་', 'ན།', 'རི་', 'བོ་', 'ཡང་', 'སྒུལ་', 'ཐུབ།'],
-        meaning: 'མི་རྣམས་བློ་སེམས་གཅིག་མཐུན་བྱུང་ན་དཀའ་ངལ་ཆེན་པོ་ཇི་འདྲ་ཞིག་ཀྱང་སེལ་ཐུབ་པའི་དོན་ཡིན།',
-        level: 2
-      },
-      {
-        type: 'བོད་ཀྱི་གཏམ་དཔེ།',
-        hint: 'ཆུང་ངུ་ནས་བསགས་ན་ཆེན་པོར་འགྱུར་བའི་དཔེ།',
-        words: ['ཆུ་', 'ཐིགས་', 'བསགས་', 'པའི་', 'རྒྱ་', 'མཚོ།'],
-        meaning: 'ཆུ་ཐིགས་རེ་རེ་བསགས་པ་ལས་རྒྱ་མཚོ་ཆེན་པོ་གྲུབ་པ་ལྟར། ཡོན་ཏན་དང་ནོར་སོགས་ཀྱང་ཆུང་ངུ་ནས་བསགས་དགོས་པའི་དོན་ཡིན།',
-        level: 1
-      },
-      {
-        type: 'རྒྱུན་སྤྱོད་བརྗོད་པ།',
-        hint: 'ཞོགས་པའི་འཚམས་འདྲི་དང་སློབ་སྦྱོང་སྐོར་གྱི་བརྗོད་པ།',
-        words: ['ང་', 'ཚོས་', 'ཉིན་', 'ལྟར་', 'བོད་', 'ཡིག་', 'སྦྱོང་', 'གི་', 'ཡོད།'],
-        meaning: 'ང་ཚོས་ཉིན་རེ་བཞིན་བོད་ཀྱི་སྐད་ཡིག་ལ་སློབ་སྦྱོང་བྱེད་བཞིན་ཡོད་ཅེས་པའི་དོན་ཡིན།',
-        level: 1
-      },
-      {
-        type: 'བོད་ཀྱི་གཏམ་དཔེ།',
-        hint: 'ཤེས་རབ་དང་ཡོན་ཏན་གྱི་རིན་ཐང་སྟོན་པའི་ལེགས་བཤད།',
-        words: ['རིག་', 'པ་', 'ནངས་', 'པར་', 'འཆི་', 'ཡང་', 'བསླབ།'],
-        meaning: 'ཚེ་འདིའི་མཐའ་མའི་ཉིན་མོ་ཡིན་ནའང་ཤེས་བྱ་རིག་པ་སློབ་སྦྱོང་བྱེད་རྒྱུ་གལ་ཆེ་བའི་དོན་ཡིན།',
-        level: 2
-      },
-      {
-        type: 'རྒྱུན་སྤྱོད་བརྗོད་པ།',
-        hint: 'མགྲོན་པོར་དགའ་བསུ་དང་འཚམས་འདྲི་ཞུ་སྟངས།',
-        words: ['ཁྱེད་', 'རང་', 'བོད་', 'ལ་', 'ཕེབས་', 'པར་', 'དགའ་', 'བསུ་', 'ཞུ།'],
-        meaning: 'ཁྱེད་རང་བོད་ཡུལ་དུ་ཕེབས་པར་སྙིང་ཐག་པ་ནས་དགའ་བསུ་ཞུ་ཞེས་པའི་དོན་ཡིན།',
-        level: 1
-      },
-      {
-        type: 'བོད་ཀྱི་གཏམ་དཔེ།',
-        hint: 'ལས་དོན་གང་ལའང་བརྩོན་འགྲུས་དགོས་པའི་གཏམ་དཔེ།',
-        words: ['བརྩོན་', 'འགྲུས་', 'ཅན་', 'གྱིས་', 'རྡོ་', 'ལ་', 'ཨི་', 'ཁུང་', 'འབིགས།'],
-        meaning: 'བརྩོན་འགྲུས་དང་སྙིང་རུས་ཆེན་པོས་འབད་བརྩོན་བྱས་ན་རྡོ་ལའང་ཨི་ཁུང་འབིགས་ཐུབ་པ་ལྟར་བྱ་བ་གང་ཡང་འགྲུབ་ཐུབ།',
-        level: 2
-      },
-      {
-        type: 'རྒྱུན་སྤྱོད་བརྗོད་པ།',
-        hint: 'རང་གི་ཕ་མ་དང་དགེ་རྒན་ལ་བཀའ་དྲིན་དྲན་པའི་བརྗོད་པ།',
-        words: ['དགེ་', 'རྒན་', 'གྱི་', 'བཀའ་', 'དྲིན་', 'ནམ་', 'ཡང་', 'བརྗེད་', 'མི་', 'ཉན།'],
-        meaning: 'རང་ལ་ཡོན་ཏན་སློབ་མཁན་གྱི་དགེ་རྒན་གྱི་བཀའ་དྲིན་དུས་ནམ་ཡང་བརྗེད་མི་རུང་ཞེས་པའི་དོན་ཡིན།',
-        level: 1
-      },
-      {
-        type: 'བོད་ཀྱི་གཏམ་དཔེ།',
-        hint: 'གཏམ་བཤད་པར་བསམ་བློ་གཏོང་དགོས་པའི་གཏམ་དཔེ།',
-        words: ['གཏམ་', 'ལ་', 'བསམ་', 'བློ་', 'བཏང་', 'ནས་', 'བཤད་', 'དགོས།'],
-        meaning: 'སྐད་ཆ་གང་ཞིག་བཤད་ཀྱང་སྔོན་ལ་བསམ་བློ་ཞིབ་ཏུ་བཏང་ནས་བཤད་དགོས་པའི་དོན་ཡིན།',
-        level: 1
-      }
-    ];
-
-    // =========================================================================
-    // 2. APPLICATION STATE & PERSISTENCE
-    // =========================================================================
-
-    const state = {
-      totalScore: 0,
-      streak: 0,
-      maxStreakInRound: 0,
-      difficulty: 1, // 1 = རིམ་པ་དང་པོ།, 2 = རིམ་པ་གཉིས་པ།
-      currentMode: null,
-      questions: [],
-      currentIndex: 0,
-      roundScore: 0,
-      correctCount: 0,
-      answeredCurrent: false,
-      // Word Builder / Proverb Builder interactive state
-      selectedIndices: [],
-      shuffledPool: [],
-      // Best scores and stars per mode
-      progress: {
-        consonants: { bestScore: 0, stars: 0 },
-        wordbuilder: { bestScore: 0, stars: 0 },
-        spelling: { bestScore: 0, stars: 0 },
-        proverbs: { bestScore: 0, stars: 0 }
-      }
-    };
-
-    // Load saved progress from localStorage if available
-    function loadProgress() {
-      try {
-        const saved = localStorage.getItem('tibetan_learning_game_v1');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state.totalScore = parsed.totalScore || 0;
-          state.progress = { ...state.progress, ...(parsed.progress || {}) };
+            try {
+                localStorage.setItem('bodyig_lang', lang);
+            } catch (e) {}
         }
-      } catch (e) {
-        // Fallback cleanly if storage is restricted
-      }
-      updateHeaderAndDashboardUI();
-    }
 
-    function saveProgress() {
-      try {
-        localStorage.setItem('tibetan_learning_game_v1', JSON.stringify({
-          totalScore: state.totalScore,
-          progress: state.progress
-        }));
-      } catch (e) {
-        // Ignore storage errors
-      }
-    }
+        // 3. Switch Tibetan Font Family Function (Supports all Monlam & Web Fonts)
+        const allFontClasses = [
+            'font-mode-monlam-ouchan1',
+            'font-mode-monlam-ouchan2',
+            'font-mode-monlam-ouchan3',
+            'font-mode-monlam-ouchan4',
+            'font-mode-monlam-ouchan5',
+            'font-mode-monlam-tsugring',
+            'font-mode-monlam-tsugtung',
+            'font-mode-monlam-tsugmakhyug',
+            'font-mode-monlam-khyug',
+            'font-mode-monlam-drutsa',
+            'font-mode-monlam-petsug',
+            'font-mode-sans',
+            'font-mode-serif',
+            'font-mode-jomolhari'
+        ];
 
-    function renderStarsText(count) {
-      return '★'.repeat(count) + '☆'.repeat(3 - count);
-    }
+        function setFontFamily(fontKey) {
+            const body = document.body;
+            body.classList.remove(...allFontClasses);
+            body.classList.add(`font-mode-${fontKey}`);
 
-    function updateHeaderAndDashboardUI() {
-      document.getElementById('total-score-display').textContent = toTibetanNum(state.totalScore);
-      document.getElementById('streak-display').textContent = toTibetanNum(state.streak);
+            const selector = document.getElementById('font-selector');
+            if (selector && selector.value !== fontKey) {
+                selector.value = fontKey;
+            }
 
-      ['consonants', 'wordbuilder', 'spelling', 'proverbs'].forEach(mode => {
-        const p = state.progress[mode];
-        const starEl = document.getElementById(`stars-${mode}`);
-        const bestEl = document.getElementById(`best-${mode}`);
-        if (starEl) starEl.textContent = renderStarsText(p.stars);
-        if (bestEl) bestEl.textContent = `མཐོ་ཤོས་སྐར་གྲངས། ${toTibetanNum(p.bestScore)}`;
-      });
-    }
+            try {
+                localStorage.setItem('bodyig_font', fontKey);
+            } catch (e) {}
+        }
 
-    function setDifficulty(level) {
-      state.difficulty = level;
-      const btn1 = document.getElementById('diff-btn-1');
-      const btn2 = document.getElementById('diff-btn-2');
-      if (level === 1) {
-        btn1.className = 'px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition cursor-pointer bg-[#7E191B] text-white shadow';
-        btn2.className = 'px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition cursor-pointer bg-white text-[#2A1E17] border border-[#E5D3B3] hover:bg-[#F4E6C3]/50';
-      } else {
-        btn2.className = 'px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition cursor-pointer bg-[#7E191B] text-white shadow';
-        btn1.className = 'px-4 py-2 rounded-xl font-bold text-sm sm:text-base transition cursor-pointer bg-white text-[#2A1E17] border border-[#E5D3B3] hover:bg-[#F4E6C3]/50';
-      }
-    }
+        // 4. Switch Global Font Size Function
+        function setFontSize(sizeKey) {
+            const root = document.documentElement;
+            const sizeMap = {
+                small: '14.5px',
+                medium: '16.5px',
+                large: '19px'
+            };
 
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
+            root.style.setProperty('--base-font-size', sizeMap[sizeKey] || '16.5px');
 
-    // =========================================================================
-    // 3. NAVIGATION & GAME INITIALIZATION
-    // =========================================================================
+            // Update active button state
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('bg-saffron', 'text-ink', 'font-semibold', 'border-saffron');
+                btn.classList.add('bg-[#1e293b]', 'text-white', 'border-slate-600');
+            });
+            const activeBtn = document.getElementById(`size-btn-${sizeKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-[#1e293b]', 'text-white', 'border-slate-600');
+                activeBtn.classList.add('bg-saffron', 'text-ink', 'font-semibold', 'border-saffron');
+            }
 
-    function goHome() {
-      document.getElementById('dashboard-view').classList.remove('hidden');
-      document.getElementById('game-view').classList.add('hidden');
-      document.getElementById('summary-view').classList.add('hidden');
-      updateHeaderAndDashboardUI();
-    }
+            try {
+                localStorage.setItem('bodyig_size', sizeKey);
+            } catch (e) {}
+        }
 
-    function generateConsonantQuestions() {
-      const questions = [];
-      // 4 Consonant Sound Matching Questions
-      const shuffledConsonants = shuffleArray(THIRTY_CONSONANTS).slice(0, 4);
-      shuffledConsonants.forEach(item => {
-        const distractors = shuffleArray(THIRTY_CONSONANTS.filter(c => c.char !== item.char))
-          .slice(0, 3)
-          .map(c => c.sound);
-        questions.push({
-          prompt: `གསལ་བྱེད་ "${item.char}" འདིའི་སྒྲ་གདངས་དང་ཁྱད་ཆོས་གང་ཡིན་ནམ།`,
-          display: item.char,
-          options: shuffleArray([item.sound, ...distractors]),
-          answer: item.sound,
-          explanation: `གསལ་བྱེད་ "${item.char}" ནི་ ${item.row} ཡི་ནང་གསེས་ ${item.group} ཡིན་ཞིང་། སྒྲ་གདངས་ ${item.sound} འདོན།`
+        // 5. Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const btn = document.getElementById('mobile-menu-btn');
+
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                menu.classList.add('hidden');
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        // 6. Smooth Navigation Highlighting
+        function navigateTo(sectionId) {
+            // Smooth scroll handled natively by CSS scroll-smooth & anchor hrefs
+        }
+
+        // 7. Contact Form Submission Demo Handler (No alert() used)
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+            event.target.reset();
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 5000);
+        }
+
+        // 8. Initialize Saved Preferences on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            try {
+                const savedLang = localStorage.getItem('bodyig_lang') || 'bo';
+                const savedFont = localStorage.getItem('bodyig_font') || 'monlam-ouchan1';
+                const savedSize = localStorage.getItem('bodyig_size') || 'medium';
+
+                setLanguage(savedLang);
+                setFontFamily(savedFont);
+                setFontSize(savedSize);
+            } catch (e) {
+                setLanguage('bo');
+                setFontFamily('monlam-ouchan1');
+                setFontSize('medium');
+            }
         });
-      });
-
-      // 4 Vowel & Gender Classification Questions filtered/prioritized by difficulty
-      const filteredVowels = state.difficulty === 1
-        ? VOWEL_QUESTIONS
-        : [...VOWEL_QUESTIONS.filter(q => q.level === 2), ...VOWEL_QUESTIONS.filter(q => q.level === 1)];
-
-      const selectedVowels = shuffleArray(filteredVowels).slice(0, 4).map(q => ({
-        ...q,
-        options: shuffleArray(q.options)
-      }));
-
-      return shuffleArray([...questions, ...selectedVowels]);
-    }
-
-    function startGame(mode) {
-      state.currentMode = mode;
-      state.currentIndex = 0;
-      state.roundScore = 0;
-      state.correctCount = 0;
-      state.maxStreakInRound = 0;
-      state.answeredCurrent = false;
-
-      const titleEl = document.getElementById('active-game-title');
-      const subtitleEl = document.getElementById('active-game-subtitle');
-
-      if (mode === 'consonants') {
-        titleEl.textContent = 'གསལ་བྱེད་སུམ་ཅུ་དང་དབྱངས་བཞི།';
-        subtitleEl.textContent = state.difficulty === 1 ? 'རིམ་པ་དང་པོ། • སྒྲ་གདངས་དང་དབྱངས་རྟགས།' : 'རིམ་པ་གཉིས་པ། • ཕོ་མོ་མ་ནིང་དང་སྒྲ་གདངས།';
-        state.questions = generateConsonantQuestions();
-      } else if (mode === 'wordbuilder') {
-        titleEl.textContent = 'མིང་ཚིག་སྦྱོར་བ།';
-        subtitleEl.textContent = 'ཡི་གེའི་ཆ་ཤས་རྣམས་གོ་རིམ་བཞིན་བསྒྲིགས་ནས་མིང་ཚིག་བཟོ་བ།';
-        const sorted = [...WORD_BUILDER_PUZZLES].sort((a, b) =>
-          state.difficulty === 1 ? a.level - b.level : b.level - a.level
-        );
-        state.questions = shuffleArray(sorted.slice(0, 6)).slice(0, 6);
-      } else if (mode === 'spelling') {
-        titleEl.textContent = 'དག་ཆ་འགྲན་བསྡུར།';
-        subtitleEl.textContent = 'སྒྲ་འདྲ་དོན་མི་འདྲ་བའི་མིང་ཚིག་གི་དག་ཆ་འདེམས་པ།';
-        const sorted = [...SPELLING_QUESTIONS].sort((a, b) =>
-          state.difficulty === 1 ? a.level - b.level : b.level - a.level
-        );
-        state.questions = shuffleArray(sorted).slice(0, 6).map(q => ({
-          ...q,
-          options: shuffleArray(q.options)
-        }));
-      } else if (mode === 'proverbs') {
-        titleEl.textContent = 'གཏམ་དཔེ་དང་བརྗོད་པ་སྒྲིག་པ།';
-        subtitleEl.textContent = 'ཚིག་དུམ་རྣམས་གོ་རིམ་བཞིན་བསྒྲིགས་ཏེ་བརྗོད་དོན་རྟོགས་པ།';
-        const sorted = [...PROVERB_PUZZLES].sort((a, b) =>
-          state.difficulty === 1 ? a.level - b.level : b.level - a.level
-        );
-        state.questions = shuffleArray(sorted).slice(0, 6);
-      }
-
-      document.getElementById('dashboard-view').classList.add('hidden');
-      document.getElementById('summary-view').classList.add('hidden');
-      document.getElementById('game-view').classList.remove('hidden');
-
-      renderCurrentQuestion();
-    }
-
-    function updateGameTopBar() {
-      const total = state.questions.length;
-      const current = state.currentIndex + 1;
-      document.getElementById('question-progress').textContent = `${toTibetanNum(current)} / ${toTibetanNum(total)}`;
-      document.getElementById('round-score').textContent = toTibetanNum(state.roundScore);
-      document.getElementById('streak-display').textContent = toTibetanNum(state.streak);
-      document.getElementById('total-score-display').textContent = toTibetanNum(state.totalScore);
-
-      const pct = Math.round((current / total) * 100);
-      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
-    }
-
-    // =========================================================================
-    // 4. RENDERING EACH MINI-GAME MODE
-    // =========================================================================
-
-    function renderCurrentQuestion() {
-      state.answeredCurrent = false;
-      updateGameTopBar();
-      const board = document.getElementById('game-board');
-      board.classList.remove('animate-pop');
-      void board.offsetWidth; // trigger reflow
-      board.classList.add('animate-pop');
-
-      const q = state.questions[state.currentIndex];
-
-      if (state.currentMode === 'consonants') {
-        renderMultipleChoiceQuestion(board, q, true);
-      } else if (state.currentMode === 'spelling') {
-        renderMultipleChoiceQuestion(board, q, false);
-      } else if (state.currentMode === 'wordbuilder') {
-        renderWordBuilderQuestion(board, q);
-      } else if (state.currentMode === 'proverbs') {
-        renderProverbScrambleQuestion(board, q);
-      }
-    }
-
-    // Shared Renderer for Mode 1 (Consonants/Vowels) & Mode 3 (Spelling)
-    function renderMultipleChoiceQuestion(board, q, hasLargeGlyph) {
-      board.innerHTML = `
-        <div class="space-y-6">
-          <div class="text-center space-y-4">
-            <p class="text-lg sm:text-xl font-bold text-[#2A1E17] tibetan-text">
-              ${hasLargeGlyph ? q.prompt : q.context}
-            </p>
-            ${hasLargeGlyph ? `
-              <div class="inline-flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-[#FBF6EC] to-[#F4E6C3] border-2 border-[#C8963E] shadow-inner">
-                <span class="font-serif-tibetan text-5xl sm:text-6xl font-bold text-[#7E191B] tibetan-glyph">${q.display}</span>
-              </div>
-            ` : ''}
-          </div>
-
-          <div id="mc-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 max-w-3xl mx-auto">
-            ${q.options.map((opt, idx) => `
-              <button
-                onclick="handleMultipleChoiceAnswer(this, '${opt.replace(/'/g, "\\'")}')"
-                class="tile-btn p-4 sm:p-5 rounded-2xl bg-[#FBF6EC] hover:bg-[#F4E6C3]/70 border-2 border-[#E5D3B3] text-left flex items-center gap-3.5 cursor-pointer"
-              >
-                <span class="w-9 h-9 rounded-xl bg-[#7E191B] text-[#FFFDF8] font-bold flex items-center justify-center shrink-0 text-base">
-                  ${['ཀ', 'ཁ', 'ག', 'ང'][idx]}
-                </span>
-                <span class="font-serif-tibetan text-lg sm:text-xl font-bold text-[#2A1E17] tibetan-glyph">${opt}</span>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-
-        <div id="feedback-area" class="mt-6"></div>
-      `;
-    }
-
-    function handleMultipleChoiceAnswer(btnEl, selectedOption) {
-      if (state.answeredCurrent) return;
-      state.answeredCurrent = true;
-
-      const q = state.questions[state.currentIndex];
-      const isCorrect = selectedOption === q.answer;
-      const buttons = document.querySelectorAll('#mc-options-grid button');
-
-      buttons.forEach(btn => {
-        btn.disabled = true;
-        const textSpan = btn.querySelector('span:last-child').textContent.trim();
-        if (textSpan === q.answer) {
-          btn.classList.remove('bg-[#FBF6EC]', 'border-[#E5D3B3]');
-          btn.classList.add('bg-[#2E6F40]/15', 'border-[#2E6F40]', 'ring-2', 'ring-[#2E6F40]/40');
-        } else if (btn === btnEl && !isCorrect) {
-          btn.classList.remove('bg-[#FBF6EC]', 'border-[#E5D3B3]');
-          btn.classList.add('bg-[#7E191B]/15', 'border-[#7E191B]', 'animate-shake');
-        }
-      });
-
-      recordAnswerResult(isCorrect, q.explanation);
-    }
-
-    // Mode 2: Word Builder / Tile Assembly Renderer
-    function renderWordBuilderQuestion(board, q) {
-      const combinedTiles = shuffleArray([
-        ...q.tiles.map((t, i) => ({ ...t, id: `correct-${i}` })),
-        ...q.distractors.map((t, i) => ({ ...t, id: `dist-${i}` }))
-      ]);
-
-      state.shuffledPool = combinedTiles;
-      state.selectedIndices = [];
-
-      board.innerHTML = `
-        <div class="space-y-6">
-          <!-- Category & Meaning Clue -->
-          <div class="bg-[#FBF6EC] border border-[#E5D3B3] rounded-2xl p-4 sm:p-5 text-center space-y-2">
-            <span class="inline-block px-3 py-1 rounded-full bg-[#1D4E89]/15 text-[#1D4E89] font-bold text-sm">
-              སྡེ་ཚན། ${q.category}
-            </span>
-            <p class="text-lg sm:text-xl font-bold text-[#2A1E17] tibetan-text">
-              དོན། ${q.meaning}
-            </p>
-            <p class="text-sm text-[#6B574B]">
-              གཤམ་གྱི་ཡི་གེའི་ཆ་ཤས་རྣམས་གོ་རིམ་བཞིན་མནན་ནས་མིང་ཚིག་དག་མ་སྒྲིག་རོགས།
-            </p>
-          </div>
-
-          <!-- Assembly Slots -->
-          <div class="flex flex-col items-center space-y-2">
-            <div id="wb-assembled-box" class="min-h-[84px] w-full max-w-xl rounded-2xl bg-white border-2 border-dashed border-[#C8963E] p-3 flex flex-wrap items-center justify-center gap-2.5">
-              <span class="text-[#6B574B]/70 text-base">འདིར་ཡི་གེའི་ཆ་ཤས་རྣམས་འཆར་ཡོང་།</span>
-            </div>
-            <div id="wb-live-preview" class="text-sm font-semibold text-[#1D4E89] h-7"></div>
-          </div>
-
-          <!-- Available Tile Pool -->
-          <div id="wb-pool-box" class="flex flex-wrap items-center justify-center gap-3 max-w-2xl mx-auto">
-            ${state.shuffledPool.map((tile, idx) => `
-              <button
-                id="wb-tile-${idx}"
-                onclick="toggleWordTile(${idx})"
-                class="tile-btn px-4 py-3 rounded-2xl bg-[#FBF6EC] hover:bg-[#F4E6C3] border-2 border-[#C8963E] shadow-xs flex flex-col items-center min-w-[76px] cursor-pointer"
-              >
-                <span class="font-serif-tibetan text-2xl sm:text-3xl font-bold text-[#7E191B] tibetan-glyph">${tile.text}</span>
-                <span class="text-xs text-[#6B574B] mt-0.5">${tile.role}</span>
-              </button>
-            `).join('')}
-          </div>
-
-          <!-- Controls -->
-          <div id="wb-controls" class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button onclick="clearWordTiles()" class="px-5 py-2.5 rounded-xl bg-[#FBF6EC] hover:bg-[#E5D3B3]/50 text-[#6B574B] font-bold border border-[#E5D3B3] cursor-pointer">
-              བསྐྱར་སྒྲིག
-            </button>
-            <button onclick="checkWordBuilderAnswer()" class="px-6 py-2.5 rounded-xl bg-[#1D4E89] hover:bg-[#13355E] text-white font-bold shadow cursor-pointer">
-              ལན་བཤེར་བ།
-            </button>
-          </div>
-        </div>
-
-        <div id="feedback-area" class="mt-6"></div>
-      `;
-    }
-
-    function toggleWordTile(poolIndex) {
-      if (state.answeredCurrent) return;
-      const existingPos = state.selectedIndices.indexOf(poolIndex);
-      if (existingPos > -1) {
-        state.selectedIndices.splice(existingPos, 1);
-      } else {
-        state.selectedIndices.push(poolIndex);
-      }
-      refreshWordBuilderUI();
-    }
-
-    function clearWordTiles() {
-      if (state.answeredCurrent) return;
-      state.selectedIndices = [];
-      refreshWordBuilderUI();
-    }
-
-    function refreshWordBuilderUI() {
-      const assembledBox = document.getElementById('wb-assembled-box');
-      const livePreview = document.getElementById('wb-live-preview');
-
-      // Update pool button states
-      state.shuffledPool.forEach((_, idx) => {
-        const btn = document.getElementById(`wb-tile-${idx}`);
-        if (!btn) return;
-        if (state.selectedIndices.includes(idx)) {
-          btn.classList.add('opacity-35', 'scale-95');
-        } else {
-          btn.classList.remove('opacity-35', 'scale-95');
-        }
-      });
-
-      if (state.selectedIndices.length === 0) {
-        assembledBox.innerHTML = `<span class="text-[#6B574B]/70 text-base">འདིར་ཡི་གེའི་ཆ་ཤས་རྣམས་འཆར་ཡོང་།</span>`;
-        livePreview.textContent = '';
-        return;
-      }
-
-      assembledBox.innerHTML = state.selectedIndices.map(poolIdx => {
-        const tile = state.shuffledPool[poolIdx];
-        return `
-          <button onclick="toggleWordTile(${poolIdx})" class="px-4 py-2 rounded-xl bg-[#7E191B] text-[#FFFDF8] font-serif-tibetan text-2xl font-bold shadow flex items-center gap-1.5 cursor-pointer hover:bg-[#5A1012]">
-            <span class="tibetan-glyph">${tile.text}</span>
-            <span class="text-xs opacity-75">✕</span>
-          </button>
-        `;
-      }).join('');
-
-      // Combine tiles cleanly (strip leading space before vowel diacritics)
-      const formed = state.selectedIndices
-        .map(idx => state.shuffledPool[idx].text.trim())
-        .join('');
-      livePreview.textContent = `ད་ལྟའི་སྦྱོར་ཚུལ།  ${formed}`;
-    }
-
-    function checkWordBuilderAnswer() {
-      if (state.answeredCurrent) return;
-      const q = state.questions[state.currentIndex];
-      if (state.selectedIndices.length === 0) return;
-
-      state.answeredCurrent = true;
-      const formedWord = state.selectedIndices
-        .map(idx => state.shuffledPool[idx].text.trim())
-        .join('');
-
-      const isCorrect = formedWord === q.targetWord;
-      document.getElementById('wb-controls').classList.add('hidden');
-
-      const detail = `མིང་ཚིག་དག་མ་ནི་ "${q.targetWord}" ཡིན། (${q.breakdown})`;
-      recordAnswerResult(isCorrect, detail);
-    }
-
-    // Mode 4: Proverb & Sentence Scramble Renderer
-    function renderProverbScrambleQuestion(board, q) {
-      state.shuffledPool = shuffleArray(q.words.map((w, i) => ({ text: w, origIdx: i })));
-      // Ensure shuffled order isn't accidentally identical to solved order
-      if (state.shuffledPool.map(x => x.text).join('') === q.words.join('') && q.words.length > 1) {
-        state.shuffledPool.reverse();
-      }
-      state.selectedIndices = [];
-
-      board.innerHTML = `
-        <div class="space-y-6">
-          <div class="bg-[#FBF6EC] border border-[#E5D3B3] rounded-2xl p-4 sm:p-5 text-center space-y-2">
-            <span class="inline-block px-3 py-1 rounded-full bg-[#2E6F40]/15 text-[#2E6F40] font-bold text-sm">
-              ${q.type}
-            </span>
-            <p class="text-base sm:text-lg font-bold text-[#2A1E17] tibetan-text">
-              བརྡ་སྟོན། ${q.hint}
-            </p>
-            <p class="text-sm text-[#6B574B]">
-              ཚིག་དུམ་རྣམས་གོ་རིམ་བཞིན་མནན་ནས་བརྗོད་པ་ཆ་ཚང་སྒྲིག་རོགས།
-            </p>
-          </div>
-
-          <!-- Sentence Construction Box -->
-          <div id="pv-assembled-box" class="min-h-[90px] w-full rounded-2xl bg-white border-2 border-dashed border-[#2E6F40] p-4 flex flex-wrap items-center justify-center gap-2">
-            <span class="text-[#6B574B]/70 text-base">གཤམ་གྱི་ཚིག་དུམ་རྣམས་འདིར་བསྒྲིགས་རོགས།</span>
-          </div>
-
-          <!-- Word Tiles Pool -->
-          <div id="pv-pool-box" class="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto">
-            ${state.shuffledPool.map((item, idx) => `
-              <button
-                id="pv-tile-${idx}"
-                onclick="toggleProverbTile(${idx})"
-                class="tile-btn px-4 py-2.5 rounded-xl bg-[#FBF6EC] hover:bg-[#F4E6C3] border-2 border-[#C8963E] font-serif-tibetan text-xl sm:text-2xl font-bold text-[#2A1E17] shadow-xs cursor-pointer"
-              >
-                <span class="tibetan-glyph">${item.text}</span>
-              </button>
-            `).join('')}
-          </div>
-
-          <!-- Controls -->
-          <div id="pv-controls" class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button onclick="clearProverbTiles()" class="px-5 py-2.5 rounded-xl bg-[#FBF6EC] hover:bg-[#E5D3B3]/50 text-[#6B574B] font-bold border border-[#E5D3B3] cursor-pointer">
-              བསྐྱར་སྒྲིག
-            </button>
-            <button onclick="checkProverbAnswer()" class="px-6 py-2.5 rounded-xl bg-[#2E6F40] hover:bg-[#1D4B2A] text-white font-bold shadow cursor-pointer">
-              བརྗོད་པ་བཤེར་བ།
-            </button>
-          </div>
-        </div>
-
-        <div id="feedback-area" class="mt-6"></div>
-      `;
-    }
-
-    function toggleProverbTile(poolIdx) {
-      if (state.answeredCurrent) return;
-      const pos = state.selectedIndices.indexOf(poolIdx);
-      if (pos > -1) {
-        state.selectedIndices.splice(pos, 1);
-      } else {
-        state.selectedIndices.push(poolIdx);
-      }
-      refreshProverbUI();
-    }
-
-    function clearProverbTiles() {
-      if (state.answeredCurrent) return;
-      state.selectedIndices = [];
-      refreshProverbUI();
-    }
-
-    function refreshProverbUI() {
-      const box = document.getElementById('pv-assembled-box');
-
-      state.shuffledPool.forEach((_, idx) => {
-        const btn = document.getElementById(`pv-tile-${idx}`);
-        if (!btn) return;
-        if (state.selectedIndices.includes(idx)) {
-          btn.classList.add('opacity-35', 'scale-95');
-        } else {
-          btn.classList.remove('opacity-35', 'scale-95');
-        }
-      });
-
-      if (state.selectedIndices.length === 0) {
-        box.innerHTML = `<span class="text-[#6B574B]/70 text-base">གཤམ་གྱི་ཚིག་དུམ་རྣམས་འདིར་བསྒྲིགས་རོགས།</span>`;
-        return;
-      }
-
-      box.innerHTML = state.selectedIndices.map(poolIdx => {
-        const word = state.shuffledPool[poolIdx].text;
-        return `
-          <button onclick="toggleProverbTile(${poolIdx})" class="px-3.5 py-2 rounded-xl bg-[#2E6F40] text-white font-serif-tibetan text-xl sm:text-2xl font-bold shadow cursor-pointer hover:bg-[#1D4B2A]">
-            <span class="tibetan-glyph">${word}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function checkProverbAnswer() {
-      if (state.answeredCurrent) return;
-      const q = state.questions[state.currentIndex];
-      if (state.selectedIndices.length === 0) return;
-
-      state.answeredCurrent = true;
-      const userSentence = state.selectedIndices.map(i => state.shuffledPool[i].text).join('');
-      const targetSentence = q.words.join('');
-      const isCorrect = userSentence === targetSentence;
-
-      document.getElementById('pv-controls').classList.add('hidden');
-
-      const detail = `བརྗོད་པ་དག་མ། "${targetSentence}" — གོ་དོན། ${q.meaning}`;
-      recordAnswerResult(isCorrect, detail);
-    }
-
-    // =========================================================================
-    // 5. SCORING, FEEDBACK & ROUND COMPLETION
-    // =========================================================================
-
-    function recordAnswerResult(isCorrect, explanationText) {
-      if (isCorrect) {
-        state.streak += 1;
-        if (state.streak > state.maxStreakInRound) {
-          state.maxStreakInRound = state.streak;
-        }
-        const pointsEarned = 10 + Math.min(state.streak * 2, 10);
-        state.roundScore += pointsEarned;
-        state.totalScore += pointsEarned;
-        state.correctCount += 1;
-      } else {
-        state.streak = 0;
-      }
-
-      updateGameTopBar();
-      saveProgress();
-
-      const feedbackArea = document.getElementById('feedback-area');
-      const isLast = state.currentIndex >= state.questions.length - 1;
-
-      feedbackArea.innerHTML = `
-        <div class="animate-pop rounded-2xl p-4 sm:p-5 border-2 ${isCorrect ? 'bg-[#2E6F40]/10 border-[#2E6F40]' : 'bg-[#7E191B]/10 border-[#7E191B]'} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 font-bold text-lg ${isCorrect ? 'text-[#2E6F40]' : 'text-[#7E191B]'}">
-              <span>${isCorrect ? '✓ ལེགས་སོ། །ལན་འགྲིག་སོང་།' : '✕ ཐུགས་བསམ་བཞེས་རོགས། ལན་ནོར་འདུག'}</span>
-            </div>
-            <p class="text-sm sm:text-base text-[#2A1E17] tibetan-text">
-              ${explanationText}
-            </p>
-          </div>
-
-          <button onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-[#7E191B] hover:bg-[#5A1012] text-white font-bold text-base shrink-0 shadow-md transition cursor-pointer self-end sm:self-center">
-            ${isLast ? 'གྲུབ་འབྲས་ལྟ་བ།' : 'དྲི་བ་རྗེས་མ། →'}
-          </button>
-        </div>
-      `;
-    }
-
-    function nextQuestion() {
-      if (state.currentIndex < state.questions.length - 1) {
-        state.currentIndex += 1;
-        renderCurrentQuestion();
-      } else {
-        showRoundSummary();
-      }
-    }
-
-    function showRoundSummary() {
-      document.getElementById('game-view').classList.add('hidden');
-      document.getElementById('summary-view').classList.remove('hidden');
-
-      const totalQ = state.questions.length;
-      const ratio = state.correctCount / totalQ;
-      let earnedStars = 1;
-      if (ratio >= 0.85) earnedStars = 3;
-      else if (ratio >= 0.5) earnedStars = 2;
-
-      const modeProg = state.progress[state.currentMode];
-      if (state.roundScore > modeProg.bestScore) {
-        modeProg.bestScore = state.roundScore;
-      }
-      if (earnedStars > modeProg.stars) {
-        modeProg.stars = earnedStars;
-      }
-      saveProgress();
-      updateHeaderAndDashboardUI();
-
-      document.getElementById('summary-stars').textContent = renderStarsText(earnedStars);
-      document.getElementById('summary-score').textContent = toTibetanNum(state.roundScore);
-      document.getElementById('summary-accuracy').textContent = `${toTibetanNum(state.correctCount)} / ${toTibetanNum(totalQ)}`;
-      document.getElementById('summary-streak').textContent = toTibetanNum(state.maxStreakInRound);
-
-      const encEl = document.getElementById('summary-encouragement');
-      if (earnedStars === 3) {
-        encEl.textContent = 'ངོ་མཚར་ཆེ། ཁྱེད་ཀྱིས་བོད་ཀྱི་སྐད་ཡིག་ལ་མཁས་པའི་གྲུབ་འབྲས་བཟང་པོ་བླངས་སོང་།';
-      } else if (earnedStars === 2) {
-        encEl.textContent = 'ཡག་པོ་འདུག མུ་མཐུད་སྦྱོང་བརྡར་གནང་ན་སྐར་མ་གསུམ་ཆ་ཚང་ཐོབ་ངེས་ཡིན།';
-      } else {
-        encEl.textContent = 'སེམས་ཤུགས་མ་ཆག གསལ་བྱེད་དང་དབྱངས་ཀྱི་རེའུ་མིག་ལ་གཟིགས་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གནང་རོགས།';
-      }
-
-      document.getElementById('replay-btn').onclick = () => startGame(state.currentMode);
-    }
-
-    // =========================================================================
-    // 6. TIBETAN REFERENCE CHART MODAL
-    // =========================================================================
-
-    function initReferenceChart() {
-      const grid = document.getElementById('ref-consonants-grid');
-      grid.innerHTML = THIRTY_CONSONANTS.map((c, idx) => {
-        let badgeColor = 'bg-[#7E191B]/10 text-[#7E191B]';
-        if (c.group === 'མ་ནིང་།') badgeColor = 'bg-[#1D4E89]/10 text-[#1D4E89]';
-        else if (c.group === 'མོ་ཡིག') badgeColor = 'bg-[#2E6F40]/15 text-[#2E6F40]';
-        else if (c.group === 'ཤིན་ཏུ་མོ།') badgeColor = 'bg-[#C8963E]/25 text-[#2A1E17]';
-
-        return `
-          <button
-            onclick="inspectConsonant(${idx})"
-            class="tile-btn bg-[#FBF6EC] hover:bg-[#F4E6C3] border border-[#E5D3B3] rounded-2xl p-2.5 sm:p-3 flex flex-col items-center justify-center cursor-pointer"
-          >
-            <span class="font-serif-tibetan text-2xl sm:text-3xl font-bold text-[#2A1E17] tibetan-glyph">${c.char}</span>
-            <span class="text-xs font-bold text-[#6B574B]">${c.wylie}</span>
-            <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold ${badgeColor}">${c.group}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function inspectConsonant(idx) {
-      const c = THIRTY_CONSONANTS[idx];
-      document.getElementById('ref-char').textContent = c.char;
-      document.getElementById('ref-wylie').textContent = `སྒྲ་གདངས། ${c.sound}`;
-      document.getElementById('ref-gender').textContent = `སྡེ་ཚན་དང་རྟགས། ${c.row} • ${c.group}`;
-      document.getElementById('ref-vowel-preview').innerHTML = `
-        <span class="tibetan-glyph">${c.char}ི</span>
-        <span class="tibetan-glyph">${c.char}ུ</span>
-        <span class="tibetan-glyph">${c.char}ེ</span>
-        <span class="tibetan-glyph">${c.char}ོ</span>
-      `;
-    }
-
-    function openReferenceModal() {
-      document.getElementById('reference-modal').classList.remove('hidden');
-    }
-
-    function closeReferenceModal() {
-      document.getElementById('reference-modal').classList.add('hidden');
-    }
-
-    // Close modal on backdrop click
-    document.getElementById('reference-modal').addEventListener('click', function (e) {
-      if (e.target === this) closeReferenceModal();
-    });
-
-    // Initialize on load
-    window.addEventListener('DOMContentLoaded', () => {
-      initReferenceChart();
-      loadProgress();
-    });
-  </script>
+    </script>
 </body>
 </html>
