@@ -1165,12 +1165,6 @@
             if (badge) badge.textContent = dict['nav.' + currentView] || '';
         }
 
-        // Switch Tibetan Font Family
-        const allFontClasses = [
-            'font-ouchan1', 'font-ouchan2', 'font-ouchan3', 'font-ouchan4', 'font-ouchan5',
-            'font-lakdi', 'font-chouk', 'font-choukmatik', 'font-dutsa1', 'font-dutsa2',
-            'font-paytsik', 'font-tikrang', 'font-tiktong', 'font-monlamsans',
-            'font-serif', 'font-sans', 'font-jomolhari'
         // Switch Tibetan Font Family across the entire application
         function setFont(fontName) {
             const fontStack = `'${fontName}', 'Noto Serif Tibetan', 'Noto Sans Tibetan', sans-serif`;
