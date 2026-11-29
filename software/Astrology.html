@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="bo" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཐབས། | bodyig.one</title>
+  <!-- Load Google Fonts for authentic Tibetan rendering + Inter for Latin numerals/subtitles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jomolhari&family=Noto+Serif+Tibetan:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              DEFAULT: '#9E2A2B',
+              light: '#B83A3B',
+              dark: '#7A1E1F',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E6C864',
+              dark: '#A8871E',
+            },
+            parchment: {
+              DEFAULT: '#FAF7F0',
+              card: '#FFFFFF',
+              subtle: '#F3EDE0',
+            },
+            obsidian: {
+              DEFAULT: '#0F172A',
+              card: '#1E293B',
+              subtle: '#162033',
+            }
+          },
+          fontFamily: {
+            tibetan: ['"Monlam Uni OuChan2"', '"Noto Serif Tibetan"', '"Jomolhari"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Load Monlam Uni OuChan2 (སྨོན་ལམ་དབུ་ཅན་གཉིས་པ།) */
+    @font-face {
+      font-family: 'Monlam Uni OuChan2';
+      src: local('Monlam Uni OuChan2'),
+           url('https://ai.tibet-corner.ch/fonts/Monlam_Uni_OuChan2-2.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Monlam Uni TsugRing';
+      src: local('Monlam Uni TsugRing'),
+           url('https://ai.tibet-corner.ch/fonts/Monlam_Uni_TsugRing.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Dynamic Tibetan Font Family Variable */
+    :root {
+      --tibetan-font: 'Monlam Uni OuChan2', 'Qomolangma-Uchen Sarchen', 'Noto Serif Tibetan', 'Jomolhari', serif;
+    }
+
+    /* Tibetan typography rules: generous line-height & crisp stacking */
+    body {
+      font-family: var(--tibetan-font);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .tibetan-text {
+      font-family: var(--tibetan-font);
+      line-height: 1.95;
+    }
+
+    /* Prevent vowel diacritics (དབྱངས་ཡིག) from clipping inside headings */
+    .tibetan-title {
+      font-family: var(--tibetan-font);
+      line-height: 2.15;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .latin-sub {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Slightly smaller, balanced fluid size for full year title e.g. ཤིང་མོ་ཕག་གི་ལོ། */
+    .main-year-title {
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      line-height: 1.5;
+    }
+
+    /* Custom subtle mandala / endless knot background pattern */
+    .bg-pattern-light {
+      background-color: #FAF7F0;
+      background-image: radial-gradient(#D4AF3722 1px, transparent 1px), radial-gradient(#9E2A2B14 1px, #FAF7F0 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .dark .bg-pattern-light {
+      background-color: #0F172A;
+      background-image: radial-gradient(#D4AF3718 1px, transparent 1px), radial-gradient(#9E2A2B22 1px, #0F172A 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Custom select styling for mobile touch friendliness */
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239E2A2B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      background-size: 1.15rem;
+    }
+
+    .dark select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23D4AF37'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    }
+
+    /* Smooth card entrance animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-result {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Font scale modifiers */
+    html[data-font-scale="normal"] { font-size: 16px; }
+    html[data-font-scale="large"] { font-size: 18px; }
+    html[data-font-scale="xlarge"] { font-size: 20px; }
+  </style>
+</head>
+<body class="bg-pattern-light text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-obsidian-card/90 border-b border-amber-200/70 dark:border-slate-700/80 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <!-- Return link to bodyig.one -->
+      <a href="https://bodyig.one" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-sm font-medium text-crimson dark:text-gold hover:bg-amber-50 dark:hover:bg-slate-800 border border-transparent hover:border-amber-200 dark:hover:border-slate-700 transition-all min-h-[42px] shrink-0" title="Return to bodyig.one">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span class="latin-sub font-semibold tracking-tight text-xs sm:text-sm">bodyig.one</span>
+      </a>
+
+      <!-- Center Title: Generous vertical padding & wrapping so Tibetan vowels never clip -->
+      <div class="text-center flex-1 px-1">
+        <h1 class="tibetan-title text-sm sm:text-lg md:text-xl font-bold text-crimson dark:text-gold leading-loose">
+          སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཐབས།
+        </h1>
+      </div>
+
+      <!-- Drawer / Settings & Reference Toggle -->
+      <button id="drawerToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-sm font-medium bg-parchment-subtle dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-amber-100 dark:hover:bg-slate-700 border border-amber-200/80 dark:border-slate-700 transition-all min-h-[42px] shrink-0" aria-label="Settings and Reference Chart">
+        <svg class="w-4 h-4 text-crimson dark:text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span class="hidden md:inline tibetan-text text-xs">སྒྲིག་འགོད་དང་རེའུ་མིག</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Collapsible Settings & Reference Drawer -->
+  <div id="referenceDrawer" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm transition-opacity">
+    <div class="fixed inset-y-0 right-0 w-full max-w-md bg-white dark:bg-obsidian-card shadow-2xl border-l border-amber-200 dark:border-slate-700 flex flex-col overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-amber-200/70 dark:border-slate-700 flex items-center justify-between bg-parchment-subtle/60 dark:bg-slate-900/50">
+        <div>
+          <h2 class="tibetan-text text-lg font-bold text-crimson dark:text-gold">སྒྲིག་འགོད་དང་རེའུ་མིག</h2>
+          <p class="latin-sub text-xs text-slate-500 dark:text-slate-400">Settings & 12-Animal / 60-Year Reference</p>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-crimson dark:hover:text-gold border border-slate-200 dark:border-slate-700 min-h-[44px] min-w-[44px] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Content -->
+      <div class="p-5 overflow-y-auto space-y-6 flex-1">
+        <!-- Theme Toggle -->
+        <div class="bg-parchment dark:bg-slate-800/70 p-4 rounded-2xl border border-amber-200/70 dark:border-slate-700">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="tibetan-text font-semibold text-sm block">ཚོན་མདངས་བཀོད་སྒྲིག</span>
+              <span class="latin-sub text-xs text-slate-500 dark:text-slate-400">Display Theme (Day / Night)</span>
+            </div>
+            <button id="themeToggleBtn" type="button" class="px-4 py-2 rounded-xl bg-crimson text-white dark:bg-gold dark:text-slate-950 font-medium text-xs flex items-center gap-2 shadow-sm min-h-[42px]">
+              <span id="themeIcon">🌙</span>
+              <span id="themeLabel" class="tibetan-text">མཚན་མོའི་རྣམ་པ།</span>
+            </button>
+          </div>
+
+          <!-- Font Size Controls -->
+          <div class="pt-3 border-t border-amber-200/60 dark:border-slate-700 flex items-center justify-between">
+            <div>
+              <span class="tibetan-text font-semibold text-sm block">ཡིག་གཟུགས་ཆེ་ཆུང་།</span>
+              <span class="latin-sub text-xs text-slate-500 dark:text-slate-400">Tibetan Font Scale</span>
+            </div>
+            <div class="inline-flex rounded-xl bg-white dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-700">
+              <button type="button" data-scale="normal" class="font-scale-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-crimson text-white dark:bg-gold dark:text-slate-950">ཆུང་།</button>
+              <button type="button" data-scale="large" class="font-scale-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300">འབྲིང་།</button>
+              <button type="button" data-scale="xlarge" class="font-scale-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300">ཆེ།</button>
+            </div>
+          </div>
+
+          <!-- Tibetan Font Family Selector -->
+          <div class="pt-3 mt-3 border-t border-amber-200/60 dark:border-slate-700">
+            <div class="mb-2">
+              <span class="tibetan-text font-semibold text-sm block">ཡིག་གཟུགས་འདེམས་སྒྲིག</span>
+              <span class="latin-sub text-xs text-slate-500 dark:text-slate-400">Choose Tibetan Font Style</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2" id="fontFamilySelector">
+              <button type="button" data-font="'Monlam Uni OuChan2', 'Noto Serif Tibetan', serif" class="font-family-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-left bg-crimson text-white border-crimson dark:bg-gold dark:text-slate-950 dark:border-gold">
+                <span class="block text-sm" style="font-family: 'Monlam Uni OuChan2', serif;">སྨོན་ལམ་དབུ་ཅན་༢</span>
+                <span class="latin-sub text-[10px] opacity-80">Monlam OuChan 2</span>
+              </button>
+              <button type="button" data-font="'Jomolhari', 'Noto Serif Tibetan', serif" class="font-family-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-left bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-300">
+                <span class="block text-sm" style="font-family: 'Jomolhari', serif;">ཇོ་མོ་གླང་མ།</span>
+                <span class="latin-sub text-[10px] opacity-75">Jomolhari</span>
+              </button>
+              <button type="button" data-font="'Noto Serif Tibetan', serif" class="font-family-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-left bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-300">
+                <span class="block text-sm" style="font-family: 'Noto Serif Tibetan', serif;">ནོ་ཊོ་དབུ་ཅན།</span>
+                <span class="latin-sub text-[10px] opacity-75">Noto Serif Tibetan</span>
+              </button>
+              <button type="button" data-font="'Monlam Uni TsugRing', 'Jomolhari', serif" class="font-family-btn px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all text-left bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-300">
+                <span class="block text-sm" style="font-family: 'Monlam Uni TsugRing', serif;">སྨོན་ལམ་ཚུགས་རིང་།</span>
+                <span class="latin-sub text-[10px] opacity-75">Monlam TsugRing</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12 Animal Signs Quick Guide -->
+        <div>
+          <h3 class="tibetan-text font-bold text-base text-crimson dark:text-gold mb-2">ལོ་རྟགས་བཅུ་གཉིས་ཀྱི་རེའུ་མིག</h3>
+          <div class="grid grid-cols-2 gap-2" id="twelveAnimalsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 17th Rabjung Reference Table (1987-2046) -->
+        <div>
+          <h3 class="tibetan-text font-bold text-base text-crimson dark:text-gold mb-1">རབ་བྱུང་བཅུ་བདུན་པའི་ལོ་ཐོ། (1987–2046)</h3>
+          <p class="latin-sub text-xs text-slate-500 dark:text-slate-400 mb-3">17th Rabjung 60-Year Sexagenary Cycle</p>
+          <div class="max-h-64 overflow-y-auto rounded-2xl border border-amber-200/70 dark:border-slate-700 divide-y divide-amber-100 dark:divide-slate-800 text-xs bg-parchment/50 dark:bg-slate-900/40" id="rabjung17List">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+
+    <!-- Input Card: Gregorian Birthdate Selection -->
+    <section class="bg-white dark:bg-obsidian-card rounded-3xl shadow-md border border-amber-200/80 dark:border-slate-700/80 p-5 sm:p-8 relative overflow-hidden">
+      <!-- Subtle decorative top border -->
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-crimson via-gold to-crimson"></div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="tibetan-text text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            ཕྱི་ལོའི་སྐྱེས་ཚེས་འདེམས་རོགས།
+          </h2>
+          <p class="latin-sub text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Select your Gregorian Birthdate (Year, Month, Day)
+          </p>
+        </div>
+
+        <!-- Quick Sample / Today Buttons -->
+        <div class="flex flex-wrap items-center gap-2 pt-1 sm:pt-0">
+          <button type="button" id="presetTodayBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-amber-50 dark:bg-slate-800 text-crimson dark:text-gold border border-amber-200 dark:border-slate-700 hover:bg-amber-100 dark:hover:bg-slate-700 transition-colors min-h-[36px]">
+            དེ་རིང་། (Today)
+          </button>
+          <button type="button" data-preset="1995-05-15" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors min-h-[36px] latin-sub">
+            1995-05-15
+          </button>
+          <button type="button" data-preset="1989-01-20" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors min-h-[36px] latin-sub" title="Before Losar 1989 test">
+            1989-01-20
+          </button>
+        </div>
+      </div>
+
+      <!-- Date Dropdown Form -->
+      <form id="astrologyForm" class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+        <!-- Year -->
+        <div class="sm:col-span-4">
+          <label for="birthYear" class="block mb-1.5">
+            <span class="tibetan-text text-sm font-semibold text-slate-800 dark:text-slate-200">སྐྱེས་ལོ།</span>
+            <span class="latin-sub text-xs text-slate-500 dark:text-slate-400 ml-1">(Year)</span>
+          </label>
+          <select id="birthYear" class="w-full px-4 py-3 rounded-2xl bg-parchment dark:bg-slate-900 border border-amber-300/80 dark:border-slate-700 text-slate-900 dark:text-white font-semibold latin-sub text-base focus:outline-none focus:ring-2 focus:ring-crimson dark:focus:ring-gold min-h-[50px]">
+          </select>
+        </div>
+
+        <!-- Month -->
+        <div class="sm:col-span-4">
+          <label for="birthMonth" class="block mb-1.5">
+            <span class="tibetan-text text-sm font-semibold text-slate-800 dark:text-slate-200">སྐྱེས་ཟླ།</span>
+            <span class="latin-sub text-xs text-slate-500 dark:text-slate-400 ml-1">(Month)</span>
+          </label>
+          <select id="birthMonth" class="w-full px-4 py-3 rounded-2xl bg-parchment dark:bg-slate-900 border border-amber-300/80 dark:border-slate-700 text-slate-900 dark:text-white font-medium text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-crimson dark:focus:ring-gold min-h-[50px]">
+            <option value="1">ཟླ་ ༡ པོ། (January)</option>
+            <option value="2">ཟླ་ ༢ པ། (February)</option>
+            <option value="3">ཟླ་ ༣ པ། (March)</option>
+            <option value="4">ཟླ་ ༤ པ། (April)</option>
+            <option value="5" selected>ཟླ་ ༥ པ། (May)</option>
+            <option value="6">ཟླ་ ༦ པ། (June)</option>
+            <option value="7">ཟླ་ ༧ པ། (July)</option>
+            <option value="8">ཟླ་ ༨ པ། (August)</option>
+            <option value="9">ཟླ་ ༩ པ། (September)</option>
+            <option value="10">ཟླ་ ༡༠ པ། (October)</option>
+            <option value="11">ཟླ་ ༡༡ པ། (November)</option>
+            <option value="12">ཟླ་ ༡༢ པ། (December)</option>
+          </select>
+        </div>
+
+        <!-- Day -->
+        <div class="sm:col-span-2">
+          <label for="birthDay" class="block mb-1.5">
+            <span class="tibetan-text text-sm font-semibold text-slate-800 dark:text-slate-200">ཚེས་གྲངས།</span>
+            <span class="latin-sub text-xs text-slate-500 dark:text-slate-400 ml-1">(Day)</span>
+          </label>
+          <select id="birthDay" class="w-full px-4 py-3 rounded-2xl bg-parchment dark:bg-slate-900 border border-amber-300/80 dark:border-slate-700 text-slate-900 dark:text-white font-semibold latin-sub text-base focus:outline-none focus:ring-2 focus:ring-crimson dark:focus:ring-gold min-h-[50px]">
+          </select>
+        </div>
+
+        <!-- Calculate Button -->
+        <div class="sm:col-span-2">
+          <button type="submit" class="w-full py-3 px-4 rounded-2xl bg-crimson hover:bg-crimson-light dark:bg-gold dark:hover:bg-gold-light text-white dark:text-slate-950 font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 min-h-[50px]">
+            <span class="tibetan-text text-base">བརྟག་པ།</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Losar Boundary Explanation Banner (Shown dynamically when Jan/Feb/Mar is selected) -->
+      <div id="losarNoticeBox" class="hidden mt-5 p-4 rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-300/80 dark:border-amber-700/60 flex items-start gap-3">
+        <span class="text-xl shrink-0 mt-0.5">🌕</span>
+        <div class="text-xs sm:text-sm space-y-1">
+          <p id="losarNoticeText" class="tibetan-text text-amber-950 dark:text-amber-200 font-medium"></p>
+          <p id="losarNoticeSub" class="latin-sub text-xs text-amber-800/80 dark:text-amber-300/80">
+            Tibetan New Year (Losar) boundary is automatically accounted for in this calculation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Showcase Section -->
+    <div id="resultsContainer" class="space-y-6 animate-result">
+
+      <!-- Primary Astrological Sign Hero Card -->
+      <section class="bg-white dark:bg-obsidian-card rounded-3xl shadow-lg border border-amber-200/90 dark:border-slate-700 p-6 sm:p-8 relative overflow-hidden">
+        <!-- Decorative Corner Motifs -->
+        <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-gold/10 dark:bg-gold/5 pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-44 h-44 rounded-full bg-crimson/10 dark:bg-crimson/15 pointer-events-none"></div>
+
+        <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8 relative z-10">
+          <!-- Custom SVG Animal Emblem -->
+          <div class="relative shrink-0">
+            <div id="animalSvgContainer" class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-br from-parchment to-amber-100/80 dark:from-slate-800 dark:to-slate-900 border-2 border-gold/60 shadow-inner flex items-center justify-center p-4">
+              <!-- SVG injected by JS -->
+            </div>
+            <span id="elementPill" class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-xs font-bold shadow-md border whitespace-nowrap">
+              <!-- Element Badge -->
+            </span>
+          </div>
+
+          <!-- Primary Tibetan & Bilingual Titles -->
+          <div class="flex-1 text-center md:text-left space-y-2.5">
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-parchment-subtle dark:bg-slate-800 border border-amber-200/80 dark:border-slate-700">
+                <span class="w-2 h-2 rounded-full bg-crimson dark:bg-gold"></span>
+                <span id="rabjungBadge" class="tibetan-text text-xs sm:text-sm font-semibold text-crimson dark:text-gold">
+                  རབ་བྱུང་བཅུ་བདུན་པའི་ལོ་རབས་ ༩ པ།
+                </span>
+              </div>
+            </div>
+
+            <h2 id="mainSignTitle" class="tibetan-text main-year-title font-bold text-slate-900 dark:text-white tracking-wide">
+              ཤིང་མོ་ཕག་གི་ལོ།
+            </h2>
+
+            <p id="mainSignSubtitle" class="latin-sub text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300">
+              Wood Female Pig Year • 17th Rabjung
+            </p>
+
+            <!-- Action Bar inside Hero -->
+            <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <button type="button" id="copyResultBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-parchment-subtle dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-amber-200/80 dark:border-slate-700 text-xs sm:text-sm font-medium transition-all min-h-[42px]">
+                <svg class="w-4 h-4 text-crimson dark:text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                <span class="tibetan-text">འབྲས་བུ་འདྲ་བཤུས།</span>
+                <span class="latin-sub text-xs opacity-75">(Copy)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Four Traditional Astrological Pillars Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-7 pt-6 border-t border-amber-200/60 dark:border-slate-700/80">
+          <!-- 1. Tibetan Age -->
+          <div class="p-4 rounded-2xl bg-parchment/80 dark:bg-slate-800/70 border border-amber-200/60 dark:border-slate-700">
+            <span class="tibetan-text text-xs text-slate-500 dark:text-slate-400 block">བོད་ལུགས་དགུང་ལོ།</span>
+            <div id="tibetanAgeVal" class="tibetan-text text-xl sm:text-2xl font-bold text-crimson dark:text-gold mt-0.5">
+              --
+            </div>
+            <span id="westernAgeVal" class="latin-sub text-xs text-slate-500 dark:text-slate-400 block mt-0.5">
+              Western Age: --
+            </span>
+          </div>
+
+          <!-- 2. Birth Weekday (གཟའ་སྐར།) -->
+          <div class="p-4 rounded-2xl bg-parchment/80 dark:bg-slate-800/70 border border-amber-200/60 dark:border-slate-700">
+            <span class="tibetan-text text-xs text-slate-500 dark:text-slate-400 block">སྐྱེས་གཟའ། (Weekday)</span>
+            <div id="weekdayTibetan" class="tibetan-text text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+              --
+            </div>
+            <span id="weekdayPlanet" class="latin-sub text-xs text-slate-500 dark:text-slate-400 block mt-0.5">
+              --
+            </span>
+          </div>
+
+          <!-- 3. Birth Mewa (སྨེ་བ་དགུ།) -->
+          <div class="p-4 rounded-2xl bg-parchment/80 dark:bg-slate-800/70 border border-amber-200/60 dark:border-slate-700">
+            <span class="tibetan-text text-xs text-slate-500 dark:text-slate-400 block">སྐྱེས་སྨེ། (Birth Mewa)</span>
+            <div id="mewaTibetan" class="tibetan-text text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+              --
+            </div>
+            <span id="mewaElement" class="latin-sub text-xs text-slate-500 dark:text-slate-400 block mt-0.5">
+              --
+            </span>
+          </div>
+
+          <!-- 4. Birth Parkha (སྤར་ཁ་བརྒྱད།) -->
+          <div class="p-4 rounded-2xl bg-parchment/80 dark:bg-slate-800/70 border border-amber-200/60 dark:border-slate-700">
+            <span class="tibetan-text text-xs text-slate-500 dark:text-slate-400 block">སྐྱེས་སྤར། (Trigram)</span>
+            <div id="parkhaTibetan" class="tibetan-text text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+              --
+            </div>
+            <span id="parkhaDirection" class="latin-sub text-xs text-slate-500 dark:text-slate-400 block mt-0.5">
+              --
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Astrological Interpretation & Compatibility Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Personality & Elemental Traits Card -->
+        <section class="bg-white dark:bg-obsidian-card rounded-3xl shadow-md border border-amber-200/80 dark:border-slate-700/80 p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-9 h-9 rounded-xl bg-crimson/10 dark:bg-gold/15 text-crimson dark:text-gold flex items-center justify-center text-lg">📜</span>
+              <div>
+                <h3 class="tibetan-text text-lg font-bold text-slate-900 dark:text-white">རང་བཞིན་དང་གཤིས་ཀ</h3>
+                <p class="latin-sub text-xs text-slate-500 dark:text-slate-400">Personality & Elemental Characteristics</p>
+              </div>
+            </div>
+
+            <p id="personalityText" class="tibetan-text text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <!-- Fluent Tibetan personality analysis -->
+            </p>
+
+            <div class="p-3.5 rounded-2xl bg-parchment-subtle/80 dark:bg-slate-800/80 border border-amber-200/60 dark:border-slate-700">
+              <div class="tibetan-text text-xs font-bold text-crimson dark:text-gold mb-1">སྐྱེས་གཟའི་བཤད་པ། (Birth Weekday Influence)</div>
+              <p id="weekdayDescText" class="tibetan-text text-xs sm:text-sm text-slate-700 dark:text-slate-300"></p>
+            </div>
+          </div>
+
+          <!-- Favorable Colors & Directions -->
+          <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-amber-100 dark:border-slate-800">
+            <div>
+              <span class="tibetan-text text-xs text-slate-500 dark:text-slate-400 block">མཐུན་པའི་ཚོན་མདོག</span>
+              <span id="luckyColorText" class="tibetan-text text-sm font-bold text-slate-800 dark:text-slate-100">--</span>
+            </div>
+            <div>
+              <span class="tibetan-text text-xs text-slate-500 dark:text-slate-400 block">བཀྲ་ཤིས་པའི་ཕྱོགས།</span>
+              <span id="luckyDirText" class="tibetan-text text-sm font-bold text-slate-800 dark:text-slate-100">--</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compatibility & Mewa/Parkha Details Card -->
+        <section class="bg-white dark:bg-obsidian-card rounded-3xl shadow-md border border-amber-200/80 dark:border-slate-700/80 p-5 sm:p-7 space-y-5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-crimson/10 dark:bg-gold/15 text-crimson dark:text-gold flex items-center justify-center text-lg">☯</span>
+            <div>
+              <h3 class="tibetan-text text-lg font-bold text-slate-900 dark:text-white">མཐུན་པ་དང་མི་མཐུན་པའི་ལོ་རྟགས།</h3>
+              <p class="latin-sub text-xs text-slate-500 dark:text-slate-400">Zodiac Harmony & Challenging Signs</p>
+            </div>
+          </div>
+
+          <!-- Best Compatible Signs -->
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+            <div class="flex items-center justify-between mb-2">
+              <span class="tibetan-text text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-300">
+                མཐུན་གྲོགས་ལོ་རྟགས། (Best Harmony)
+              </span>
+              <span class="latin-sub text-[11px] text-emerald-700 dark:text-emerald-400">མཐུན་སྦྱོར།</span>
+            </div>
+            <div id="compatibleSignsContainer" class="flex flex-wrap gap-2">
+              <!-- Badges injected by JS -->
+            </div>
+          </div>
+
+          <!-- Challenging Signs -->
+          <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/60">
+            <div class="flex items-center justify-between mb-2">
+              <span class="tibetan-text text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-300">
+                འགལ་ཟླའི་ལོ་རྟགས། (Challenging / Clash)
+              </span>
+              <span class="latin-sub text-[11px] text-rose-700 dark:text-rose-400">བདུན་ཟུར།</span>
+            </div>
+            <div id="challengingSignsContainer" class="flex flex-wrap gap-2">
+              <!-- Badges injected by JS -->
+            </div>
+          </div>
+
+          <!-- Mewa & Parkha Note -->
+          <div class="p-3.5 rounded-2xl bg-parchment dark:bg-slate-800/70 border border-amber-200/70 dark:border-slate-700 text-xs sm:text-sm">
+            <div class="tibetan-text font-bold text-slate-800 dark:text-slate-100 mb-1">སྨེ་བ་དང་སྤར་ཁའི་ངོ་སྤྲོད།</div>
+            <p id="mewaParkhaDesc" class="tibetan-text text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification for Clipboard Copy -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-gold text-white dark:text-slate-950 text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span>✓</span>
+    <span class="tibetan-text">འབྲས་བུ་འདྲ་བཤུས་ཟིན། (Copied to clipboard)</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-amber-200/70 dark:border-slate-800 bg-white/80 dark:bg-obsidian-card/80 py-6 px-4 text-center">
+    <div class="max-w-4xl mx-auto space-y-1.5">
+      <p class="tibetan-text text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200">
+        བཟོ་སྐྲུན་པ། <span class="text-crimson dark:text-gold">བེ་རི་བ་ནོར་བུ།</span>
+        <span class="mx-2 text-slate-300 dark:text-slate-600">|</span>
+        <a href="https://bodyig.one" class="latin-sub text-crimson dark:text-gold hover:underline font-semibold">bodyig.one</a>
+      </p>
+      <p class="tibetan-text text-xs text-slate-500 dark:text-slate-400">
+        བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་གཅེས་སྐྱོང་ཆེད་དུ་བཟོས། • Traditional Tibetan Elemental Divination Calculator
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Tibetan Birth-Year & Astrological Sign Calculator
+     * Created by བེ་རི་བ་ནོར་བུ། (bodyig.one)
+     */
+
+    // =========================================================================
+    // 1. ASTRONOMICAL & TRADITIONAL TIBETAN DATA TABLES
+    // =========================================================================
+
+    // Accurate Gregorian dates (YYYY-MM-DD) for Tibetan Losar (1st day of 1st Tibetan Month) from 1930 to 2040.
+    // Used to determine whether a January/February birthday belongs to the previous Tibetan year.
+    const LOSAR_DATES = {
+      1930: "1930-03-01", 1931: "1931-02-18", 1932: "1932-02-07", 1933: "1933-02-25", 1934: "1934-02-14",
+      1935: "1935-03-05", 1936: "1936-02-23", 1937: "1937-02-12", 1938: "1938-03-02", 1939: "1939-02-20",
+      1940: "1940-02-09", 1941: "1941-02-27", 1942: "1942-02-16", 1943: "1943-03-06", 1944: "1944-02-24",
+      1945: "1945-02-13", 1946: "1946-03-04", 1947: "1947-02-21", 1948: "1948-02-11", 1949: "1949-02-28",
+      1950: "1950-02-18", 1951: "1951-02-07", 1952: "1952-02-26", 1953: "1953-02-14", 1954: "1954-03-05",
+      1955: "1955-02-23", 1956: "1956-02-12", 1957: "1957-03-02", 1958: "1958-02-19", 1959: "1959-02-09",
+      1960: "1960-02-27", 1961: "1961-02-16", 1962: "1962-03-06", 1963: "1963-02-24", 1964: "1964-02-14",
+      1965: "1965-03-03", 1966: "1966-02-21", 1967: "1967-02-10", 1968: "1968-02-29", 1969: "1969-02-17",
+      1970: "1970-02-07", 1971: "1971-02-26", 1972: "1972-02-15", 1973: "1973-03-05", 1974: "1974-02-23",
+      1975: "1975-02-12", 1976: "1976-03-01", 1977: "1977-02-19", 1978: "1978-02-08", 1979: "1979-02-27",
+      1980: "1980-02-17", 1981: "1981-03-06", 1982: "1982-02-24", 1983: "1983-02-13", 1984: "1984-03-03",
+      1985: "1985-02-20", 1986: "1986-02-09", 1987: "1987-02-28", 1988: "1988-02-18", 1989: "1989-02-07",
+      1990: "1990-02-26", 1991: "1991-02-15", 1992: "1992-03-04", 1993: "1993-02-22", 1994: "1994-02-11",
+      1995: "1995-03-02", 1996: "1996-02-19", 1997: "1997-02-08", 1998: "1998-02-27", 1999: "1999-02-17",
+      2000: "2000-02-05", 2001: "2001-02-24", 2002: "2002-02-13", 2003: "2003-03-03", 2004: "2004-02-21",
+      2005: "2005-02-09", 2006: "2006-02-28", 2007: "2007-02-18", 2008: "2008-02-07", 2009: "2009-02-25",
+      2010: "2010-02-14", 2011: "2011-03-05", 2012: "2012-02-22", 2013: "2013-02-11", 2014: "2014-03-02",
+      2015: "2015-02-19", 2016: "2016-02-09", 2017: "2017-02-27", 2018: "2018-02-16", 2019: "2019-02-05",
+      2020: "2020-02-24", 2021: "2021-02-12", 2022: "2022-03-03", 2023: "2023-02-21", 2024: "2024-02-10",
+      2025: "2025-02-28", 2026: "2026-02-18", 2027: "2027-02-07", 2028: "2028-02-26", 2029: "2029-02-14",
+      2030: "2030-03-04", 2031: "2031-02-21", 2032: "2032-02-11", 2033: "2033-03-01", 2034: "2034-02-19",
+      2035: "2035-02-08", 2036: "2036-02-27", 2037: "2037-02-15", 2038: "2038-03-05", 2039: "2039-02-23",
+      2040: "2040-02-12"
+    };
+
+    // Tibetan Number Words for Rabjung ordinals (without trailing shad so འི་ attaches cleanly)
+    const TIBETAN_ORDINALS = [
+      "", "དང་པོ", "གཉིས་པ", "གསུམ་པ", "བཞི་པ", "ལྔ་པ",
+      "དྲུག་པ", "བདུན་པ", "བརྒྱད་པ", "དགུ་པ", "བཅུ་པ",
+      "བཅུ་གཅིག་པ", "བཅུ་གཉིས་པ", "བཅུ་གསུམ་པ", "བཅུ་བཞི་པ", "བཅོ་ལྔ་པ",
+      "བཅུ་དྲུག་པ", "བཅུ་བདུན་པ", "བཅོ་བརྒྱད་པ", "བཅུ་དགུ་པ", "ཉི་ཤུ་པ"
+    ];
+
+    // Helper: Convert Western digits (0-9) into Tibetan digits (༠-༩)
+    function toTibetanDigits(num) {
+      const tibDigits = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
+      return String(num).replace(/\d/g, d => tibDigits[Number(d)]);
+    }
+
+    // 12 Animals (Index 0 = བྱི་བ་ Mouse, aligned with year % 12 === 4 -> 1924, 1984, 2020)
+    // Includes proper Tibetan genitive particle (འབྲེལ་སྒྲ།) for full year title e.g. ཤིང་མོ་ཕག་གི་ལོ།
+    const ANIMALS = [
+      {
+        index: 0, bo: "བྱི་བ།", shortBo: "བྱི་བ", genitiveBo: "བྱི་བའི་", en: "Mouse / Rat", emoji: "🐭",
+        polarityShort: "ཕོ་", polarityBo: "ཕོ་ལོ།", polarityEn: "Male",
+        compatible: [4, 8, 1], // Dragon, Monkey, Ox
+        challenging: [6],       // Horse
+        traitBo: "བྱི་བ་ལོ་པ་ནི་རིག་པ་རྣོ་ཞིང་བློ་གྲོས་དང་ལྡན་པ། གནས་སྐབས་དང་བསྟུན་ནས་ཐབས་མཁས་པོས་ལས་དོན་སྒྲུབ་ཐུབ་མཁན་ཞིག་ཡིན། སྤྱང་གྲུང་འཛོམས་ཤིང་མཛའ་གྲོགས་ལ་བརྩེ་སེམས་ཆེ།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="28" cy="30" r="16" fill="#9E2A2B" opacity="0.18"/><circle cx="72" cy="30" r="16" fill="#9E2A2B" opacity="0.18"/><circle cx="28" cy="30" r="11" fill="#D4AF37" opacity="0.4"/><circle cx="72" cy="30" r="11" fill="#D4AF37" opacity="0.4"/><path d="M50 26 C32 26 24 44 28 62 C32 76 42 82 50 82 C58 82 68 76 72 62 C76 44 68 26 50 26 Z" fill="#9E2A2B"/><circle cx="41" cy="48" r="3.5" fill="#FFF"/><circle cx="59" cy="48" r="3.5" fill="#FFF"/><circle cx="50" cy="64" r="4" fill="#D4AF37"/><path d="M22 58 L36 60 M22 64 L36 63 M78 58 L64 60 M78 64 L64 63" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        index: 1, bo: "གླང་།", shortBo: "གླང", genitiveBo: "གླང་གི་", en: "Ox", emoji: "🐂",
+        polarityShort: "མོ་", polarityBo: "མོ་ལོ།", polarityEn: "Female",
+        compatible: [0, 5, 9], // Rat, Snake, Rooster
+        challenging: [7],       // Sheep
+        traitBo: "གླང་ལོ་པ་ནི་བརྟན་བརླིང་དང་བཟོད་བསྲན་ཆེ་ཞིང་། ལས་དོན་གང་ཞིག་བརྩམས་ཀྱང་མཐའ་འཁྱོལ་བར་བྱེད་པའི་སྙིང་སྟོབས་ཅན་ཡིན། དྲང་བདེན་ལ་དགའ་ཞིང་གཞན་གྱིས་ཡིད་ཆེས་བྱེད་འོས་པའི་གཤིས་ཀ་མངའ།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M26 38 C14 32 14 16 26 14 C22 22 24 28 32 32" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/><path d="M74 38 C86 32 86 16 74 14 C78 22 76 28 68 32" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/><rect x="28" y="30" width="44" height="50" rx="18" fill="#9E2A2B"/><circle cx="40" cy="48" r="3.5" fill="#FFF"/><circle cx="60" cy="48" r="3.5" fill="#FFF"/><rect x="34" y="60" width="32" height="16" rx="8" fill="#D4AF37"/><circle cx="43" cy="68" r="2.5" fill="#9E2A2B"/><circle cx="57" cy="68" r="2.5" fill="#9E2A2B"/></svg>`
+      },
+      {
+        index: 2, bo: "སྟག", shortBo: "སྟག", genitiveBo: "སྟག་གི་", en: "Tiger", emoji: "🐅",
+        polarityShort: "ཕོ་", polarityBo: "ཕོ་ལོ།", polarityEn: "Male",
+        compatible: [6, 10, 11], // Horse, Dog, Pig
+        challenging: [8],        // Monkey
+        traitBo: "སྟག་ལོ་པ་ནི་དཔའ་མཛངས་རྟུལ་ཕོད་ཅན་དང་། རང་དབང་དང་འགོ་ཁྲིད་ཀྱི་ནུས་པ་ལྡན་པ་ཞིག་ཡིན། བློ་ཁོག་ཡངས་ཤིང་དཀའ་ངལ་ལ་མི་འཇིགས་པའི་སྤོབས་པ་ཆེན་པོ་མངའ།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="28" cy="28" r="11" fill="#9E2A2B"/><circle cx="72" cy="28" r="11" fill="#9E2A2B"/><circle cx="50" cy="54" r="30" fill="#D4AF37"/><path d="M50 28 V38 M42 30 V36 M58 30 V36 M24 52 H33 M67 52 H76" stroke="#9E2A2B" stroke-width="3.5" stroke-linecap="round"/><circle cx="40" cy="48" r="3.5" fill="#9E2A2B"/><circle cx="60" cy="48" r="3.5" fill="#9E2A2B"/><path d="M44 62 L50 58 L56 62 L50 67 Z" fill="#9E2A2B"/><path d="M43 70 Q50 75 57 70" fill="none" stroke="#9E2A2B" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        index: 3, bo: "ཡོས།", shortBo: "ཡོས", genitiveBo: "ཡོས་ཀྱི་", en: "Rabbit / Hare", emoji: "🐇",
+        polarityShort: "མོ་", polarityBo: "མོ་ལོ།", polarityEn: "Female",
+        compatible: [7, 11, 10], // Sheep, Pig, Dog
+        challenging: [9],        // Rooster
+        traitBo: "ཡོས་ལོ་པ་ནི་ཞི་དུལ་བག་ཡོད་དང་བྱམས་སེམས་ཆེ་བ། མཛེས་དཔྱོད་དང་སྒྱུ་རྩལ་གྱི་ཚོར་བ་རྣོ་ཞིང་། མི་གཞན་དང་མཐུན་ལམ་བཟང་བོ་འཛིན་མཁས་པའི་གཤིས་བཟང་ཅན་ཡིན།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><ellipse cx="38" cy="26" rx="7" ry="20" fill="#9E2A2B"/><ellipse cx="62" cy="26" rx="7" ry="20" fill="#9E2A2B"/><ellipse cx="38" cy="27" rx="3.5" ry="14" fill="#D4AF37"/><ellipse cx="62" cy="27" rx="3.5" ry="14" fill="#D4AF37"/><circle cx="50" cy="60" r="24" fill="#9E2A2B"/><circle cx="41" cy="56" r="3.2" fill="#FFF"/><circle cx="59" cy="56" r="3.2" fill="#FFF"/><circle cx="50" cy="65" r="3.2" fill="#D4AF37"/><path d="M45 71 Q50 75 55 71" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        index: 4, bo: "འབྲུག", shortBo: "འབྲུག", genitiveBo: "འབྲུག་གི་", en: "Dragon", emoji: "🐉",
+        polarityShort: "ཕོ་", polarityBo: "ཕོ་ལོ།", polarityEn: "Male",
+        compatible: [0, 8, 9], // Rat, Monkey, Rooster
+        challenging: [10],     // Dog
+        traitBo: "འབྲུག་ལོ་པ་ནི་གཟི་བརྗིད་དང་ནུས་སྟོབས་ཆེ་ཞིང་། ཕུགས་བསམ་རྒྱ་ཆེ་ལ་གསར་གཏོད་ཀྱི་བློ་གྲོས་དང་ལྡན་པ་ཞིག་ཡིན། སེམས་ཤུགས་ཆེ་ཞིང་གཞན་ལ་ཕན་འདོགས་པའི་ལྷག་བསམ་མངའ།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M32 30 L24 16 L38 24 M68 30 L76 16 L62 24" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M30 34 C30 24 70 24 70 34 L74 62 C74 76 62 84 50 84 C38 84 26 76 26 62 Z" fill="#9E2A2B"/><circle cx="40" cy="48" r="4" fill="#D4AF37"/><circle cx="60" cy="48" r="4" fill="#D4AF37"/><path d="M36 66 Q50 74 64 66" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="20" r="5" fill="#D4AF37"/></svg>`
+      },
+      {
+        index: 5, bo: "སྦྲུལ།", shortBo: "སྦྲུལ", genitiveBo: "སྦྲུལ་གྱི་", en: "Snake", emoji: "🐍",
+        polarityShort: "མོ་", polarityBo: "མོ་ལོ།", polarityEn: "Female",
+        compatible: [1, 9, 8], // Ox, Rooster, Monkey
+        challenging: [11],     // Pig
+        traitBo: "སྦྲུལ་ལོ་པ་ནི་ཞི་བདེ་དང་མཁྱེན་རབ་ཟབ་ཅིང་། བསམ་བློ་ཞིབ་ཚགས་གཏོང་མཁས་པ་ཞིག་ཡིན། ཕྱི་ཚུལ་ལྷིང་འཇགས་ཡིན་ཡང་ནང་སེམས་སུ་རྣམ་དཔྱོད་དང་དམིགས་ཡུལ་བརྟན་པོ་ཡོད།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M34 74 C22 74 22 58 38 58 L62 58 C76 58 76 42 60 42 L44 42 C34 42 34 26 50 26 C62 26 68 32 68 32" fill="none" stroke="#9E2A2B" stroke-width="10" stroke-linecap="round"/><circle cx="66" cy="31" r="8" fill="#D4AF37"/><circle cx="68" cy="29" r="2" fill="#9E2A2B"/><path d="M74 31 L82 28 M74 31 L82 34" stroke="#9E2A2B" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        index: 6, bo: "རྟ།", shortBo: "རྟ", genitiveBo: "རྟའི་", en: "Horse", emoji: "🐎",
+        polarityShort: "ཕོ་", polarityBo: "ཕོ་ལོ།", polarityEn: "Male",
+        compatible: [2, 10, 7], // Tiger, Dog, Sheep
+        challenging: [0],       // Rat
+        traitBo: "རྟ་ལོ་པ་ནི་གསོན་ཤུགས་རྒྱས་ཤིང་རང་དབང་ལ་དགའ་བ། བྱ་བ་གང་ལའང་མྱུར་མགྱོགས་དང་སྤྲོ་སེམས་ལྡན་པ་ཞིག་ཡིན། སྐད་ཆ་དྲང་ཞིང་གཞན་དང་འབྲེལ་འདྲིས་བྱེད་མཁས་པའི་ཡོན་ཏན་ལྡན།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M36 28 L32 14 L44 24 M64 28 L68 14 L56 24" fill="#D4AF37"/><path d="M34 28 C34 22 66 22 66 28 L70 68 C70 78 60 84 50 84 C40 84 30 78 30 68 Z" fill="#9E2A2B"/><circle cx="41" cy="45" r="3.5" fill="#FFF"/><circle cx="59" cy="45" r="3.5" fill="#FFF"/><rect x="38" y="62" width="24" height="16" rx="8" fill="#D4AF37"/><circle cx="45" cy="70" r="2" fill="#9E2A2B"/><circle cx="55" cy="70" r="2" fill="#9E2A2B"/></svg>`
+      },
+      {
+        index: 7, bo: "ལུག", shortBo: "ལུག", genitiveBo: "ལུག་གི་", en: "Sheep / Goat", emoji: "🐑",
+        polarityShort: "མོ་", polarityBo: "མོ་ལོ།", polarityEn: "Female",
+        compatible: [3, 11, 6], // Rabbit, Pig, Horse
+        challenging: [1],       // Ox
+        traitBo: "ལུག་ལོ་པ་ནི་གཤིས་རྒྱུད་འཇམ་ཞིང་སྙིང་རྗེ་དང་བྱམས་བརྩེ་ཆེ་བ། ཞི་བདེ་དང་མཐུན་སྒྲིལ་ལ་དགའ་ཞིང་། སྒྱུ་རྩལ་དང་རིག་གཞུང་གི་ལས་ལ་མཁས་པའི་བློ་གྲོས་དང་ལྡན།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M30 36 C18 32 18 48 28 48 M70 36 C82 32 82 48 72 48" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="30" r="14" fill="#D4AF37" opacity="0.45"/><path d="M32 38 C32 28 68 28 68 38 L64 68 C62 78 56 82 50 82 C44 82 38 78 36 68 Z" fill="#9E2A2B"/><circle cx="41" cy="50" r="3.2" fill="#FFF"/><circle cx="59" cy="50" r="3.2" fill="#FFF"/><path d="M46 66 L50 70 L54 66" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        index: 8, bo: "སྤྲེལ།", shortBo: "སྤྲེལ", genitiveBo: "སྤྲེལ་གྱི་", en: "Monkey", emoji: "🐒",
+        polarityShort: "ཕོ་", polarityBo: "ཕོ་ལོ།", polarityEn: "Male",
+        compatible: [0, 4, 5], // Rat, Dragon, Snake
+        challenging: [2],      // Tiger
+        traitBo: "སྤྲེལ་ལོ་པ་ནི་རིག་པ་གསལ་ཞིང་ཐབས་རྩལ་མཁས་པ། གནས་ཚུལ་གསར་པ་གང་འདྲ་ཞིག་ལའང་མྱུར་དུ་གོམས་འདྲིས་ཐུབ་ཅིང་། སྤྲོ་སྣང་དང་དགོད་བྲོའི་ཉམས་འགྱུར་ལྡན་པ་ཞིག་ཡིན།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="24" cy="50" r="11" fill="#D4AF37"/><circle cx="76" cy="50" r="11" fill="#D4AF37"/><circle cx="50" cy="52" r="26" fill="#9E2A2B"/><ellipse cx="50" cy="60" rx="18" ry="14" fill="#D4AF37"/><circle cx="42" cy="45" r="3.5" fill="#FFF"/><circle cx="58" cy="45" r="3.5" fill="#FFF"/><path d="M43 62 Q50 68 57 62" fill="none" stroke="#9E2A2B" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        index: 9, bo: "བྱ།", shortBo: "བྱ", genitiveBo: "བྱའི་", en: "Bird / Rooster", emoji: "🐓",
+        polarityShort: "མོ་", polarityBo: "མོ་ལོ།", polarityEn: "Female",
+        compatible: [1, 5, 4], // Ox, Snake, Dragon
+        challenging: [3],      // Rabbit
+        traitBo: "བྱ་ལོ་པ་ནི་བརྩོན་འགྲུས་ཆེ་ཞིང་དུས་ཚོད་དང་སྒྲིག་ལམ་ལ་བརྩི་མཐོང་ཆེ་བ། རྣམ་དཔྱོད་གསལ་ཞིང་གཙང་སྦྲ་དང་མཛེས་བཟོའི་འདུ་ཤེས་ཟབ་པའི་གཤིས་ཀ་ཅན་ཡིན།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M42 26 C42 16 50 14 50 22 C50 14 58 16 58 26" fill="#D4AF37"/><circle cx="50" cy="54" r="26" fill="#9E2A2B"/><circle cx="41" cy="48" r="3.5" fill="#FFF"/><circle cx="59" cy="48" r="3.5" fill="#FFF"/><polygon points="44,58 56,58 50,69" fill="#D4AF37"/></svg>`
+      },
+      {
+        index: 10, bo: "ཁྱི།", shortBo: "ཁྱི", genitiveBo: "ཁྱིའི་", en: "Dog", emoji: "🐕",
+        polarityShort: "ཕོ་", polarityBo: "ཕོ་ལོ།", polarityEn: "Male",
+        compatible: [2, 6, 3], // Tiger, Horse, Rabbit
+        challenging: [4],      // Dragon
+        traitBo: "ཁྱི་ལོ་པ་ནི་ལྷག་བསམ་རྣམ་དག་དང་དྲང་བདེན་ལ་དགའ་བ། གྲོགས་པོ་དང་ནང་མིར་བློ་དཀར་ཞིང་། དཀའ་ངལ་བྱུང་དུས་རོགས་རམ་བྱེད་པར་ཕྱི་བཤོལ་མི་བྱེད་པའི་སྙིང་སྟོབས་ཅན་ཡིན།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M30 34 L20 54 L32 58 Z M70 34 L80 54 L68 58 Z" fill="#D4AF37"/><circle cx="50" cy="54" r="26" fill="#9E2A2B"/><circle cx="41" cy="48" r="3.5" fill="#FFF"/><circle cx="59" cy="48" r="3.5" fill="#FFF"/><ellipse cx="50" cy="63" rx="10" ry="7" fill="#D4AF37"/><circle cx="50" cy="60" r="3" fill="#9E2A2B"/></svg>`
+      },
+      {
+        index: 11, bo: "ཕག", shortBo: "ཕག", genitiveBo: "ཕག་གི་", en: "Pig / Boar", emoji: "🐖",
+        polarityShort: "མོ་", polarityBo: "མོ་ལོ།", polarityEn: "Female",
+        compatible: [3, 7, 2], // Rabbit, Sheep, Tiger
+        challenging: [5],      // Snake
+        traitBo: "ཕག་ལོ་པ་ནི་བསམ་པ་བཟང་ཞིང་གཞུང་དྲང་བ། བཟོད་སྒོམ་དང་གུ་ཡངས་ཆེ་ཞིང་། མི་ཚེའི་ནང་བདེ་སྐྱིད་དང་བསོད་ནམས་འཚོལ་མཁས་པའི་གཤིས་རྒྱུད་བཟང་པོ་མངའ།",
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M28 36 L22 22 L38 28 M72 36 L78 22 L62 28" fill="#D4AF37"/><circle cx="50" cy="54" r="27" fill="#9E2A2B"/><circle cx="40" cy="46" r="3.5" fill="#FFF"/><circle cx="60" cy="46" r="3.5" fill="#FFF"/><ellipse cx="50" cy="62" rx="12" ry="8" fill="#D4AF37"/><circle cx="46" cy="62" r="2.2" fill="#9E2A2B"/><circle cx="54" cy="62" r="2.2" fill="#9E2A2B"/></svg>`
+      }
+    ];
+
+    // Helper: Format full traditional Tibetan year title e.g. "ཤིང་མོ་ཕག་གི་ལོ།" or "མེ་ཕོ་རྟའི་ལོ།"
+    function formatFullTibetanYearTitle(element, animal) {
+      return `${element.bo}${animal.polarityShort}${animal.genitiveBo}ལོ།`;
+    }
+
+    // 5 Elements (Aligned with Gregorian/Tibetan year ending digits: 4-5 Wood, 6-7 Fire, 8-9 Earth, 0-1 Iron, 2-3 Water)
+    const ELEMENTS = [
+      {
+        key: "wood", bo: "ཤིང་", fullBo: "ཤིང་ཁམས།", en: "Wood",
+        badgeClass: "bg-emerald-600 text-white border-emerald-400",
+        colorBo: "ལྗང་ཁུ་དང་སྔོན་པོ། (Green & Blue)",
+        dirBo: "ཤར་ཕྱོགས། (East)",
+        traitBo: "ཤིང་གི་ཁམས་ཀྱིས་སྐྱེ་འཕེལ་དང་གསར་གཏོད། གུ་ཡངས་དང་བྱམས་སེམས་ཀྱི་ནུས་པ་སྦྱིན་པར་བྱེད།"
+      },
+      {
+        key: "fire", bo: "མེ་", fullBo: "མེ་ཁམས།", en: "Fire",
+        badgeClass: "bg-crimson text-white border-amber-300",
+        colorBo: "དམར་པོ་དང་ཟིང་སྐྱ། (Red & Crimson)",
+        dirBo: "ལྷོ་ཕྱོགས། (South)",
+        traitBo: "མེ་ཡི་ཁམས་ཀྱིས་གཟི་བརྗིད་དང་སྤྲོ་སེམས། རིག་པ་རྣོ་ཞིང་འགོ་ཁྲིད་ཀྱི་ནུས་ཤུགས་རྒྱས་པར་བྱེད།"
+      },
+      {
+        key: "earth", bo: "ས་", fullBo: "ས་ཁམས།", en: "Earth",
+        badgeClass: "bg-amber-600 text-white border-amber-300",
+        colorBo: "སེར་པོ་དང་སྨུག་པོ། (Yellow & Ochre)",
+        dirBo: "དབུས་དང་མཚམས་བཞི། (Center)",
+        traitBo: "ས་ཡི་ཁམས་ཀྱིས་བརྟན་བརླིང་དང་བཟོད་བསྲན། དྲང་བདེན་དང་ཡིད་རྟོན་རུང་བའི་རང་བཞིན་སྦྱིན།"
+      },
+      {
+        key: "iron", bo: "ལྕགས་", fullBo: "ལྕགས་ཁམས།", en: "Iron / Metal",
+        badgeClass: "bg-slate-600 text-white border-slate-300",
+        colorBo: "དཀར་པོ་དང་དངུལ་མདོག (White & Silver)",
+        dirBo: "ནུབ་ཕྱོགས། (West)",
+        traitBo: "ལྕགས་ཀྱི་ཁམས་ཀྱིས་ཆོད་སེམས་བརྟན་པོ་དང་། རྣམ་དཔྱོད་གསལ་ཞིང་དྲང་ཚུགས་ལྡན་པའི་སྟོབས་ཤུགས་སྦྱིན།"
+      },
+      {
+        key: "water", bo: "ཆུ་", fullBo: "ཆུ་ཁམས།", en: "Water",
+        badgeClass: "bg-sky-700 text-white border-sky-300",
+        colorBo: "མཐིང་ནག་དང་སྔོ་ནག (Deep Blue & Black)",
+        dirBo: "བྱང་ཕྱོགས། (North)",
+        traitBo: "ཆུ་ཡི་ཁམས་ཀྱིས་ཞི་འཇམ་དང་ཤེས་རབ། གནས་སྐབས་དང་བསྟུན་ཤེས་པའི་བློ་གྲོས་ཟབ་མོ་སྦྱིན།"
+      }
+    ];
+
+    // 7 Tibetan Weekdays / Planetary Rulers (0 = Sunday)
+    const WEEKDAYS = [
+      { bo: "གཟའ་ཉི་མ།", planet: "ཉི་མའི་དཀྱིལ་འཁོར། (Sun)", desc: "གཟའ་ཉི་མར་སྐྱེས་པ་ནི་གཟི་བརྗིད་ཆེ་ཞིང་བསམ་པ་རྒྱ་ཆེ་བ། རང་དབང་དང་གཞན་ཕན་གྱི་བློ་གྲོས་དང་ལྡན་པ་ཞིག་ཡོང་།" },
+      { bo: "གཟའ་ཟླ་བ།", planet: "ཟླ་བའི་དཀྱིལ་འཁོར། (Moon)", desc: "གཟའ་ཟླ་བར་སྐྱེས་པ་ནི་གཤིས་རྒྱུད་འཇམ་ཞིང་བྱམས་སེམས་ཆེ་བ། རིག་གནས་དང་སྒྱུ་རྩལ་ལ་མཁས་པའི་ཡོན་ཏན་ལྡན།" },
+      { bo: "གཟའ་མིག་དམར།", planet: "མིག་དམར། (Mars)", desc: "གཟའ་མིག་དམར་ལ་སྐྱེས་པ་ནི་སྙིང་སྟོབས་དང་བརྩོན་འགྲུས་ཆེ་ཞིང་། དཀའ་ངལ་ལ་མི་འཇིགས་པའི་དཔའ་ངར་དང་ལྡན་པ་ཡིན།" },
+      { bo: "གཟའ་ལྷག་པ།", planet: "ལྷག་པ། (Mercury)", desc: "གཟའ་ལྷག་པར་སྐྱེས་པ་ནི་རིག་པ་རྣོ་ཞིང་སྨྲ་བརྗོད་མཁས་པ། ཤེས་ཡོན་དང་ཚོང་ལས་སོགས་ལ་འཇུག་སྒོ་ཡངས་པ་ཡིན།" },
+      { bo: "གཟའ་ཕུར་བུ།", planet: "ཕུར་བུ། (Jupiter)", desc: "གཟའ་ཕུར་བུར་སྐྱེས་པ་ནི་བློ་གྲོས་ཟབ་ཅིང་ཆོས་དང་རིག་གཞུང་ལ་དགའ་བ། གཞན་གྱིས་བཀུར་བར་འོས་པའི་གཤིས་བཟང་ཅན་ཡིན།" },
+      { bo: "གཟའ་པ་སངས།", planet: "པ་སངས། (Venus)", desc: "གཟའ་པ་སངས་ལ་སྐྱེས་པ་ནི་མཛེས་སྡུག་དང་སྤྲོ་སྣང་ལྡན་ཞིང་། མི་གཞན་དང་མཐུན་ལམ་བཟང་ཞིང་བསོད་ནམས་ཆེ་བ་ཡིན།" },
+      { bo: "གཟའ་སྤེན་པ།", planet: "སྤེན་པ། (Saturn)", desc: "གཟའ་སྤེན་པར་སྐྱེས་པ་ནི་བརྟན་བརླིང་དང་བཟོད་བསྲན་ཆེ་ཞིང་། དཀའ་སྤྱད་ཐུབ་ལ་ཕུགས་བསམ་བརྟན་པོ་འཛིན་ཐུབ་མཁན་ཡིན།" }
+    ];
+
+    // 9 Mewa (སྨེ་བ་དགུ།) - Traditional Tibetan Magic Square Numbers (1 to 9)
+    // Formula: In Tibetan elemental divination (འབྱུང་རྩིས།), Mewa cycles backwards every year:
+    // e.g., 1984 = 7 Red (བདུན་དམར།), 1985 = 6 White (དྲུག་དཀར།), 1986 = 5 Yellow (ལྔ་སེར།),
+    // 1987 = 4 Green (བཞི་ལྗང་།), 1988 = 3 Blue (གསུམ་མཐིང་།), 1989 = 2 Black (གཉིས་ནག),
+    // 1990 = 1 White (གཅིག་དཀར།), 1991 = 9 Red (དགུ་དམར།), 1992 = 8 White (བརྒྱད་དཀར།).
+    const MEWA_DATA = {
+      1: { bo: "གཅིག་དཀར།", en: "1 White (Iron)", desc: "སྨེ་བ་གཅིག་དཀར་ནི་ལྕགས་ཁམས་ཡིན་ཞིང་། རིག་པ་དྭངས་གསལ་དང་བློ་གྲོས་རྣོ་བའི་མཚོན་རྟགས་ཡིན།" },
+      2: { bo: "གཉིས་ནག", en: "2 Black (Water)", desc: "སྨེ་བ་གཉིས་ནག་ནི་ཆུ་ཁམས་ཡིན་ཞིང་། བསམ་བློ་ཟབ་ཅིང་ཞི་འཇམ་བརྟན་བརླིང་གི་རང་བཞིན་མཚོན།" },
+      3: { bo: "གསུམ་མཐིང་།", en: "3 Blue (Water)", desc: "སྨེ་བ་གསུམ་མཐིང་ནི་ཆུ་ཁམས་ཡིན་ཞིང་། ཤེས་རབ་དང་སྙིང་རྗེ། གཞན་ཕན་གྱི་བློ་གྲོས་རྒྱས་པར་མཚོན།" },
+      4: { bo: "བཞི་ལྗང་།", en: "4 Green (Wood)", desc: "སྨེ་བ་བཞི་ལྗང་ནི་ཤིང་ཁམས་ཡིན་ཞིང་། སྐྱེ་འཕེལ་དང་གསར་གཏོད། རིག་གནས་ཀྱི་འཕྲིན་ལས་རྒྱས་པར་མཚོན།" },
+      5: { bo: "ལྔ་སེར།", en: "5 Yellow (Earth)", desc: "སྨེ་བ་ལྔ་སེར་ནི་ས་ཁམས་དབུས་མ་ཡིན་ཞིང་། བརྟན་བརླིང་དང་དབང་ཐང་། བསོད་ནམས་འདུ་བའི་མཚོན་རྟགས་ཡིན།" },
+      6: { bo: "དྲུག་དཀར།", en: "6 White (Iron)", desc: "སྨེ་བ་དྲུག་དཀར་ནི་ལྕགས་ཁམས་ཡིན་ཞིང་། གཟི་བརྗིད་དང་དྲང་བདེན། མཐོ་རིམ་གྱི་གོ་འཕང་མཚོན།" },
+      7: { bo: "བདུན་དམར།", en: "7 Red (Fire)", desc: "སྨེ་བ་བདུན་དམར་ནི་མེ་ཁམས་ཡིན་ཞིང་། སྨྲ་བརྗོད་མཁས་ཤིང་སྤྲོ་སེམས་དང་གསོན་ཤུགས་རྒྱས་པར་མཚོན།" },
+      8: { bo: "བརྒྱད་དཀར།", en: "8 White (Earth)", desc: "སྨེ་བ་བརྒྱད་དཀར་ནི་ས་ཁམས་ཡིན་ཞིང་། ལྷག་བསམ་དང་བརྩོན་འགྲུས། བརྟན་པོའི་གྲུབ་འབྲས་འཐོབ་པར་མཚོན།" },
+      9: { bo: "དགུ་དམར།", en: "9 Red (Fire)", desc: "སྨེ་བ་དགུ་དམར་ནི་མེ་ཁམས་ཡིན་ཞིང་། མཁྱེན་རབ་འོད་གསལ་དང་སྙན་གྲགས་རྒྱས་པའི་མཚོན་རྟགས་ཡིན།" }
+    };
+
+    // 8 Parkha (སྤར་ཁ་བརྒྱད།) - Traditional Tibetan Trigrams cycling in an 8-year cycle:
+    // Order: ལི་ (Li), ཁོན་ (Khon), དྭ་ (Dwa), ཁེན་ (Khen), ཁམ་ (Kham), གིན་ (Gin), ཟིན་ (Zin), ཟོན་ (Zon)
+    // Reference: 1984 (Wood Rat) = ཟིན་ (Zin / Wood / East)
+    const PARKHA_LIST = [
+      { bo: "ལི།", en: "Li (Fire)", dir: "ལྷོ་ཕྱོགས། (South)", desc: "སྤར་ཁ་ལི་ནི་མེ་ཁམས་ལྷོ་ཕྱོགས་ཡིན་ཞིང་། གསལ་རིག་དང་མཁྱེན་རབ་ཀྱི་སྣང་བ་རྒྱས་པར་མཚོན།" },
+      { bo: "ཁོན།", en: "Khon (Earth)", dir: "ལྷོ་ནུབ། (Southwest)", desc: "སྤར་ཁ་ཁོན་ནི་ས་ཁམས་ལྷོ་ནུབ་ཡིན་ཞིང་། བྱམས་བརྩེ་དང་བཟོད་བསྲན། བརྟན་བརླིང་གི་ཡོན་ཏན་མཚོན།" },
+      { bo: "དྭ།", en: "Dwa (Iron)", dir: "ནུབ་ཕྱོགས། (West)", desc: "སྤར་ཁ་དྭ་ནི་ལྕགས་ཁམས་ནུབ་ཕྱོགས་ཡིན་ཞིང་། དགའ་སྤྲོ་དང་སྨྲ་བརྗོད་ཀྱི་རྩལ་རྒྱས་པར་མཚོན།" },
+      { bo: "ཁེན།", en: "Khen (Sky/Iron)", dir: "ནུབ་བྱང་། (Northwest)", desc: "སྤར་ཁ་ཁེན་ནི་གནམ་ལྕགས་ནུབ་བྱང་ཡིན་ཞིང་། དབང་ཐང་དང་འགོ་ཁྲིད་ཀྱི་ནུས་པ་ཆེ་བར་མཚོན།" },
+      { bo: "ཁམ།", en: "Kham (Water)", dir: "བྱང་ཕྱོགས། (North)", desc: "སྤར་ཁ་ཁམ་ནི་ཆུ་ཁམས་བྱང་ཕྱོགས་ཡིན་ཞིང་། ཤེས་རབ་ཟབ་ཅིང་དཀའ་ངལ་སེལ་ཐུབ་པའི་ནུས་པ་མཚོན།" },
+      { bo: "གིན།", en: "Gin (Mountain/Earth)", dir: "བྱང་ཤར། (Northeast)", desc: "སྤར་ཁ་གིན་ནི་རི་ས་བྱང་ཤར་ཡིན་ཞིང་། རི་བོ་ལྟར་བརྟན་ཞིང་ཏིང་ངེ་འཛིན་དང་ཞི་གནས་ལ་དགའ་བར་མཚོན།" },
+      { bo: "ཟིན།", en: "Zin (Wood)", dir: "ཤར་ཕྱོགས། (East)", desc: "སྤར་ཁ་ཟིན་ནི་ཤིང་ཁམས་ཤར་ཕྱོགས་ཡིན་ཞིང་། གསོན་ཤུགས་དང་ཡར་རྒྱས། གསར་གཏོད་ཀྱི་ནུས་པ་མཚོན།" },
+      { bo: "ཟོན།", en: "Zon (Wind/Wood)", dir: "ཤར་ལྷོ། (Southeast)", desc: "སྤར་ཁ་ཟོན་ནི་རླུང་ཤིང་ཤར་ལྷོ་ཡིན་ཞིང་། འཇམ་མཉེན་དང་མཐུན་ལམ། འཕྲིན་ལས་ཕྱོགས་བཞིར་ཁྱབ་པར་མཚོན།" }
+    ];
+
+    // =========================================================================
+    // 2. CORE ASTROLOGICAL CALCULATION ENGINE
+    // =========================================================================
+
+    /**
+     * Determines the effective Tibetan Year taking into account the Losar (Tibetan New Year) date.
+     * In the Tibetan calendar, a new year starts on Losar (usually Feb or early Mar).
+     * If a person is born before Losar of that Gregorian year, their Tibetan birth year is (year - 1).
+     */
+    function getTibetanEffectiveYear(year, month, day) {
+      const paddedMonth = String(month).padStart(2, '0');
+      const paddedDay = String(day).padStart(2, '0');
+      const birthStr = `${year}-${paddedMonth}-${paddedDay}`;
+
+      let losarStr = LOSAR_DATES[year];
+      let isEstimatedLosar = false;
+
+      // Fallback approximation for years outside 1930-2040 (approx Feb 18)
+      if (!losarStr) {
+        losarStr = `${year}-02-18`;
+        isEstimatedLosar = true;
+      }
+
+      const isBeforeLosar = birthStr < losarStr;
+      const tibetanYear = isBeforeLosar ? year - 1 : year;
+
+      return {
+        tibetanYear,
+        losarStr,
+        isBeforeLosar,
+        isEstimatedLosar,
+        isJanOrFeb: month === 1 || month === 2 || (month === 3 && day <= 10)
+      };
+    }
+
+    /**
+     * Calculates complete Tibetan astrological attributes for a given Gregorian date.
+     */
+    function calculateTibetanAstrology(year, month, day) {
+      const losarInfo = getTibetanEffectiveYear(year, month, day);
+      const tYear = losarInfo.tibetanYear;
+
+      // 1. Rabjung (60-year Sexagenary Cycle)
+      // Rabjung 1 began in 1027 CE (Fire Rabbit / མེ་ཡོས།).
+      const yearsSince1027 = tYear - 1027;
+      let rabjungNum, cycleYearIndex;
+      if (yearsSince1027 >= 0) {
+        rabjungNum = Math.floor(yearsSince1027 / 60) + 1;
+        cycleYearIndex = (yearsSince1027 % 60) + 1; // 1 to 60
+      } else {
+        rabjungNum = Math.floor(yearsSince1027 / 60) + 1;
+        cycleYearIndex = (((yearsSince1027 % 60) + 60) % 60) + 1;
+      }
+      const rabjungOrdinalBo = TIBETAN_ORDINALS[rabjungNum] || `${toTibetanDigits(rabjungNum)} པ`;
+      const cycleYearTibDigits = toTibetanDigits(cycleYearIndex);
+      const rabjungFullBo = rabjungNum >= 1
+        ? `རབ་བྱུང་${rabjungOrdinalBo}འི་ལོ་རབས་ ${cycleYearTibDigits} པ།`
+        : `རབ་བྱུང་སྔོན་གྱི་ལོ་རབས་ ${cycleYearTibDigits} པ།`;
+
+      // 2. Animal Sign (12-year cycle)
+      // 1924 / 1984 = 0 (Mouse / བྱི་བ།). (tYear - 4) % 12
+      const animalIndex = (((tYear - 4) % 12) + 12) % 12;
+      const animal = ANIMALS[animalIndex];
+
+      // 3. Element (5-element cycle, 2 years per element)
+      // 1924 / 1984 = 0 (Wood / ཤིང་།). Math.floor((tYear - 4) / 2) % 5
+      const elementIndex = ((Math.floor((tYear - 4) / 2) % 5) + 5) % 5;
+      const element = ELEMENTS[elementIndex];
+
+      // 4. Tibetan & Western Age Calculation (relative to current date)
+      const now = new Date();
+      const curYear = now.getFullYear();
+      const curMonth = now.getMonth() + 1;
+      const curDay = now.getDate();
+      const currentLosarInfo = getTibetanEffectiveYear(curYear, curMonth, curDay);
+
+      // Tibetan Age: 1 at birth, increments by 1 every Losar
+      let tibetanAge = currentLosarInfo.tibetanYear - tYear + 1;
+      if (tibetanAge < 1) tibetanAge = 1; // For future dates selected
+
+      // Western Age
+      let westernAge = curYear - year;
+      if (curMonth < month || (curMonth === month && curDay < day)) {
+        westernAge--;
+      }
+      if (westernAge < 0) westernAge = 0;
+
+      // 5. Birth Weekday (གཟའ་སྐར།)
+      const dateObj = new Date(year, month - 1, day);
+      // Ensure full year for years < 100 if ever used
+      dateObj.setFullYear(year);
+      const dayOfWeekIndex = dateObj.getDay(); // 0 = Sun ... 6 = Sat
+      const weekday = WEEKDAYS[dayOfWeekIndex];
+
+      // 6. Birth Mewa (སྨེ་བ་དགུ།)
+      // Reference: 1984 = 7 (བདུན་དམར།), decreases by 1 each year modulo 9
+      const diffFrom1984 = tYear - 1984;
+      const mewaNum = ((((7 - diffFrom1984) % 9) + 9) % 9) || 9;
+      const mewa = MEWA_DATA[mewaNum];
+
+      // 7. Birth Parkha (སྤར་ཁ་བརྒྱད།)
+      // Reference: 1984 = index 6 (ཟིན། / Zin), increments by 1 each year modulo 8
+      const parkhaIndex = (((6 + diffFrom1984) % 8) + 8) % 8;
+      const parkha = PARKHA_LIST[parkhaIndex];
+
+      return {
+        gregorian: { year, month, day },
+        losarInfo,
+        tibetanYear: tYear,
+        rabjungNum,
+        rabjungFullBo,
+        cycleYearIndex,
+        animal,
+        element,
+        tibetanAge,
+        westernAge,
+        weekday,
+        mewaNum,
+        mewa,
+        parkha
+      };
+    }
+
+    // =========================================================================
+    // 3. UI RENDERING & EVENT HANDLERS
+    // =========================================================================
+
+    const birthYearSelect = document.getElementById('birthYear');
+    const birthMonthSelect = document.getElementById('birthMonth');
+    const birthDaySelect = document.getElementById('birthDay');
+    const astrologyForm = document.getElementById('astrologyForm');
+
+    let latestResultSummaryText = "";
+
+    // Populate Year dropdown (1900 to 2100)
+    function initDateSelectors() {
+      const currentYear = new Date().getFullYear();
+      for (let y = 2100; y >= 1900; y--) {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = `${y} ལོ།`;
+        if (y === 1995) opt.selected = true;
+        birthYearSelect.appendChild(opt);
+      }
+
+      updateDaysInMonth();
+      birthMonthSelect.value = "5";
+      birthDaySelect.value = "15";
+    }
+
+    // Dynamically adjust days (28/29/30/31) based on selected year & month
+    function updateDaysInMonth() {
+      const year = parseInt(birthYearSelect.value, 10);
+      const month = parseInt(birthMonthSelect.value, 10);
+      const prevDay = parseInt(birthDaySelect.value, 10) || 1;
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      birthDaySelect.innerHTML = '';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `ཚེས་ ${d}`;
+        birthDaySelect.appendChild(opt);
+      }
+      birthDaySelect.value = Math.min(prevDay, daysInMonth);
+    }
+
+    // Render Astrological Results into the DOM
+    function renderResults(data) {
+      const {
+        gregorian, losarInfo, tibetanYear, rabjungNum, rabjungFullBo, cycleYearIndex,
+        animal, element, tibetanAge, westernAge, weekday, mewa, parkha
+      } = data;
+
+      // Combine Element + Polarity + Animal with proper Tibetan genitive particle (e.g., "ཤིང་མོ་ཕག་གི་ལོ།")
+      const fullYearTitleBo = formatFullTibetanYearTitle(element, animal);
+
+      // 1. Losar Boundary Banner
+      const losarBox = document.getElementById('losarNoticeBox');
+      const losarText = document.getElementById('losarNoticeText');
+      if (losarInfo.isBeforeLosar) {
+        losarBox.classList.remove('hidden');
+        losarText.innerHTML = `ཕྱི་ལོ་ <span class="latin-sub font-bold">${gregorian.year}</span> ལོའི་བོད་ཀྱི་ལོ་གསར་ཚེས་གཅིག་ནི་ཕྱི་ཟླ་ <span class="latin-sub font-bold">${losarInfo.losarStr}</span> ཉིན་ཡིན་པས། ཁྱེད་ཀྱི་སྐྱེས་ཚེས་དེ་ལོ་གསར་གྱི་སྔོན་ལ་ཁེལ་ཡོད། དེར་བརྟེན་བོད་ལུགས་ལྟར་ན་སྔོན་མའི་ལོ་སྟེ་ཕྱི་ལོ་ <span class="latin-sub font-bold">${tibetanYear}</span> (<strong>${fullYearTitleBo}</strong>) ཁོངས་སུ་བརྩིས་ཡོད།`;
+      } else if (losarInfo.isJanOrFeb) {
+        losarBox.classList.remove('hidden');
+        losarText.innerHTML = `ཕྱི་ལོ་ <span class="latin-sub font-bold">${gregorian.year}</span> ལོའི་བོད་ཀྱི་ལོ་གསར་ཚེས་གཅིག་ནི་ <span class="latin-sub font-bold">${losarInfo.losarStr}</span> ཉིན་ཡིན་ཞིང་། ཁྱེད་ཀྱི་སྐྱེས་ཚེས་དེ་ལོ་གསར་གྱི་རྗེས་སུ་ཁེལ་བས་ལོ་དེ་རང་གི་ལོ་རྟགས་ (<strong>${fullYearTitleBo}</strong>) ཐོག་ཏུ་ཁེལ་ཡོད།`;
+      } else {
+        losarBox.classList.add('hidden');
+      }
+
+      // 2. Hero Emblem & Titles
+      document.getElementById('animalSvgContainer').innerHTML = animal.svg;
+      const elementPill = document.getElementById('elementPill');
+      elementPill.className = `absolute -bottom-2 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-xs font-bold shadow-md border whitespace-nowrap ${element.badgeClass}`;
+      elementPill.textContent = `${element.fullBo} (${element.en})`;
+
+      document.getElementById('rabjungBadge').textContent = rabjungFullBo;
+
+      document.getElementById('mainSignTitle').textContent = fullYearTitleBo;
+      document.getElementById('mainSignSubtitle').textContent = `${element.en} ${animal.polarityEn} ${animal.en} Year • Rabjung ${rabjungNum}, Year ${cycleYearIndex} of 60`;
+
+      // 3. Four Pillars Metrics
+      document.getElementById('tibetanAgeVal').textContent = `དགུང་ལོ་ ${toTibetanDigits(tibetanAge)}`;
+      document.getElementById('westernAgeVal').textContent = `ཕྱི་ལུགས་ལོ་གྲངས།: ${westernAge} yrs`;
+
+      document.getElementById('weekdayTibetan').textContent = weekday.bo;
+      document.getElementById('weekdayPlanet').textContent = weekday.planet;
+
+      document.getElementById('mewaTibetan').textContent = mewa.bo;
+      document.getElementById('mewaElement').textContent = mewa.en;
+
+      document.getElementById('parkhaTibetan').textContent = parkha.bo;
+      document.getElementById('parkhaDirection').textContent = parkha.dir;
+
+      // 4. Personality & Weekday Text
+      document.getElementById('personalityText').textContent = `${animal.traitBo} ${element.traitBo}`;
+      document.getElementById('weekdayDescText').textContent = weekday.desc;
+      document.getElementById('luckyColorText').textContent = element.colorBo;
+      document.getElementById('luckyDirText').textContent = element.dirBo;
+
+      // 5. Compatibility Pills
+      const compatContainer = document.getElementById('compatibleSignsContainer');
+      compatContainer.innerHTML = '';
+      animal.compatible.forEach(idx => {
+        const partner = ANIMALS[idx];
+        const badge = document.createElement('span');
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300/80 dark:border-emerald-700/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-semibold shadow-sm';
+        badge.innerHTML = `<span>${partner.emoji}</span><span class="tibetan-text">${partner.bo} (${partner.polarityShort})</span><span class="latin-sub text-[11px] opacity-70">(${partner.en.split('/')[0].trim()})</span>`;
+        compatContainer.appendChild(badge);
+      });
+
+      const clashContainer = document.getElementById('challengingSignsContainer');
+      clashContainer.innerHTML = '';
+      animal.challenging.forEach(idx => {
+        const foe = ANIMALS[idx];
+        const badge = document.createElement('span');
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-300/80 dark:border-rose-700/70 text-rose-900 dark:text-rose-200 text-xs sm:text-sm font-semibold shadow-sm';
+        badge.innerHTML = `<span>${foe.emoji}</span><span class="tibetan-text">${foe.bo} (${foe.polarityShort})</span><span class="latin-sub text-[11px] opacity-70">(${foe.en.split('/')[0].trim()})</span>`;
+        clashContainer.appendChild(badge);
+      });
+
+      // 6. Mewa & Parkha Description
+      document.getElementById('mewaParkhaDesc').textContent = `${mewa.desc} ${parkha.desc}`;
+
+      // Re-trigger subtle entrance animation
+      const resultsContainer = document.getElementById('resultsContainer');
+      resultsContainer.classList.remove('animate-result');
+      void resultsContainer.offsetWidth; // trigger reflow
+      resultsContainer.classList.add('animate-result');
+
+      // Store summary text for clipboard copy
+      const compatNames = animal.compatible.map(i => ANIMALS[i].shortBo).join('། ');
+      latestResultSummaryText = [
+        `【སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཐབས། - bodyig.one】`,
+        `• ཕྱི་ལོའི་སྐྱེས་ཚེས།: ${gregorian.year}-${String(gregorian.month).padStart(2, '0')}-${String(gregorian.day).padStart(2, '0')}`,
+        `• རབ་བྱུང་དང་ལོ་རྟགས།: ${rabjungFullBo} ${fullYearTitleBo} (${element.en} ${animal.polarityEn} ${animal.en})`,
+        `• བོད་ལུགས་དགུང་ལོ།: ${toTibetanDigits(tibetanAge)} (ཕྱི་ལུགས་ལོ་གྲངས།: ${westernAge})`,
+        `• སྐྱེས་གཟའ།: ${weekday.bo}`,
+        `• སྐྱེས་སྨེ།: ${mewa.bo}`,
+        `• སྐྱེས་སྤར།: ${parkha.bo}`,
+        `• མཐུན་གྲོགས་ལོ་རྟགས།: ${compatNames}།`,
+        `བཟོ་སྐྲུན་པ། བེ་རི་བ་ནོར་བུ། | https://bodyig.one`
+      ].join('\n');
+    }
+
+    // Populate Reference Drawer Lists (12 Animals & 17th Rabjung)
+    function populateReferenceDrawer() {
+      const animalsListEl = document.getElementById('twelveAnimalsList');
+      ANIMALS.forEach((a, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-2.5 rounded-xl bg-parchment dark:bg-slate-800/80 border border-amber-200/70 dark:border-slate-700 flex items-center gap-2.5';
+        card.innerHTML = `
+          <span class="text-xl">${a.emoji}</span>
+          <div class="min-w-0">
+            <div class="tibetan-text text-xs font-bold text-slate-900 dark:text-white truncate">${toTibetanDigits(idx + 1)}. ${a.bo} (${a.polarityBo})</div>
+            <div class="latin-sub text-[10px] text-slate-500 dark:text-slate-400 truncate">${a.en}</div>
+          </div>
+        `;
+        animalsListEl.appendChild(card);
+      });
+
+      const rabjung17El = document.getElementById('rabjung17List');
+      for (let y = 1987; y <= 2046; y++) {
+        const aIdx = (((y - 4) % 12) + 12) % 12;
+        const eIdx = ((Math.floor((y - 4) / 2) % 5) + 5) % 5;
+        const cycleNum = y - 1987 + 1;
+        const fullTitle = formatFullTibetanYearTitle(ELEMENTS[eIdx], ANIMALS[aIdx]);
+        const row = document.createElement('div');
+        row.className = 'px-3 py-2 flex items-center justify-between gap-2 hover:bg-amber-100/50 dark:hover:bg-slate-800';
+        row.innerHTML = `
+          <span class="latin-sub font-semibold text-slate-700 dark:text-slate-300 shrink-0">${y} <span class="text-[10px] text-slate-400">(${toTibetanDigits(cycleNum)})</span></span>
+          <span class="tibetan-text font-bold text-crimson dark:text-gold text-right">${fullTitle}</span>
+        `;
+        rabjung17El.appendChild(row);
+      }
+    }
+
+    // Trigger calculation from current form values
+    function handleCalculate() {
+      const y = parseInt(birthYearSelect.value, 10);
+      const m = parseInt(birthMonthSelect.value, 10);
+      const d = parseInt(birthDaySelect.value, 10);
+      const result = calculateTibetanAstrology(y, m, d);
+      renderResults(result);
+    }
+
+    // Event Listeners
+    birthYearSelect.addEventListener('change', () => {
+      updateDaysInMonth();
+      handleCalculate();
+    });
+    birthMonthSelect.addEventListener('change', () => {
+      updateDaysInMonth();
+      handleCalculate();
+    });
+    birthDaySelect.addEventListener('change', handleCalculate);
+
+    astrologyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleCalculate();
+    });
+
+    // Preset Today Button
+    document.getElementById('presetTodayBtn').addEventListener('click', () => {
+      const now = new Date();
+      birthYearSelect.value = now.getFullYear();
+      birthMonthSelect.value = now.getMonth() + 1;
+      updateDaysInMonth();
+      birthDaySelect.value = now.getDate();
+      handleCalculate();
+    });
+
+    // Preset Sample Date Buttons
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [y, m, d] = btn.dataset.preset.split('-').map(Number);
+        birthYearSelect.value = y;
+        birthMonthSelect.value = m;
+        updateDaysInMonth();
+        birthDaySelect.value = d;
+        handleCalculate();
+      });
+    });
+
+    // Copy to Clipboard (using document.execCommand fallback for iframe safety)
+    document.getElementById('copyResultBtn').addEventListener('click', () => {
+      const textArea = document.createElement('textarea');
+      textArea.value = latestResultSummaryText;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('toastNotification');
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2400);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textArea);
+    });
+
+    // Drawer Toggle Logic
+    const drawer = document.getElementById('referenceDrawer');
+    document.getElementById('drawerToggleBtn').addEventListener('click', () => {
+      drawer.classList.remove('hidden');
+    });
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => {
+      drawer.classList.add('hidden');
+    });
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) drawer.classList.add('hidden');
+    });
+
+    // Theme Toggle Logic
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function updateThemeUI(isDark) {
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'ཉིན་མོའི་རྣམ་པ།';
+      } else {
+        htmlEl.classList.remove('dark');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'མཚན་མོའི་རྣམ་པ།';
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = !htmlEl.classList.contains('dark');
+      updateThemeUI(isDark);
+    });
+
+    // Font Scale Controls
+    document.querySelectorAll('.font-scale-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const scale = btn.dataset.scale;
+        htmlEl.setAttribute('data-font-scale', scale);
+        document.querySelectorAll('.font-scale-btn').forEach(b => {
+          b.classList.remove('bg-crimson', 'text-white', 'dark:bg-gold', 'dark:text-slate-950');
+          b.classList.add('text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-crimson', 'text-white', 'dark:bg-gold', 'dark:text-slate-950');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+      });
+    });
+
+    // Font Family Controls
+    document.querySelectorAll('.font-family-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedFont = btn.dataset.font;
+        document.documentElement.style.setProperty('--tibetan-font', selectedFont);
+        document.querySelectorAll('.font-family-btn').forEach(b => {
+          b.classList.remove('bg-crimson', 'text-white', 'border-crimson', 'dark:bg-gold', 'dark:text-slate-950', 'dark:border-gold');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
+        });
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-700');
+        btn.classList.add('bg-crimson', 'text-white', 'border-crimson', 'dark:bg-gold', 'dark:text-slate-950', 'dark:border-gold');
+      });
+    });
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initDateSelectors();
+      populateReferenceDrawer();
+      handleCalculate();
+    });
+  </script>
+</body>
+</html>
