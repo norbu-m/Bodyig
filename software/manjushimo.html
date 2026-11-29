@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>འཇམ་དཔལ་མོ་འདེབས་ཆས། — bodyig.one</title>
+  <title>འཇམ་དཔལ་དབྱངས་ཀྱི་ཡིག་འབྲུ་དྲུག་པའི་མོ་འདེབས་ཆས། — bodyig.one</title>
 
-  <!-- Google Fonts Fallback & Authentic Tibetan Script Rendering -->
+  <!-- Tibetan Google Fonts Fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jomolhari&family=Noto+Sans+Tibetan:wght@300;400;500;600;700&family=Noto+Serif+Tibetan:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
-    /* Monlam Uni OuChan2 Primary Tibetan Font with Graceful Fallbacks */
+    /* Primary Tibetan Script Font: Monlam Uni OuChan2 */
     @font-face {
       font-family: 'MonlamUniOuChan2';
       src: url('https://ai.tibet-corner.ch/fonts/Monlam_Uni_OuChan2-2.ttf') format('truetype');
@@ -24,33 +24,33 @@
     }
 
     :root {
-      --bg-page: #F8F3E6;
-      --bg-surface: #FFFDF7;
-      --bg-subtle: #EFE6D2;
-      --bg-header: rgba(61, 14, 12, 0.96);
-      --text-primary: #24140E;
-      --text-secondary: #5D251E;
-      --text-muted: #7C5C4E;
+      --bg-page: #F8F2E4;
+      --bg-surface: #FFFDF8;
+      --bg-subtle: #EFE5CE;
+      --bg-header: rgba(66, 15, 13, 0.97);
+      --text-primary: #23130D;
+      --text-secondary: #681B17;
+      --text-muted: #76584A;
       --accent-crimson: #6B1D19;
       --accent-gold: #C88A1E;
-      --accent-gold-soft: rgba(200, 138, 30, 0.16);
-      --border-card: #DFCEAC;
-      --shadow-card: 0 14px 34px -10px rgba(45, 18, 12, 0.14);
+      --accent-gold-soft: rgba(200, 138, 30, 0.15);
+      --border-card: #DECBA6;
+      --shadow-card: 0 14px 36px -10px rgba(48, 19, 12, 0.14);
     }
 
     html[data-theme="indigo"] {
-      --bg-page: #0D1326;
-      --bg-surface: #151E3B;
-      --bg-subtle: #1D284D;
-      --bg-header: rgba(9, 13, 28, 0.96);
+      --bg-page: #0B1122;
+      --bg-surface: #131C36;
+      --bg-subtle: #1B2749;
+      --bg-header: rgba(8, 12, 26, 0.97);
       --text-primary: #F5EFE2;
-      --text-secondary: #F0C46B;
-      --text-muted: #A9B4D0;
+      --text-secondary: #F2C86E;
+      --text-muted: #A7B3CF;
       --accent-crimson: #9E2A2B;
       --accent-gold: #E5A93B;
-      --accent-gold-soft: rgba(229, 169, 59, 0.15);
-      --border-card: #2B3966;
-      --shadow-card: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+      --accent-gold-soft: rgba(229, 169, 59, 0.16);
+      --border-card: #2A3864;
+      --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.6);
     }
 
     * {
@@ -64,7 +64,7 @@
     }
 
     body {
-      font-family: 'MonlamUniOuChan2', 'Noto Sans Tibetan', 'Noto Serif Tibetan', 'Jomolhari', sans-serif;
+      font-family: 'MonlamUniOuChan2', 'Noto Sans Tibetan', 'Jomolhari', 'Noto Serif Tibetan', sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
       font-size: 16px;
@@ -72,13 +72,13 @@
       min-height: 100dvh;
       transition: background-color 0.35s ease, color 0.35s ease;
       background-image:
-        radial-gradient(circle at 12% 10%, var(--accent-gold-soft) 0%, transparent 42%),
-        radial-gradient(circle at 88% 90%, var(--accent-gold-soft) 0%, transparent 45%);
+        radial-gradient(circle at 12% 10%, var(--accent-gold-soft) 0%, transparent 44%),
+        radial-gradient(circle at 88% 90%, var(--accent-gold-soft) 0%, transparent 46%);
     }
 
     .tibetan-display {
       font-family: 'MonlamUniOuChan2', 'Jomolhari', 'Noto Serif Tibetan', serif;
-      line-height: 1.9;
+      line-height: 1.95;
     }
 
     .surface-card {
@@ -93,25 +93,52 @@
       border: 1px solid var(--border-card);
     }
 
-    /* Sacred 6-Syllable Mandala Wheel */
-    .mandala-ring {
+    /* Spacious Sacred Outer 6-Syllable Mandala Wheel */
+    .mandala-wheel {
       position: relative;
-      width: 230px;
-      height: 230px;
+      width: 278px;
+      height: 278px;
       border-radius: 9999px;
       border: 2px dashed var(--accent-gold);
-      background: radial-gradient(circle, var(--accent-gold-soft) 0%, transparent 72%);
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      background:
+        radial-gradient(circle, var(--bg-surface) 0%, var(--bg-surface) 44%, var(--accent-gold-soft) 78%, transparent 100%);
+      box-shadow:
+        inset 0 0 24px var(--accent-gold-soft),
+        0 8px 24px rgba(0, 0, 0, 0.08);
     }
 
-    @media (min-width: 768px) {
-      .mandala-ring {
-        width: 256px;
-        height: 256px;
+    @media (min-width: 640px) {
+      .mandala-wheel {
+        width: 304px;
+        height: 304px;
       }
     }
 
-    .mandala-node {
+    /* Inner Sanctum Ring separating compact dice from outer 6 syllables */
+    .inner-sanctum-ring {
+      width: 158px;
+      height: 158px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--border-card);
+      background-color: var(--bg-subtle);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    @media (min-width: 640px) {
+      .inner-sanctum-ring {
+        width: 172px;
+        height: 172px;
+      }
+    }
+
+    /* Outer 6 Syllable Nodes - 100% Unobstructed */
+    .syllable-node {
       position: absolute;
       width: 44px;
       height: 44px;
@@ -119,68 +146,115 @@
       margin-top: -22px;
       border-radius: 9999px;
       background-color: var(--bg-surface);
-      border: 1.5px solid var(--accent-gold);
+      border: 2px solid var(--accent-gold);
       color: var(--text-secondary);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: 700;
       font-size: 1.1rem;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-      transition: all 0.3s ease;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+      user-select: none;
     }
 
-    .mandala-node.active-syllable {
-      background: linear-gradient(135deg, #8B221D, #5D1512);
+    .syllable-node .node-tag {
+      position: absolute;
+      bottom: -15px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      line-height: 1.3;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: all 0.25s ease;
+    }
+
+    .syllable-node.landed-primary {
+      background: linear-gradient(135deg, #8B221D, #5B1411);
       color: #FDE68A;
       border-color: #FBBF24;
       transform: scale(1.18);
-      box-shadow: 0 0 18px rgba(229, 169, 59, 0.65);
-      z-index: 10;
+      box-shadow: 0 0 18px rgba(229, 169, 59, 0.75);
+      z-index: 20;
+    }
+    .syllable-node.landed-primary .node-tag {
+      opacity: 1;
+      background-color: #6B1D19;
+      color: #FDE68A;
+      border: 1px solid #FBBF24;
     }
 
-    /* 3D Carved Tibetan Wooden/Bone Dice */
-    .dice-scene {
-      width: 92px;
-      height: 92px;
-      perspective: 560px;
+    .syllable-node.landed-secondary {
+      background: linear-gradient(135deg, #B45309, #78350F);
+      color: #FFFBEB;
+      border-color: #FDE68A;
+      transform: scale(1.14);
+      box-shadow: 0 0 16px rgba(217, 119, 6, 0.65);
+      z-index: 19;
+    }
+    .syllable-node.landed-secondary .node-tag {
+      opacity: 1;
+      background-color: #92400E;
+      color: #FFFBEB;
+      border: 1px solid #FDE68A;
     }
 
-    @media (min-width: 768px) {
-      .dice-scene {
-        width: 104px;
-        height: 104px;
-      }
+    .syllable-node.landed-both {
+      background: linear-gradient(135deg, #7F1D1D, #92400E);
+      color: #FEF08A;
+      border-color: #FACC15;
+      transform: scale(1.22);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.85);
+      z-index: 21;
+    }
+    .syllable-node.landed-both .node-tag {
+      opacity: 1;
+      background-color: #6B1D19;
+      color: #FEF08A;
+      border: 1px solid #FACC15;
     }
 
-    .dice-cube {
+    /* Compact 56px 3D Carved Tibetan Mo Dice */
+    .compact-dice-scene {
+      width: 56px;
+      height: 56px;
+      perspective: 420px;
+    }
+
+    .compact-dice-cube {
       width: 100%;
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 1.25s cubic-bezier(0.2, 0.88, 0.32, 1);
+      transition: transform 1.15s cubic-bezier(0.2, 0.88, 0.32, 1);
     }
 
-    .dice-cube.rolling {
-      animation: diceSpin3D 0.38s linear infinite;
+    .compact-dice-cube.rolling {
+      animation: compactDiceTumble 0.36s linear infinite;
     }
 
-    @keyframes diceSpin3D {
+    @keyframes compactDiceTumble {
       0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.06); }
-      50%  { transform: rotateX(190deg) rotateY(155deg) rotateZ(85deg) scale(1.12); }
+      50%  { transform: rotateX(195deg) rotateY(160deg) rotateZ(90deg) scale(1.12); }
       100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg) scale(1.06); }
     }
 
-    .dice-face {
+    .compact-dice-face {
       position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: 18px;
-      border: 2.5px solid #C88A1E;
-      background: linear-gradient(145deg, #FFFDF7 0%, #EAD9B7 100%);
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 2px solid #C88A1E;
+      background: linear-gradient(145deg, #FFFDF7 0%, #E9D6B0 100%);
       box-shadow:
-        inset 0 0 14px rgba(107, 29, 25, 0.16),
-        0 6px 14px rgba(0, 0, 0, 0.22);
+        inset 0 0 8px rgba(107, 29, 25, 0.16),
+        0 4px 10px rgba(0, 0, 0, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -189,32 +263,22 @@
       user-select: none;
     }
 
-    .face-front  { transform: rotateY(0deg) translateZ(46px); }
-    .face-back   { transform: rotateY(180deg) translateZ(46px); }
-    .face-right  { transform: rotateY(90deg) translateZ(46px); }
-    .face-left   { transform: rotateY(-90deg) translateZ(46px); }
-    .face-top    { transform: rotateX(90deg) translateZ(46px); }
-    .face-bottom { transform: rotateX(-90deg) translateZ(46px); }
+    /* Half of 56px = 28px translateZ */
+    .cface-front  { transform: rotateY(0deg) translateZ(28px); }
+    .cface-back   { transform: rotateY(180deg) translateZ(28px); }
+    .cface-right  { transform: rotateY(90deg) translateZ(28px); }
+    .cface-left   { transform: rotateY(-90deg) translateZ(28px); }
+    .cface-top    { transform: rotateX(90deg) translateZ(28px); }
+    .cface-bottom { transform: rotateX(-90deg) translateZ(28px); }
 
-    @media (min-width: 768px) {
-      .face-front  { transform: rotateY(0deg) translateZ(52px); }
-      .face-back   { transform: rotateY(180deg) translateZ(52px); }
-      .face-right  { transform: rotateY(90deg) translateZ(52px); }
-      .face-left   { transform: rotateY(-90deg) translateZ(52px); }
-      .face-top    { transform: rotateX(90deg) translateZ(52px); }
-      .face-bottom { transform: rotateX(-90deg) translateZ(52px); }
-    }
-
-    /* Smooth Fade-Up Reveal */
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to   { opacity: 1; transform: translateY(0); }
     }
     .animate-reveal {
-      animation: fadeSlideUp 0.5s ease-out forwards;
+      animation: fadeSlideUp 0.45s ease-out forwards;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -227,43 +291,56 @@
 </head>
 <body class="flex flex-col justify-between antialiased">
 
-  <!-- TOP NAVIGATION BAR WITH PORTAL BACK LINK (bodyig.one) -->
+  <!-- TOP NAVIGATION BAR -->
   <header
     style="background-color: var(--bg-header); border-bottom: 2px solid var(--accent-gold);"
     class="sticky top-0 z-40 w-full backdrop-blur-md text-[#FBF6EC] shadow-md"
   >
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Prominent Back Link to bodyig.one -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Top-Left Back Link to bodyig.one -->
       <a
         href="https://bodyig.one"
         title="བོད་ཡིག་དྲ་བར་ཕྱིར་ལོག (bodyig.one)"
-        class="inline-flex items-center gap-2 min-h-[42px] px-3.5 py-1.5 rounded-xl bg-[#C88A1E]/20 hover:bg-[#C88A1E]/35 border border-[#E5A93B]/60 text-[#FDE68A] text-xs sm:text-sm font-semibold transition active:scale-95 shrink-0"
+        class="inline-flex items-center gap-1.5 min-h-[42px] px-3 py-1.5 rounded-xl bg-[#C88A1E]/20 hover:bg-[#C88A1E]/35 border border-[#E5A93B]/65 text-[#FDE68A] text-xs sm:text-sm font-semibold transition active:scale-95 shrink-0"
       >
         <span class="text-base leading-none">←</span>
         <span>བོད་ཡིག་དྲ་བར་ཕྱིར་ལོག</span>
       </a>
 
-      <!-- Center Brand Title (Hidden on ultra-narrow screens, shown >= sm) -->
-      <div class="hidden md:flex items-center gap-2 text-center">
+      <!-- Center Title (Desktop) -->
+      <div class="hidden lg:flex items-center gap-2 text-center">
         <span class="text-[#E5A93B] text-lg">☸</span>
-        <span class="tibetan-display text-lg font-bold tracking-wide text-[#FFFDF7]">
-          རྗེ་བཙུན་འཇམ་དཔལ་དབྱངས་ཀྱི་ཡིག་འབྲུ་དྲུག་གི་མོ་འདེབས་ཆས།
+        <span class="tibetan-display text-base xl:text-lg font-bold tracking-wide text-[#FFFDF7]">
+          འཇམ་དཔལ་དབྱངས་ཀྱི་ཡིག་འབྲུ་དྲུག་པའི་མོ་འདེབས་ཆས།
         </span>
       </div>
 
-      <!-- Right Utility Controls: Guide/History Drawer, Sound, Theme -->
+      <!-- Top-Right Action Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Re-read Sacred Commitment Button -->
+        <button
+          id="openPledgeBtn"
+          type="button"
+          class="min-h-[42px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-[#FDE68A] flex items-center gap-1 transition active:scale-95 cursor-pointer"
+          title="ཁས་ལེན་དམ་བཅའ་ལྟ་བ།"
+        >
+          <span>🙏</span>
+          <span class="hidden sm:inline">ཁས་ལེན་དམ་བཅའ།</span>
+        </button>
+
+        <!-- Guide / History / 36-Matrix Modal Button -->
         <button
           id="openDrawerBtn"
           type="button"
-          class="min-h-[42px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-medium text-[#FBF6EC] flex items-center gap-1.5 transition active:scale-95 cursor-pointer"
-          aria-label="མོ་འགྲེལ་ལམ་སྟོན་དང་ལོ་རྒྱུས།"
+          class="min-h-[42px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-medium text-[#FBF6EC] flex items-center gap-1.5 transition active:scale-95 cursor-pointer"
+          aria-label="ལམ་སྟོན་དང་ལོ་རྒྱུས།"
         >
           <span>📜</span>
-          <span class="hidden sm:inline">ལམ་སྟོན་དང་ལོ་རྒྱུས།</span>
-          <span class="sm:hidden">ལོ་རྒྱུས།</span>
+          <span class="hidden md:inline">ལམ་སྟོན་དང་ལོ་རྒྱུས།</span>
+          <span class="md:hidden">ལོ་རྒྱུས།</span>
         </button>
 
+        <!-- Sound Toggle -->
         <button
           id="soundToggleBtn"
           type="button"
@@ -274,6 +351,7 @@
           <span id="soundIcon">🔔</span>
         </button>
 
+        <!-- Day / Night Theme Toggle -->
         <button
           id="themeToggleBtn"
           type="button"
@@ -287,25 +365,21 @@
     </div>
   </header>
 
-  <!-- MAIN RESPONSIVE WORKSPACE (Single Column on Mobile, 2-Column Dashboard on Desktop) -->
+  <!-- MAIN RESPONSIVE WORKSPACE -->
   <main class="flex-grow w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
 
-    <!-- Mobile Title Banner -->
-    <div class="md:hidden text-center mb-4">
-      <h1 class="tibetan-display text-xl font-bold" style="color: var(--text-secondary);">
-        ༄༅། །འཇམ་དཔལ་མོ་འདེབས་ཆས།
+    <!-- Mobile/Tablet Header Title -->
+    <div class="lg:hidden text-center mb-4">
+      <h1 class="tibetan-display text-lg sm:text-xl font-bold" style="color: var(--text-secondary);">
+        ༄༅། །འཇམ་དཔལ་དབྱངས་ཀྱི་ཡིག་འབྲུ་དྲུག་པའི་མོ་འདེབས་ཆས།
       </h1>
-      <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-        ཨཿ ར་ པ་ ཙ་ ན་ དྷཱིཿ ཡིག་འབྲུ་དྲུག་གི་ཤོ་མོ།
-      </p>
     </div>
 
-    <!-- 2-Column Grid on Desktop (lg:grid-cols-12) -->
+    <!-- Responsive 12-Column Grid: 5 Cols Arena + 7 Cols Interpretation -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- LEFT COLUMN (5 cols on Desktop): Sacred 6-Syllable Wheel, Dice Altar, Mantra Counter -->
+      <!-- LEFT ARENA (5 Cols on Desktop): Compact Dice inside Spacious Outer 6-Syllable Mandala -->
       <section class="lg:col-span-5 surface-card rounded-3xl p-4 sm:p-6 relative overflow-hidden">
-        <!-- Decorative Corner Gold Accent -->
         <div class="flex items-center justify-between border-b pb-3 mb-4" style="border-color: var(--border-card);">
           <div class="flex items-center gap-2">
             <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-[#6B1D19] text-[#FDE68A] border border-[#E5A93B]">
@@ -316,139 +390,168 @@
                 ཤོ་མོ་འཕེན་སའི་དཀྱིལ་འཁོར།
               </h2>
               <p class="text-[11px]" style="color: var(--text-muted);">
-                སེམས་རྩེ་གཅིག་ཏུ་བསྒྲིམས་ནས་གསོལ་བ་འདེབས།
+                སེམས་རྩེ་གཅིག་པས་གསོལ་བ་འདེབས།
               </p>
             </div>
           </div>
 
-          <!-- Mantra Recitation Counter Pill -->
+          <!-- Pledge Status Badge -->
           <button
-            id="mantraCounterBtn"
+            id="pledgeStatusBadge"
             type="button"
-            class="min-h-[40px] px-3 py-1 rounded-full subtle-box hover:opacity-90 flex items-center gap-1.5 text-xs font-semibold transition active:scale-95 cursor-pointer"
-            style="color: var(--text-secondary);"
-            title="གཟུངས་སྔགས་བཟླས་གྲངས་གསོག་པ།"
+            class="min-h-[36px] px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 border transition cursor-pointer bg-amber-500/15 border-amber-500/50 text-amber-800 dark:text-amber-300"
           >
-            <span>📿</span>
-            <span>བཟླས་གྲངས། <strong id="mantraCountVal">0</strong></span>
+            <span id="pledgeBadgeIcon">🔒</span>
+            <span id="pledgeBadgeText">དམ་བཅའ་དགོས།</span>
           </button>
         </div>
 
-        <!-- Question Input Box -->
+        <!-- Optional Focus Intention Note -->
         <div class="mb-4">
-          <label for="questionInput" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">
+          <label for="questionInput" class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">
             འདྲི་བྱའི་དོན་གནད། (འདེམས་ཀ་ཅན།)
           </label>
           <input
             id="questionInput"
             type="text"
             placeholder="དཔེར་ན། ད་ལོའི་བྱ་བ་ལམ་འགྲོ་ཡོང་ངམ།"
-            class="w-full min-h-[46px] px-3.5 py-2 rounded-xl subtle-box focus:outline-none focus:ring-2 focus:ring-[#C88A1E] text-sm sm:text-base"
+            class="w-full min-h-[44px] px-3.5 py-1.5 rounded-xl subtle-box focus:outline-none focus:ring-2 focus:ring-[#C88A1E] text-sm"
             style="color: var(--text-primary);"
           />
         </div>
 
-        <!-- Sacred 6-Syllable Mandala Wheel + Dual 3D Dice -->
-        <div class="relative flex flex-col items-center justify-center my-4">
-          <div id="mandalaRing" class="mandala-ring flex items-center justify-center">
-            <!-- 6 Syllables Positioned Around Circle -->
-            <div id="node-AH" class="mandala-node" style="top: 8%; left: 50%;" title="ཨཿ (ནམ་མཁའ།)">ཨཿ</div>
-            <div id="node-RA" class="mandala-node" style="top: 29%; left: 86.4%;" title="ར (མེ།)">ར</div>
-            <div id="node-PA" class="mandala-node" style="top: 71%; left: 86.4%;" title="པ (ཆུ།)">པ</div>
-            <div id="node-TSA" class="mandala-node" style="top: 92%; left: 50%;" title="ཙ (རླུང་།)">ཙ</div>
-            <div id="node-NA" class="mandala-node" style="top: 71%; left: 13.6%;" title="ན (ས།)">ན</div>
-            <div id="node-DHIH" class="mandala-node" style="top: 29%; left: 13.6%;" title="དྷཱིཿ (ཡེ་ཤེས།)">དྷཱིཿ</div>
+        <!-- SPACIOUS 6-SYLLABLE OUTER MANDALA + COMPACT 56px DICE IN CENTER -->
+        <div class="flex flex-col items-center justify-center my-3">
+          <div class="mandala-wheel flex items-center justify-center" aria-label="འཇམ་དཔལ་ཡིག་འབྲུ་དྲུག་གི་དཀྱིལ་འཁོར།">
+            <!-- 6 Outer Syllables positioned cleanly at radius ~44% so they are 100% visible and untouched -->
+            <div id="node-AH" class="syllable-node" style="top: 6%; left: 50%;" title="ཨཿ (ནམ་མཁའ།)">
+              <span>ཨཿ</span>
+              <span class="node-tag" id="tag-AH"></span>
+            </div>
+            <div id="node-RA" class="syllable-node" style="top: 28%; left: 88.1%;" title="ར (མེ།)">
+              <span>ར</span>
+              <span class="node-tag" id="tag-RA"></span>
+            </div>
+            <div id="node-PA" class="syllable-node" style="top: 72%; left: 88.1%;" title="པ (ཆུ།)">
+              <span>པ</span>
+              <span class="node-tag" id="tag-PA"></span>
+            </div>
+            <div id="node-TSA" class="syllable-node" style="top: 94%; left: 50%;" title="ཙ (རླུང་།)">
+              <span>ཙ</span>
+              <span class="node-tag" id="tag-TSA"></span>
+            </div>
+            <div id="node-NA" class="syllable-node" style="top: 72%; left: 11.9%;" title="ན (ས།)">
+              <span>ན</span>
+              <span class="node-tag" id="tag-NA"></span>
+            </div>
+            <div id="node-DHIH" class="syllable-node" style="top: 28%; left: 11.9%;" title="དྷཱིཿ (ཡེ་ཤེས།)">
+              <span>དྷཱིཿ</span>
+              <span class="node-tag" id="tag-DHIH"></span>
+            </div>
 
-            <!-- Dual 3D Dice inside Center of Mandala -->
+            <!-- Inner Sanctum Ring containing the two compact 56px 3D dice -->
             <div
               id="diceTouchZone"
               role="button"
               tabindex="0"
               aria-label="ཤོ་གཉིས་ལ་རེག་སྟེ་ཤོ་འཕེན་པ།"
-              class="flex items-center justify-center gap-3 sm:gap-4 z-10 cursor-pointer active:scale-95 transition-transform select-none"
+              class="inner-sanctum-ring cursor-pointer active:scale-95 transition-transform select-none"
             >
-              <!-- Die 1 -->
-              <div class="dice-scene">
-                <div id="dice1" class="dice-cube">
-                  <div class="dice-face face-front">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">ཨཿ</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གཞི།</span>
+              <div class="flex items-center justify-center gap-3">
+                <!-- Compact Die 1 (Primary / གཞི།) -->
+                <div class="compact-dice-scene">
+                  <div id="dice1" class="compact-dice-cube">
+                    <div class="compact-dice-face cface-front">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">ཨཿ</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">དང་པོ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-back">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">དྷཱིཿ</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">དང་པོ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-right">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">ར</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">དང་པོ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-left">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">ན</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">དང་པོ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-top">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">པ</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">དང་པོ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-bottom">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">ཙ</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">དང་པོ།</span>
+                    </div>
                   </div>
-                  <div class="dice-face face-back">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">དྷཱིཿ</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གཞི།</span>
-                  </div>
-                  <div class="dice-face face-right">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">ར</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གཞི།</span>
-                  </div>
-                  <div class="dice-face face-left">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">ན</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གཞི།</span>
-                  </div>
-                  <div class="dice-face face-top">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">པ</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གཞི།</span>
-                  </div>
-                  <div class="dice-face face-bottom">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">ཙ</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གཞི།</span>
+                </div>
+
+                <!-- Compact Die 2 (Secondary / གྲོགས།) -->
+                <div class="compact-dice-scene">
+                  <div id="dice2" class="compact-dice-cube">
+                    <div class="compact-dice-face cface-front">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">ཨཿ</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">གཉིས་པ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-back">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">དྷཱིཿ</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">གཉིས་པ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-right">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">ར</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">གཉིས་པ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-left">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">ན</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">གཉིས་པ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-top">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">པ</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">གཉིས་པ།</span>
+                    </div>
+                    <div class="compact-dice-face cface-bottom">
+                      <span class="tibetan-display text-xl font-bold text-[#6B1D19] leading-none">ཙ</span>
+                      <span class="text-[8px] text-[#7A352E] font-bold mt-0.5">གཉིས་པ།</span>
+                    </div>
                   </div>
                 </div>
               </div>
-
-              <!-- Die 2 -->
-              <div class="dice-scene">
-                <div id="dice2" class="dice-cube">
-                  <div class="dice-face face-front">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">ཨཿ</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གྲོགས།</span>
-                  </div>
-                  <div class="dice-face face-back">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">དྷཱིཿ</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གྲོགས།</span>
-                  </div>
-                  <div class="dice-face face-right">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">ར</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གྲོགས།</span>
-                  </div>
-                  <div class="dice-face face-left">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">ན</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གྲོགས།</span>
-                  </div>
-                  <div class="dice-face face-top">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">པ</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གྲོགས།</span>
-                  </div>
-                  <div class="dice-face face-bottom">
-                    <span class="tibetan-display text-3xl sm:text-4xl font-bold text-[#6B1D19]">ཙ</span>
-                    <span class="text-[10px] text-[#7A352E] font-semibold">གྲོགས།</span>
-                  </div>
-                </div>
-              </div>
+              <span class="text-[10px] font-semibold mt-2.5 opacity-80" style="color: var(--text-secondary);">
+                ཤོ་གཉིས་ལ་རེག་སྟེ་འཕེན།
+              </span>
             </div>
           </div>
 
-          <!-- Mantra Banner -->
-          <div class="mt-4 text-center w-full">
-            <div class="inline-block px-4 py-1.5 rounded-full bg-[#6B1D19] text-[#FDE68A] border border-[#C88A1E] text-sm sm:text-base font-bold tracking-wider shadow-sm">
-              ཨོཾ་ཨ་ར་པ་ཙ་ན་དྷཱིཿ
-            </div>
-            <p id="statusCue" class="mt-2 text-xs sm:text-sm font-medium" style="color: var(--text-muted);">
-              ཤོ་ལ་རེག་པའམ་འོག་གི་མཐེབ་གནོན་མནན་ཏེ་ཤོ་འཕེན།
-            </p>
+          <!-- Mantra Chanting Pill & Counter -->
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <button
+              id="chantMantraBtn"
+              type="button"
+              class="min-h-[40px] px-4 py-1 rounded-full bg-[#6B1D19] hover:bg-[#82241F] text-[#FDE68A] border border-[#C88A1E] text-sm font-bold tracking-wider shadow-sm transition active:scale-95 cursor-pointer flex items-center gap-2"
+              title="གཟུངས་སྔགས་བཟླས་གྲངས་གསོག་པ།"
+            >
+              <span>ཨོཾ་ཨ་ར་པ་ཙ་ན་དྷཱིཿ</span>
+              <span class="px-2 py-0.5 rounded-full bg-black/30 text-xs" id="mantraCountBadge">0</span>
+            </button>
           </div>
+
+          <p id="statusCue" class="mt-2 text-xs sm:text-sm font-medium text-center" style="color: var(--text-muted);">
+            ཐོག་མར་ཁས་ལེན་དམ་བཅའ་དང་ལེན་ཞུས་རྗེས་ཤོ་འཕེན་ཐུབ།
+          </p>
         </div>
 
-        <!-- Primary Action Buttons -->
+        <!-- Primary Cast Button & Reset Button -->
         <div class="flex flex-col sm:flex-row gap-2.5 mt-4">
           <button
             id="castBtn"
             type="button"
-            class="flex-1 min-h-[52px] px-5 py-3 rounded-2xl bg-gradient-to-b from-[#8A2520] to-[#5E1612] hover:from-[#9E2A24] hover:to-[#6B1D19] text-[#FFFDF7] font-bold text-base sm:text-lg border-2 border-[#E5A93B] shadow-lg active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
+            aria-disabled="true"
+            class="flex-1 min-h-[52px] px-5 py-3 rounded-2xl bg-gradient-to-b from-[#8A2520] to-[#5E1612] text-[#FFFDF7] font-bold text-base sm:text-lg border-2 border-[#E5A93B] shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 opacity-60"
           >
-            <span>🎲</span>
-            <span>ཤོ་འཕེན་པ།</span>
+            <span id="castBtnIcon">🔒</span>
+            <span id="castBtnText">ཁས་ལེན་དམ་བཅའ་དང་ལེན་དགོས།</span>
           </button>
 
           <button
@@ -463,38 +566,38 @@
         </div>
       </section>
 
-      <!-- RIGHT COLUMN (7 cols on Desktop): Sacred Divination Scroll & 6-Category Results -->
+      <!-- RIGHT INTERPRETATION PANEL (7 Cols on Desktop) -->
       <section class="lg:col-span-7">
 
-        <!-- Empty / Pre-Divination Altar Welcome State -->
+        <!-- Welcome / Pre-Divination Guidance Card -->
         <div id="emptyWelcomeState" class="surface-card rounded-3xl p-6 sm:p-8 text-center">
-          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#6B1D19] text-[#FDE68A] border-2 border-[#C88A1E] flex items-center justify-center text-3xl shadow-md">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#6B1D19] text-[#FDE68A] border-2 border-[#C88A1E] flex items-center justify-center text-2xl shadow-md">
             ☸
           </div>
-          <h2 class="tibetan-display text-xl sm:text-2xl font-bold mb-2" style="color: var(--text-secondary);">
+          <h2 class="tibetan-display text-lg sm:text-2xl font-bold mb-2" style="color: var(--text-secondary);">
             རྗེ་བཙུན་འཇམ་དཔལ་དབྱངས་ཀྱི་ཤོ་མོ།
           </h2>
           <p class="text-sm sm:text-base max-w-xl mx-auto mb-6 leading-[2.05]" style="color: var(--text-primary);">
-            མོ་འདེབས་པའི་སྐབས་སུ་སེམས་རྩེ་གཅིག་ཏུ་བསྒྲིམས་ཏེ། རང་ཉིད་ཀྱིས་འདྲི་བར་འདོད་པའི་དོན་དག་གཅིག་ཁོ་ནར་དམིགས་ནས་ <strong>«ཨོཾ་ཨ་ར་པ་ཙ་ན་དྷཱིཿ»</strong> ཞེས་བཟླ་བཞིན་ཤོ་འཕེན་པར་བྱའོ། །
+            མོ་འདེབས་ཆས་འདི་ནི་རྩེད་མོ་ལྟ་བུ་མིན་པར། སེམས་རྩེ་གཅིག་པས་རྗེ་བཙུན་འཇམ་པའི་དབྱངས་ལ་གསོལ་བ་འདེབས་བཞིན་ <strong>«ཨོཾ་ཨ་ར་པ་ཙ་ན་དྷཱིཿ»</strong> ཞེས་བཟླས་ཏེ་ཤོ་འཕེན་པར་བྱའོ། །
           </p>
 
-          <!-- Preview of the 6 Divination Dimensions -->
+          <!-- Preview of the 6 Divination Categories -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-left max-w-xl mx-auto">
             <div class="subtle-box rounded-xl p-3">
               <div class="text-xs font-bold" style="color: var(--text-secondary);">☸ སྤྱིའི་འབྲས་བུ།</div>
               <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">རབ་འབྲིང་ཐ་མའི་བརྟག་པ།</div>
             </div>
             <div class="subtle-box rounded-xl p-3">
-              <div class="text-xs font-bold" style="color: var(--text-secondary);">🏠 ཁྱིམ་ཚང་དང་ནང་མི།</div>
+              <div class="text-xs font-bold" style="color: var(--text-secondary);">🏠 ཁྱིམ་ཚང་དང་སྲོག་ལུས།</div>
               <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">ནང་མིའི་བདེ་སྐྱིད་མཐུན་སྒྲིལ།</div>
             </div>
             <div class="subtle-box rounded-xl p-3">
-              <div class="text-xs font-bold" style="color: var(--text-secondary);">🪙 ཚོང་ལས་དང་དཔལ་འབྱོར།</div>
+              <div class="text-xs font-bold" style="color: var(--text-secondary);">🪙 ཚོང་ལས་དང་ནོར་ཕྱུགས།</div>
               <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">ནོར་ལོངས་དང་ལས་དོན་འཕེལ་རྒྱས།</div>
             </div>
             <div class="subtle-box rounded-xl p-3">
-              <div class="text-xs font-bold" style="color: var(--text-secondary);">🐎 འགྲུལ་བཞུད་དང་ལས་དོན།</div>
-              <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">ཕྱོགས་བསྐྱོད་དང་མགྲོན་པོའི་གནས་ཚུལ།</div>
+              <div class="text-xs font-bold" style="color: var(--text-secondary);">🐎 འགྲུལ་བཞུད་དང་དོན་གཉེར།</div>
+              <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">ཕྱོགས་བསྐྱོད་དང་བསམ་དོན་འགྲུབ་ཚུལ།</div>
             </div>
             <div class="subtle-box rounded-xl p-3">
               <div class="text-xs font-bold" style="color: var(--text-secondary);">🌿 ནད་གཞི་དང་འཕྲོད་བསྟེན།</div>
@@ -507,17 +610,17 @@
           </div>
         </div>
 
-        <!-- Active Divination Result Card -->
+        <!-- Active 6-Category Divination Result Card -->
         <div
           id="resultSection"
           class="hidden surface-card rounded-3xl p-4 sm:p-6 animate-reveal"
           aria-live="polite"
         >
-          <!-- Result Header: Syllables, Rank Badge (རབ་ / འབྲིང་ / ཐ་མ་), Copy Button -->
+          <!-- Result Header -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 mb-4" style="border-color: var(--border-card);">
             <div class="flex items-center gap-3.5">
               <div class="px-4 py-2 rounded-2xl bg-[#6B1D19] text-[#FDE68A] border-2 border-[#C88A1E] text-center shadow-sm shrink-0">
-                <div class="text-[10px] opacity-80">བབས་པའི་ཡིག་འབྲུ།</div>
+                <div class="text-[10px] opacity-85">བབས་པའི་ཡིག་འབྲུ།</div>
                 <div id="resSyllablePair" class="tibetan-display text-2xl sm:text-3xl font-bold tracking-widest">
                   ཨཿ ཨཿ
                 </div>
@@ -529,12 +632,12 @@
                   </span>
                 </div>
                 <h3 id="resTitle" class="tibetan-display text-base sm:text-xl font-bold" style="color: var(--text-secondary);">
-                  ནམ་མཁའ་དྭངས་ཤིང་ཉི་འོད་ཤར་བའི་མོ།
+                  མཚོ་ཆེན་རླབས་བྲལ་ཉི་འོད་ཤར་བའི་མོ།
                 </h3>
               </div>
             </div>
 
-            <!-- Copy Result Action -->
+            <!-- Copy Result Button -->
             <button
               id="copyResultBtn"
               type="button"
@@ -546,17 +649,17 @@
             </button>
           </div>
 
-          <!-- User's Asked Question Display -->
+          <!-- User Intention Display -->
           <div id="askedQuestionDisplay" class="hidden mb-4 px-3.5 py-2 rounded-xl subtle-box text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
           </div>
 
-          <!-- Traditional Poetic Oracle Verse -->
+          <!-- Traditional Poetic Verse -->
           <div class="rounded-2xl p-4 mb-5 border border-[#C88A1E]/60" style="background-color: var(--accent-gold-soft);">
             <p id="resVerse" class="tibetan-display text-sm sm:text-base font-semibold text-center leading-[2.1]" style="color: var(--text-primary);">
             </p>
           </div>
 
-          <!-- Category View Mode Controls (Pill Tabs vs All 6 Grid) -->
+          <!-- Mobile Tab Toggle vs Desktop Structured Grid Header -->
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span class="text-xs font-bold" style="color: var(--text-muted);">
               མོ་འབྲས་སྡེ་ཚན་དྲུག
@@ -564,81 +667,81 @@
             <button
               id="toggleViewModeBtn"
               type="button"
-              class="min-h-[36px] px-3 py-1 rounded-xl subtle-box text-xs font-semibold transition active:scale-95 cursor-pointer"
+              class="lg:hidden min-h-[36px] px-3 py-1 rounded-xl subtle-box text-xs font-semibold transition active:scale-95 cursor-pointer"
               style="color: var(--text-secondary);"
             >
               ཚང་མ་མཉམ་དུ་ལྟ་བ།
             </button>
           </div>
 
-          <!-- 6 Category Selector Pills -->
-          <div id="categoryTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4" role="tablist">
-            <button type="button" data-cat="overall" role="tab" aria-selected="true" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition flex items-center justify-center gap-1.5 cursor-pointer bg-[#6B1D19] text-[#FFFDF7] border-[#C88A1E]">
+          <!-- Mobile 2x3 Category Selector Tabs -->
+          <div id="categoryTabsGrid" class="lg:hidden grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4" role="tablist">
+            <button type="button" data-cat="overall" role="tab" aria-selected="true" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold border-2 transition flex items-center justify-center gap-1.5 cursor-pointer bg-[#6B1D19] text-[#FFFDF7] border-[#C88A1E]">
               <span>☸</span><span>སྤྱིའི་འབྲས་བུ།</span>
             </button>
-            <button type="button" data-cat="family" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
-              <span>🏠</span><span>ཁྱིམ་ཚང་དང་ནང་མི།</span>
+            <button type="button" data-cat="family" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
+              <span>🏠</span><span>ཁྱིམ་ཚང་དང་སྲོག་ལུས།</span>
             </button>
-            <button type="button" data-cat="wealth" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
-              <span>🪙</span><span>ཚོང་ལས་དང་དཔལ་འབྱོར།</span>
+            <button type="button" data-cat="wealth" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
+              <span>🪙</span><span>ཚོང་ལས་དང་ནོར་ཕྱུགས།</span>
             </button>
-            <button type="button" data-cat="travel" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
-              <span>🐎</span><span>འགྲུལ་བཞུད་དང་ལས་དོན།</span>
+            <button type="button" data-cat="travel" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
+              <span>🐎</span><span>འགྲུལ་བཞུད་དང་དོན་གཉེར།</span>
             </button>
-            <button type="button" data-cat="health" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
+            <button type="button" data-cat="health" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
               <span>🌿</span><span>ནད་གཞི་དང་འཕྲོད་བསྟེན།</span>
             </button>
-            <button type="button" data-cat="advice" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
+            <button type="button" data-cat="advice" role="tab" aria-selected="false" class="cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box">
               <span>🪔</span><span>རིམ་གྲོ་དང་ལམ་སྟོན།</span>
             </button>
           </div>
 
-          <!-- Focused Single-Category Reader Card -->
-          <div id="singleCategoryReader" class="subtle-box rounded-2xl p-4 sm:p-5 border-2" style="border-color: var(--accent-gold);">
-            <h4 class="text-base sm:text-lg font-bold flex items-center gap-2 mb-2 pb-2 border-b" style="color: var(--text-secondary); border-color: var(--border-card);">
+          <!-- Mobile Focused Single-Category Reader -->
+          <div id="singleCategoryReader" class="lg:hidden subtle-box rounded-2xl p-4 border-2" style="border-color: var(--accent-gold);">
+            <h4 class="text-base font-bold flex items-center gap-2 mb-2 pb-2 border-b" style="color: var(--text-secondary); border-color: var(--border-card);">
               <span id="readerIcon">☸</span>
               <span id="readerTitle">སྤྱིའི་འབྲས་བུ།</span>
             </h4>
-            <p id="readerBody" class="text-base sm:text-[17px] leading-[2.1]" style="color: var(--text-primary);"></p>
+            <p id="readerBody" class="text-base leading-[2.1]" style="color: var(--text-primary);"></p>
           </div>
 
-          <!-- All 6 Categories Structured Grid (Hidden by default until toggled) -->
-          <div id="allCategoriesGrid" class="hidden grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Structured 6-Card Grid (Always visible on Desktop lg:grid, toggleable on Mobile) -->
+          <div id="allCategoriesGrid" class="hidden lg:grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="subtle-box rounded-2xl p-4">
               <h4 class="text-sm font-bold mb-1.5 flex items-center gap-1.5" style="color: var(--text-secondary);">
                 <span>☸</span><span>སྤྱིའི་འབྲས་བུ།</span>
               </h4>
-              <p id="gridOverall" class="text-sm leading-[2.0]"></p>
+              <p id="gridOverall" class="text-sm leading-[2.05]"></p>
             </div>
             <div class="subtle-box rounded-2xl p-4">
               <h4 class="text-sm font-bold mb-1.5 flex items-center gap-1.5" style="color: var(--text-secondary);">
-                <span>🏠</span><span>ཁྱིམ་ཚང་དང་ནང་མི།</span>
+                <span>🏠</span><span>ཁྱིམ་ཚང་དང་སྲོག་ལུས།</span>
               </h4>
-              <p id="gridFamily" class="text-sm leading-[2.0]"></p>
+              <p id="gridFamily" class="text-sm leading-[2.05]"></p>
             </div>
             <div class="subtle-box rounded-2xl p-4">
               <h4 class="text-sm font-bold mb-1.5 flex items-center gap-1.5" style="color: var(--text-secondary);">
-                <span>🪙</span><span>ཚོང་ལས་དང་དཔལ་འབྱོར།</span>
+                <span>🪙</span><span>ཚོང་ལས་དང་ནོར་ཕྱུགས།</span>
               </h4>
-              <p id="gridWealth" class="text-sm leading-[2.0]"></p>
+              <p id="gridWealth" class="text-sm leading-[2.05]"></p>
             </div>
             <div class="subtle-box rounded-2xl p-4">
               <h4 class="text-sm font-bold mb-1.5 flex items-center gap-1.5" style="color: var(--text-secondary);">
-                <span>🐎</span><span>འགྲུལ་བཞུད་དང་ལས་དོན།</span>
+                <span>🐎</span><span>འགྲུལ་བཞུད་དང་དོན་གཉེར།</span>
               </h4>
-              <p id="gridTravel" class="text-sm leading-[2.0]"></p>
+              <p id="gridTravel" class="text-sm leading-[2.05]"></p>
             </div>
             <div class="subtle-box rounded-2xl p-4">
               <h4 class="text-sm font-bold mb-1.5 flex items-center gap-1.5" style="color: var(--text-secondary);">
                 <span>🌿</span><span>ནད་གཞི་དང་འཕྲོད་བསྟེན།</span>
               </h4>
-              <p id="gridHealth" class="text-sm leading-[2.0]"></p>
+              <p id="gridHealth" class="text-sm leading-[2.05]"></p>
             </div>
             <div class="rounded-2xl p-4 border border-[#C88A1E]" style="background-color: var(--accent-gold-soft);">
               <h4 class="text-sm font-bold mb-1.5 flex items-center gap-1.5" style="color: var(--text-secondary);">
                 <span>🪔</span><span>རིམ་གྲོ་དང་ལམ་སྟོན།</span>
               </h4>
-              <p id="gridAdvice" class="text-sm font-medium leading-[2.0]"></p>
+              <p id="gridAdvice" class="text-sm font-medium leading-[2.05]"></p>
             </div>
           </div>
 
@@ -652,8 +755,104 @@
     </div>
   </main>
 
-  <!-- SLIDE-OVER DRAWER / MODAL FOR GUIDE, 36-COMBINATION MATRIX & HISTORY -->
-  <div id="drawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex justify-end">
+  <!-- MANDATORY PRE-DIVINATION SACRED COMMITMENT MODAL (TRILINGUAL: TIBETAN / ENGLISH / GERMAN) -->
+  <div
+    id="pledgeModalBackdrop"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pledgeModalTitle"
+  >
+    <div class="w-full max-w-2xl surface-card rounded-3xl border-2 border-[#C88A1E] shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Top Sacred Header -->
+      <div class="bg-[#6B1D19] text-[#FFFDF7] px-5 py-4 border-b-2 border-[#C88A1E] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl text-[#FDE68A]">☸</span>
+          <div>
+            <h2 id="pledgeModalTitle" class="tibetan-display text-base sm:text-lg font-bold text-[#FDE68A]">
+              ༄༅། །མོ་མ་འདེབས་པའི་སྔོན་གྱི་ཁས་ལེན་དམ་བཅའ།
+            </h2>
+            <p class="text-[11px] sm:text-xs text-[#FBF6EC]/85">
+              Sacred Commitment · Heiliges Gelöbnis
+            </p>
+          </div>
+        </div>
+        <!-- Close button only visible if already accepted once -->
+        <button
+          id="closePledgeModalBtn"
+          type="button"
+          class="hidden min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-[#FFFDF7] flex items-center justify-center font-bold cursor-pointer"
+          aria-label="སྒོ་རྒྱག་པ།"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Trilingual Pledge Content -->
+      <div class="p-4 sm:p-6 space-y-3.5 max-h-[68dvh] overflow-y-auto">
+        <!-- 1. TIBETAN (བོད་ཡིག) -->
+        <div class="subtle-box rounded-2xl p-3.5 sm:p-4 border-l-4" style="border-left-color: #6B1D19;">
+          <div class="text-xs font-bold mb-1" style="color: var(--text-secondary);">
+            བོད་ཡིག (Tibetan)
+          </div>
+          <p class="text-sm sm:text-[15px] leading-[2.05]" style="color: var(--text-primary);">
+            འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་འདེབས་ཆས་འདི་བཞིན་རྩེད་མོ་དང་རྩེད་འཇོ་ལྟ་བུ་མིན་པར། དད་གུས་དང་དྲན་ཤེས་བརྟན་པོས་སེམས་རྩེ་གཅིག་པས་མོ་འདེབས་རྒྱུའི་ཁས་ལེན་དམ་བཅའ་ལ་དང་ལེན་ཞུ་རྒྱུ་ཡིན།
+          </p>
+        </div>
+
+        <!-- 2. ENGLISH -->
+        <div class="subtle-box rounded-2xl p-3.5 sm:p-4 border-l-4" style="border-left-color: #C88A1E;">
+          <div class="text-xs font-bold mb-1" style="color: var(--text-secondary);">
+            English
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">
+            I solemnly commit that I will not treat this Manjushri Mo Divination tool as a casual game or mere entertainment, and that I will cast the Mo with sincerity, respect, and a focused, single-pointed mind.
+          </p>
+        </div>
+
+        <!-- 3. GERMAN (DEUTSCH) -->
+        <div class="subtle-box rounded-2xl p-3.5 sm:p-4 border-l-4" style="border-left-color: #1E3A8A;">
+          <div class="text-xs font-bold mb-1" style="color: var(--text-secondary);">
+            Deutsch (German)
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-primary);">
+            Ich verpflichte mich feierlich, dieses Manjushri-Mo-Orakel nicht wie ein bloßes Spiel oder zur Unterhaltung zu benutzen, sondern das Mo mit Aufrichtigkeit, Respekt und einem gesammelten, einsgerichteten Geist zu werfen.
+          </p>
+        </div>
+
+        <!-- Required Acceptance Checkbox -->
+        <label
+          for="pledgeCheckbox"
+          class="flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition select-none"
+          style="border-color: var(--accent-gold); background-color: var(--accent-gold-soft);"
+        >
+          <input
+            id="pledgeCheckbox"
+            type="checkbox"
+            class="mt-1 w-5 h-5 accent-[#6B1D19] rounded cursor-pointer shrink-0"
+          />
+          <span class="text-xs sm:text-sm font-bold leading-relaxed" style="color: var(--text-primary);">
+            ཁས་ལེན་དམ་བཅའ་གོང་གསལ་ལ་དང་ལེན་ཞུ། / I solemnly accept this commitment / Ich nehme dieses Gelöbnis an.
+          </span>
+        </label>
+      </div>
+
+      <!-- Modal Confirmation Footer -->
+      <div class="px-4 sm:px-6 py-4 border-t flex flex-col sm:flex-row items-center justify-end gap-2.5" style="border-color: var(--border-card);">
+        <button
+          id="confirmPledgeBtn"
+          type="button"
+          disabled
+          class="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-2xl bg-gradient-to-b from-[#8A2520] to-[#5E1612] text-[#FFFDF7] font-bold text-sm sm:text-base border-2 border-[#E5A93B] shadow-md transition-all opacity-45 cursor-not-allowed"
+        >
+          ཁས་ལེན་དང་ལེན་ཞུ། · I Accept &amp; Commit · Ich stimme zu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER FOR GUIDE, 36-COMBINATION MATRIX & HISTORY -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex justify-end">
     <div
       class="w-full max-w-lg h-full surface-card border-l-2 border-[#C88A1E] flex flex-col justify-between overflow-hidden"
       role="dialog"
@@ -689,9 +888,9 @@
         </button>
       </div>
 
-      <!-- Drawer Content Scroll Area -->
+      <!-- Drawer Body -->
       <div class="p-5 overflow-y-auto flex-grow space-y-4">
-        <!-- Tab 1: Instructions -->
+        <!-- Tab 1: Guide -->
         <div id="dpanel-guide" class="space-y-3 text-sm leading-[2.05]">
           <div class="subtle-box rounded-2xl p-4">
             <h4 class="font-bold mb-1" style="color: var(--text-secondary);">༡། ཀུན་སློང་དང་གསོལ་འདེབས།</h4>
@@ -713,7 +912,7 @@
           </div>
         </div>
 
-        <!-- Tab 2: 36-Combination Lookup Matrix -->
+        <!-- Tab 2: 36-Combination Lookup Table -->
         <div id="dpanel-matrix" class="hidden space-y-3">
           <p class="text-xs" style="color: var(--text-muted);">
             ཡིག་འབྲུ་སོ་སོར་མནན་ན་དེའི་མོ་འབྲས་ཐད་ཀར་གཟིགས་ཐུབ།
@@ -721,7 +920,7 @@
           <div id="matrixGrid" class="grid grid-cols-3 gap-2"></div>
         </div>
 
-        <!-- Tab 3: Recent History -->
+        <!-- Tab 3: History -->
         <div id="dpanel-history" class="hidden space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs" style="color: var(--text-muted);">ཉེ་ཆར་བཏབ་པའི་མོ་འབྲས་ཁག</span>
@@ -735,23 +934,23 @@
     </div>
   </div>
 
-  <!-- FOOTER ATTRIBUTION -->
+  <!-- FOOTER -->
   <footer
     style="background-color: var(--bg-header); border-top: 1.5px solid var(--accent-gold);"
     class="w-full text-[#FBF6EC]/85 py-4 px-4 text-center text-xs sm:text-sm mt-8"
   >
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>བོད་ཀྱི་སྲོལ་རྒྱུན་འཇམ་དཔལ་དབྱངས་ཀྱི་ཤོ་མོ།</span>
-      <span class="text-[#FDE68A] font-medium">བེ་རི་བ་ནོར་བུས་བཟོས། · bodyig.one</span>
+      <span>བོད་ཀྱི་སྲོལ་རྒྱུན་འཇམ་དཔལ་དབྱངས་ཀྱི་ཡིག་འབྲུ་དྲུག་པའི་ཤོ་མོ།</span>
+      <span class="text-[#FDE68A] font-medium">བཟོ་མཁན། བེ་རི་བ་ནོར་བུ། · bodyig.one</span>
     </div>
   </footer>
 
-  <!-- APPLICATION SCRIPT -->
+  <!-- COMPLETE APPLICATION SCRIPT -->
   <script>
     (function () {
       'use strict';
 
-      // 1. Six Sacred Syllables of Manjushri
+      // 1. Six Sacred Syllables of Manjushri (ཨཿ ར་ པ་ ཙ་ ན་ དྷཱིཿ)
       const SYLLABLES = [
         {
           id: 'AH',
@@ -762,9 +961,9 @@
           rotX: 0,
           rotY: 0,
           overall: 'ནམ་མཁའ་གཡའ་དག་པ་ལྟར་བྱ་བ་ཐམས་ཅད་གསལ་ཞིང་འགྲུབ་པའི་རྟགས་ཡིན།',
-          family: 'ནང་མི་འཆམ་མཐུན་དང་བསམ་པ་དགེ་བས་བདེ་སྐྱིད་འབྱུང་།',
+          family: 'ནང་མི་འཆམ་མཐུན་དང་བསམ་པ་དགེ་བས་སྲོག་ལུས་བདེ་སྐྱིད་འབྱུང་།',
           wealth: 'ནོར་ལོངས་སྤྱོད་རང་བཞིན་གྱིས་འཕེལ་ཞིང་དཀའ་ངལ་མེད།',
-          travel: 'འགྲུལ་བཞུད་བདེ་ཞིང་མགྲོན་པོ་དུས་ཐོག་ཏུ་འབྱོར།',
+          travel: 'འགྲུལ་བཞུད་བདེ་ཞིང་དོན་གཉེར་དུས་ཐོག་ཏུ་འགྲུབ།',
           health: 'ནད་གཞི་ཡང་ཞིང་བར་ཆད་མེད་པར་མྱུར་དུ་དྲག་སྐྱེད་འབྱུང་།',
           advice: 'འཇམ་དཔལ་མཚན་བརྗོད་འདོན་པ་དང་མར་མེ་ཕུལ་ན་ཤིན་ཏུ་དགེ།',
         },
@@ -777,7 +976,7 @@
           rotX: 0,
           rotY: -90,
           overall: 'མེ་ལྕེ་གྱེན་དུ་འབར་བ་ལྟར་གཟི་བརྗིད་དང་སྙན་གྲགས་རྒྱས་པའི་དུས་ཡིན།',
-          family: 'ཁྱིམ་ཚང་ནང་དཔལ་འབྱོར་དང་གཟི་བརྗིད་འཕེལ་མོད་ཁོང་ཁྲོ་སྤང་དགོས།',
+          family: 'ཁྱིམ་ཚང་ནང་གཟི་བརྗིད་འཕེལ་མོད་ཁོང་ཁྲོ་དང་རྩོད་གླེང་སྤང་དགོས།',
           wealth: 'ཚོང་ལས་དང་ཁེ་སྤོགས་ཆེན་པོ་འབྱུང་བའི་གོ་སྐབས་བཟང་།',
           travel: 'ལམ་བར་དུ་མྱུར་སྟབས་ཆེ་བས་གཟབ་ནན་བྱས་ན་དོན་འགྲུབ།',
           health: 'ཚ་བའི་ནད་དང་རླུང་མཁྲིས་ལ་ཅུང་ཟད་གཟབ་དགོས།',
@@ -845,22 +1044,22 @@
         },
       ];
 
-      // 2. Key Curated Sacred Combinations
+      // 2. Curated Traditional Poetic & Banner Combinations
       const SPECIAL_COMBINATIONS = {
         'AH-AH': {
-          title: 'ནམ་མཁའ་དྭངས་ཤིང་ཉི་འོད་ཤར་བའི་མོ།',
+          title: 'མཚོ་ཆེན་རླབས་བྲལ་ཉི་འོད་ཤར་བའི་མོ།',
           rank: 'རབ། (མཆོག་ཏུ་བཟང་པོ།)',
           badgeClass: 'bg-emerald-800 text-white',
           verse: '«སྤྲིན་བྲལ་ནམ་མཁའི་དཀྱིལ་འཁོར་ནས། །ཉི་ཟླའི་འོད་ཟེར་འཕྲོ་བ་བཞིན། །བསམ་པའི་དོན་ཀུན་ལྷུན་གྱིས་འགྲུབ། །བཀྲ་ཤིས་དགེ་མཚན་རྒྱས་པར་འགྱུར།»',
           overall: 'མོ་འདི་ནི་ནམ་མཁའ་གཡའ་དག་པ་ལྟར་སྒྲིབ་པ་དང་བར་ཆད་མེད་པར་བསམ་དོན་ཐམས་ཅད་ལྷུན་གྱིས་འགྲུབ་པའི་རྟགས་མཆོག་ཡིན།',
-          family: 'ནང་མི་ཀུན་བློ་སེམས་མཐུན་ཞིང་ཁྱིམ་ཚང་ནང་ཞི་བདེ་དང་དགའ་སྤྲོ་རྒྱས།',
+          family: 'ནང་མི་ཀུན་བློ་སེམས་མཐུན་ཞིང་སྲོག་ལུས་བདེ་ཐང་ངང་ཁྱིམ་ཚང་ནང་དགའ་སྤྲོ་རྒྱས།',
           wealth: 'ཚོང་ལས་དང་དཔལ་འབྱོར་གྱི་ལམ་ཁ་ཡངས་ཤིང་འབད་མེད་དུ་ནོར་ལོངས་འཕེལ།',
-          travel: 'འགྲུལ་བཞུད་བདེ་ལེགས་ངང་འགྲུབ་ཅིང་རེ་སྒུག་བྱེད་པའི་མགྲོན་པོ་མྱུར་དུ་འབྱོར།',
+          travel: 'འགྲུལ་བཞུད་བདེ་ལེགས་ངང་འགྲུབ་ཅིང་དོན་གཉེར་གྱི་བྱ་བ་མྱུར་དུ་འགྲུབ།',
           health: 'ནད་གཞི་ཡོད་ན་མྱུར་དུ་དྭངས་ཤིང་། ལུས་སེམས་བདེ་ཐང་ངང་བར་ཆད་མེད།',
           advice: 'དཀོན་མཆོག་གསུམ་ལ་མཆོད་པ་འབུལ་བ་དང་འཇམ་དཔལ་མཚན་བརྗོད་བཀླགས་ན་བསོད་ནམས་ལྷག་པར་འཕེལ།',
         },
         'DHIH-DHIH': {
-          title: 'ཡེ་ཤེས་ཉི་མ་ཤར་བའི་དངོས་གྲུབ་ཀྱི་མོ།',
+          title: 'གསེར་གྱི་རྒྱལ་མཚན་ཡེ་ཤེས་ཤར་བའི་མོ།',
           rank: 'རབ། (ཤིན་ཏུ་བཟང་པོ།)',
           badgeClass: 'bg-emerald-800 text-white',
           verse: '«འཇམ་དཔལ་དཔའ་བོའི་ཐུགས་རྗེ་ཡིས། །མི་ཤེས་མུན་པ་ཀུན་བསལ་ནས། །ཤེས་རབ་བློ་གྲོས་མཆོག་ཏུ་རྒྱས། །འདོད་པའི་དོན་རྣམས་མྱུར་དུ་འགྲུབ།»',
@@ -884,7 +1083,7 @@
           advice: 'བསང་མཆོད་འབུལ་བ་དང་བྱམས་སྙིང་རྗེའི་སྒོ་ནས་བཟོད་པ་བསྒོམ་པར་བྱ།',
         },
         'NA-NA': {
-          title: 'རི་བོ་བརྟན་པོར་གནས་པའི་མོ།',
+          title: 'གསེར་གྱི་རི་བོ་བརྟན་པོར་གནས་པའི་མོ།',
           rank: 'འབྲིང་། (བརྟན་བརླིང་།)',
           badgeClass: 'bg-amber-700 text-white',
           verse: '«གསེར་གྱི་རི་བོ་བརྟན་པ་བཞིན། །གཞི་རྩ་བརྟན་ཞིང་འགྱུར་བ་མེད། །འཕྲལ་དུ་མྱུར་བར་མི་འགྲུབ་ཀྱང་། །ཕུགས་སུ་བདེ་ལེགས་འབྱུང་བར་འགྱུར།»',
@@ -921,7 +1120,7 @@
         },
       };
 
-      // 3. Complete 36-Combination Resolution Function
+      // 3. Complete 36-Combination Resolution Engine
       function getDivinationInterpretation(s1, s2) {
         const key = `${s1.id}-${s2.id}`;
         if (SPECIAL_COMBINATIONS[key]) {
@@ -972,7 +1171,7 @@
         };
       }
 
-      // 4. Web Audio API Ceremonial Chime & Wooden Dice Synthesis (Zero External Dependencies)
+      // 4. Web Audio API Ceremonial Bell & Wooden Dice Synthesis
       let audioCtx = null;
       let soundEnabled = true;
 
@@ -986,22 +1185,20 @@
 
           const now = audioCtx.currentTime;
           if (type === 'roll') {
-            // Subtle wooden dice rattle clicks
-            [0, 0.14, 0.28, 0.44, 0.62].forEach((offset, idx) => {
+            [0, 0.13, 0.27, 0.42, 0.58].forEach((offset, idx) => {
               const osc = audioCtx.createOscillator();
               const gain = audioCtx.createGain();
               osc.type = 'triangle';
-              osc.frequency.setValueAtTime(190 + idx * 28, now + offset);
-              osc.frequency.exponentialRampToValueAtTime(75, now + offset + 0.06);
-              gain.gain.setValueAtTime(0.14, now + offset);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.07);
+              osc.frequency.setValueAtTime(210 + idx * 26, now + offset);
+              osc.frequency.exponentialRampToValueAtTime(80, now + offset + 0.05);
+              gain.gain.setValueAtTime(0.13, now + offset);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.06);
               osc.connect(gain);
               gain.connect(audioCtx.destination);
               osc.start(now + offset);
-              osc.stop(now + offset + 0.08);
+              osc.stop(now + offset + 0.07);
             });
           } else if (type === 'chime') {
-            // Sacred Tibetan singing bowl harmonic chime
             [528, 792, 1056].forEach((freq, i) => {
               const osc = audioCtx.createOscillator();
               const gain = audioCtx.createGain();
@@ -1016,11 +1213,10 @@
               osc.stop(now + i * 0.08 + 1.9);
             });
           } else if (type === 'bead') {
-            // Gentle mala bead click
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.setValueAtTime(440, now);
             gain.gain.setValueAtTime(0.08, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
             osc.connect(gain);
@@ -1028,16 +1224,25 @@
             osc.start(now);
             osc.stop(now + 0.07);
           }
-        } catch (e) {
-          console.warn('Web Audio skipped:', e);
-        }
+        } catch (e) {}
       }
 
-      // 5. DOM References & State
+      // 5. DOM References & Application State
+      const pledgeModalBackdrop = document.getElementById('pledgeModalBackdrop');
+      const pledgeCheckbox = document.getElementById('pledgeCheckbox');
+      const confirmPledgeBtn = document.getElementById('confirmPledgeBtn');
+      const closePledgeModalBtn = document.getElementById('closePledgeModalBtn');
+      const openPledgeBtn = document.getElementById('openPledgeBtn');
+      const pledgeStatusBadge = document.getElementById('pledgeStatusBadge');
+      const pledgeBadgeIcon = document.getElementById('pledgeBadgeIcon');
+      const pledgeBadgeText = document.getElementById('pledgeBadgeText');
+
       const dice1El = document.getElementById('dice1');
       const dice2El = document.getElementById('dice2');
       const diceTouchZone = document.getElementById('diceTouchZone');
       const castBtn = document.getElementById('castBtn');
+      const castBtnIcon = document.getElementById('castBtnIcon');
+      const castBtnText = document.getElementById('castBtnText');
       const resetBtn = document.getElementById('resetBtn');
       const statusCue = document.getElementById('statusCue');
       const questionInput = document.getElementById('questionInput');
@@ -1067,20 +1272,21 @@
 
       const CATEGORY_META = {
         overall: { icon: '☸', title: 'སྤྱིའི་འབྲས་བུ།' },
-        family:  { icon: '🏠', title: 'ཁྱིམ་ཚང་དང་ནང་མི།' },
-        wealth:  { icon: '🪙', title: 'ཚོང་ལས་དང་དཔལ་འབྱོར།' },
-        travel:  { icon: '🐎', title: 'འགྲུལ་བཞུད་དང་ལས་དོན།' },
+        family:  { icon: '🏠', title: 'ཁྱིམ་ཚང་དང་སྲོག་ལུས།' },
+        wealth:  { icon: '🪙', title: 'ཚོང་ལས་དང་ནོར་ཕྱུགས།' },
+        travel:  { icon: '🐎', title: 'འགྲུལ་བཞུད་དང་དོན་གཉེར།' },
         health:  { icon: '🌿', title: 'ནད་གཞི་དང་འཕྲོད་བསྟེན།' },
         advice:  { icon: '🪔', title: 'རིམ་གྲོ་དང་ལམ་སྟོན།' },
       };
 
+      let pledgeAccepted = false;
       let isRolling = false;
       let currentResult = null;
-      let showingAllGrid = false;
+      let showingAllMobileGrid = false;
       let mantraCount = 0;
       let divinationHistory = [];
 
-      // Load saved theme & history safely
+      // Load saved theme & history
       try {
         const savedTheme = localStorage.getItem('bodyig_mo_theme');
         if (savedTheme === 'indigo' || savedTheme === 'parchment') {
@@ -1091,7 +1297,58 @@
         if (Array.isArray(savedHistory)) divinationHistory = savedHistory;
       } catch (e) {}
 
-      // Theme Toggle (Ceremonial Warm Parchment <-> Midnight Royal Indigo)
+      // 6. Mandatory Sacred Pledge Logic
+      pledgeCheckbox.addEventListener('change', () => {
+        if (pledgeCheckbox.checked) {
+          confirmPledgeBtn.disabled = false;
+          confirmPledgeBtn.classList.remove('opacity-45', 'cursor-not-allowed');
+          confirmPledgeBtn.classList.add('cursor-pointer', 'hover:from-[#9E2A24]', 'hover:to-[#6B1D19]', 'active:scale-[0.98]');
+        } else {
+          confirmPledgeBtn.disabled = true;
+          confirmPledgeBtn.classList.add('opacity-45', 'cursor-not-allowed');
+          confirmPledgeBtn.classList.remove('cursor-pointer', 'hover:from-[#9E2A24]', 'hover:to-[#6B1D19]', 'active:scale-[0.98]');
+        }
+      });
+
+      function unlockDivinationArena() {
+        pledgeAccepted = true;
+        pledgeModalBackdrop.classList.add('hidden');
+        closePledgeModalBtn.classList.remove('hidden');
+
+        // Unlock Cast Button
+        castBtn.setAttribute('aria-disabled', 'false');
+        castBtn.classList.remove('opacity-60');
+        castBtn.classList.add('hover:from-[#9E2A24]', 'hover:to-[#6B1D19]', 'active:scale-[0.98]');
+        castBtnIcon.textContent = '🎲';
+        castBtnText.textContent = 'ཤོ་འཕེན་པ། (Cast Mo)';
+
+        // Update Badge
+        pledgeStatusBadge.className = 'min-h-[36px] px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 border transition cursor-pointer bg-emerald-600/15 border-emerald-600/40 text-emerald-800 dark:text-emerald-300';
+        pledgeBadgeIcon.textContent = '✓';
+        pledgeBadgeText.textContent = 'དམ་བཅའ་དང་ལེན་ཞུས།';
+
+        statusCue.textContent = 'ཤོ་གཉིས་ལ་རེག་པའམ་འོག་གི་མཐེབ་གནོན་མནན་ཏེ་ཤོ་འཕེན།';
+        playWebAudioEffect('chime');
+      }
+
+      confirmPledgeBtn.addEventListener('click', () => {
+        if (!pledgeCheckbox.checked) return;
+        unlockDivinationArena();
+      });
+
+      function openPledgeModal() {
+        pledgeModalBackdrop.classList.remove('hidden');
+      }
+
+      openPledgeBtn.addEventListener('click', openPledgeModal);
+      pledgeStatusBadge.addEventListener('click', openPledgeModal);
+      closePledgeModalBtn.addEventListener('click', () => {
+        if (pledgeAccepted) {
+          pledgeModalBackdrop.classList.add('hidden');
+        }
+      });
+
+      // 7. Theme, Sound & Mantra Counter
       document.getElementById('themeToggleBtn').addEventListener('click', () => {
         const current = document.documentElement.getAttribute('data-theme');
         const next = current === 'indigo' ? 'parchment' : 'indigo';
@@ -1100,32 +1357,51 @@
         try { localStorage.setItem('bodyig_mo_theme', next); } catch (e) {}
       });
 
-      // Sound Toggle
       document.getElementById('soundToggleBtn').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         document.getElementById('soundIcon').textContent = soundEnabled ? '🔔' : '🔕';
       });
 
-      // Mantra Counter Button
-      document.getElementById('mantraCounterBtn').addEventListener('click', () => {
+      document.getElementById('chantMantraBtn').addEventListener('click', () => {
         mantraCount += 1;
-        document.getElementById('mantraCountVal').textContent = mantraCount;
+        document.getElementById('mantraCountBadge').textContent = mantraCount;
         playWebAudioEffect('bead');
       });
 
-      // Highlight Active Mandala Syllables
-      function highlightMandalaSyllables(id1, id2) {
-        document.querySelectorAll('.mandala-node').forEach((n) => n.classList.remove('active-syllable'));
-        if (id1) document.getElementById(`node-${id1}`)?.classList.add('active-syllable');
-        if (id2) document.getElementById(`node-${id2}`)?.classList.add('active-syllable');
+      // 8. Outer Mandala Ring Syllable Highlighting (1st Primary & 2nd Secondary)
+      function highlightOuterSyllables(id1, id2) {
+        SYLLABLES.forEach((s) => {
+          const node = document.getElementById(`node-${s.id}`);
+          const tag = document.getElementById(`tag-${s.id}`);
+          node.classList.remove('landed-primary', 'landed-secondary', 'landed-both');
+          tag.textContent = '';
+        });
+
+        if (!id1 || !id2) return;
+
+        if (id1 === id2) {
+          const node = document.getElementById(`node-${id1}`);
+          const tag = document.getElementById(`tag-${id1}`);
+          node.classList.add('landed-both');
+          tag.textContent = '༡+༢ ཉིས་བརྩེགས།';
+        } else {
+          const n1 = document.getElementById(`node-${id1}`);
+          const t1 = document.getElementById(`tag-${id1}`);
+          n1.classList.add('landed-primary');
+          t1.textContent = '༡ དང་པོ།';
+
+          const n2 = document.getElementById(`node-${id2}`);
+          const t2 = document.getElementById(`tag-${id2}`);
+          n2.classList.add('landed-secondary');
+          t2.textContent = '༢ གཉིས་པ།';
+        }
       }
 
-      // Select Category Tab
+      // 9. Mobile Category Tab & All-Categories Toggle
       function selectCategory(catKey) {
-        if (showingAllGrid) {
-          showingAllGrid = false;
+        if (showingAllMobileGrid) {
+          showingAllMobileGrid = false;
           allCategoriesGrid.classList.add('hidden');
-          allCategoriesGrid.classList.remove('grid');
           singleCategoryReader.classList.remove('hidden');
           toggleViewModeBtn.textContent = 'ཚང་མ་མཉམ་དུ་ལྟ་བ།';
         }
@@ -1134,9 +1410,9 @@
           const active = btn.dataset.cat === catKey;
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
           if (active) {
-            btn.className = 'cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition flex items-center justify-center gap-1.5 cursor-pointer bg-[#6B1D19] text-[#FFFDF7] border-[#C88A1E]';
+            btn.className = 'cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold border-2 transition flex items-center justify-center gap-1.5 cursor-pointer bg-[#6B1D19] text-[#FFFDF7] border-[#C88A1E]';
           } else {
-            btn.className = 'cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box';
+            btn.className = 'cat-tab min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 cursor-pointer subtle-box';
           }
         });
 
@@ -1152,24 +1428,26 @@
         btn.addEventListener('click', () => selectCategory(btn.dataset.cat));
       });
 
-      // Toggle Single-Reader vs All-6 Grid
       toggleViewModeBtn.addEventListener('click', () => {
-        showingAllGrid = !showingAllGrid;
-        if (showingAllGrid) {
+        showingAllMobileGrid = !showingAllMobileGrid;
+        if (showingAllMobileGrid) {
           singleCategoryReader.classList.add('hidden');
           allCategoriesGrid.classList.remove('hidden');
           allCategoriesGrid.classList.add('grid');
           toggleViewModeBtn.textContent = 'སྡེ་ཚན་རེ་རེར་ལྟ་བ།';
         } else {
           allCategoriesGrid.classList.add('hidden');
-          allCategoriesGrid.classList.remove('grid');
           singleCategoryReader.classList.remove('hidden');
           toggleViewModeBtn.textContent = 'ཚང་མ་མཉམ་དུ་ལྟ་བ།';
         }
       });
 
-      // Cast Dice Function
+      // 10. Cast Compact 3D Dice
       function castMoDice() {
+        if (!pledgeAccepted) {
+          openPledgeModal();
+          return;
+        }
         if (isRolling) return;
         isRolling = true;
 
@@ -1194,8 +1472,8 @@
 
           setTimeout(() => {
             playWebAudioEffect('chime');
-            highlightMandalaSyllables(s1.id, s2.id);
-            statusCue.textContent = `ཤོ་འབྲས་བབས་པ། 「${s1.tibetan}」 དང་ 「${s2.tibetan}」`;
+            highlightOuterSyllables(s1.id, s2.id);
+            statusCue.textContent = `ཤོ་འབྲས་བབས་པ། དང་པོ་ 「${s1.tibetan}」 དང་ གཉིས་པ་ 「${s2.tibetan}」`;
 
             displayDivinationResult(s1, s2, true);
 
@@ -1203,11 +1481,11 @@
             castBtn.disabled = false;
             castBtn.classList.remove('opacity-70');
             resetBtn.classList.remove('hidden');
-          }, 850);
-        }, 1150);
+          }, 800);
+        }, 1100);
       }
 
-      // Render Divination Result
+      // 11. Display Interpretation & Save History
       function displayDivinationResult(s1, s2, saveToHistory) {
         const data = getDivinationInterpretation(s1, s2);
         const question = questionInput.value.trim();
@@ -1250,7 +1528,7 @@
             question: question || 'སྤྱིའི་བརྟག་པ།',
             time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           });
-          divinationHistory = divinationHistory.slice(0, 15);
+          divinationHistory = divinationHistory.slice(0, 20);
           try { localStorage.setItem('bodyig_mo_history', JSON.stringify(divinationHistory)); } catch (e) {}
           renderHistoryList();
         }
@@ -1260,7 +1538,7 @@
         }
       }
 
-      // Copy Result to Clipboard (iframe-safe fallback)
+      // Copy Result Action
       document.getElementById('copyResultBtn').addEventListener('click', () => {
         if (!currentResult) return;
         const { s1, s2, data, question } = currentResult;
@@ -1294,13 +1572,13 @@
         resetBtn.classList.add('hidden');
         questionInput.value = '';
         currentResult = null;
-        highlightMandalaSyllables(null, null);
+        highlightOuterSyllables(null, null);
         statusCue.textContent = 'སེམས་རྩེ་གཅིག་ཏུ་བསྒྲིམས་ནས་ཡང་བསྐྱར་ཤོ་འཕེན་པར་བྱའོ། །';
         dice1El.style.transform = 'rotateX(0deg) rotateY(0deg)';
         dice2El.style.transform = 'rotateX(0deg) rotateY(0deg)';
       }
 
-      // Drawer Logic (Guide, 36-Matrix, History)
+      // 12. Drawer Logic (Guide, 36-Combination Matrix, History)
       const drawerBackdrop = document.getElementById('drawerBackdrop');
       const dtabButtons = document.querySelectorAll('.dtab-btn');
 
@@ -1333,7 +1611,7 @@
         });
       });
 
-      // Populate 36-Combination Lookup Matrix in Drawer
+      // Populate 6x6 = 36 Combination Lookup Table
       const matrixGrid = document.getElementById('matrixGrid');
       SYLLABLES.forEach((s1) => {
         SYLLABLES.forEach((s2) => {
@@ -1344,7 +1622,7 @@
           item.addEventListener('click', () => {
             dice1El.style.transform = `rotateX(${s1.rotX}deg) rotateY(${s1.rotY}deg)`;
             dice2El.style.transform = `rotateX(${s2.rotX}deg) rotateY(${s2.rotY}deg)`;
-            highlightMandalaSyllables(s1.id, s2.id);
+            highlightOuterSyllables(s1.id, s2.id);
             displayDivinationResult(s1, s2, false);
             drawerBackdrop.classList.add('hidden');
           });
@@ -1352,7 +1630,7 @@
         });
       });
 
-      // Render Divination History
+      // Render Saved Reading History
       function renderHistoryList() {
         const listEl = document.getElementById('historyList');
         if (!divinationHistory.length) {
