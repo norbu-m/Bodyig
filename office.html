@@ -772,6 +772,17 @@
       <div class="bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-royal-900 shadow-xs sticky top-[62px] z-30 no-print">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
+            <!-- Accounting Presets Selector -->
+            <div class="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/70 px-2.5 py-1 rounded-xl">
+              <i class="fa-solid fa-file-invoice-dollar text-amber-600 dark:text-amber-400 text-xs sm:text-sm"></i>
+              <select id="sheet-preset-select" onchange="loadSheetPreset(this.value)" class="bg-transparent text-xs sm:text-sm font-semibold text-amber-950 dark:text-amber-200 focus:outline-none cursor-pointer">
+                <option value="" disabled selected data-i18n="sheetPresetLabel">རྩིས་ཁྲའི་དཔེ་གཞི་འདེམས་པ།</option>
+                <option value="shopping" data-i18n="presetShopping">༡། ཅ་དངོས་ཉོས་པའི་འགྲོ་སོང་རྩིས་ཁྲ།</option>
+                <option value="shop" data-i18n="presetShop">༢། ཚོང་ཁང་གི་ཟླ་བ་གཅིག་གི་འགྲོ་སོང་དང་ཡོང་འབབ།</option>
+                <option value="family" data-i18n="presetFamily">༣། ཁྱིམ་ཚང་གི་ལོ་འཁོར་རྩིས་ཁྲ།</option>
+              </select>
+            </div>
+
             <button onclick="addSheetRow()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-950 hover:bg-slate-200 dark:hover:bg-royal-900 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
               <i class="fa-solid fa-plus text-royal-700 dark:text-sky-400"></i>
               <span data-i18n="addRow">ཐིག་ཕྲེང་སྣོན་པ།</span>
@@ -817,8 +828,26 @@
           </div>
         </div>
 
-        <!-- Column Width & Row Height Custom Resize Controls -->
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <!-- Quick Preset Pills + Column Width & Row Height Custom Resize Controls -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2 flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs sm:text-sm">
+          <!-- One-Click Template Pills -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="loadSheetPreset('shopping')" class="px-2.5 py-1 rounded-xl bg-royal-50 dark:bg-navy-950 hover:bg-royal-700 hover:text-white text-royal-900 dark:text-sky-300 border border-royal-200 dark:border-royal-800 text-xs font-medium flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-cart-shopping text-[11px]"></i>
+              <span data-i18n="presetShoppingShort">ཅ་དངོས་ཉོས་པའི་རྩིས་ཁྲ།</span>
+            </button>
+            <button type="button" onclick="loadSheetPreset('shop')" class="px-2.5 py-1 rounded-xl bg-royal-50 dark:bg-navy-950 hover:bg-royal-700 hover:text-white text-royal-900 dark:text-sky-300 border border-royal-200 dark:border-royal-800 text-xs font-medium flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-store text-[11px]"></i>
+              <span data-i18n="presetShopShort">ཚོང་ཁང་ཟླ་རེའི་རྩིས་ཁྲ།</span>
+            </button>
+            <button type="button" onclick="loadSheetPreset('family')" class="px-2.5 py-1 rounded-xl bg-royal-50 dark:bg-navy-950 hover:bg-royal-700 hover:text-white text-royal-900 dark:text-sky-300 border border-royal-200 dark:border-royal-800 text-xs font-medium flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-house-chimney text-[11px]"></i>
+              <span data-i18n="presetFamilyShort">ཁྱིམ་ཚང་ལོ་འཁོར་རྩིས་ཁྲ།</span>
+            </button>
+          </div>
+
+          <div class="h-4 w-px bg-slate-200 dark:bg-royal-800 hidden md:block"></div>
+
           <!-- Column Width Control -->
           <div class="flex items-center gap-1.5 bg-royal-50/80 dark:bg-navy-950 border border-royal-200 dark:border-royal-800 px-2.5 py-1 rounded-xl">
             <i class="fa-solid fa-arrows-left-right text-royal-700 dark:text-sky-400"></i>
@@ -856,7 +885,6 @@
             <i class="fa-solid fa-compress text-sky-600"></i>
             <span data-i18n="resetSizes">བར་སྟོང་སོར་འཇོག</span>
           </button>
-          <span data-i18n="dragResizeTip" class="hidden xl:inline text-xs text-slate-500 dark:text-slate-400">(མགོ་བརྗོད་ A, B, C དང་ 1, 2, 3 མཐའ་ནས་འཐེན་ཏེ་ཆེ་ཆུང་སྒྱུར་ཐུབ།)</span>
         </div>
 
         <!-- Formula Bar -->
@@ -872,7 +900,7 @@
         <div class="max-w-7xl mx-auto bg-white dark:bg-navy-900 rounded-2xl shadow-md border border-slate-200 dark:border-royal-800 overflow-hidden">
           <div class="p-4 bg-royal-50/70 dark:bg-navy-950 border-b border-slate-200 dark:border-royal-800 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 data-i18n="sheetTitle" class="text-base sm:text-lg font-bold text-royal-900 dark:text-sky-400">གཞུང་འབྲེལ་རྩིས་ཁྲ་དང་རེའུ་མིག</h2>
+              <h2 id="sheet-active-heading" data-i18n="sheetTitle" class="text-base sm:text-lg font-bold text-royal-900 dark:text-sky-400">གཞུང་འབྲེལ་རྩིས་ཁྲ་དང་རེའུ་མིག</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400">
                 <span data-i18n="formulaHint">སྤྱི་འགྲོས་དཔེ་མཚོན།</span>
                 <code class="bg-slate-200/70 dark:bg-royal-900/70 px-1.5 py-0.5 rounded text-slate-800 dark:text-sky-200">=SUM(E2:E5)</code>
@@ -1465,6 +1493,13 @@
         sizeH1: 'ཁ་བྱང་ཆེ་བ། (32pt)',
         punctuationLabel: 'བརྡ་རྟགས།',
         docPlaceholder: 'འདིར་བོད་ཡིག་གི་ནང་དོན་འབྲི་འགོ་འཛུགས་རོགས། ༄༅། །...',
+        sheetPresetLabel: 'རྩིས་ཁྲའི་དཔེ་གཞི་འདེམས་པ།',
+        presetShopping: '༡། ཅ་དངོས་ཉོས་པའི་འགྲོ་སོང་རྩིས་ཁྲ།',
+        presetShop: '༢། ཚོང་ཁང་གི་ཟླ་བ་གཅིག་གི་འགྲོ་སོང་དང་ཡོང་འབབ།',
+        presetFamily: '༣། ཁྱིམ་ཚང་གི་ལོ་འཁོར་རྩིས་ཁྲ།',
+        presetShoppingShort: 'ཅ་དངོས་ཉོས་པའི་རྩིས་ཁྲ།',
+        presetShopShort: 'ཚོང་ཁང་ཟླ་རེའི་རྩིས་ཁྲ།',
+        presetFamilyShort: 'ཁྱིམ་ཚང་ལོ་འཁོར་རྩིས་ཁྲ།',
         addRow: 'ཐིག་ཕྲེང་སྣོན་པ།',
         removeRow: 'ཐིག་ཕྲེང་འཕྲི་བ།',
         addCol: 'ཀ་བ་སྣོན་པ།',
@@ -1596,6 +1631,13 @@
         sizeH1: 'Titel (32pt)',
         punctuationLabel: 'Satzzeichen:',
         docPlaceholder: 'Beginnen Sie hier mit der Eingabe auf Tibetisch, Deutsch oder Englisch...',
+        sheetPresetLabel: 'Buchhaltungsvorlage wählen...',
+        presetShopping: '1. Einkaufs- & Ausgabenliste',
+        presetShop: '2. Monatliche Laden-Einnahmen & Ausgaben',
+        presetFamily: '3. Jährliches Familienbudget',
+        presetShoppingShort: 'Einkaufsliste',
+        presetShopShort: 'Laden-Monatsbilanz',
+        presetFamilyShort: 'Familien-Jahresbudget',
         addRow: 'Zeile +',
         removeRow: 'Zeile -',
         addCol: 'Spalte +',
@@ -1727,6 +1769,13 @@
         sizeH1: 'Heading 1 (32pt)',
         punctuationLabel: 'Punctuation:',
         docPlaceholder: 'Start typing in Tibetan, English, or German here... ༄༅། །',
+        sheetPresetLabel: 'Choose Accounting Template...',
+        presetShopping: '1. Itemized Purchase & Expense Sheet',
+        presetShop: '2. Monthly Shop Income & Expense Ledger',
+        presetFamily: '3. Annual Family Budget & Ledger',
+        presetShoppingShort: 'Purchase Expenses',
+        presetShopShort: 'Monthly Shop Ledger',
+        presetFamilyShort: 'Annual Family Budget',
         addRow: 'Add Row',
         removeRow: 'Del Row',
         addCol: 'Add Col',
@@ -2409,8 +2458,191 @@
     }
 
     // =========================================================================
-    // MODULE 2: SPREADSHEET & ACCOUNTING LOGIC
+    // MODULE 2: SPREADSHEET & ACCOUNTING LOGIC + 3 ACCOUNTING PRESETS
     // =========================================================================
+    const SHEET_PRESETS = {
+      shopping: {
+        title: {
+          bo: '༡། ཅ་དངོས་ཉོས་པའི་འགྲོ་སོང་གི་རྩིས་ཁྲ།',
+          de: '1. Einkaufs- & Ausgabenliste',
+          en: '1. Itemized Purchase & Expense Sheet'
+        },
+        rows: 13,
+        cols: 7,
+        colWidths: { 0: 75, 1: 120, 2: 225, 3: 115, 4: 130, 5: 145, 6: 195 },
+        data: {
+          bo: {
+            'R0C0': 'ཨང་།', 'R0C1': 'ཟླ་ཚེས།', 'R0C2': 'ཅ་དངོས་ཀྱི་མིང་།', 'R0C3': 'གྲངས་འབོར།', 'R0C4': 'རེའི་རིན་གོང་།', 'R0C5': 'བསྡོམས་འབོར།', 'R0C6': 'ཟུར་མཆན།',
+            'R1C0': '༡', 'R1C1': '༢༠༢༦/༡༡/༠༢', 'R1C2': 'འབྲས་དང་གྲོ་ཞིབ།', 'R1C3': '2', 'R1C4': '28.50', 'R1C5': '=D2*E2', 'R1C6': 'ཟ་ཁང་མཁོ་ཆས།',
+            'R2C0': '༢', 'R2C1': '༢༠༢༦/༡༡/༠༥', 'R2C2': 'ཇ་དང་འོ་མ། མར།', 'R2C3': '4', 'R2C4': '12.00', 'R2C5': '=D3*E3', 'R2C6': 'ཉིན་རེའི་བཟའ་བཏུང་།',
+            'R3C0': '༣', 'R3C1': '༢༠༢༦/༡༡/༡༠', 'R3C2': 'ཤོག་བུ་དང་སྨྱུ་གུ།', 'R3C3': '5', 'R3C4': '9.40', 'R3C5': '=D4*E4', 'R3C6': 'ཡིག་ཆས་ཉོ་སྒྲུབ།',
+            'R4C0': '༤', 'R4C1': '༢༠༢༦/༡༡/༡༥', 'R4C2': 'ཤིང་ཏོག་དང་སྔོ་ཚལ།', 'R4C3': '3', 'R4C4': '16.00', 'R4C5': '=D5*E5', 'R4C6': 'ཁྲོམ་ར་ནས་ཉོས།',
+            'R5C0': '༥', 'R5C1': '༢༠༢༦/༡༡/༢༠', 'R5C2': 'གཙང་སྦྲའི་མཁོ་ཆས།', 'R5C3': '2', 'R5C4': '19.50', 'R5C5': '=D6*E6', 'R5C6': 'ཁང་པའི་མཁོ་ཆས།',
+            'R6C0': '༦', 'R6C1': '༢༠༢༦/༡༡/༢༥', 'R6C2': 'བོད་ཡིག་དཔེ་དེབ་གསར་པ།', 'R6C3': '3', 'R6C4': '24.00', 'R6C5': '=D7*E7', 'R6C6': 'དཔེ་མཛོད་ཁང་ཆེད།',
+            'R8C2': 'ཁྱོན་བསྡོམས་འགྲོ་སོང་། (Total)', 'R8C5': '=SUM(F2:F7)'
+          },
+          de: {
+            'R0C0': 'Nr.', 'R0C1': 'Datum', 'R0C2': 'Artikel / Ware', 'R0C3': 'Menge', 'R0C4': 'Einzelpreis', 'R0C5': 'Gesamtpreis', 'R0C6': 'Bemerkung',
+            'R1C0': '1', 'R1C1': '02.11.2026', 'R1C2': 'Reis & Mehl (10 kg)', 'R1C3': '2', 'R1C4': '28.50', 'R1C5': '=D2*E2', 'R1C6': 'Vorrat',
+            'R2C0': '2', 'R2C1': '05.11.2026', 'R2C2': 'Tee, Milch & Butter', 'R2C3': '4', 'R2C4': '12.00', 'R2C5': '=D3*E3', 'R2C6': 'Lebensmittel',
+            'R3C0': '3', 'R3C1': '10.11.2026', 'R3C2': 'Druckerpapier & Stifte', 'R3C3': '5', 'R3C4': '9.40', 'R3C5': '=D4*E4', 'R3C6': 'Büromaterial',
+            'R4C0': '4', 'R4C1': '15.11.2026', 'R4C2': 'Obst & frisches Gemüse', 'R4C3': '3', 'R4C4': '16.00', 'R4C5': '=D5*E5', 'R4C6': 'Wochenmarkt',
+            'R5C0': '5', 'R5C1': '20.11.2026', 'R5C2': 'Haushalts- & Reinigungsmittel', 'R5C3': '2', 'R5C4': '19.50', 'R5C5': '=D6*E6', 'R5C6': 'Haushalt',
+            'R6C0': '6', 'R6C1': '25.11.2026', 'R6C2': 'Tibetische Fachbücher', 'R6C3': '3', 'R6C4': '24.00', 'R6C5': '=D7*E7', 'R6C6': 'Bibliothek',
+            'R8C2': 'Gesamtausgaben (Total)', 'R8C5': '=SUM(F2:F7)'
+          },
+          en: {
+            'R0C0': 'No.', 'R0C1': 'Date', 'R0C2': 'Item Description', 'R0C3': 'Qty', 'R0C4': 'Unit Price', 'R0C5': 'Total Cost', 'R0C6': 'Notes',
+            'R1C0': '1', 'R1C1': '2026/11/02', 'R1C2': 'Rice & Flour (10 kg)', 'R1C3': '2', 'R1C4': '28.50', 'R1C5': '=D2*E2', 'R1C6': 'Kitchen pantry',
+            'R2C0': '2', 'R2C1': '2026/11/05', 'R2C2': 'Tea, Milk & Butter', 'R2C3': '4', 'R2C4': '12.00', 'R2C5': '=D3*E3', 'R2C6': 'Groceries',
+            'R3C0': '3', 'R3C1': '2026/11/10', 'R3C2': 'A4 Paper & Pens', 'R3C3': '5', 'R3C4': '9.40', 'R3C5': '=D4*E4', 'R3C6': 'Office supplies',
+            'R4C0': '4', 'R4C1': '2026/11/15', 'R4C2': 'Fresh Fruits & Vegetables', 'R4C3': '3', 'R4C4': '16.00', 'R4C5': '=D5*E5', 'R4C6': 'Farmers market',
+            'R5C0': '5', 'R5C1': '2026/11/20', 'R5C2': 'Household & Cleaning Items', 'R5C3': '2', 'R5C4': '19.50', 'R5C5': '=D6*E6', 'R5C6': 'Home maintenance',
+            'R6C0': '6', 'R6C1': '2026/11/25', 'R6C2': 'Tibetan Reference Books', 'R6C3': '3', 'R6C4': '24.00', 'R6C5': '=D7*E7', 'R6C6': 'Library',
+            'R8C2': 'Total Purchase Expenses', 'R8C5': '=SUM(F2:F7)'
+          }
+        }
+      },
+      shop: {
+        title: {
+          bo: '༢། ཚོང་ཁང་གི་ཟླ་བ་གཅིག་གི་འགྲོ་སོང་དང་ཡོང་འབབ་རྩིས་ཁྲ།',
+          de: '2. Monatliche Laden-Einnahmen & Ausgaben',
+          en: '2. Monthly Shop Income & Expense Ledger'
+        },
+        rows: 14,
+        cols: 6,
+        colWidths: { 0: 120, 1: 235, 2: 145, 3: 145, 4: 150, 5: 195 },
+        data: {
+          bo: {
+            'R0C0': 'ཟླ་ཚེས།', 'R0C1': 'རྣམ་གྲངས་གསལ་བཤད།', 'R0C2': 'ཡོང་འབབ། (+)', 'R0C3': 'འགྲོ་སོང་། (-)', 'R0C4': 'ཁེ་བཟང་ལྷག་མ།', 'R0C5': 'ཟུར་མཆན།',
+            'R1C0': 'གཟའ་འཁོར་ ༡', 'R1C1': 'ཚོང་ཟོག་བཙོངས་པའི་ཡོང་འབབ།', 'R1C2': '4850', 'R1C3': '0', 'R1C4': '=C2-D2', 'R1C5': 'བདུན་ཕྲག་དང་པོ།',
+            'R2C0': 'གཟའ་འཁོར་ ༡', 'R2C1': 'སྡེབ་ཚོང་ནས་ཅ་དངོས་ཉོས་པ།', 'R2C2': '0', 'R2C3': '2100', 'R2C4': '=C3-D3', 'R2C5': 'ཚོང་ཟོག་གསར་འདྲེན།',
+            'R3C0': 'གཟའ་འཁོར་ ༢', 'R3C1': 'ཚོང་ཟོག་བཙོངས་པའི་ཡོང་འབབ།', 'R3C2': '5320', 'R3C3': '0', 'R3C4': '=C4-D4', 'R3C5': 'བདུན་ཕྲག་གཉིས་པ།',
+            'R4C0': 'གཟའ་འཁོར་ ༣', 'R4C1': 'ཚོང་ཟོག་བཙོངས་པའི་ཡོང་འབབ།', 'R4C2': '4980', 'R4C3': '0', 'R4C4': '=C5-D5', 'R4C5': 'བདུན་ཕྲག་གསུམ་པ།',
+            'R5C0': 'གཟའ་འཁོར་ ༣', 'R5C1': 'ཚོང་ཁང་གི་ཁང་གླ་དང་གློག་རིན།', 'R5C2': '0', 'R5C3': '1650', 'R5C4': '=C6-D6', 'R5C5': 'ཟླ་རེའི་གཏན་འཇགས་འགྲོ་གྲོན།',
+            'R6C0': 'གཟའ་འཁོར་ ༤', 'R6C1': 'ཚོང་ཟོག་བཙོངས་པའི་ཡོང་འབབ།', 'R6C2': '6140', 'R6C3': '0', 'R6C4': '=C7-D7', 'R6C5': 'བདུན་ཕྲག་བཞི་པ།',
+            'R7C0': 'གཟའ་འཁོར་ ༤', 'R7C1': 'ལས་བྱེད་གླ་ཕོགས་དང་སྐྱེལ་འདྲེན།', 'R7C2': '0', 'R7C3': '3400', 'R7C4': '=C8-D8', 'R7C5': 'ལས་མིའི་གླ་ཕོགས།',
+            'R9C1': 'ཟླ་བ་གཅིག་གི་ཁྱོན་བསྡོམས།', 'R9C2': '=SUM(C2:C8)', 'R9C3': '=SUM(D2:D8)', 'R9C4': '=C10-D10', 'R9C5': 'ཁེ་བཟང་དངོས། (Net Profit)'
+          },
+          de: {
+            'R0C0': 'Zeitraum', 'R0C1': 'Buchungsposten', 'R0C2': 'Einnahmen (+)', 'R0C3': 'Ausgaben (-)', 'R0C4': 'Saldo / Gewinn', 'R0C5': 'Bemerkung',
+            'R1C0': 'Woche 1', 'R1C1': 'Warenverkauf Laden (Woche 1)', 'R1C2': '4850', 'R1C3': '0', 'R1C4': '=C2-D2', 'R1C5': 'Kassenumsatz',
+            'R2C0': 'Woche 1', 'R2C1': 'Wareneinkauf Großhandel', 'R2C2': '0', 'R2C3': '2100', 'R2C4': '=C3-D3', 'R2C5': 'Lagerbestand',
+            'R3C0': 'Woche 2', 'R3C1': 'Warenverkauf Laden (Woche 2)', 'R3C2': '5320', 'R3C3': '0', 'R3C4': '=C4-D4', 'R3C5': 'Kassenumsatz',
+            'R4C0': 'Woche 3', 'R4C1': 'Warenverkauf Laden (Woche 3)', 'R4C2': '4980', 'R4C3': '0', 'R4C4': '=C5-D5', 'R4C5': 'Kassenumsatz',
+            'R5C0': 'Woche 3', 'R5C1': 'Ladenmiete, Strom & Wasser', 'R5C2': '0', 'R5C3': '1650', 'R5C4': '=C6-D6', 'R5C5': 'Fixkosten',
+            'R6C0': 'Woche 4', 'R6C1': 'Warenverkauf Laden (Woche 4)', 'R6C2': '6140', 'R6C3': '0', 'R6C4': '=C7-D7', 'R6C5': 'Kassenumsatz',
+            'R7C0': 'Woche 4', 'R7C1': 'Personalkosten & Transport', 'R7C2': '0', 'R7C3': '3400', 'R7C4': '=C8-D8', 'R7C5': 'Löhne',
+            'R9C1': 'Monatssumme (Gesamt)', 'R9C2': '=SUM(C2:C8)', 'R9C3': '=SUM(D2:D8)', 'R9C4': '=C10-D10', 'R9C5': 'Reingewinn (Netto)'
+          },
+          en: {
+            'R0C0': 'Period', 'R0C1': 'Transaction Description', 'R0C2': 'Income (+)', 'R0C3': 'Expenses (-)', 'R0C4': 'Net Balance', 'R0C5': 'Remarks',
+            'R1C0': 'Week 1', 'R1C1': 'Retail Store Sales (Week 1)', 'R1C2': '4850', 'R1C3': '0', 'R1C4': '=C2-D2', 'R1C5': 'POS revenue',
+            'R2C0': 'Week 1', 'R2C1': 'Wholesale Inventory Purchase', 'R2C2': '0', 'R2C3': '2100', 'R2C4': '=C3-D3', 'R2C5': 'Restocking',
+            'R3C0': 'Week 2', 'R3C1': 'Retail Store Sales (Week 2)', 'R3C2': '5320', 'R3C3': '0', 'R3C4': '=C4-D4', 'R3C5': 'POS revenue',
+            'R4C0': 'Week 3', 'R4C1': 'Retail Store Sales (Week 3)', 'R4C2': '4980', 'R4C3': '0', 'R4C4': '=C5-D5', 'R4C5': 'POS revenue',
+            'R5C0': 'Week 3', 'R5C1': 'Shop Rent, Electricity & Internet', 'R5C2': '0', 'R5C3': '1650', 'R5C4': '=C6-D6', 'R5C5': 'Fixed overhead',
+            'R6C0': 'Week 4', 'R6C1': 'Retail Store Sales (Week 4)', 'R6C2': '6140', 'R6C3': '0', 'R6C4': '=C7-D7', 'R6C5': 'POS revenue',
+            'R7C0': 'Week 4', 'R7C1': 'Staff Wages & Delivery Fees', 'R7C2': '0', 'R7C3': '3400', 'R7C4': '=C8-D8', 'R7C5': 'Payroll',
+            'R9C1': 'Monthly Total', 'R9C2': '=SUM(C2:C8)', 'R9C3': '=SUM(D2:D8)', 'R9C4': '=C10-D10', 'R9C5': 'Net Monthly Profit'
+          }
+        }
+      },
+      family: {
+        title: {
+          bo: '༣། ཁྱིམ་ཚང་གི་ལོ་འཁོར་རྩིས་ཁྲ།',
+          de: '3. Jährliches Familienbudget',
+          en: '3. Annual Family Budget & Ledger'
+        },
+        rows: 16,
+        cols: 6,
+        colWidths: { 0: 135, 1: 145, 2: 145, 3: 145, 4: 155, 5: 195 },
+        data: {
+          bo: {
+            'R0C0': 'ཟླ་བ།', 'R0C1': 'ཟླ་རེའི་ཡོང་འབབ།', 'R0C2': 'ཁང་གླ་དང་འཚོ་བ།', 'R0C3': 'སློབ་ཡོན་དང་སྨན་བཅོས།', 'R0C4': 'གསོག་དངུལ་ལྷག་མ།', 'R0C5': 'ཟུར་མཆན།',
+            'R1C0': 'ཟླ་བ་ ༡ པ།', 'R1C1': '6200', 'R1C2': '2800', 'R1C3': '650', 'R1C4': '=B2-C2-D2', 'R1C5': 'ལོ་གསར་གྲ་སྒྲིག',
+            'R2C0': 'ཟླ་བ་ ༢ པ།', 'R2C1': '6200', 'R2C2': '2750', 'R2C3': '500', 'R2C4': '=B3-C3-D3', 'R2C5': 'བོད་ཀྱི་ལོ་གསར།',
+            'R3C0': 'ཟླ་བ་ ༣ པ།', 'R3C1': '6200', 'R3C2': '2600', 'R3C3': '480', 'R3C4': '=B4-C4-D4', 'R3C5': 'དཔྱིད་དུས་འགྲོ་སོང་།',
+            'R4C0': 'ཟླ་བ་ ༤ པ།', 'R4C1': '6200', 'R4C2': '2650', 'R4C3': '520', 'R4C4': '=B5-C5-D5', 'R4C5': 'རྒྱུན་ལྡན་འགྲོ་སོང་།',
+            'R5C0': 'ཟླ་བ་ ༥ པ།', 'R5C1': '6200', 'R5C2': '2700', 'R5C3': '600', 'R5C4': '=B6-C6-D6', 'R5C5': 'འགྲིམ་འགྲུལ་འགྲོ་གྲོན།',
+            'R6C0': 'ཟླ་བ་ ༦ པ།', 'R6C1': '6500', 'R6C2': '2900', 'R6C3': '700', 'R6C4': '=B7-C7-D7', 'R6C5': 'དབྱར་དུས་གུང་གསེང་།',
+            'R7C0': 'ཟླ་བ་ ༧ པ།', 'R7C1': '6200', 'R7C2': '2850', 'R7C3': '450', 'R7C4': '=B8-C8-D8', 'R7C5': 'ནང་མིའི་འགྲོ་སོང་།',
+            'R8C0': 'ཟླ་བ་ ༨ པ།', 'R8C1': '6200', 'R8C2': '2650', 'R8C3': '820', 'R8C4': '=B9-C9-D9', 'R8C5': 'སློབ་གྲྭའི་མཁོ་ཆས།',
+            'R9C0': 'ཟླ་བ་ ༩ པ།', 'R9C1': '6200', 'R9C2': '2600', 'R9C3': '510', 'R9C4': '=B10-C10-D10', 'R9C5': 'སྟོན་དུས་འགྲོ་སོང་།',
+            'R10C0': 'ཟླ་བ་ ༡༠ པ།', 'R1C1': '6200', 'R10C1': '6200', 'R10C2': '2700', 'R10C3': '550', 'R10C4': '=B11-C11-D11', 'R10C5': 'འགན་བཅོལ་དངུལ།',
+            'R11C0': 'ཟླ་བ་ ༡༡ པ།', 'R11C1': '6200', 'R11C2': '2750', 'R11C3': '490', 'R11C4': '=B12-C12-D12', 'R11C5': 'དགུན་ཆས་ཉོ་སྒྲུབ།',
+            'R12C0': 'ཟླ་བ་ ༡༢ པ།', 'R12C1': '6800', 'R12C2': '3100', 'R12C3': '750', 'R12C4': '=B13-C13-D13', 'R12C5': 'ལོ་མཇུག་དགའ་སྟོན།',
+            'R14C0': 'ལོ་འཁོར་བསྡོམས།', 'R14C1': '=SUM(B2:B13)', 'R14C2': '=SUM(C2:C13)', 'R14C3': '=SUM(D2:D13)', 'R14C4': '=SUM(E2:E13)', 'R14C5': 'ལོ་གཅིག་གི་གསོག་དངུལ།'
+          },
+          de: {
+            'R0C0': 'Monat', 'R0C1': 'Einkommen', 'R0C2': 'Miete & Haushalt', 'R0C3': 'Bildung & Gesundheit', 'R0C4': 'Ersparnisse', 'R0C5': 'Bemerkung',
+            'R1C0': 'Januar', 'R1C1': '6200', 'R1C2': '2800', 'R1C3': '650', 'R1C4': '=B2-C2-D2', 'R1C5': 'Jahresbeginn',
+            'R2C0': 'Februar', 'R2C1': '6200', 'R2C2': '2750', 'R2C3': '500', 'R2C4': '=B3-C3-D3', 'R2C5': 'Losar / Neujahr',
+            'R3C0': 'März', 'R3C1': '6200', 'R3C2': '2600', 'R3C3': '480', 'R3C4': '=B4-C4-D4', 'R3C5': 'Frühling',
+            'R4C0': 'April', 'R4C1': '6200', 'R4C2': '2650', 'R4C3': '520', 'R4C4': '=B5-C5-D5', 'R4C5': 'Laufende Kosten',
+            'R5C0': 'Mai', 'R5C1': '6200', 'R5C2': '2700', 'R5C3': '600', 'R5C4': '=B6-C6-D6', 'R5C5': 'Mobilität',
+            'R6C0': 'Juni', 'R6C1': '6500', 'R6C2': '2900', 'R6C3': '700', 'R6C4': '=B7-C7-D7', 'R6C5': 'Sommerferien',
+            'R7C0': 'Juli', 'R7C1': '6200', 'R7C2': '2850', 'R7C3': '450', 'R7C4': '=B8-C8-D8', 'R7C5': 'Familie',
+            'R8C0': 'August', 'R8C1': '6200', 'R8C2': '2650', 'R8C3': '820', 'R8C4': '=B9-C9-D9', 'R8C5': 'Schulbeginn',
+            'R9C0': 'September', 'R9C1': '6200', 'R9C2': '2600', 'R9C3': '510', 'R9C4': '=B10-C10-D10', 'R9C5': 'Herbst',
+            'R10C0': 'Oktober', 'R10C1': '6200', 'R10C2': '2700', 'R10C3': '550', 'R10C4': '=B11-C11-D11', 'R10C5': 'Versicherungen',
+            'R11C0': 'November', 'R11C1': '6200', 'R11C2': '2750', 'R11C3': '490', 'R11C4': '=B12-C12-D12', 'R11C5': 'Winterkleidung',
+            'R12C0': 'Dezember', 'R12C1': '6800', 'R12C2': '3100', 'R12C3': '750', 'R12C4': '=B13-C13-D13', 'R12C5': 'Jahresende',
+            'R14C0': 'Jahressumme', 'R14C1': '=SUM(B2:B13)', 'R14C2': '=SUM(C2:C13)', 'R14C3': '=SUM(D2:D13)', 'R14C4': '=SUM(E2:E13)', 'R14C5': 'Gesamtersparnis'
+          },
+          en: {
+            'R0C0': 'Month', 'R0C1': 'Monthly Income', 'R0C2': 'Rent & Living', 'R0C3': 'Education & Health', 'R0C4': 'Net Savings', 'R0C5': 'Notes',
+            'R1C0': 'January', 'R1C1': '6200', 'R1C2': '2800', 'R1C3': '650', 'R1C4': '=B2-C2-D2', 'R1C5': 'New Year',
+            'R2C0': 'February', 'R2C1': '6200', 'R2C2': '2750', 'R2C3': '500', 'R2C4': '=B3-C3-D3', 'R2C5': 'Tibetan Losar',
+            'R3C0': 'March', 'R3C1': '6200', 'R3C2': '2600', 'R3C3': '480', 'R3C4': '=B4-C4-D4', 'R3C5': 'Spring budget',
+            'R4C0': 'April', 'R4C1': '6200', 'R4C2': '2650', 'R4C3': '520', 'R4C4': '=B5-C5-D5', 'R4C5': 'Regular expenses',
+            'R5C0': 'May', 'R5C1': '6200', 'R5C2': '2700', 'R5C3': '600', 'R5C4': '=B6-C6-D6', 'R5C5': 'Travel & transit',
+            'R6C0': 'June', 'R6C1': '6500', 'R6C2': '2900', 'R6C3': '700', 'R6C4': '=B7-C7-D7', 'R6C5': 'Summer vacation',
+            'R7C0': 'July', 'R7C1': '6200', 'R7C2': '2850', 'R7C3': '450', 'R7C4': '=B8-C8-D8', 'R7C5': 'Family activities',
+            'R8C0': 'August', 'R8C1': '6200', 'R8C2': '2650', 'R8C3': '820', 'R8C4': '=B9-C9-D9', 'R8C5': 'Back to school',
+            'R9C0': 'September', 'R9C1': '6200', 'R9C2': '2600', 'R9C3': '510', 'R9C4': '=B10-C10-D10', 'R9C5': 'Autumn expenses',
+            'R10C0': 'October', 'R10C1': '6200', 'R10C2': '2700', 'R10C3': '550', 'R10C4': '=B11-C11-D11', 'R10C5': 'Annual insurance',
+            'R11C0': 'November', 'R11C1': '6200', 'R11C2': '2750', 'R11C3': '490', 'R11C4': '=B12-C12-D12', 'R11C5': 'Winter clothing',
+            'R12C0': 'December', 'R12C1': '6800', 'R12C2': '3100', 'R12C3': '750', 'R12C4': '=B13-C13-D13', 'R12C5': 'Year-end holidays',
+            'R14C0': 'Annual Total', 'R14C1': '=SUM(B2:B13)', 'R14C2': '=SUM(C2:C13)', 'R14C3': '=SUM(D2:D13)', 'R14C4': '=SUM(E2:E13)', 'R14C5': 'Total Annual Savings'
+          }
+        }
+      }
+    };
+
+    function loadSheetPreset(presetKey) {
+      const preset = SHEET_PRESETS[presetKey];
+      if (!preset) return;
+      const presetTitle = preset.title[currentLang] || preset.title.bo;
+
+      const prompts = {
+        bo: [`"${presetTitle}" འགོད་པ།`, 'རྩིས་ཁྲའི་དཔེ་གཞི་འདི་བཀོད་ཚེ་ད་ལྟའི་རེའུ་མིག་ནང་གི་གྲངས་ཐོ་རྙིང་པའི་ཚབ་ཏུ་འཆར་རྒྱུ་ཡིན། མུ་མཐུད་རྒྱུ་ཡིན་ནམ།'],
+        de: [`Vorlage "${presetTitle}" laden`, 'Dadurch werden die aktuellen Tabellendaten durch diese Vorlage ersetzt. Fortfahren?'],
+        en: [`Load "${presetTitle}"`, 'Loading this accounting template will replace your current spreadsheet data. Continue?']
+      };
+      const [h, b] = prompts[currentLang] || prompts.bo;
+
+      showConfirm(h, b, () => {
+        sheetRows = preset.rows;
+        sheetCols = preset.cols;
+        colWidths = { ...preset.colWidths };
+        rowHeights = {};
+        headerStyled = true;
+        sheetData = { ...(preset.data[currentLang] || preset.data.bo) };
+        activeCell = { r: 0, c: 0 };
+
+        const headingEl = document.getElementById('sheet-active-heading');
+        if (headingEl) headingEl.textContent = presetTitle;
+
+        renderSpreadsheet();
+        saveSpreadsheet(false);
+        showToast(presetTitle, 'fa-table');
+      });
+
+      const selectEl = document.getElementById('sheet-preset-select');
+      if (selectEl) selectEl.value = '';
+    }
+
     function colIndexToLetter(index) {
       let letter = '';
       let temp = index;
@@ -2858,6 +3090,8 @@
         sheetData = {};
         colWidths = {};
         rowHeights = {};
+        const headingEl = document.getElementById('sheet-active-heading');
+        if (headingEl) headingEl.textContent = t('sheetTitle');
         renderSpreadsheet();
         saveSpreadsheet(false);
       });
