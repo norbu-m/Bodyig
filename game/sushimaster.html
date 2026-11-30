@@ -899,12 +899,13 @@
       document.getElementById('pause-title').textContent = t.pauseTitle;
       document.getElementById('pause-desc').textContent = t.pauseDesc;
       document.getElementById('btn-resume').textContent = t.resumeBtn;
+
       const printerTitleEl = document.getElementById('lbl-printer-title');
       if (printerTitleEl) printerTitleEl.textContent = t.printerTitle;
 
       if (!isPlaying && missedCount >= 5) {
         document.getElementById('modal-title').textContent = t.gameOverTitle;
-        document.getElementById('modal-desc').innerHTML = `${t.gameOverDesc} <b class="text-amber-400">${servedCount}</b> (${score} CHF)`;
+        document.getElementById('modal-desc').innerHTML = `${t.gameOverDesc} <b class="text-amber-400 text-lg">${servedCount}</b> (${score} CHF)`;
         document.getElementById('btn-start').textContent = t.restartBtn;
       } else if (!isPlaying) {
         document.getElementById('modal-title').textContent = t.modalTitle;
@@ -919,19 +920,42 @@
       renderMenuModal();
     }
 
-    // Render Sushi & Condiment Buttons with custom SVGs
+    // Render Sushi & Condiment Buttons with custom SVGs and +1, +2, +5, +10 quick-add buttons
     function renderIngredientButtons() {
       const sushiContainer = document.getElementById('sushi-buttons');
       sushiContainer.innerHTML = '';
       for (const [key, data] of Object.entries(COMPONENTS)) {
-        const btn = document.createElement('button');
-        btn.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-amber-400 active:scale-95 text-slate-100 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 transition shadow-sm';
-        btn.innerHTML = `
-          <div class="w-11 h-11 flex items-center justify-center">${data.svg}</div>
+        const card = document.createElement('div');
+        card.className = 'bg-slate-800 border border-slate-600 hover:border-amber-400/70 text-slate-100 p-2 rounded-xl flex flex-col items-center justify-between gap-1.5 transition shadow-sm';
+        
+        // Top clickable sushi preview (+1 by default when tapping image/name)
+        const topArea = document.createElement('button');
+        topArea.type = 'button';
+        topArea.className = 'w-full flex flex-col items-center justify-center gap-1 cursor-pointer active:scale-95 transition';
+        topArea.innerHTML = `
+          <div class="w-10 h-10 flex items-center justify-center">${data.svg}</div>
           <span class="text-xs font-medium leading-tight text-center">${data[currentLang]}</span>
         `;
-        btn.onclick = () => addSushi(key);
-        sushiContainer.appendChild(btn);
+        topArea.onclick = () => addSushi(key, 1);
+
+        // Quick-quantity selector row: +1, +2, +5, +10
+        const qtyRow = document.createElement('div');
+        qtyRow.className = 'grid grid-cols-4 gap-1 w-full pt-1 border-t border-slate-700/80';
+        [1, 2, 5, 10].forEach(amount => {
+          const qBtn = document.createElement('button');
+          qBtn.type = 'button';
+          qBtn.textContent = `+${amount}`;
+          qBtn.className = 'bg-slate-900/90 hover:bg-amber-500 hover:text-slate-950 active:scale-90 text-amber-300 border border-slate-700 hover:border-amber-400 font-bold text-[11px] py-1 rounded-md transition cursor-pointer';
+          qBtn.onclick = (e) => {
+            e.stopPropagation();
+            addSushi(key, amount);
+          };
+          qtyRow.appendChild(qBtn);
+        });
+
+        card.appendChild(topArea);
+        card.appendChild(qtyRow);
+        sushiContainer.appendChild(card);
       }
 
       const condContainer = document.getElementById('condiment-buttons');
@@ -951,10 +975,11 @@
       }
     }
 
-    function addSushi(key) {
+    function addSushi(key, amount = 1) {
       if (!isPlaying || isPaused) return;
-      tray.items[key] = (tray.items[key] || 0) + 1;
-      playTone(540, 'sine', 0.07);
+      tray.items[key] = (tray.items[key] || 0) + amount;
+      // Slightly higher pitch for larger batch additions
+      playTone(amount >= 5 ? 640 : 540, 'sine', 0.08);
       renderTray();
     }
 
