@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>མོག་མོག་བཟོ་བའི་རྩེད་མོ།</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tibetan:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      font-family: 'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FDF6E3 0%, #F1DFBE 100%);
+      line-height: 1.65;
+    }
+
+    .tibetan-text {
+      line-height: 1.75;
+      padding-top: 2px;
+      padding-bottom: 2px;
+    }
+
+    /* Rectangular Wooden Rolling Board */
+    .wood-board {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(139, 90, 43, 0.08) 0px,
+          rgba(139, 90, 43, 0.08) 4px,
+          transparent 4px,
+          transparent 14px
+        ),
+        linear-gradient(180deg, #E3BE8B 0%, #C89B62 65%, #B08048 100%);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.45), 0 5px 12px rgba(92, 58, 33, 0.35);
+      border: 3px solid #7C4D21;
+    }
+
+    /* Round Woven Bamboo Steamer */
+    .round-steamer {
+      background: radial-gradient(circle at 50% 45%, #E0B268 0%, #C69043 72%, #9A6826 100%);
+      border: 5px solid #85531B;
+      box-shadow: inset 0 4px 12px rgba(66, 38, 10, 0.45), 0 6px 14px rgba(0,0,0,0.22);
+    }
+
+    /* Ornate Tibetan Porcelain Serving Plate */
+    .tibetan-plate {
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F8FAFC 68%, #E0F2FE 100%);
+      border: 4px solid #0284C7;
+      box-shadow: inset 0 0 0 3px #F59E0B, inset 0 3px 10px rgba(0,0,0,0.12), 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .counter-surface {
+      background: linear-gradient(180deg, #7C3F18 0%, #5B2C0E 100%);
+      border-top: 4px solid #A45A2A;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      35% { opacity: 0.9; }
+      100% { transform: translateY(-28px) scale(1.3); opacity: 0; }
+    }
+
+    .steam-particle {
+      animation: floatUp 2.1s infinite ease-out;
+    }
+    .steam-particle:nth-child(2) { animation-delay: 0.7s; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.65); opacity: 0; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .pop-in {
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes goldenShimmer {
+      0%, 100% { box-shadow: 0 0 0 2px #10B981, 0 0 12px rgba(16, 185, 129, 0.75); transform: scale(1); }
+      50% { box-shadow: 0 0 0 3px #FBBF24, 0 0 16px rgba(251, 191, 36, 0.9); transform: scale(1.05); }
+    }
+
+    .cooked-glow {
+      animation: goldenShimmer 1.1s infinite ease-in-out;
+    }
+
+    @keyframes matchPulse {
+      0%, 100% { box-shadow: 0 0 0 3px #10B981, 0 6px 14px rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 0 0 5px #34D399, 0 8px 18px rgba(16, 185, 129, 0.65); }
+    }
+
+    @keyframes pulseWarning {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .warning-pulse {
+      animation: pulseWarning 0.55s infinite ease-in-out;
+    }
+
+    @keyframes floatScore {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-45px); opacity: 0; }
+    }
+
+    .score-float {
+      animation: floatScore 1.1s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .btn-tactile {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-tactile:active {
+      transform: scale(0.94);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between text-stone-900">
+
+  <!-- TOP HEADER BAR -->
+  <header class="w-full bg-gradient-to-r from-red-900 via-red-800 to-amber-800 text-amber-50 px-2.5 py-1.5 shadow-md z-20 flex items-center justify-between border-b-2 border-amber-400">
+    <!-- Left: Game Title & Served Count -->
+    <div class="flex items-center space-x-2">
+      <span class="font-bold text-xs sm:text-base text-amber-200 tibetan-text">མོག་མོག་བཟོ་བའི་རྩེད་མོ།</span>
+      <div class="bg-red-950/75 px-2 py-0.5 rounded-xl border border-amber-400/50 flex items-center space-x-1">
+        <span class="text-[11px] text-amber-300 tibetan-text">མགྲོན་པོ།</span>
+        <span id="hud-served" class="font-bold text-xs sm:text-sm text-white">༠</span>
+      </div>
+    </div>
+
+    <!-- Center: Score, Money & Timer -->
+    <div class="flex items-center space-x-1.5 sm:space-x-2">
+      <div class="bg-red-950/75 px-2 py-0.5 rounded-xl border border-amber-400/50 flex items-center space-x-1">
+        <span class="text-[11px] text-amber-300 tibetan-text">སྐར་གྲངས།</span>
+        <span id="hud-score" class="font-bold text-xs sm:text-sm text-emerald-300">༠</span>
+      </div>
+      <div class="bg-amber-500/25 px-2 py-0.5 rounded-xl border border-amber-300/60 flex items-center space-x-1">
+        <span class="text-xs">🪙</span>
+        <span class="text-[11px] text-amber-200 tibetan-text hidden sm:inline">དངུལ་སྒོར།</span>
+        <span id="hud-money" class="font-bold text-xs sm:text-sm text-amber-300">༠</span>
+      </div>
+      <div class="bg-red-950/75 px-2 py-0.5 rounded-xl border border-amber-400/50 flex items-center space-x-1">
+        <span class="text-[11px] text-amber-300 tibetan-text">དུས་ཚོད།</span>
+        <span id="hud-timer" class="font-bold text-xs sm:text-sm text-white">༡༢༠</span>
+      </div>
+    </div>
+
+    <!-- Right: Single Clean Settings & Rules Button -->
+    <button id="open-menu-btn" class="btn-tactile bg-amber-400 hover:bg-amber-300 text-red-950 font-bold px-2.5 py-1 rounded-xl shadow flex items-center space-x-1 text-[11px] sm:text-xs border border-amber-200">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <span class="tibetan-text">སྒྲིག་འགོད་དང་རྩེད་སྟངས།</span>
+    </button>
+  </header>
+
+  <!-- MAIN BUSTLING RESTAURANT & KITCHEN AREA -->
+  <main class="flex-1 flex flex-col justify-between w-full max-w-2xl mx-auto px-2 py-1 overflow-hidden relative">
+
+    <!-- 1. CUSTOMER AREA (Top) -->
+    <section aria-label="མགྲོན་པོའི་སྡེ་ཚན།" class="w-full bg-amber-100/80 rounded-2xl p-2 border-2 border-amber-300/80 shadow-inner min-h-[126px] sm:min-h-[140px] flex flex-col justify-between relative">
+      <div class="flex justify-between items-center px-1">
+        <div class="flex items-center space-x-2">
+          <span class="text-xs font-bold text-amber-900 tibetan-text">མགྲོན་པོའི་མངགས་ཉོ།</span>
+          <span id="queue-badge" class="text-[11px] font-bold bg-amber-700 text-amber-50 px-2 py-0.5 rounded-full tibetan-text">སྒུག་མཁན་ ༨ ཡོད།</span>
+        </div>
+        <span id="target-hint" class="text-xs font-semibold text-red-800 tibetan-text">དམིགས་ཚད། ༡༥༠</span>
+      </div>
+
+      <!-- Customer Slots Container -->
+      <div id="customers-container" class="grid grid-cols-3 gap-2 mt-1 flex-1 items-end">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 2. STEAMER & SERVING PLATE STATION (Middle-Upper) -->
+    <section aria-label="མོག་བཙོ་སྣོད་དང་སྡེར་མ།" class="w-full grid grid-cols-12 gap-2.5 my-1 items-center">
+      
+      <!-- Round Bamboo Steamer (7 cols) -->
+      <div class="col-span-7 flex flex-col items-center">
+        <div class="w-full flex justify-between items-center mb-1 px-1">
+          <span class="text-xs font-bold text-amber-950 bg-amber-200/90 px-2 py-0.5 rounded-lg tibetan-text">མོག་བཙོ་སྣོད།</span>
+          <div class="flex items-center space-x-1">
+            <button id="take-all-cooked-btn" class="btn-tactile hidden bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-lg shadow border border-emerald-200 warning-pulse tibetan-text">
+              ཚོས་ཚར་ལེན།
+            </button>
+            <button id="clear-steamer-btn" title="མོག་བཙོ་སྣོད་གཙང་བཟོ།" class="btn-tactile text-[10px] bg-amber-900/75 hover:bg-red-800 text-amber-100 px-1.5 py-0.5 rounded-md font-bold tibetan-text">
+              གཙང་བཟོ།
+            </button>
+          </div>
+        </div>
+
+        <!-- Circular Woven Bamboo Basket -->
+        <div class="round-steamer w-44 h-44 sm:w-48 sm:h-48 rounded-full p-3.5 flex items-center justify-center relative">
+          <!-- 6 Steamer Slots inside Round Steamer -->
+          <div id="steamer-slots" class="grid grid-cols-3 gap-1 w-full h-full place-items-center">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Ornate Tibetan Serving Plate & Chili Sauce (5 cols) -->
+      <div class="col-span-5 flex flex-col items-center justify-between h-full">
+        <div class="w-full flex justify-between items-center mb-1 px-1">
+          <span class="text-xs font-bold text-stone-800 bg-stone-200/90 px-2 py-0.5 rounded-lg tibetan-text">སྡེར་མ།</span>
+          <button id="clear-plate-btn" title="སྡེར་མ་གཙང་བཟོ།" class="btn-tactile text-[10px] bg-stone-300 hover:bg-red-200 text-stone-700 hover:text-red-800 px-1.5 py-0.5 rounded-md font-bold tibetan-text">
+            གཙང་བཟོ།
+          </button>
+        </div>
+
+        <!-- Round Ornate Tibetan Porcelain Plate -->
+        <div id="serving-plate" class="tibetan-plate w-32 h-32 sm:w-36 sm:h-36 rounded-full flex flex-wrap items-center justify-center gap-0.5 p-2.5 relative overflow-hidden">
+          <span id="plate-empty-label" class="text-[11px] text-stone-400 tibetan-text">སྟོང་པ།</span>
+        </div>
+
+        <!-- Chili Sauce (སེ་པན།) Button -->
+        <button id="add-chili-btn" class="btn-tactile w-full mt-1.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white rounded-xl py-1.5 px-2 shadow flex items-center justify-center space-x-1.5 border border-red-400">
+          <span id="chili-icon" class="w-4 h-4 inline-block"></span>
+          <span class="text-xs font-bold tibetan-text">སེ་པན་བླུགས།</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. PREPARATION STATION (Bottom Counter) -->
+    <section aria-label="མོག་མོག་བཟོ་སའི་ཅོག་ཙེ།" class="w-full counter-surface rounded-2xl p-2 shadow-lg text-amber-50 flex flex-col justify-between">
+      
+      <!-- Top Row: Ingredient Bowls & Plates (Dough, Meat, Veggie, Cheese, Trash) -->
+      <div class="grid grid-cols-5 gap-1.5 mb-1.5">
+        <!-- Dough Plate -->
+        <button id="btn-dough" class="btn-tactile bg-amber-100 hover:bg-white text-stone-900 rounded-xl p-1 flex flex-col items-center justify-center shadow border-2 border-amber-400">
+          <div id="icon-dough" class="w-8 h-8 sm:w-9 sm:h-9"></div>
+          <span class="text-[11px] sm:text-xs font-bold tibetan-text">ཟན་རྡོག</span>
+        </button>
+
+        <!-- Meat Bowl -->
+        <button id="btn-meat" class="btn-tactile bg-rose-100 hover:bg-white text-rose-950 rounded-xl p-1 flex flex-col items-center justify-center shadow border-2 border-rose-400">
+          <div id="icon-meat" class="w-8 h-8 sm:w-9 sm:h-9"></div>
+          <span class="text-[11px] sm:text-xs font-bold tibetan-text">ཤ</span>
+        </button>
+
+        <!-- Veggie Bowl -->
+        <button id="btn-veggie" class="btn-tactile bg-emerald-100 hover:bg-white text-emerald-950 rounded-xl p-1 flex flex-col items-center justify-center shadow border-2 border-emerald-400">
+          <div id="icon-veggie" class="w-8 h-8 sm:w-9 sm:h-9"></div>
+          <span class="text-[11px] sm:text-xs font-bold tibetan-text">ཚལ།</span>
+        </button>
+
+        <!-- Cheese Bowl -->
+        <button id="btn-cheese" class="btn-tactile bg-yellow-100 hover:bg-white text-yellow-950 rounded-xl p-1 flex flex-col items-center justify-center shadow border-2 border-yellow-400">
+          <div id="icon-cheese" class="w-8 h-8 sm:w-9 sm:h-9"></div>
+          <span class="text-[11px] sm:text-xs font-bold tibetan-text">ཕྱུར་བ།</span>
+        </button>
+
+        <!-- Trash Bin -->
+        <button id="btn-trash" class="btn-tactile bg-stone-700 hover:bg-red-800 text-stone-100 rounded-xl p-1 flex flex-col items-center justify-center shadow border-2 border-stone-500">
+          <div id="icon-trash" class="w-8 h-8 sm:w-9 sm:h-9"></div>
+          <span class="text-[11px] sm:text-xs font-bold tibetan-text">གད་སྙིགས།</span>
+        </button>
+      </div>
+
+      <!-- Bottom Row: Rectangular Wooden Rolling Board + Rolling Pin -->
+      <div id="wooden-board" role="button" tabindex="0" class="wood-board w-full rounded-xl h-20 sm:h-22 flex items-center justify-between px-3 sm:px-5 cursor-pointer relative overflow-hidden">
+        <!-- Left Label -->
+        <div class="bg-amber-950/80 text-amber-100 text-[10px] sm:text-xs px-2 py-1 rounded-lg font-semibold tibetan-text shrink-0">
+          ཤིང་ལེབ།
+        </div>
+
+        <!-- Center Board Stage -->
+        <div id="board-stage" class="flex-1 flex items-center justify-center space-x-2 px-2">
+          <span class="text-amber-950 font-bold text-xs sm:text-sm text-center tibetan-text bg-amber-100/75 px-3 py-1 rounded-full">
+            ཐོག་མར་ «ཟན་རྡོག» ལ་སྣུན།
+          </span>
+        </div>
+
+        <!-- Animated Wooden Rolling Pin (རྒྱུགས་རིལ།) -->
+        <div class="flex flex-col items-center shrink-0">
+          <div id="rolling-pin-gfx" class="w-12 h-12 sm:w-14 sm:h-14 transition-transform duration-300 ease-out"></div>
+          <span class="text-[10px] font-bold text-amber-950 bg-amber-100/75 px-1.5 rounded tibetan-text -mt-1">རྒྱུགས་རིལ།</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Feedback Container -->
+    <div id="floating-feedback" class="pointer-events-none fixed inset-0 z-30 overflow-hidden"></div>
+  </main>
+
+  <!-- COLLAPSIBLE SETTINGS / RULES / CREDITS MODAL -->
+  <div id="menu-modal" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-amber-50 border-4 border-amber-600 rounded-3xl max-w-md w-full p-5 shadow-2xl text-stone-900 max-h-[90vh] overflow-y-auto pop-in">
+      <div class="flex justify-between items-center border-b-2 border-amber-200 pb-3 mb-3">
+        <h2 class="text-lg sm:text-xl font-bold text-red-900 tibetan-text">སྒྲིག་འགོད་དང་རྩེད་སྟངས།</h2>
+        <button id="close-menu-btn" class="btn-tactile bg-red-700 text-white w-8 h-8 rounded-full font-bold flex items-center justify-center shadow">✕</button>
+      </div>
+
+      <!-- Sound Settings -->
+      <div class="bg-amber-100/80 rounded-2xl p-3 mb-3 flex items-center justify-between border border-amber-300">
+        <span class="font-bold text-sm sm:text-base text-amber-950 tibetan-text">རྩེད་མོའི་སྒྲ་སྐད།</span>
+        <button id="toggle-sound-btn" class="btn-tactile bg-emerald-600 text-white font-bold px-4 py-1.5 rounded-xl text-xs sm:text-sm shadow tibetan-text">
+          སྒྲ་ཕྱེ་ཡོད། 🔊
+        </button>
+      </div>
+
+      <!-- Game Instructions (རྩེད་སྟངས།) -->
+      <div class="space-y-2 text-xs sm:text-sm bg-white rounded-2xl p-3.5 border border-amber-200 mb-3">
+        <h3 class="font-bold text-red-800 text-sm sm:text-base tibetan-text">མོག་མོག་བཟོ་སྟངས་ཀྱི་རིམ་པ།</h3>
+        <ol class="list-decimal list-inside space-y-1.5 text-stone-800 tibetan-text">
+          <li><strong>ཟན་རྡོག</strong> ལ་སྣུན་ནས་ཤིང་ལེབ་སྟེང་བཞག་རྗེས། ཤིང་ལེབ་ལ་སྣུན་ནས་<strong>མོག་ཤུན།</strong> ལེབ་ལེབ་བཟོ།</li>
+          <li>ནང་རྫས་ <strong>ཤ</strong> (ཤ་མོག) འམ་ <strong>ཚལ།</strong> (ཚལ་མོག) ཡང་ན་ <strong>ཕྱུར་བ།</strong> (ཕྱུར་མོག) གང་རུང་འདེམས།</li>
+          <li>ཤིང་ལེབ་སྟེང་གི་མོག་ཤུན་ལ་སྣུན་ནས་<strong>མོག་མོག་རྗེན་པ།</strong> དཀྲིས་ཏེ་མོག་བཙོ་སྣོད་ནང་བླུགས།</li>
+          <li>མོག་བཙོ་སྣོད་ནང་གསེར་མདོག་ (<strong>འཚོས་ཟིན།</strong>) ཆགས་དུས་སྣུན་པའམ་ <strong>«ཚོས་ཚར་ལེན།»</strong> ལ་སྣུན་ནས་<strong>སྡེར་མ།</strong> ནང་ལེན་དགོས། (ནམ་ཡང་མི་ཚིག)</li>
+          <li>མགྲོན་པོས་<strong>སེ་པན།</strong> མངགས་ཡོད་ན་སེ་པན་བླུགས་ནས་མགྲོན་པོའི་ཐོག་སྣུན་ཏེ་<strong>«སྤྲོད།»</strong> དགོས།</li>
+        </ol>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button id="restart-game-btn" class="btn-tactile bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm shadow tibetan-text">
+          རྩེད་མོ་བསྐྱར་འགོ།
+        </button>
+        <button id="resume-game-btn" class="btn-tactile bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm shadow tibetan-text">
+          མུ་མཐུད་རྩེད་པ།
+        </button>
+      </div>
+
+      <!-- Creator Credit Footer -->
+      <div class="text-center pt-2 border-t border-amber-300">
+        <p class="text-xs sm:text-sm font-bold text-red-900 tibetan-text">
+          རྩེད་མོ་བཟོ་མཁན། བེ་རི་བ་ནོར་བུ།
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUND SUMMARY MODAL -->
+  <div id="round-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-amber-50 to-amber-100 border-4 border-amber-500 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl pop-in">
+      <div class="text-5xl mb-2">🎉</div>
+      <h2 id="round-title" class="text-xl sm:text-2xl font-bold text-red-900 mb-2 tibetan-text">ཚོང་ལས་ལེགས་གྲུབ་བྱུང་སོང་།</h2>
+      <p class="text-sm sm:text-base text-stone-700 mb-4 tibetan-text">ཁྱེད་ཀྱིས་མོག་མོག་ཞིམ་པོ་བཟོས་ནས་མགྲོན་པོ་ཚང་མ་མགུ་བར་བྱས་སོང་།</p>
+      
+      <div class="bg-white rounded-2xl p-3 mb-4 border border-amber-300 grid grid-cols-3 gap-2">
+        <div>
+          <div class="text-[11px] text-stone-500 tibetan-text">མགྲོན་པོ།</div>
+          <div id="round-served" class="text-base font-bold text-red-800">༠</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-stone-500 tibetan-text">སྐར་གྲངས།</div>
+          <div id="round-score" class="text-base font-bold text-emerald-700">༠</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-stone-500 tibetan-text">དངུལ་སྒོར།</div>
+          <div id="round-money" class="text-base font-bold text-amber-700">༠</div>
+        </div>
+      </div>
+
+      <button id="round-action-btn" class="btn-tactile w-full bg-gradient-to-r from-red-700 to-amber-700 text-white font-bold py-3 rounded-2xl text-base shadow-lg tibetan-text">
+        ཡང་བསྐྱར་རྩེད་པ།
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * མོག་མོག་བཟོ་བའི་རྩེད་མོ། (Tibetan Momo Making Game)
+     * རྩེད་མོ་བཟོ་མཁན། བེ་རི་བ་ནོར་བུ།
+     */
+
+    // --- 1. TIBETAN NUMERALS & DATA ---
+    const TIBETAN_DIGITS = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
+    function toTibetanNum(num) {
+      return String(Math.max(0, Math.floor(num)))
+        .split('')
+        .map(d => (TIBETAN_DIGITS[d] !== undefined ? TIBETAN_DIGITS[d] : d))
+        .join('');
+    }
+
+    const MOMO_TYPES = {
+      meat: {
+        id: 'meat',
+        name: 'ཤ་མོག',
+        fillingName: 'ཤ',
+        badgeBg: 'bg-rose-100 text-rose-950 border-rose-400'
+      },
+      veggie: {
+        id: 'veggie',
+        name: 'ཚལ་མོག',
+        fillingName: 'ཚལ།',
+        badgeBg: 'bg-emerald-100 text-emerald-950 border-emerald-400'
+      },
+      cheese: {
+        id: 'cheese',
+        name: 'ཕྱུར་མོག',
+        fillingName: 'ཕྱུར་བ།',
+        badgeBg: 'bg-amber-100 text-amber-950 border-amber-400'
+      }
+    };
+
+    // --- 2. PLEASANT KALIMBA / MARIMBA WEB AUDIO SYNTHESIZER ---
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playChime(freq, duration = 0.25, vol = 0.16, delay = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        // Soft harmonic overtone for warm wooden kalimba timbre
+        overtone.type = 'sine';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        const overtoneGain = this.ctx.createGain();
+        overtoneGain.gain.setValueAtTime(vol * 0.22, now);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0008, now + duration * 0.5);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+        osc.connect(gain);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + duration);
+        overtone.stop(now + duration);
+      }
+
+      playSoftNoise(duration = 0.18, vol = 0.05) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+        }
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 950;
+        filter.Q.value = 1.4;
+
+        const gain = this.ctx.createGain();
+        gain.gain.value = vol;
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start();
+      }
+
+      knead() { this.playChime(261.63, 0.18, 0.14); } // C4
+      roll() {
+        this.playSoftNoise(0.22, 0.06);
+        this.playChime(293.66, 0.2, 0.12); // D4
+      }
+      fill() { this.playChime(392.00, 0.2, 0.14); } // G4
+      pleat() {
+        this.playChime(440.00, 0.18, 0.13, 0);    // A4
+        this.playChime(523.25, 0.22, 0.13, 0.06); // C5
+      }
+      gentleTap() {
+        this.playChime(330.00, 0.12, 0.1);
+      }
+      playTone(freq, type = 'sine', duration = 0.2, vol = 0.16, endFreq = null) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type === 'sawtooth' || type === 'square' ? 'triangle' : type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) {
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        }
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+      steamReady() {
+        this.playTone(587.33, 'sine', 0.18, 0.16); // D5
+        setTimeout(() => this.playTone(880, 'sine', 0.25, 0.16), 110); // A5
+      }
+      marimbaTake() {
+        this.playTone(523.25, 'sine', 0.14, 0.22); // C5
+        setTimeout(() => this.playTone(659.25, 'sine', 0.16, 0.22), 55); // E5
+      }
+      serveSuccess() {
+        this.playTone(523.25, 'triangle', 0.12, 0.25); // C5
+        setTimeout(() => this.playTone(659.25, 'triangle', 0.12, 0.25), 90); // E5
+        setTimeout(() => this.playTone(783.99, 'triangle', 0.22, 0.25), 180); // G5
+      }
+      error() { this.playTone(150, 'sawtooth', 0.22, 0.2, 95); }
+      trash() { this.playTone(120, 'square', 0.15, 0.15, 70); }
+    }
+    const sfx = new SoundFX();
+
+    // --- 3. RICH REALISTIC SVG ILLUSTRATIONS ---
+    const SVGS = {
+      doughPlate: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <ellipse cx="32" cy="46" rx="28" ry="11" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="24" cy="39" r="11" fill="#F8E8CE" stroke="#C8A97E" stroke-width="2"/>
+          <circle cx="40" cy="39" r="11" fill="#F5E1BE" stroke="#C8A97E" stroke-width="2"/>
+          <circle cx="32" cy="33" r="11" fill="#FFF3DF" stroke="#C8A97E" stroke-width="2"/>
+        </svg>`,
+      doughBall: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <ellipse cx="32" cy="36" rx="22" ry="15" fill="#F7E6C9" stroke="#C69F6E" stroke-width="2.5"/>
+          <path d="M18 31 Q32 22 46 31" fill="none" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      flatWrapper: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <ellipse cx="32" cy="34" rx="28" ry="18" fill="#FCF1DD" stroke="#CCA774" stroke-width="2.5"/>
+          <ellipse cx="32" cy="34" rx="21" ry="12" fill="#FFF9EE" opacity="0.8"/>
+        </svg>`,
+      rollingPin: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <g transform="rotate(-28 32 32)">
+            <rect x="4" y="27" width="11" height="10" rx="4" fill="#7C4D21"/>
+            <rect x="14" y="23" width="36" height="18" rx="4" fill="#DEB887" stroke="#7C4D21" stroke-width="2"/>
+            <line x1="18" y1="28" x2="46" y2="28" stroke="#FFF3DF" stroke-width="2" stroke-linecap="round"/>
+            <rect x="49" y="27" width="11" height="10" rx="4" fill="#7C4D21"/>
+          </g>
+        </svg>`,
+      meatBowl: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M8 31 Q8 55 32 55 Q56 55 56 31 Z" fill="#991B1B" stroke="#F59E0B" stroke-width="1.8"/>
+          <ellipse cx="32" cy="31" rx="23" ry="8" fill="#FCA5A5"/>
+          <circle cx="23" cy="29" r="4.5" fill="#B91C1C"/>
+          <circle cx="33" cy="27" r="5" fill="#DC2626"/>
+          <circle cx="41" cy="30" r="4" fill="#991B1B"/>
+          <circle cx="29" cy="32" r="3.5" fill="#EF4444"/>
+        </svg>`,
+      veggieBowl: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M8 31 Q8 55 32 55 Q56 55 56 31 Z" fill="#065F46" stroke="#F59E0B" stroke-width="1.8"/>
+          <ellipse cx="32" cy="31" rx="23" ry="8" fill="#A7F3D0"/>
+          <circle cx="23" cy="29" r="4.5" fill="#059669"/>
+          <circle cx="33" cy="27" r="5" fill="#10B981"/>
+          <circle cx="41" cy="30" r="4" fill="#047857"/>
+          <rect x="27" y="28" width="6" height="3" rx="1" fill="#ECFDF5"/>
+        </svg>`,
+      cheeseBowl: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M8 31 Q8 55 32 55 Q56 55 56 31 Z" fill="#92400E" stroke="#38BDF8" stroke-width="1.8"/>
+          <ellipse cx="32" cy="31" rx="23" ry="8" fill="#FEF3C7"/>
+          <rect x="20" y="25" width="8" height="6" rx="2" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+          <rect x="30" y="24" width="9" height="6" rx="2" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+          <rect x="26" y="29" width="8" height="5" rx="2" fill="#FCD34D" stroke="#D97706" stroke-width="1"/>
+        </svg>`,
+      trashBin: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M18 21 L22 54 L42 54 L46 21 Z" fill="#9CA3AF" stroke="#4B5563" stroke-width="2.5"/>
+          <rect x="14" y="15" width="36" height="6" rx="2" fill="#6B7280"/>
+          <path d="M26 15 L26 11 L38 11 L38 15" fill="none" stroke="#6B7280" stroke-width="3"/>
+          <line x1="27" y1="27" x2="28" y2="48" stroke="#4B5563" stroke-width="2.5"/>
+          <line x1="37" y1="27" x2="36" y2="48" stroke="#4B5563" stroke-width="2.5"/>
+        </svg>`,
+      chiliBottle: `
+        <svg viewBox="0 0 36 36" class="w-full h-full">
+          <path d="M6 20 Q6 32 18 32 Q30 32 30 20 Z" fill="#FDE047" stroke="#B45309" stroke-width="1.5"/>
+          <ellipse cx="18" cy="20" rx="11" ry="4" fill="#DC2626"/>
+          <path d="M14 18 Q20 10 26 13 Q22 19 14 18 Z" fill="#EF4444"/>
+          <path d="M25 13 L28 10" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+      pleatedMomo: (type = 'meat', state = 'raw') => {
+        let bodyFill = '#FFF8EB';
+        let strokeCol = '#C8A97E';
+        let dotCol = type === 'meat' ? '#E11D48' : type === 'veggie' ? '#059669' : '#D97706';
+
+        if (state === 'cooked') {
+          bodyFill = '#FDE68A';
+          strokeCol = '#B45309';
+        } else if (state === 'burned') {
+          bodyFill = '#3F3F46';
+          strokeCol = '#18181B';
+          dotCol = '#71717A';
+        }
+
+        return `
+          <svg viewBox="0 0 64 56" class="w-full h-full drop-shadow">
+            <path d="M10 38 C10 20, 22 12, 32 12 C42 12, 54 20, 54 38 C54 46, 10 46, 10 38 Z"
+                  fill="${bodyFill}" stroke="${strokeCol}" stroke-width="3"/>
+            <path d="M32 12 C27 18, 22 25, 21 33" fill="none" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M32 12 C32 19, 32 26, 32 34" fill="none" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M32 12 C37 18, 42 25, 43 33" fill="none" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="32" cy="12" r="3.8" fill="${dotCol}"/>
+          </svg>`;
+      },
+      // Diverse Tibetan Customer Avatars (Man, Woman, Elder, Youth)
+      customerAvatar: (variant, mood = 'happy', sizeClass = 'w-11 h-11 sm:w-12 sm:h-12') => {
+        const v = variant % 4;
+        const mouthPath = mood === 'happy'
+          ? 'M27 36 Q32 41 37 36'
+          : mood === 'waiting'
+          ? 'M28 37 L36 37'
+          : 'M28 39 Q32 35 36 39';
+
+        if (v === 0) {
+          // Tibetan Man in Brocade Fur Hat (Tsering Kyin-khor) & Maroon Chuba
+          return `
+            <svg viewBox="0 0 64 64" class="${sizeClass} mx-auto">
+              <path d="M12 62 C12 46, 52 46, 52 62 Z" fill="#7F1D1D" stroke="#F59E0B" stroke-width="2"/>
+              <path d="M24 48 L36 62" stroke="#FBBF24" stroke-width="2.5"/>
+              <circle cx="32" cy="31" r="14" fill="#FDBA74" stroke="#9A3412" stroke-width="1.5"/>
+              <circle cx="24" cy="34" r="2.6" fill="#F43F5E" opacity="0.55"/>
+              <circle cx="40" cy="34" r="2.6" fill="#F43F5E" opacity="0.55"/>
+              <circle cx="27" cy="29" r="1.8" fill="#1C1917"/>
+              <circle cx="37" cy="29" r="1.8" fill="#1C1917"/>
+              <path d="${mouthPath}" fill="none" stroke="#7C2D12" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 22 Q32 8 48 22 Z" fill="#B91C1C" stroke="#F59E0B" stroke-width="2"/>
+              <rect x="13" y="20" width="38" height="5" rx="2.5" fill="#FDE68A" stroke="#B45309" stroke-width="1.2"/>
+            </svg>`;
+        } else if (v === 1) {
+          // Tibetan Woman with Braids, Coral/Turquoise Hair Ornament & Apron (Pangden)
+          return `
+            <svg viewBox="0 0 64 64" class="${sizeClass} mx-auto">
+              <path d="M16 26 L13 54" stroke="#1C1917" stroke-width="4" stroke-linecap="round"/>
+              <path d="M48 26 L51 54" stroke="#1C1917" stroke-width="4" stroke-linecap="round"/>
+              <path d="M12 62 C12 46, 52 46, 52 62 Z" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2"/>
+              <path d="M22 50 L42 50 L44 62 L20 62 Z" fill="#DC2626"/>
+              <line x1="21" y1="54" x2="43" y2="54" stroke="#FBBF24" stroke-width="2"/>
+              <line x1="20" y1="58" x2="44" y2="58" stroke="#10B981" stroke-width="2"/>
+              <circle cx="32" cy="31" r="14" fill="#FED7AA" stroke="#9A3412" stroke-width="1.5"/>
+              <circle cx="24" cy="34" r="2.8" fill="#FB7185" opacity="0.6"/>
+              <circle cx="40" cy="34" r="2.8" fill="#FB7185" opacity="0.6"/>
+              <circle cx="27" cy="29" r="1.8" fill="#1C1917"/>
+              <circle cx="37" cy="29" r="1.8" fill="#1C1917"/>
+              <path d="${mouthPath}" fill="none" stroke="#7C2D12" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 24 Q32 14 46 24" fill="none" stroke="#1C1917" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="32" cy="17" r="3" fill="#EF4444" stroke="#FDE047" stroke-width="1"/>
+              <circle cx="25" cy="18" r="2.2" fill="#06B6D4"/>
+              <circle cx="39" cy="18" r="2.2" fill="#06B6D4"/>
+            </svg>`;
+        } else if (v === 2) {
+          // Tibetan Elder (Popo/Momo) with White Hair & Prayer Beads
+          return `
+            <svg viewBox="0 0 64 64" class="${sizeClass} mx-auto">
+              <path d="M12 62 C12 46, 52 46, 52 62 Z" fill="#78350F" stroke="#FDE68A" stroke-width="2"/>
+              <circle cx="32" cy="31" r="14" fill="#FDBA74" stroke="#7C2D12" stroke-width="1.5"/>
+              <path d="M18 25 Q32 13 46 25" fill="none" stroke="#F1F5F9" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="27" cy="29" r="1.8" fill="#1C1917"/>
+              <circle cx="37" cy="29" r="1.8" fill="#1C1917"/>
+              <path d="${mouthPath}" fill="none" stroke="#7C2D12" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="25" cy="53" r="2" fill="#DC2626"/>
+              <circle cx="30" cy="55" r="2" fill="#F59E0B"/>
+              <circle cx="35" cy="55" r="2" fill="#DC2626"/>
+              <circle cx="40" cy="53" r="2" fill="#F59E0B"/>
+            </svg>`;
+        } else {
+          // Tibetan Youth in Green Brocade Chuba
+          return `
+            <svg viewBox="0 0 64 64" class="${sizeClass} mx-auto">
+              <path d="M12 62 C12 46, 52 46, 52 62 Z" fill="#065F46" stroke="#FBBF24" stroke-width="2"/>
+              <path d="M25 48 L37 62" stroke="#FBBF24" stroke-width="2.5"/>
+              <circle cx="32" cy="31" r="14" fill="#FED7AA" stroke="#9A3412" stroke-width="1.5"/>
+              <circle cx="24" cy="34" r="2.6" fill="#F43F5E" opacity="0.5"/>
+              <circle cx="40" cy="34" r="2.6" fill="#F43F5E" opacity="0.5"/>
+              <circle cx="27" cy="29" r="1.8" fill="#1C1917"/>
+              <circle cx="37" cy="29" r="1.8" fill="#1C1917"/>
+              <path d="${mouthPath}" fill="none" stroke="#7C2D12" stroke-width="2" stroke-linecap="round"/>
+              <path d="M17 24 Q32 12 47 24 Z" fill="#D97706" stroke="#FDE68A" stroke-width="1.5"/>
+            </svg>`;
+        }
+      }
+    };
+
+    // --- 4. GAME STATE ---
+    const state = {
+      level: 1,
+      targetScore: 150,
+      score: 0,
+      money: 0,
+      servedCount: 0,
+      timeLeft: 120,
+      combo: 0,
+      paused: false,
+      gameOver: false,
+
+      // Prep Board State: 'empty' | 'dough' | 'wrapper' | 'filled' | 'pleated'
+      boardStep: 'empty',
+      boardFilling: null, // 'meat' | 'veggie' | 'cheese'
+
+      // Steamer Slots (6 slots)
+      steamer: [null, null, null, null, null, null],
+
+      // Serving Plate (up to 4 momos + chili boolean)
+      plateMomos: [], // array of 'meat' | 'veggie' | 'cheese'
+      plateChili: false,
+
+      // Customers (3 slots + visible queue)
+      customers: [null, null, null],
+      queueRemaining: 12,
+      nextCustomerId: 1,
+      spawnCooldown: 0.4
+    };
+
+    // --- 5. INITIALIZE STATIC ICONS ---
+    function initIcons() {
+      document.getElementById('icon-dough').innerHTML = SVGS.doughPlate;
+      document.getElementById('icon-meat').innerHTML = SVGS.meatBowl;
+      document.getElementById('icon-veggie').innerHTML = SVGS.veggieBowl;
+      document.getElementById('icon-cheese').innerHTML = SVGS.cheeseBowl;
+      document.getElementById('icon-trash').innerHTML = SVGS.trashBin;
+      document.getElementById('chili-icon').innerHTML = SVGS.chiliBottle;
+      document.getElementById('rolling-pin-gfx').innerHTML = SVGS.rollingPin;
+    }
+
+    // --- 6. FLOATING VISUAL FEEDBACK ---
+    function showFloatingText(text, x, y, colorClass = 'text-amber-300') {
+      const container = document.getElementById('floating-feedback');
+      const el = document.createElement('div');
+      el.className = `score-float fixed font-bold text-sm sm:text-base drop-shadow-md tibetan-text ${colorClass}`;
+      el.style.left = `${Math.min(window.innerWidth - 120, Math.max(16, (x || window.innerWidth / 2) - 35))}px`;
+      el.style.top = `${Math.max(48, (y || window.innerHeight / 2) - 20)}px`;
+      el.textContent = text;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+
+    // --- 7. PREPARATION STATION LOGIC ---
+    function updateBoardUI() {
+      const stage = document.getElementById('board-stage');
+
+      if (state.boardStep === 'empty') {
+        stage.innerHTML = `
+          <span class="text-amber-950 font-bold text-xs sm:text-sm text-center tibetan-text bg-amber-100/80 px-3 py-1 rounded-full">
+            ཐོག་མར་ «ཟན་རྡོག» ལ་སྣུན།
+          </span>`;
+      } else if (state.boardStep === 'dough') {
+        stage.innerHTML = `
+          <div class="w-12 h-12 sm:w-14 sm:h-14 pop-in shrink-0">${SVGS.doughBall}</div>
+          <span class="text-xs font-bold text-amber-950 bg-amber-100/90 px-2.5 py-0.5 rounded-full tibetan-text">
+            ཤིང་ལེབ་ལ་སྣུན་ནས་རྒྱུགས་རིལ་གྱིས་བརྡོག
+          </span>`;
+      } else if (state.boardStep === 'wrapper') {
+        stage.innerHTML = `
+          <div class="w-14 h-12 sm:w-16 sm:h-14 pop-in shrink-0">${SVGS.flatWrapper}</div>
+          <span class="text-xs font-bold text-amber-950 bg-amber-100/90 px-2.5 py-0.5 rounded-full tibetan-text">
+            ཤ / ཚལ། / ཕྱུར་བ། ནང་རྫས་འདེམས།
+          </span>`;
+      } else if (state.boardStep === 'filled') {
+        const mInfo = MOMO_TYPES[state.boardFilling];
+        stage.innerHTML = `
+          <div class="relative w-14 h-12 sm:w-16 sm:h-14 pop-in flex items-center justify-center shrink-0">
+            ${SVGS.flatWrapper}
+            <span class="absolute text-xs font-bold px-2 py-0.5 rounded-full border ${mInfo.badgeBg} tibetan-text">
+              ${mInfo.fillingName}
+            </span>
+          </div>
+          <span class="text-xs font-bold text-red-950 bg-amber-100/90 px-2.5 py-0.5 rounded-full tibetan-text">
+            སྣུན་ནས་མོག་མོག་དཀྲིས།
+          </span>`;
+      } else if (state.boardStep === 'pleated') {
+        const mInfo = MOMO_TYPES[state.boardFilling];
+        stage.innerHTML = `
+          <div class="w-12 h-12 sm:w-14 sm:h-14 pop-in shrink-0">${SVGS.pleatedMomo(state.boardFilling, 'raw')}</div>
+          <span class="text-xs font-bold text-emerald-950 bg-emerald-200/95 px-2.5 py-0.5 rounded-full tibetan-text">
+            ${mInfo.name} (སྣུན་ན་བཙོ་སྣོད་ནང་འགྲོ།)
+          </span>`;
+      }
+    }
+
+    // Grab Dough onto Wooden Board
+    document.getElementById('btn-dough').addEventListener('click', (e) => {
+      if (state.paused || state.gameOver) return;
+      if (state.boardStep === 'empty') {
+        state.boardStep = 'dough';
+        state.boardFilling = null;
+        sfx.knead();
+        updateBoardUI();
+      } else {
+        sfx.gentleTap();
+        showFloatingText('ཤིང་ལེབ་སྟེང་ཟན་ཡོད།', e.clientX, e.clientY, 'text-amber-200');
+      }
+    });
+
+    // Select Filling
+    ['meat', 'veggie', 'cheese'].forEach(type => {
+      document.getElementById(`btn-${type}`).addEventListener('click', (e) => {
+        if (state.paused || state.gameOver) return;
+        if (state.boardStep === 'wrapper') {
+          state.boardStep = 'filled';
+          state.boardFilling = type;
+          sfx.fill();
+          updateBoardUI();
+        } else if (state.boardStep === 'dough') {
+          sfx.gentleTap();
+          showFloatingText('སྔོན་ལ་མོག་ཤུན་རྡོག་དགོས།', e.clientX, e.clientY, 'text-amber-200');
+        } else {
+          sfx.gentleTap();
+          showFloatingText('ཐོག་མར་ཟན་རྡོག་ལེན་དགོས།', e.clientX, e.clientY, 'text-amber-200');
+        }
+      });
+    });
+
+    // Tap Wooden Board to Roll with Rolling Pin / Pleat / Move to Steamer
+    document.getElementById('wooden-board').addEventListener('click', (e) => {
+      if (state.paused || state.gameOver) return;
+
+      if (state.boardStep === 'dough') {
+        state.boardStep = 'wrapper';
+        const pin = document.getElementById('rolling-pin-gfx');
+        pin.style.transform = 'translateX(-65px) rotate(-18deg) scale(1.1)';
+        setTimeout(() => { pin.style.transform = ''; }, 320);
+        sfx.roll();
+        updateBoardUI();
+      } else if (state.boardStep === 'filled') {
+        state.boardStep = 'pleated';
+        sfx.pleat();
+        updateBoardUI();
+      } else if (state.boardStep === 'pleated') {
+        const emptyIdx = state.steamer.findIndex(slot => slot === null);
+        if (emptyIdx !== -1) {
+          state.steamer[emptyIdx] = {
+            type: state.boardFilling,
+            progress: 0
+          };
+          state.boardStep = 'empty';
+          state.boardFilling = null;
+          sfx.knead();
+          updateBoardUI();
+          renderSteamer();
+        } else {
+          sfx.gentleTap();
+          showFloatingText('མོག་བཙོ་སྣོད་ཁེངས་འདུག', e.clientX, e.clientY, 'text-amber-200');
+        }
+      } else if (state.boardStep === 'empty') {
+        state.boardStep = 'dough';
+        sfx.knead();
+        updateBoardUI();
+      }
+    });
+
+    // Trash Bin clears prep board
+    document.getElementById('btn-trash').addEventListener('click', (e) => {
+      if (state.paused || state.gameOver) return;
+      if (state.boardStep !== 'empty') {
+        state.boardStep = 'empty';
+        state.boardFilling = null;
+        sfx.trash();
+        showFloatingText('གཙང་བཟོ་བྱས་སོང་།', e.clientX, e.clientY, 'text-stone-200');
+        updateBoardUI();
+      }
+    });
+
+    // --- 8. STEAMER & SERVING PLATE LOGIC ---
+    function collectCookedMomo(idx, event) {
+      if (state.paused || state.gameOver) return;
+      const slot = state.steamer[idx];
+      if (!slot) return;
+
+      if (slot.progress >= 100) {
+        if (state.plateMomos.length < 4) {
+          state.plateMomos.push(slot.type);
+          state.steamer[idx] = null;
+          sfx.marimbaTake();
+          if (event) {
+            showFloatingText(`${MOMO_TYPES[slot.type].name} སྡེར་མར་བླངས།`, event.clientX, event.clientY, 'text-emerald-700');
+          }
+          renderSteamer();
+          renderPlate();
+          renderCustomers();
+        } else {
+          sfx.error();
+          if (event) showFloatingText('སྡེར་མ་ཁེངས་འདུག (༤ ལས་མི་ཤོང་།)', event.clientX, event.clientY, 'text-amber-200');
+        }
+      } else {
+        sfx.error();
+        if (event) showFloatingText('ད་དུང་འཚོས་མེད།', event.clientX, event.clientY, 'text-amber-100');
+      }
+    }
+
+    function renderSteamer() {
+      const container = document.getElementById('steamer-slots');
+      const takeAllBtn = document.getElementById('take-all-cooked-btn');
+      container.innerHTML = '';
+
+      const hasCooked = state.steamer.some(s => s && s.progress >= 100);
+      if (hasCooked && state.plateMomos.length < 4) {
+        takeAllBtn.classList.remove('hidden');
+      } else {
+        takeAllBtn.classList.add('hidden');
+      }
+
+      state.steamer.forEach((slot, idx) => {
+        const div = document.createElement('button');
+        div.className = 'btn-tactile bg-amber-950/35 rounded-full w-11 h-11 sm:w-12 sm:h-12 p-1 flex flex-col items-center justify-center border border-amber-700/60 relative overflow-hidden';
+
+        if (!slot) {
+          div.innerHTML = `<span class="w-full text-center text-[9px] text-amber-950/60 font-bold tibetan-text">སྟོང་པ།</span>`;
+        } else {
+          const isCooked = slot.progress >= 100;
+          const pct = Math.min(100, slot.progress);
+
+          if (isCooked) {
+            div.classList.add('cooked-glow', 'ring-2', 'ring-emerald-400', 'bg-emerald-900/45');
+          }
+
+          div.innerHTML = `
+            <div class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 relative">
+              ${SVGS.pleatedMomo(slot.type, isCooked ? 'cooked' : 'raw')}
+              <div class="absolute -top-1 left-0.5 flex space-x-0.5 pointer-events-none">
+                <span class="steam-particle w-1.5 h-1.5 bg-white/85 rounded-full"></span>
+                <span class="steam-particle w-1.5 h-1.5 bg-white/75 rounded-full"></span>
+              </div>
+            </div>
+            <div class="w-4/5 h-1 bg-black/40 rounded-full overflow-hidden mt-0.5">
+              <div class="h-full ${isCooked ? 'bg-emerald-400' : 'bg-amber-400'} transition-all duration-150" style="width: ${pct}%"></div>
+            </div>
+          `;
+
+          div.addEventListener('click', (e) => collectCookedMomo(idx, e));
+        }
+
+        container.appendChild(div);
+      });
+    }
+
+    // Take All Cooked Momos Button
+    document.getElementById('take-all-cooked-btn').addEventListener('click', (e) => {
+      if (state.paused || state.gameOver) return;
+      let taken = 0;
+      for (let i = 0; i < state.steamer.length; i++) {
+        if (state.steamer[i] && state.steamer[i].progress >= 100 && state.plateMomos.length < 4) {
+          state.plateMomos.push(state.steamer[i].type);
+          state.steamer[i] = null;
+          taken++;
+        }
+      }
+      if (taken > 0) {
+        sfx.marimbaTake();
+        showFloatingText(`མོག་མོག་ ${toTibetanNum(taken)} བླངས་སོང་།`, e.clientX, e.clientY, 'text-emerald-700');
+        renderSteamer();
+        renderPlate();
+        renderCustomers();
+      } else if (state.plateMomos.length >= 4) {
+        sfx.error();
+        showFloatingText('སྡེར་མ་ཁེངས་འདུག', e.clientX, e.clientY, 'text-amber-200');
+      }
+    });
+
+    // Clear Steamer Button
+    document.getElementById('clear-steamer-btn').addEventListener('click', (e) => {
+      if (state.paused || state.gameOver) return;
+      if (state.steamer.some(s => s !== null)) {
+        state.steamer = [null, null, null, null, null, null];
+        sfx.trash();
+        showFloatingText('མོག་བཙོ་སྣོད་གཙང་བཟོ་བྱས་སོང་།', e.clientX, e.clientY, 'text-stone-200');
+        renderSteamer();
+      }
+    });
+
+    function renderPlate() {
+      const plate = document.getElementById('serving-plate');
+      plate.innerHTML = '';
+
+      if (state.plateMomos.length === 0 && !state.plateChili) {
+        plate.innerHTML = `<span class="text-[11px] text-stone-400 tibetan-text">སྟོང་པ།</span>`;
+        return;
+      }
+
+      state.plateMomos.forEach(type => {
+        const mDiv = document.createElement('div');
+        mDiv.className = 'w-8 h-8 sm:w-9 sm:h-9 pop-in';
+        mDiv.innerHTML = SVGS.pleatedMomo(type, 'cooked');
+        plate.appendChild(mDiv);
+      });
+
+      if (state.plateChili) {
+        const cDiv = document.createElement('div');
+        cDiv.className = 'w-5 h-5 sm:w-6 sm:h-6 bg-red-600 rounded-full border-2 border-white shadow flex items-center justify-center pop-in';
+        cDiv.title = 'སེ་པན།';
+        cDiv.innerHTML = `<span class="text-[10px] text-white font-bold">🌶️</span>`;
+        plate.appendChild(cDiv);
+      }
+    }
+
+    // Add Chili Sauce to Plate
+    document.getElementById('add-chili-btn').addEventListener('click', (e) => {
+      if (state.paused || state.gameOver) return;
+      if (state.plateMomos.length === 0) {
+        sfx.error();
+        showFloatingText('སྡེར་མར་མོག་མོག་བླུགས་དགོས།', e.clientX, e.clientY, 'text-amber-200');
+        return;
+      }
+      if (!state.plateChili) {
+        state.plateChili = true;
+        sfx.fill();
+        renderPlate();
+        renderCustomers();
+      }
+    });
+
+    // Clear Plate
+    document.getElementById('clear-plate-btn').addEventListener('click', () => {
+      if (state.paused || state.gameOver) return;
+      if (state.plateMomos.length > 0 || state.plateChili) {
+        state.plateMomos = [];
+        state.plateChili = false;
+        sfx.trash();
+        renderPlate();
+        renderCustomers();
+      }
+    });
+
+    // --- 9. CUSTOMERS & ORDER MATCHING ---
+    function isOrderMatched(cust) {
+      if (!cust || state.plateMomos.length === 0) return false;
+      const allSameType = state.plateMomos.every(t => t === cust.type);
+      const qtyMatches = state.plateMomos.length === cust.qty;
+      const chiliMatches = state.plateChili === cust.wantsChili;
+      return allSameType && qtyMatches && chiliMatches;
+    }
+
+    function spawnCustomer() {
+      const emptyIdx = state.customers.findIndex(c => c === null);
+      if (emptyIdx === -1) return;
+
+      const types = ['meat', 'veggie', 'cheese'];
+      const chosenType = types[Math.floor(Math.random() * types.length)];
+      // Level 1 orders 1-3 momos; Level 2+ can order up to 4
+      const maxQty = state.level === 1 ? 3 : 4;
+      const qty = Math.floor(Math.random() * maxQty) + 1;
+      const wantsChili = Math.random() < (0.35 + state.level * 0.1);
+
+      // Generous patience so the bustling queue stays fun
+      const basePatience = Math.max(32, 46 - state.level * 2) + qty * 4;
+
+      state.customers[emptyIdx] = {
+        id: state.nextCustomerId++,
+        avatar: Math.floor(Math.random() * 4),
+        type: chosenType,
+        qty: qty,
+        wantsChili: wantsChili,
+        patience: basePatience,
+        maxPatience: basePatience
+      };
+
+      if (state.queueRemaining > 0) {
+        state.queueRemaining--;
+      } else {
+        state.queueRemaining = 6 + state.level * 2;
+      }
+
+      renderCustomers();
+      updateHUD();
+    }
+
+    function renderCustomers() {
+      const container = document.getElementById('customers-container');
+      container.innerHTML = '';
+
+      state.customers.forEach((cust, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'flex flex-col items-center justify-end h-full';
+
+        if (!cust) {
+          slot.innerHTML = `
+            <div class="w-full h-20 rounded-xl border-2 border-dashed border-amber-300/80 flex items-center justify-center">
+              <span class="text-[11px] text-amber-800/50 tibetan-text">སྒུག་བཞིན་པ།</span>
+            </div>`;
+        } else {
+          const mInfo = MOMO_TYPES[cust.type];
+          const pct = Math.max(0, (cust.patience / cust.maxPatience) * 100);
+          const barCol = pct > 50 ? 'bg-emerald-500' : pct > 25 ? 'bg-amber-500' : 'bg-red-600';
+          const matched = isOrderMatched(cust);
+
+          const btn = document.createElement('button');
+          btn.className = `btn-tactile w-full rounded-2xl p-1.5 shadow-md border-2 flex flex-col items-center pop-in relative ${
+            matched
+              ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-400'
+              : 'bg-white hover:bg-amber-50 border-amber-400'
+          }`;
+          btn.innerHTML = `
+            <!-- Order Bubble -->
+            <div class="w-full ${matched ? 'bg-emerald-100/90 border-emerald-300' : 'bg-amber-50 border-amber-200'} rounded-xl px-1 py-0.5 mb-1 border flex flex-col items-center">
+              <div class="flex items-center justify-center space-x-1">
+                <span class="text-xs sm:text-sm font-bold text-red-900 tibetan-text">${mInfo.name}</span>
+                <span class="text-xs font-extrabold bg-red-700 text-white px-1.5 rounded-md">×${toTibetanNum(cust.qty)}</span>
+              </div>
+              ${cust.wantsChili ? `
+                <div class="flex items-center space-x-0.5 mt-0.5 bg-red-100 px-1.5 rounded-full">
+                  <span class="text-[10px]">🌶️</span>
+                  <span class="text-[10px] font-bold text-red-800 tibetan-text">སེ་པན་དགོས།</span>
+                </div>` : `
+                <span class="text-[10px] text-stone-400 tibetan-text">སེ་པན་མི་དགོས།</span>`}
+            </div>
+
+            <!-- Avatar or One-Tap Serve Badge -->
+            <div class="relative w-full flex items-center justify-center">
+              ${SVGS.customerAvatar(cust.avatar)}
+              ${matched ? `
+                <span class="absolute bottom-0 bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full shadow-md border border-white warning-pulse tibetan-text">
+                  སྤྲོད།
+                </span>` : ''}
+            </div>
+
+            <!-- Patience Bar -->
+            <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden mt-1">
+              <div id="cust-patience-${idx}" class="h-full ${barCol} transition-all duration-200" style="width: ${pct}%"></div>
+            </div>
+          `;
+
+          btn.addEventListener('click', (e) => serveCustomer(idx, e));
+          slot.appendChild(btn);
+        }
+
+        container.appendChild(slot);
+      });
+    }
+
+    function serveCustomer(custIdx, event) {
+      if (state.paused || state.gameOver) return;
+      const cust = state.customers[custIdx];
+      if (!cust) return;
+
+      if (state.plateMomos.length === 0) {
+        sfx.error();
+        showFloatingText('སྡེར་མ་སྟོང་པ་རེད།', event.clientX, event.clientY, 'text-red-600');
+        return;
+      }
+
+      // Check exact match: quantity, momo type, and chili sauce
+      const allSameType = state.plateMomos.every(t => t === cust.type);
+      const qtyMatches = state.plateMomos.length === cust.qty;
+      const chiliMatches = state.plateChili === cust.wantsChili;
+
+      if (allSameType && qtyMatches && chiliMatches) {
+        // Success!
+        state.combo += 1;
+        state.servedCount += 1;
+        const basePoints = cust.qty * 25 + (cust.wantsChili ? 10 : 0);
+        const comboBonus = state.combo > 1 ? (state.combo - 1) * 10 : 0;
+        const totalEarned = basePoints + comboBonus;
+
+        state.score += totalEarned;
+        state.money += cust.qty * 15 + (cust.wantsChili ? 5 : 0);
+        state.customers[custIdx] = null;
+        state.plateMomos = [];
+        state.plateChili = false;
+
+        if (state.score >= state.targetScore) {
+          state.level += 1;
+          state.targetScore += state.level * 150;
+        }
+
+        sfx.serveSuccess();
+        showFloatingText(`+${toTibetanNum(totalEarned)} 🪙`, event.clientX, event.clientY, 'text-emerald-600');
+
+        updateHUD();
+        renderPlate();
+        renderSteamer();
+        // Immediately fill the empty counter seat from the bustling queue
+        spawnCustomer();
+      } else {
+        // Mismatch feedback
+        sfx.error();
+        let reason = 'མངགས་ཉོ་དང་མཐུན་གྱི་མི་འདུག';
+        if (!allSameType) reason = 'མོག་མོག་གི་རིགས་ནོར་འདུག';
+        else if (!qtyMatches) reason = `གྲངས་ཀ་ ${toTibetanNum(cust.qty)} དགོས།`;
+        else if (!chiliMatches) reason = cust.wantsChili ? 'སེ་པན་བླུགས་དགོས།' : 'སེ་པན་མི་དགོས།';
+
+        showFloatingText(reason, event.clientX, event.clientY, 'text-red-600');
+      }
+    }
+
+    // --- 10. HUD & GAME LOOP ---
+    function updateHUD() {
+      const servedEl = document.getElementById('hud-served');
+      if (servedEl) servedEl.textContent = toTibetanNum(state.servedCount);
+      const moneyEl = document.getElementById('hud-money');
+      if (moneyEl) moneyEl.textContent = toTibetanNum(state.money);
+      document.getElementById('hud-timer').textContent = toTibetanNum(Math.ceil(state.timeLeft));
+      document.getElementById('hud-score').textContent = toTibetanNum(state.score);
+      document.getElementById('target-hint').textContent = `དམིགས་ཚད། ${toTibetanNum(state.targetScore)}`;
+      document.getElementById('queue-badge').textContent = `སྒུག་མཁན་ ${toTibetanNum(state.queueRemaining)} ཡོད།`;
+    }
+
+    let lastFrameTime = performance.now();
+    function gameLoop(now) {
+      const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      if (!state.paused && !state.gameOver) {
+        // 1. Update Level Timer
+        state.timeLeft -= dt;
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          endRound();
+        }
+
+        // 2. Update Steamer Cooking (~4 seconds to cook; stays hot at 100% indefinitely without burning)
+        let steamerChanged = false;
+        const cookSpeed = 25;
+        state.steamer.forEach(slot => {
+          if (slot && slot.progress < 100) {
+            slot.progress = Math.min(100, slot.progress + cookSpeed * dt);
+            if (slot.progress >= 100) {
+              sfx.steamReady();
+            }
+            steamerChanged = true;
+          }
+        });
+        if (steamerChanged) renderSteamer();
+
+        // 3. Update Customers Patience & Spawning
+        if (state.customers.some(c => c === null)) {
+          state.spawnCooldown -= dt;
+          if (state.spawnCooldown <= 0) {
+            spawnCustomer();
+            state.spawnCooldown = 0.6;
+          }
+        }
+
+        let custChanged = false;
+        state.customers.forEach((cust, idx) => {
+          if (cust) {
+            cust.patience -= dt;
+            if (cust.patience <= 0) {
+              // Customer left unhappy; next customer steps up shortly
+              state.customers[idx] = null;
+              state.combo = 0;
+              state.spawnCooldown = 0.5;
+              sfx.error();
+              custChanged = true;
+            } else {
+              // Update only the patience bar smoothly without destroying clickable buttons
+              const barEl = document.getElementById(`cust-patience-${idx}`);
+              if (barEl) {
+                const pct = Math.max(0, (cust.patience / cust.maxPatience) * 100);
+                barEl.style.width = `${pct}%`;
+                barEl.className = `h-full ${pct > 50 ? 'bg-emerald-500' : pct > 25 ? 'bg-amber-500' : 'bg-red-600'} transition-all duration-200`;
+              }
+            }
+          }
+        });
+        if (custChanged) renderCustomers();
+
+        updateHUD();
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    function endRound() {
+      state.gameOver = true;
+      const modal = document.getElementById('round-modal');
+      document.getElementById('round-served').textContent = toTibetanNum(state.servedCount);
+      document.getElementById('round-score').textContent = toTibetanNum(state.score);
+      document.getElementById('round-money').textContent = toTibetanNum(state.money);
+
+      document.getElementById('round-action-btn').onclick = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        resetGame();
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function resetGame() {
+      state.level = 1;
+      state.targetScore = 150;
+      state.score = 0;
+      state.money = 0;
+      state.servedCount = 0;
+      state.timeLeft = 120;
+      state.combo = 0;
+      state.paused = false;
+      state.gameOver = false;
+      state.boardStep = 'empty';
+      state.boardFilling = null;
+      state.steamer = [null, null, null, null, null, null];
+      state.plateMomos = [];
+      state.plateChili = false;
+      state.customers = [null, null, null];
+      state.queueRemaining = 12;
+      state.spawnCooldown = 0.2;
+
+      updateBoardUI();
+      renderSteamer();
+      renderPlate();
+      // Immediately populate all 3 counter slots with a bustling crowd
+      spawnCustomer();
+      spawnCustomer();
+      spawnCustomer();
+      updateHUD();
+    }
+
+    // --- 11. COLLAPSIBLE SETTINGS & RULES MODAL ---
+    const menuModal = document.getElementById('menu-modal');
+    document.getElementById('open-menu-btn').addEventListener('click', () => {
+      state.paused = true;
+      menuModal.classList.remove('hidden');
+      menuModal.classList.add('flex');
+    });
+
+    function closeMenu() {
+      menuModal.classList.add('hidden');
+      menuModal.classList.remove('flex');
+      if (!state.gameOver) state.paused = false;
+    }
+
+    document.getElementById('close-menu-btn').addEventListener('click', closeMenu);
+    document.getElementById('resume-game-btn').addEventListener('click', closeMenu);
+
+    document.getElementById('restart-game-btn').addEventListener('click', () => {
+      closeMenu();
+      resetGame();
+    });
+
+    const toggleSoundBtn = document.getElementById('toggle-sound-btn');
+    toggleSoundBtn.addEventListener('click', () => {
+      sfx.muted = !sfx.muted;
+      if (sfx.muted) {
+        toggleSoundBtn.textContent = 'སྒྲ་བཀག་ཡོད། 🔇';
+        toggleSoundBtn.classList.replace('bg-emerald-600', 'bg-stone-500');
+      } else {
+        toggleSoundBtn.textContent = 'སྒྲ་ཕྱེ་ཡོད། 🔊';
+        toggleSoundBtn.classList.replace('bg-stone-500', 'bg-emerald-600');
+        sfx.pleat();
+      }
+    });
+
+    // --- 12. INITIALIZE IMMEDIATELY ---
+    initIcons();
+    resetGame();
+    lastFrameTime = performance.now();
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>
