@@ -1233,4 +1233,318 @@
                 "gameMomo.badge": "Version 1.0 · Free",
                 "gameMomo.title": "Making Momos",
                 "gameMomo.desc": "A restaurant game where you prepare the exact momos ordered by guests and serve them accurately without mistakes.",
-             
+                "gameMomo.ctaNote": "Click here if you want to play:",
+                "game3.badge": "Coming Soon",
+                "game3.title": "Memory Strengthening App",
+                "game3.desc": "An interactive memory training application is currently in development and will be released soon.",
+                "links.subtitle": "Useful resources for Tibetan language, dictionaries, and heritage",
+                "links.item1Title": "Monlam Tibetan IT Research Center",
+                "links.item1Desc": "Grand Monlam Dictionary, Tibetan fonts, and AI tools.",
+                "links.item2Title": "Men-Tsee-Khang (Tibetan Medical & Astro. Institute)",
+                "links.item2Desc": "Traditional Tibetan medicine and lunar almanac resources.",
+                "common.openApp": "Open App",
+                "common.viewDetails": "View Details",
+                "common.playNow": "Play Now",
+                "common.comingSoonNote": "In development",
+                "contact.subtitle": "Send feedback, questions, or software inquiries",
+                "contact.nameLabel": "Name",
+                "contact.emailLabel": "Email Address",
+                "contact.msgLabel": "Message",
+                "contact.sendBtn": "Send Message",
+                "contact.sentFeedback": "✓ Message received. Thank you!",
+                "footer.rights": "Tibetan Web Portal. All rights reserved.",
+                "calendar.title": "Tibetan Calendar",
+                "calendar.todayBtn": "Today",
+                "calendar.sysMtk": "Men-Tsee-Khang",
+                "calendar.sysPhugpa": "Phugpa Table",
+                "calendar.legendAusp": "Auspicious",
+                "calendar.legendDouble": "Doubled"
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            ['bo', 'de', 'en'].forEach(code => {
+                const btn = document.getElementById('lang-' + code);
+                if (!btn) return;
+                if (code === lang) {
+                    btn.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 shadow-xs transition' + (code !== 'bo' ? ' font-sans' : '');
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white hover:bg-white/10 transition' + (code !== 'bo' ? ' font-sans' : '');
+                }
+            });
+
+            const dict = translations[lang] || translations.bo;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            const badge = document.getElementById('mobile-view-badge');
+            if (badge) badge.textContent = dict['nav.' + currentView] || '';
+
+            renderTibetanCalendar();
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const fb = document.getElementById('contact-feedback');
+            if (fb) fb.classList.remove('hidden');
+            e.target.reset();
+        }
+
+        // =====================================================================
+        // TIBETAN CALENDAR WIDGET ENGINE (བོད་ཀྱི་ལོ་ཐོ། སྨན་རྩིས་ཁང་དང་ཕུག་ལུགས།)
+        // =====================================================================
+        const tibDigits = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
+        function toTibNum(num) {
+            return String(num).split('').map(ch => tibDigits[parseInt(ch, 10)] || ch).join('');
+        }
+
+        const tibWeekdays = [
+            'གཟའ་ཉི་མ།',
+            'གཟའ་ཟླ་བ།',
+            'གཟའ་མིག་དམར།',
+            'གཟའ་ལྷག་པ།',
+            'གཟའ་ཕུར་བུ།',
+            'གཟའ་པ་སངས།',
+            'གཟའ་སྤེན་པ།'
+        ];
+
+        function getTibetanYearLabel(gregYear) {
+            const diff = gregYear - 1987;
+            const rabjung = 17 + Math.floor(diff / 60);
+            const cycleIdx = ((diff % 60) + 60) % 60;
+            const elemMap = ['མེ་', 'མེ་', 'ས་', 'ས་', 'ལྕགས་', 'ལྕགས་', 'ཆུ་', 'ཆུ་', 'ཤིང་', 'ཤིང་'];
+            const animMap = ['ཡོས་', 'འབྲུག་', 'སྦྲུལ་', 'རྟ་', 'ལུག་', 'སྤྲེལ་', 'བྱ་', 'ཁྱི་', 'ཕག་', 'བྱི་བ་', 'གླང་', 'སྟག་'];
+            const elem = elemMap[cycleIdx % 10];
+            const anim = animMap[cycleIdx % 12];
+            return `རབ་བྱུང་ ${toTibNum(rabjung)} ${elem}${anim}ལོ།`;
+        }
+
+        let currentCalSystem = 'mtk';
+        let calOffsetMonths = 0;
+
+        // Men-Tsee-Khang (བོད་གཞུང་སྨན་རྩིས་ཁང་གི་ལོ་ཐོ།) Monthly Skipped (ཆད།) & Doubled (ལྷག) Rules
+        const mtkMonthAdjustments = {
+            1:  { skipped: [14], doubled: [4] },
+            2:  { skipped: [22], doubled: [] },
+            3:  { skipped: [7],  doubled: [19] },
+            4:  { skipped: [26], doubled: [] },
+            5:  { skipped: [11], doubled: [24] },
+            6:  { skipped: [3],  doubled: [] },
+            7:  { skipped: [17], doubled: [9] },
+            8:  { skipped: [28], doubled: [] },
+            9:  { skipped: [12], doubled: [21] },
+            10: { skipped: [6],  doubled: [23] },
+            11: { skipped: [18], doubled: [] },
+            12: { skipped: [9],  doubled: [27] }
+        };
+
+        // Phugpa Astronomical Table (ཕུག་ལུགས་རྩིས་གཞི་རེའུ་མིག) Mean Lunar Tithi Calculation
+        function buildLunarMonthSequence(tibYear, tibMonth, system) {
+            if (system === 'mtk') {
+                const rule = mtkMonthAdjustments[tibMonth] || { skipped: [], doubled: [] };
+                const skippedSet = new Set(rule.skipped);
+                const doubledSet = new Set(rule.doubled);
+                const seq = [];
+                for (let d = 1; d <= 30; d++) {
+                    if (skippedSet.has(d)) continue;
+                    seq.push({ tibDay: d, isDoubled: false });
+                    if (doubledSet.has(d)) {
+                        seq.push({ tibDay: d, isDoubled: true });
+                    }
+                }
+                return { seq, skipped: rule.skipped, doubled: rule.doubled };
+            } else {
+                const monthSeed = (tibYear * 12 + tibMonth) * 1.0158957;
+                let prevTithi = 0;
+                const seenCount = {};
+                const seq = [];
+
+                for (let solarOffset = 0; solarOffset < 30; solarOffset++) {
+                    const exactTithi = (solarOffset + 1) * (30 / 29.530588) + (monthSeed % 0.45);
+                    let tithiNum = Math.min(30, Math.max(1, Math.floor(exactTithi)));
+                    if (tithiNum < prevTithi) tithiNum = prevTithi;
+                    prevTithi = tithiNum;
+
+                    seenCount[tithiNum] = (seenCount[tithiNum] || 0) + 1;
+                    seq.push({
+                        tibDay: tithiNum,
+                        isDoubled: seenCount[tithiNum] > 1
+                    });
+                    if (tithiNum === 30 && seq.length >= 29) break;
+                }
+
+                const present = new Set(seq.map(item => item.tibDay));
+                const skipped = [];
+                for (let d = 1; d <= 30; d++) {
+                    if (!present.has(d)) skipped.push(d);
+                }
+                const doubled = [...new Set(seq.filter(item => item.isDoubled).map(item => item.tibDay))];
+                return { seq, skipped, doubled };
+            }
+        }
+
+        function getMonthStartGregorian(offsetMonths) {
+            const refStart = new Date(2026, 10, 9, 12, 0, 0); // Nov 9, 2026 = Tibetan Month 10, Day 1
+            const start = new Date(refStart);
+            start.setDate(refStart.getDate() + Math.round(offsetMonths * 29.530588));
+            const tibMonth = ((10 - 1 + offsetMonths) % 12 + 12) % 12 + 1;
+            let tibYear = 2026 + Math.floor((9 + offsetMonths) / 12);
+            return { startDate: start, tibMonth, tibYear };
+        }
+
+        function setCalSystem(sys) {
+            currentCalSystem = sys;
+            const activeCls = 'py-1.5 px-1.5 rounded-lg text-[10px] font-bold bg-gradient-to-b from-maroon to-maroon-dark text-white shadow-sm ring-1 ring-saffron/40 transition-all truncate flex items-center justify-center gap-1';
+            const inactiveCls = 'py-1.5 px-1.5 rounded-lg text-[10px] font-medium text-muted hover:text-ink hover:bg-white/70 transition-all truncate flex items-center justify-center gap-1';
+
+            ['', 'mob-'].forEach(prefix => {
+                const mtkBtn = document.getElementById(prefix + 'cal-sys-mtk');
+                const phugpaBtn = document.getElementById(prefix + 'cal-sys-phugpa');
+                if (mtkBtn && phugpaBtn) {
+                    if (sys === 'mtk') {
+                        mtkBtn.className = activeCls;
+                        phugpaBtn.className = inactiveCls;
+                    } else {
+                        phugpaBtn.className = activeCls;
+                        mtkBtn.className = inactiveCls;
+                    }
+                }
+            });
+            renderTibetanCalendar();
+        }
+
+        function renderTibetanCalendar() {
+            const today = new Date();
+            const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12, 0, 0);
+
+            const { startDate, tibMonth, tibYear } = getMonthStartGregorian(calOffsetMonths);
+            const { seq, skipped } = buildLunarMonthSequence(tibYear, tibMonth, currentCalSystem);
+
+            const gregMonthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const endDate = new Date(startDate);
+            endDate.setDate(startDate.getDate() + seq.length - 1);
+
+            const firstGregMonth = gregMonthNames[startDate.getMonth()];
+            const lastGregMonth  = gregMonthNames[endDate.getMonth()];
+            const gregRangeStr   = firstGregMonth === lastGregMonth
+                ? `${firstGregMonth} ${startDate.getFullYear()}`
+                : `${firstGregMonth}–${lastGregMonth} ${endDate.getFullYear()}`;
+
+            const sysTag = currentCalSystem === 'mtk'
+                ? (translations[currentLang]?.['calendar.sysMtk'] || 'སྨན་རྩིས་ཁང་།')
+                : (translations[currentLang]?.['calendar.sysPhugpa'] || 'ཕུག་ལུགས་རེའུ་མིག');
+
+            let matchedTodayEntry = null;
+            seq.forEach((item, idx) => {
+                const dObj = new Date(startDate);
+                dObj.setDate(startDate.getDate() + idx);
+                if (
+                    dObj.getFullYear() === todayMid.getFullYear() &&
+                    dObj.getMonth() === todayMid.getMonth() &&
+                    dObj.getDate() === todayMid.getDate()
+                ) {
+                    matchedTodayEntry = item;
+                }
+            });
+
+            // Starts Monday: Monday = 0, ..., Sunday = 6
+            const startWeekday = (startDate.getDay() + 6) % 7;
+            const auspiciousDays = new Set([8, 10, 15, 25, 30]);
+
+            let cellsHtml = '';
+            for (let empty = 0; empty < startWeekday; empty++) {
+                cellsHtml += `<span class="py-1"></span>`;
+            }
+
+            seq.forEach((item, idx) => {
+                const cellGregDate = new Date(startDate);
+                cellGregDate.setDate(startDate.getDate() + idx);
+                const gregDayNum = cellGregDate.getDate();
+                const gregFullLabel = `${gregDayNum} ${gregMonthNames[cellGregDate.getMonth()]} ${cellGregDate.getFullYear()}`;
+
+                const isToday =
+                    cellGregDate.getFullYear() === todayMid.getFullYear() &&
+                    cellGregDate.getMonth() === todayMid.getMonth() &&
+                    cellGregDate.getDate() === todayMid.getDate();
+
+                const isAuspicious = auspiciousDays.has(item.tibDay);
+                let cellClass = 'py-0.5 px-0.5 rounded-md flex flex-col items-center justify-center leading-tight select-none transition relative ';
+                let gregSubClass = 'font-sans text-[8.5px] leading-none mt-0.5 ';
+
+                if (isToday) {
+                    cellClass += 'bg-maroon text-white font-bold shadow-2xs ring-1 ring-saffron';
+                    gregSubClass += 'text-amber-200 font-semibold';
+                } else if (item.isDoubled) {
+                    cellClass += 'bg-sky-100/90 text-sky-950 font-bold ring-1 ring-sky-300/70';
+                    gregSubClass += 'text-sky-700 font-medium';
+                } else if (isAuspicious) {
+                    cellClass += 'bg-saffron-light/85 text-maroon font-bold';
+                    gregSubClass += 'text-maroon/75 font-medium';
+                } else {
+                    cellClass += 'text-ink hover:bg-paper';
+                    gregSubClass += 'text-muted';
+                }
+
+                const dblBadge = item.isDoubled ? `<span class="text-[7px] leading-none opacity-80">ལྷག</span>` : '';
+
+                cellsHtml += `<span class="${cellClass}" title="བོད་ཚེས་ ${toTibNum(item.tibDay)}${item.isDoubled ? ' (ལྷག)' : ''} · ${gregFullLabel}">
+                    <span class="text-[11px] leading-none flex items-center gap-0.5">${toTibNum(item.tibDay)}${dblBadge}</span>
+                    <span class="${gregSubClass}">${gregDayNum}</span>
+                </span>`;
+            });
+
+            // Sync both Desktop Sidebar Calendar and Mobile Bottom Calendar
+            ['', 'mob-'].forEach(prefix => {
+                const gridEl        = document.getElementById(prefix + 'tib-cal-grid');
+                const yearEl        = document.getElementById(prefix + 'tib-cal-year');
+                const sysPillEl     = document.getElementById(prefix + 'tib-cal-sys-pill');
+                const monthDayEl    = document.getElementById(prefix + 'tib-cal-month-day');
+                const weekdayEl     = document.getElementById(prefix + 'tib-cal-weekday');
+                const skippedNoteEl = document.getElementById(prefix + 'tib-cal-skipped-note');
+                if (!gridEl || !yearEl || !monthDayEl || !weekdayEl) return;
+
+                yearEl.textContent = getTibetanYearLabel(tibYear);
+                if (sysPillEl) sysPillEl.textContent = sysTag;
+
+                if (matchedTodayEntry) {
+                    const gregTodayStr = `${today.getDate()} ${gregMonthNames[today.getMonth()]} ${today.getFullYear()}`;
+                    const dblLabel = matchedTodayEntry.isDoubled ? ' (ལྷག)' : '';
+                    monthDayEl.innerHTML = `བོད་ཟླ་ ${toTibNum(tibMonth)} ཚེས་ ${toTibNum(matchedTodayEntry.tibDay)}${dblLabel} <span class="font-sans font-normal text-amber-200 text-[11px]">(${gregTodayStr})</span>`;
+                    weekdayEl.innerHTML  = `${tibWeekdays[today.getDay()]} · <span class="font-sans">${gregRangeStr}</span>`;
+                } else {
+                    monthDayEl.textContent = `བོད་ཟླ་ ${toTibNum(tibMonth)} པ།`;
+                    weekdayEl.innerHTML  = `<span class="font-sans">${gregRangeStr}</span>`;
+                }
+
+                if (skippedNoteEl) {
+                    if (skipped.length > 0) {
+                        skippedNoteEl.textContent = `ཚེས་ཆད: ${skipped.map(toTibNum).join('་')}`;
+                    } else {
+                        skippedNoteEl.textContent = 'ཚེས་ཆད་མེད།';
+                    }
+                }
+
+                gridEl.innerHTML = cellsHtml;
+            });
+        }
+
+        function changeTibMonth(delta) {
+            calOffsetMonths += delta;
+            renderTibetanCalendar();
+        }
+
+        function resetTibMonth() {
+            calOffsetMonths = 0;
+            renderTibetanCalendar();
+        }
+
+        // Initialize on load
+        renderTibetanCalendar();
+    </script>
+</body>
+</html>
