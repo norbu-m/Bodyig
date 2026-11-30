@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>སུ་ཤི་མ་བྱན། | SUSHI MANIA</title>
+  <!-- Load Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Load Tibetan Monlam Uni OuChan2 font */
+    @font-face {
+      font-family: 'Monlam Uni OuChan2';
+      src: url('https://cdn.jsdelivr.net/gh/MonlamIT/Monlam-Fonts@master/Monlam%20Uni%20OuChan2.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    :root {
+      --bg-dark: #0f172a;
+      --panel-bg: #1e293b;
+      --card-bg: #273549;
+      --accent-red: #e63946;
+      --accent-gold: #ffb703;
+      --accent-green: #10b981;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --wood-light: #d4a373;
+      --wood-dark: #9c6644;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Monlam Uni OuChan2', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Custom Animations & Visual Polish */
+    @keyframes pulseUrgent {
+      0% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); border-color: #e63946; }
+      70% { box-shadow: 0 0 0 8px rgba(230, 57, 70, 0); border-color: #ff758f; }
+      100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); border-color: #e63946; }
+    }
+
+    .customer-urgent {
+      animation: pulseUrgent 1.2s infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .badge-pop {
+      animation: popIn 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Kitchen Receipt Printer Animation & Paper Styling for Mobile */
+    @keyframes printTicket {
+      0% { transform: translateY(-28px); opacity: 0; }
+      65% { transform: translateY(3px); opacity: 1; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .ticket-print-anim {
+      animation: printTicket 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .thermal-receipt {
+      background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 14%, #fffbeb 100%);
+      color: #0f172a;
+      position: relative;
+      box-shadow: 0 10px 20px -4px rgba(0, 0, 0, 0.65), inset 0 6px 10px -6px rgba(15, 23, 42, 0.35);
+    }
+
+    .thermal-receipt::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 6px;
+      background:
+        linear-gradient(-45deg, transparent 33.33%, #fffbeb 33.33%, #fffbeb 66.66%, transparent 66.66%),
+        linear-gradient(45deg, transparent 33.33%, #fffbeb 33.33%, #fffbeb 66.66%, transparent 66.66%);
+      background-size: 12px 12px;
+      background-position: 0 -6px;
+    }
+
+    /* Realistic Japanese Hinoki Wooden Sushi Geta Plate */
+    .sushi-geta-plate {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(255, 243, 224, 0.25), transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          #e3b784 0px,
+          #deb07a 8px,
+          #d5a36b 16px,
+          #dfb27d 24px
+        );
+      border-top: 6px solid #f1cfa4;
+      border-left: 6px solid #cfa06a;
+      border-right: 6px solid #b5824c;
+      border-bottom: 12px solid #784b22;
+      box-shadow:
+        0 14px 24px -4px rgba(0, 0, 0, 0.65),
+        inset 0 2px 8px rgba(255, 255, 255, 0.35),
+        inset 0 -3px 10px rgba(92, 53, 18, 0.45);
+    }
+
+    /* Engraved inner plate rim */
+    .sushi-plate-rim {
+      border: 2px solid rgba(114, 68, 26, 0.42);
+      box-shadow: inset 0 2px 6px rgba(84, 48, 16, 0.25);
+      background: rgba(255, 248, 238, 0.18);
+    }
+
+    /* Dedicated ceramic side dish compartment for Soja, Wasabi, Ginger */
+    .condiment-dish {
+      background: radial-gradient(circle at 35% 30%, #334155, #1e293b 70%, #0f172a);
+      border: 2.5px solid #64748b;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.7), 0 3px 6px rgba(69, 39, 12, 0.4);
+    }
+
+    /* Custom Scrollbar for Modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-50 flex flex-col min-h-screen">
+
+  <!-- Top Navigation & Language Switcher -->
+  <header class="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 px-4 py-3 border-b-2 border-amber-400 flex flex-wrap justify-between items-center gap-3 shadow-lg">
+    <div class="flex items-center gap-3 flex-wrap">
+      <!-- Crisp inline SVG recreation of the uploaded SUSHI MANIA wordmark with logo.webp fallback -->
+      <div class="bg-black/90 px-3 py-1.5 rounded-xl border border-slate-700/80 shadow-inner flex items-center">
+        <img src="logo.webp" alt="SUSHI MANIA" class="h-6 sm:h-7 w-auto object-contain hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();">
+        <svg viewBox="0 0 540 62" class="h-5 sm:h-6 w-auto" role="img" aria-label="SUSHI MANIA">
+          <!-- SUSHI (White stylized Japanese-inspired typography) -->
+          <g fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter">
+            <!-- S -->
+            <path d="M 48 12 L 16 12 Q 8 12 8 20 L 8 24 Q 8 31 16 31 L 40 31 Q 48 31 48 39 L 48 43 Q 48 52 38 52 L 8 52"/>
+            <line x1="22" y1="5" x2="22" y2="12"/>
+            <!-- U -->
+            <path d="M 68 10 L 68 42 Q 68 52 78 52 L 96 52 Q 106 52 106 42 L 106 10"/>
+            <line x1="87" y1="52" x2="87" y2="59"/>
+            <!-- S -->
+            <path d="M 164 12 L 132 12 Q 124 12 124 20 L 124 24 Q 124 31 132 31 L 156 31 Q 164 31 164 39 L 164 43 Q 164 52 154 52 L 124 52"/>
+            <line x1="138" y1="5" x2="138" y2="12"/>
+            <!-- H -->
+            <path d="M 184 8 L 184 54 M 222 8 L 222 54 M 184 31 L 222 31"/>
+            <!-- I (stylized torii/brush stem with dot) -->
+            <circle cx="246" cy="11" r="5" fill="#ffffff" stroke="none"/>
+            <path d="M 246 24 L 246 54 M 237 25 L 266 25 Q 274 25 276 18"/>
+          </g>
+          <!-- MANIA (Red stylized Japanese-inspired typography) -->
+          <g fill="none" stroke="#ef1c24" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter">
+            <!-- M -->
+            <path d="M 306 54 L 306 14 L 328 14 L 328 46 M 328 14 L 350 14 L 350 44 Q 350 53 342 54"/>
+            <line x1="298" y1="14" x2="306" y2="14"/>
+            <!-- A -->
+            <path d="M 370 54 L 370 14 L 406 14 L 406 54 M 370 33 L 406 33"/>
+            <!-- N -->
+            <path d="M 426 54 L 426 14 L 460 14 L 460 44 Q 460 53 452 54"/>
+            <line x1="418" y1="14" x2="426" y2="14"/>
+            <!-- I -->
+            <circle cx="482" cy="11" r="5" fill="#ef1c24" stroke="none"/>
+            <path d="M 482 24 L 482 54 M 473 25 L 502 25 Q 510 25 512 18"/>
+            <!-- A -->
+            <path d="M 504 54 L 516 14 L 524 14 L 534 54 M 508 35 L 530 35"/>
+          </g>
+        </svg>
+      </div>
+      <h1 id="ui-title" class="text-base sm:text-lg font-bold text-amber-400 tracking-wide">སུ་ཤི་མ་བྱན།</h1>
+    </div>
+    <div class="flex items-center flex-wrap gap-2">
+      <button onclick="togglePause()" id="btn-pause" disabled class="bg-amber-500/20 border border-amber-400/60 text-amber-300 hover:bg-amber-500 hover:text-slate-950 disabled:opacity-40 disabled:pointer-events-none font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm transition active:scale-95 shadow flex items-center gap-1.5">
+        <span id="lbl-pause">བར་མཚམས། ⏸</span>
+      </button>
+      <div class="flex gap-1.5" id="lang-buttons">
+        <button data-lang="bo" onclick="setLang('bo', this)" class="lang-btn bg-rose-600 border border-amber-400 text-white font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm transition active:scale-95 shadow">བོད་ཡིག</button>
+        <button data-lang="de" onclick="setLang('de', this)" class="lang-btn bg-slate-800 border border-slate-600 text-slate-200 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-xs sm:text-sm transition active:scale-95">Deutsch</button>
+        <button data-lang="en" onclick="setLang('en', this)" class="lang-btn bg-slate-800 border border-slate-600 text-slate-200 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-xs sm:text-sm transition active:scale-95">English</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Game Stats Bar -->
+  <div class="bg-slate-800/90 border-b border-slate-700 px-3 py-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs sm:text-sm shadow-inner">
+    <div class="bg-slate-900/60 py-1.5 px-2 rounded-lg border border-slate-700/70">
+      <span id="lbl-score" class="text-slate-300">དངུལ་ཐོབ།:</span>
+      <span id="val-score" class="text-amber-400 font-bold ml-1">0</span> <span class="text-amber-300 text-xs">CHF</span>
+    </div>
+    <div class="bg-slate-900/60 py-1.5 px-2 rounded-lg border border-slate-700/70">
+      <span id="lbl-level" class="text-slate-300">རིམ་པ།:</span>
+      <span id="val-level" class="text-emerald-400 font-bold ml-1">1</span>
+    </div>
+    <div class="bg-slate-900/60 py-1.5 px-2 rounded-lg border border-slate-700/70">
+      <span id="lbl-served" class="text-slate-300">སྤྲད་ཟིན།:</span>
+      <span id="val-served" class="text-sky-400 font-bold ml-1">0</span>
+    </div>
+    <div class="bg-slate-900/60 py-1.5 px-2 rounded-lg border border-slate-700/70">
+      <span id="lbl-missed" class="text-slate-300">ཤོར་བ།:</span>
+      <span id="val-missed" class="text-rose-400 font-bold ml-1">0</span><span class="text-slate-400">/5</span>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-4">
+    
+    <!-- Customer Orders Section (Desktop: Customer Cards | Mobile: Kitchen Ticket Printer) -->
+    <section aria-label="Customers">
+      <!-- Mobile Kitchen Receipt Printer Header Bar (Visible only on mobile < 768px) -->
+      <div id="mobile-printer-header" class="md:hidden bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 border-2 border-slate-600 rounded-t-2xl px-3.5 pt-2.5 pb-2 shadow-lg">
+        <div class="flex items-center justify-between text-[11px] font-bold text-slate-200 mb-1.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+            <span id="lbl-printer-title">ཐབ་ཚང་མངགས་ཉོ་པར་འཕྲུལ། (KITCHEN PRINTER)</span>
+          </div>
+          <span class="font-mono text-amber-400 text-[10px] tracking-wider">SUSHI MANIA POS</span>
+        </div>
+        <!-- Dark Printer Paper Feed Slot -->
+        <div class="h-2.5 bg-slate-950 rounded-full border border-slate-600/80 shadow-inner relative overflow-hidden">
+          <div class="absolute inset-x-3 top-0.5 h-0.5 bg-slate-700/60 rounded"></div>
+        </div>
+      </div>
+
+      <div id="customers-container" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 min-h-[175px] md:bg-transparent bg-slate-950/60 md:p-0 p-2.5 md:border-0 border-x-2 border-b-2 border-slate-700/80 md:rounded-none rounded-b-2xl">
+        <!-- Dynamic customer cards (Desktop) or printed kitchen tickets (Mobile) injected here -->
+      </div>
+    </section>
+
+    <!-- Kitchen Preparation Counter -->
+    <section class="bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-amber-700/80 rounded-2xl p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 shadow-xl">
+      
+      <!-- Left: Realistic Japanese Sushi Geta Plate -->
+      <div class="lg:col-span-5 flex flex-col">
+        <div class="sushi-geta-plate rounded-2xl p-3.5 text-amber-950 flex flex-col justify-between min-h-[245px] flex-1">
+          <!-- Engraved inner wooden plate surface -->
+          <div class="sushi-plate-rim rounded-xl p-2.5 flex-1 flex flex-col justify-between">
+            <!-- Top Plate Header & Built-in Ceramic Condiment Dish -->
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-amber-900/25 pb-2">
+              <div class="flex items-center gap-2">
+                <span id="lbl-tray" class="font-bold text-sm sm:text-base text-amber-950 drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]">སུ་ཤི་སྡེར་མ།</span>
+                <span id="tray-count" class="bg-amber-950 text-amber-300 font-bold px-2.5 py-0.5 rounded-full text-xs shadow-inner">0</span>
+              </div>
+              <!-- Dedicated Side Compartment / Ceramic Saucer for Soja, Wasabi, Ginger -->
+              <div id="condiment-compartment" class="condiment-dish rounded-full px-2.5 py-1 flex items-center gap-1.5 min-h-[34px]" title="Soja, Wasabi, Ginger">
+                <!-- Active condiments render inside this ceramic dish -->
+              </div>
+            </div>
+
+            <!-- Main Plated Sushi Arrangement Area -->
+            <div id="tray-items" class="flex flex-wrap gap-2 my-3 content-start items-center min-h-[105px]">
+              <!-- Plated sushi pieces injected here -->
+            </div>
+
+            <!-- Bottom Plate Rim Controls -->
+            <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-amber-900/20">
+              <span id="tray-hint" class="text-[11px] font-bold text-amber-950/85 flex items-center gap-1">
+                <span class="inline-flex items-center gap-0.5" id="tray-hint-icons"></span>
+                <span>+ Soja, Wasabi, Ginger</span>
+              </span>
+              <button onclick="clearTray()" id="btn-clear" class="bg-rose-700 hover:bg-rose-600 active:scale-95 text-white font-bold px-3.5 py-1 rounded-lg text-xs sm:text-sm shadow-md border border-rose-400/40 transition">
+                གཙང་བཟོ།
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Wooden Geta Stand Feet -->
+        <div class="flex justify-around px-10 -mt-0.5 pointer-events-none" aria-hidden="true">
+          <div class="w-14 h-2.5 bg-gradient-to-b from-amber-900 to-amber-950 rounded-b-md shadow-md border-x border-b border-amber-800/60"></div>
+          <div class="w-14 h-2.5 bg-gradient-to-b from-amber-900 to-amber-950 rounded-b-md shadow-md border-x border-b border-amber-800/60"></div>
+        </div>
+      </div>
+
+      <!-- Right: Sushi Ingredients & Required Condiments -->
+      <div class="lg:col-span-7 flex flex-col justify-between gap-3.5">
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <h2 id="lbl-sushi-types" class="text-xs sm:text-sm font-bold text-amber-400">༡. སུ་ཤི་རིགས་འདེམས་རྒྱུ།</h2>
+            <span id="lbl-tap-hint" class="text-[11px] text-slate-400">མནན་ན་སྡེར་མར་འཇོག</span>
+          </div>
+          <div id="sushi-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <!-- Sushi buttons injected here -->
+          </div>
+        </div>
+
+        <div class="border-t border-slate-700/80 pt-2.5">
+          <h2 id="lbl-condiments" class="text-xs sm:text-sm font-bold text-emerald-400 mb-2">༢. མགྲོན་པོའི་མངགས་ཉོ་ལྟར་སྣོན་རྒྱུ། (Soja, Wasabi, Ginger)</h2>
+          <div id="condiment-buttons" class="grid grid-cols-3 gap-2">
+            <!-- Condiment buttons injected here -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-slate-800 px-4 py-2.5 flex flex-wrap justify-between items-center gap-2 text-xs sm:text-sm">
+    <button onclick="toggleMenuModal(true)" id="btn-menu" class="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-bold px-4 py-1.5 rounded-lg shadow transition">
+      ཟས་ཐོ་ལྟ་བ། (Menu)
+    </button>
+    <span class="text-slate-400 font-medium">བཟོ་མཁན། བེ་རི་བ་ནོར་བུ། | bodyig.one</span>
+  </footer>
+
+  <!-- Toast Feedback Banner -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-slate-950/95 border-2 border-amber-400 text-white px-5 py-2 rounded-full font-bold text-xs sm:text-sm shadow-2xl z-50 opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]">
+  </div>
+
+  <!-- Start / Game Over Modal -->
+  <div id="start-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-40">
+    <div class="bg-slate-800 border-2 border-amber-400 rounded-2xl max-w-lg w-full p-6 text-center shadow-2xl">
+      <!-- SUSHI MANIA Brand Logo Banner -->
+      <div class="bg-black px-5 py-3 rounded-xl border border-slate-700 inline-flex items-center justify-center mb-3 shadow-lg">
+        <img src="logo.webp" alt="SUSHI MANIA" class="h-8 sm:h-10 w-auto object-contain hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();">
+        <svg viewBox="0 0 540 62" class="h-7 sm:h-9 w-auto" role="img" aria-label="SUSHI MANIA">
+          <g fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M 48 12 L 16 12 Q 8 12 8 20 L 8 24 Q 8 31 16 31 L 40 31 Q 48 31 48 39 L 48 43 Q 48 52 38 52 L 8 52"/>
+            <line x1="22" y1="5" x2="22" y2="12"/>
+            <path d="M 68 10 L 68 42 Q 68 52 78 52 L 96 52 Q 106 52 106 42 L 106 10"/>
+            <line x1="87" y1="52" x2="87" y2="59"/>
+            <path d="M 164 12 L 132 12 Q 124 12 124 20 L 124 24 Q 124 31 132 31 L 156 31 Q 164 31 164 39 L 164 43 Q 164 52 154 52 L 124 52"/>
+            <line x1="138" y1="5" x2="138" y2="12"/>
+            <path d="M 184 8 L 184 54 M 222 8 L 222 54 M 184 31 L 222 31"/>
+            <circle cx="246" cy="11" r="5" fill="#ffffff" stroke="none"/>
+            <path d="M 246 24 L 246 54 M 237 25 L 266 25 Q 274 25 276 18"/>
+          </g>
+          <g fill="none" stroke="#ef1c24" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M 306 54 L 306 14 L 328 14 L 328 46 M 328 14 L 350 14 L 350 44 Q 350 53 342 54"/>
+            <line x1="298" y1="14" x2="306" y2="14"/>
+            <path d="M 370 54 L 370 14 L 406 14 L 406 54 M 370 33 L 406 33"/>
+            <path d="M 426 54 L 426 14 L 460 14 L 460 44 Q 460 53 452 54"/>
+            <line x1="418" y1="14" x2="426" y2="14"/>
+            <circle cx="482" cy="11" r="5" fill="#ef1c24" stroke="none"/>
+            <path d="M 482 24 L 482 54 M 473 25 L 502 25 Q 510 25 512 18"/>
+            <path d="M 504 54 L 516 14 L 524 14 L 534 54 M 508 35 L 530 35"/>
+          </g>
+        </svg>
+      </div>
+      <div class="flex justify-center gap-3 mb-2" id="modal-hero-icons"></div>
+      <h2 id="modal-title" class="text-xl sm:text-2xl font-bold text-amber-400 mb-3">སུ་ཤི་མ་བྱན།</h2>
+      <p id="modal-desc" class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
+        མགྲོན་པོ་རེ་རེའི་མངགས་ཉོ་ལྟར་སུ་ཤི་རིགས་སྡེར་མའི་ནང་བཞག་སྟེ། ཁོང་ཚོས་དགོས་མཁོ་བཏོན་པའི་ <b>སྲན་མའི་སྣུམ་ (Soja)</b> དང་། <b>ཝ་ས་བྷི་ (Wasabi)</b>། <b>སྒ་སྐྱ་ (Ginger)</b> བཅས་གང་དགོས་པ་དེ་ཏག་ཏག་བསྣན་ནས་སྤྲོད་དགོས།
+      </p>
+      <button onclick="startGame()" id="btn-start" class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold text-base sm:text-lg px-8 py-3 rounded-xl shadow-lg transition w-full sm:w-auto">
+        རྩེད་མོ་འགོ་འཛུགས།
+      </button>
+    </div>
+  </div>
+
+  <!-- Pause Overlay Modal (Covers orders and board while paused) -->
+  <div id="pause-modal" class="fixed inset-0 bg-slate-950/92 backdrop-blur-md hidden items-center justify-center p-4 z-40">
+    <div class="bg-slate-800 border-2 border-amber-400 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
+      <div class="text-5xl mb-3">⏸️</div>
+      <h2 id="pause-title" class="text-xl sm:text-2xl font-bold text-amber-400 mb-2">རྩེད་མོ་བར་མཚམས་བཞག་ཡོད།</h2>
+      <p id="pause-desc" class="text-slate-300 text-sm sm:text-base mb-6">
+        མགྲོན་པོའི་དུས་ཚོད་དང་རྩེད་མོ་གནས་སྐབས་བཀག་ཡོད། གཤམ་གྱི་མཐེབ་གནོན་མནན་ནས་མུ་མཐུད་རྩེད་རོགས།
+      </p>
+      <button onclick="togglePause()" id="btn-resume" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-base sm:text-lg px-8 py-3 rounded-xl shadow-lg transition w-full sm:w-auto">
+        མུ་མཐུད་རྩེད་རྒྱུ། ▶
+      </button>
+    </div>
+  </div>
+
+  <!-- Complete 10-Item Menu Modal -->
+  <div id="menu-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-800 border-2 border-amber-400 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col p-5 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-3">
+        <h2 id="menu-modal-title" class="text-lg sm:text-xl font-bold text-amber-400">སུ་ཤི་ཟས་ཐོ་ ༡༠ (Menu)</h2>
+        <button onclick="toggleMenuModal(false)" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
+      </div>
+      <div id="recipe-list" class="overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 pr-1 text-xs sm:text-sm">
+        <!-- 10 Menu items populated dynamically -->
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-700 text-center">
+        <button onclick="toggleMenuModal(false)" id="btn-close-menu" class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-bold px-6 py-2 rounded-xl transition">
+          སྒོ་རྒྱག
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Current active language ('bo', 'de', 'en')
+    let currentLang = 'bo';
+
+    // Custom High-Contrast Inline SVG Illustrations for Each Sushi Type & Condiment
+    const SVGS = {
+      // 1. Hosomaki: Classic thin nori roll with white rice and salmon center
+      hoso: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow" aria-hidden="true">
+        <circle cx="32" cy="32" r="23" fill="#18221e" stroke="#0b110e" stroke-width="2"/>
+        <circle cx="32" cy="32" r="18.5" fill="#f8fafc"/>
+        <circle cx="32" cy="32" r="16.5" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 3"/>
+        <rect x="24.5" y="24.5" width="15" height="15" rx="4" fill="#fb7144"/>
+        <path d="M26 28 L38 35 M27 34 L36 38" stroke="#fed7aa" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>`,
+
+      // 2. Hosomaki Veg: Thin nori roll with white rice and green cucumber/avocado center
+      hoso_veg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow" aria-hidden="true">
+        <circle cx="32" cy="32" r="23" fill="#18221e" stroke="#0b110e" stroke-width="2"/>
+        <circle cx="32" cy="32" r="18.5" fill="#f8fafc"/>
+        <circle cx="32" cy="32" r="16.5" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 3"/>
+        <circle cx="32" cy="32" r="8.5" fill="#16a34a"/>
+        <circle cx="32" cy="32" r="5.5" fill="#bbf7d0"/>
+        <circle cx="30" cy="30" r="1" fill="#15803d"/>
+        <circle cx="34" cy="30" r="1" fill="#15803d"/>
+        <circle cx="32" cy="34.5" r="1" fill="#15803d"/>
+      </svg>`,
+
+      // 3. Big Hosomaki: Large thick futomaki roll with salmon, yellow tamago egg, and green cucumber
+      big_hoso: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="#141e1a" stroke="#090d0b" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="23" fill="#f8fafc"/>
+        <circle cx="32" cy="32" r="20.5" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <rect x="20" y="21" width="11" height="11" rx="3" fill="#f97316"/>
+        <path d="M22 24 L29 29" stroke="#ffedd5" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="33" y="21" width="11" height="11" rx="3" fill="#facc15"/>
+        <circle cx="26" cy="38" r="5.5" fill="#22c55e"/>
+        <circle cx="26" cy="38" r="3" fill="#dcfce7"/>
+        <path d="M34 35 Q41 34 42 41 Q35 43 34 35 Z" fill="#e11d48"/>
+      </svg>`,
+
+      // 4. Nigiri Salmon: Oblong white rice mound topped with realistic striped orange salmon slice
+      nigiri: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow" aria-hidden="true">
+        <rect x="13" y="33" width="38" height="17" rx="8.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <path d="M9 34 C9 22, 55 22, 55 34 C55 38, 49 40, 32 40 C15 40, 9 38, 9 34 Z" fill="#fb7144"/>
+        <path d="M18 26 L23 38 M26 24 L31 39 M34 24 L39 39 M42 25 L46 37" stroke="#fed7aa" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 29 Q32 23 50 29" fill="none" stroke="#ffedd5" stroke-width="1.4" opacity="0.75"/>
+      </svg>`,
+
+      // 5. Chumaki: Medium inside-out uramaki roll with white rice outside, sesame seeds, nori ring & salmon/avocado
+      chumaki: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow" aria-hidden="true">
+        <circle cx="32" cy="32" r="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <circle cx="15" cy="24" r="1.4" fill="#d97706"/>
+        <circle cx="49" cy="23" r="1.4" fill="#1e293b"/>
+        <circle cx="16" cy="41" r="1.4" fill="#1e293b"/>
+        <circle cx="48" cy="40" r="1.4" fill="#d97706"/>
+        <circle cx="32" cy="12" r="1.4" fill="#d97706"/>
+        <circle cx="32" cy="52" r="1.4" fill="#1e293b"/>
+        <circle cx="32" cy="32" r="15.5" fill="#1e2923"/>
+        <path d="M22 31 C22 24, 34 23, 34 31 C34 37, 22 37, 22 31 Z" fill="#fb7144"/>
+        <path d="M33 27 C41 27, 43 37, 34 39 C29 40, 30 31, 33 27 Z" fill="#84cc16"/>
+      </svg>`,
+
+      // 6. Chumaki Dragon: Distinct roll topped with overlapping green avocado slices, orange tobiko roe & sauce
+      dragon: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow" aria-hidden="true">
+        <rect x="8" y="31" width="48" height="18" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <path d="M10 34 C10 23, 25 22, 27 33 Z" fill="#65a30d"/>
+        <path d="M20 33 C21 21, 37 21, 38 33 Z" fill="#84cc16"/>
+        <path d="M31 33 C32 21, 48 21, 49 33 Z" fill="#65a30d"/>
+        <path d="M41 34 C42 23, 54 24, 54 34 Z" fill="#a3e635"/>
+        <path d="M13 28 Q32 34 51 28" fill="none" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="2.2" fill="#f97316"/>
+        <circle cx="28" cy="23" r="2.4" fill="#ea580c"/>
+        <circle cx="32" cy="24" r="2.2" fill="#f97316"/>
+        <circle cx="36" cy="23" r="2.3" fill="#ea580c"/>
+        <circle cx="40" cy="24" r="2.1" fill="#f97316"/>
+      </svg>`,
+
+      // 7. Soja: Small dark ceramic dish filled with dark brown soy sauce
+      soja: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow" aria-hidden="true">
+        <ellipse cx="32" cy="36" rx="24" ry="15" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+        <ellipse cx="32" cy="34" rx="19" ry="11" fill="#2c1206"/>
+        <ellipse cx="32" cy="34" rx="17" ry="9.5" fill="#451a03"/>
+        <path d="M21 31 Q32 27 42 31" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`,
+
+      // 8. Wasabi: Bright green dollop of wasabi paste on a small leaf/dish
+      wasabi: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow" aria-hidden="true">
+        <ellipse cx="32" cy="43" rx="22" ry="10" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+        <path d="M18 42 C18 32, 23 26, 28 23 C31 20, 31 15, 34 15 C36 18, 37 22, 40 25 C44 29, 46 35, 46 42 C46 46, 18 46, 18 42 Z" fill="#65a30d"/>
+        <path d="M23 37 Q32 33 41 37 M25 30 Q32 27 38 30" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+
+      // 9. Ginger: Thinly sliced pickled pink/pale-amber gari ginger slices
+      ginger: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow" aria-hidden="true">
+        <ellipse cx="32" cy="44" rx="22" ry="9" fill="#334155"/>
+        <path d="M15 39 C14 27, 30 23, 35 33 C38 39, 21 44, 15 39 Z" fill="#fda4af" stroke="#f43f5e" stroke-width="1.2"/>
+        <path d="M25 35 C26 22, 44 20, 46 32 C48 40, 30 42, 25 35 Z" fill="#fecdd3" stroke="#fb7185" stroke-width="1.2"/>
+        <path d="M31 41 C33 30, 50 29, 50 39 C50 45, 34 46, 31 41 Z" fill="#fda4af" stroke="#f43f5e" stroke-width="1.2"/>
+      </svg>`
+    };
+
+    // Trilingual UI Dictionary
+    const I18N = {
+      bo: {
+        title: "སུ་ཤི་མ་བྱན།",
+        score: "དངུལ་ཐོབ།:",
+        level: "རིམ་པ།:",
+        served: "སྤྲད་ཟིན།:",
+        missed: "ཤོར་བ།:",
+        tray: "སུ་ཤི་སྡེར་མ།",
+        clear: "གཙང་བཟོ།",
+        sushiTypes: "༡. སུ་ཤི་རིགས་སྡེར་མར་འཇོག་རྒྱུ།",
+        tapHint: "སྡེར་མའི་སྟེང་མནན་ན་ཕྱིར་འཐེན་ཐུབ།",
+        condiments: "༢. མགྲོན་པོའི་གདམ་ཁ་ལྟར་སྣོན་རྒྱུ།",
+        menuBtn: "ཟས་ཐོ་ལྟ་བ། (Menu)",
+        serveBtn: "མགྲོན་པོར་སྤྲོད།",
+        modalTitle: "སུ་ཤི་མ་བྱན།",
+        modalDesc: "མགྲོན་པོ་རེ་རེའི་མངགས་ཉོ་ལྟར་སུ་ཤི་རིགས་སྡེར་མའི་ནང་བཞག་སྟེ། མགྲོན་པོས་གདམ་པའི་ <b>སྲན་མའི་སྣུམ་ (Soja)</b> དང་། <b>ཝ་ས་བྷི་ (Wasabi)</b>། <b>སྒ་སྐྱ་ (Ginger)</b> བཅས་གང་དགོས་པ་ཏག་ཏག་བསྣན་ནས་མགྲོན་པོར་སྤྲོད་དགོས།",
+        startBtn: "རྩེད་མོ་འགོ་འཛུགས།",
+        gameOverTitle: "རྩེད་མོ་མཇུག་སྒྲིལ།",
+        gameOverDesc: "མགྲོན་པོ་ ༥ ཡིས་སྒུག་མ་ཐུབ་པར་ཕྱིར་ལོག་སོང་། ཁྱེད་ཀྱིས་སྤྲད་ཟིན་པའི་སུ་ཤི།:",
+        restartBtn: "ཡང་བསྐྱར་རྩེད་རྒྱུ།",
+        menuModalTitle: "SUSHI MANIA ཟས་ཐོ་ ༡༠ (Menu)",
+        closeMenu: "སྒོ་རྒྱག",
+        wrongOrder: "སུ་ཤི་འམ་ Soja / Wasabi / Ginger གདམ་ཁ་མགྲོན་པོའི་མངགས་ཉོ་དང་མི་མཐུན།",
+        perfect: "ཧ་ཅང་ཡག་པོ་བྱུང་། +",
+        missedToast: "མགྲོན་པོ་ཞིག་སྒུག་མ་ཐུབ་པར་ཕྱིར་ལོག་སོང་།",
+        condReqLabel: "དགོས་མཁོ།:",
+        noCondiments: "སྣོན་རྫས་མི་དགོས། (None)",
+        menuCondNote: "མགྲོན་པོའི་གདམ་ཁ་ལྟར་ Soja, Wasabi, Ginger སྣོན་རྒྱུ།",
+        waitingCust: "མགྲོན་པོ་ཕེབས་བཞིན་པ...",
+        pauseBtn: "བར་མཚམས། ⏸",
+        pausedBtn: "བཞག་ཟིན། ▶",
+        pauseTitle: "རྩེད་མོ་བར་མཚམས་བཞག་ཡོད།",
+        pauseDesc: "མགྲོན་པོའི་དུས་ཚོད་དང་རྩེད་མོ་གནས་སྐབས་བཀག་ཡོད། གཤམ་གྱི་མཐེབ་གནོན་མནན་ནས་མུ་མཐུད་རྩེད་རོགས།",
+        resumeBtn: "མུ་མཐུད་རྩེད་རྒྱུ། ▶",
+        emptyPlate: "སྡེར་མ་སྟོང་པ་རེད། གཡས་ཕྱོགས་ནས་སུ་ཤི་འདེམས་རོགས།",
+        printerTitle: "ཐབ་ཚང་མངགས་ཉོ་པར་འཕྲུལ། (PRINTER)",
+        ticketPrefix: "འཛིན་བྱང་ #",
+        tableLabel: "ཅོག་ཙེ།"
+      },
+      de: {
+        title: "Sushi Meister",
+        score: "Umsatz:",
+        level: "Level:",
+        served: "Serviert:",
+        missed: "Verpasst:",
+        tray: "Sushi-Platte",
+        clear: "Leeren",
+        sushiTypes: "1. Sushi-Sorten auswählen",
+        tapHint: "Klick auf Platte entfernt 1 Stk.",
+        condiments: "2. Beilagen nach Kundenwunsch wählen",
+        menuBtn: "Speisekarte (Menu)",
+        serveBtn: "Servieren",
+        modalTitle: "SUSHI MANIA - Cooking Story",
+        modalDesc: "Stelle die bestellten Sushi-Boxen auf der Platte zusammen und füge genau die gewünschten Beilagen (<b>Soja, Wasabi, Ginger</b>) nach Kundenwunsch hinzu!",
+        startBtn: "Spiel starten",
+        gameOverTitle: "Spiel vorbei!",
+        gameOverDesc: "5 Kunden haben zu lange gewartet. Gesamt servierte Bestellungen:",
+        restartBtn: "Nochmal spielen",
+        menuModalTitle: "SUSHI MANIA Speisekarte (10 Gerichte)",
+        closeMenu: "Schliessen",
+        wrongOrder: "Sushi oder Soja / Wasabi / Ginger entspricht nicht dem Kundenwunsch!",
+        perfect: "Perfekt serviert! +",
+        missedToast: "Ein Kunde ist verärgert gegangen!",
+        condReqLabel: "Wunsch:",
+        noCondiments: "Ohne Beilagen (Keine)",
+        menuCondNote: "Beilagen (Soja, Wasabi, Ginger) nach Kundenwunsch",
+        waitingCust: "Warte auf nächsten Kunden...",
+        pauseBtn: "Pause ⏸",
+        pausedBtn: "Pausiert ▶",
+        pauseTitle: "Spiel pausiert",
+        pauseDesc: "Die Zeit ist angehalten. Klicke auf Fortsetzen, um weiterzuspielen.",
+        resumeBtn: "Fortsetzen ▶",
+        emptyPlate: "Platte ist leer – wähle Sushi rechts aus",
+        printerTitle: "KÜCHEN-BONDRUCKER (POS)",
+        ticketPrefix: "BON #",
+        tableLabel: "Tisch"
+      },
+      en: {
+        title: "Sushi Master",
+        score: "Earned:",
+        level: "Level:",
+        served: "Served:",
+        missed: "Missed:",
+        tray: "Sushi Plate",
+        clear: "Clear",
+        sushiTypes: "1. Add Sushi Pieces",
+        tapHint: "Tap sushi on plate to remove 1",
+        condiments: "2. Add Customer's Requested Condiments",
+        menuBtn: "View Menu",
+        serveBtn: "Serve Customer",
+        modalTitle: "SUSHI MANIA - Cooking Story",
+        modalDesc: "Prepare each customer's exact sushi order on the plate, and match their individual preference for <b>Soja, Wasabi, and Ginger</b>!",
+        startBtn: "Start Game",
+        gameOverTitle: "Game Over!",
+        gameOverDesc: "5 customers left unserved. Total orders completed:",
+        restartBtn: "Play Again",
+        menuModalTitle: "SUSHI MANIA Menu (10 Items)",
+        closeMenu: "Close",
+        wrongOrder: "Sushi pieces or Soja / Wasabi / Ginger selection does not match!",
+        perfect: "Great job! +",
+        missedToast: "A customer left because time ran out!",
+        condReqLabel: "Wants:",
+        noCondiments: "No condiments (Plain)",
+        menuCondNote: "Condiments (Soja, Wasabi, Ginger) chosen per customer",
+        waitingCust: "Waiting for next customer...",
+        pauseBtn: "Pause ⏸",
+        pausedBtn: "Paused ▶",
+        pauseTitle: "Game Paused",
+        pauseDesc: "Customer timers are frozen. Click Resume to continue cooking.",
+        resumeBtn: "Resume ▶",
+        emptyPlate: "Plate is empty — select sushi on the right",
+        printerTitle: "KITCHEN ORDER PRINTER",
+        ticketPrefix: "ORDER #",
+        tableLabel: "Table"
+      }
+    };
+
+    // Sushi Base Components
+    const COMPONENTS = {
+      hoso: {
+        svg: SVGS.hoso,
+        bo: "ཧོ་སོ་མ་ཀི (Hosomaki)",
+        de: "Hosomaki",
+        en: "Hosomaki"
+      },
+      hoso_veg: {
+        svg: SVGS.hoso_veg,
+        bo: "སྔོ་ཚལ་ཧོ་སོ་མ་ཀི (Veg)",
+        de: "Hosomaki Veg.",
+        en: "Hosomaki Veg."
+      },
+      big_hoso: {
+        svg: SVGS.big_hoso,
+        bo: "ཧོ་སོ་མ་ཀི་ཆེ་བ (Big)",
+        de: "Big Hosomaki",
+        en: "Big Hosomaki"
+      },
+      nigiri: {
+        svg: SVGS.nigiri,
+        bo: "ཉ་དམར་ནི་གི་རི (Nigiri)",
+        de: "Nigiri Salmon",
+        en: "Nigiri Salmon"
+      },
+      chumaki: {
+        svg: SVGS.chumaki,
+        bo: "ཆུ་མ་ཀི (Chumaki)",
+        de: "Chumaki",
+        en: "Chumaki"
+      },
+      dragon: {
+        svg: SVGS.dragon,
+        bo: "འབྲུག་ཆུ་མ་ཀི (Dragon)",
+        de: "Chumaki Dragon",
+        en: "Chumaki Dragon"
+      }
+    };
+
+    // Required Condiments for all orders
+    const CONDIMENTS = {
+      soja: {
+        svg: SVGS.soja,
+        bo: "སྲན་སྣུམ (Soja)",
+        de: "Soja",
+        en: "Soja"
+      },
+      wasabi: {
+        svg: SVGS.wasabi,
+        bo: "ཝ་ས་བྷི (Wasabi)",
+        de: "Wasabi",
+        en: "Wasabi"
+      },
+      ginger: {
+        svg: SVGS.ginger,
+        bo: "སྒ་སྐྱ (Ginger)",
+        de: "Ginger",
+        en: "Ginger"
+      }
+    };
+
+    // Exact 10 Menu Recipes (with Sushi Kurume fixed to 4 Chumaki, 3 Nigiri)
+    const MENU = [
+      {
+        id: 1,
+        name: "1. Sushi Tama",
+        desc: {
+          bo: "ཧོ་སོ་མ་ཀི་ ༢༠ (Hosomaki 4x5pc)",
+          de: "Hosomaki 4x5pc (20 Stk.)",
+          en: "Hosomaki 4x5pc (20 pcs)"
+        },
+        req: { hoso: 20 },
+        price: 22
+      },
+      {
+        id: 2,
+        name: "2. Sushi Nara",
+        desc: {
+          bo: "སྔོ་ཚལ་ཧོ་སོ་མ་ཀི་ ༡༥ (Hosomaki 5x3pc Veg.)",
+          de: "Hosomaki 5x3pc Veg. (15 Stk.)",
+          en: "Hosomaki 5x3pc Veg. (15 pcs)"
+        },
+        req: { hoso_veg: 15 },
+        price: 18
+      },
+      {
+        id: 3,
+        name: "3. Sushi Akita",
+        desc: {
+          bo: "ཧོ་སོ་མ་ཀི་ཆེ་བ་ ༦ (Big hosomaki 6 pc)",
+          de: "Big Hosomaki 6 pc",
+          en: "Big Hosomaki 6 pc"
+        },
+        req: { big_hoso: 6 },
+        price: 16
+      },
+      {
+        id: 4,
+        name: "4. Sushi Seto",
+        desc: {
+          bo: "ཉ་དམར་ནི་གི་རི་ ༥ (5 Nigiri Salmon)",
+          de: "5 Nigiri Salmon",
+          en: "5 Nigiri Salmon"
+        },
+        req: { nigiri: 5 },
+        price: 19
+      },
+      {
+        id: 5,
+        name: "5. Sushi Yokohama",
+        desc: {
+          bo: "ཧོ་སོ་མ་ཀི་ ༤། ཆུ་མ་ཀི་ ༢། ནི་གི་རི་ ༥",
+          de: "4 Hosomaki, 2 Chumaki, 5 Nigiri",
+          en: "4 Hosomaki, 2 Chumaki, 5 Nigiri"
+        },
+        req: { hoso: 4, chumaki: 2, nigiri: 5 },
+        price: 26
+      },
+      {
+        id: 6,
+        name: "6. Sushi Yatomi",
+        desc: {
+          bo: "ཧོ་སོ་མ་ཀི་ ༥། ཆུ་མ་ཀི་ ༢། ནི་གི་རི་ ༢",
+          de: "5 Hosomaki, 2 Chumaki, 2 Nigiri",
+          en: "5 Hosomaki, 2 Chumaki, 2 Nigiri"
+        },
+        req: { hoso: 5, chumaki: 2, nigiri: 2 },
+        price: 21
+      },
+      {
+        id: 7,
+        name: "7. Sushi Kurume",
+        desc: {
+          bo: "ཆུ་མ་ཀི་ ༤། ནི་གི་རི་ ༣",
+          de: "4 Chumaki, 3 Nigiri",
+          en: "4 Chumaki, 3 Nigiri"
+        },
+        req: { chumaki: 4, nigiri: 3 },
+        price: 18
+      },
+      {
+        id: 8,
+        name: "8. Sushi Chiba",
+        desc: {
+          bo: "འབྲུག་ཆུ་མ་ཀི་ ༤ (4 Chumaki Dragon)",
+          de: "4 Chumaki Dragon",
+          en: "4 Chumaki Dragon"
+        },
+        req: { dragon: 4 },
+        price: 20
+      },
+      {
+        id: 9,
+        name: "9. Sushi Kasai",
+        desc: {
+          bo: "ཧོ་སོ་མ་ཀི་ ༥། ཆུ་མ་ཀི་ ༢། ནི་གི་རི་ ༢",
+          de: "5 Hosomaki, 2 Chumaki, 2 Nigiri",
+          en: "5 Hosomaki, 2 Chumaki, 2 Nigiri"
+        },
+        req: { hoso: 5, chumaki: 2, nigiri: 2 },
+        price: 21
+      },
+      {
+        id: 10,
+        name: "10. Sushi Inzai",
+        desc: {
+          bo: "ཆུ་མ་ཀི་ ༤། ཧོ་སོ་མ་ཀི་ ༣། ནི་གི་རི་ ༡",
+          de: "4 Chumaki, 3 Hosomaki, 1 Nigiri",
+          en: "4 Chumaki, 3 Hosomaki, 1 Nigiri"
+        },
+        req: { chumaki: 4, hoso: 3, nigiri: 1 },
+        price: 19
+      }
+    ];
+
+    const AVATARS = ["🧑🏻", "👩🏼", "🧔🏻", "👵🏻", "👨🏽", "👩🏻", "🧑🏼", "👨🏻‍💼"];
+
+    // Game State Variables
+    let score = 0;
+    let level = 1;
+    let servedCount = 0;
+    let missedCount = 0;
+    let tray = {
+      items: {},
+      condiments: { soja: false, wasabi: false, ginger: false }
+    };
+    let customers = [];
+    let orderTicketCounter = 100;
+    let gameLoop = null;
+    let isPlaying = false;
+    let isPaused = false;
+    let isMobileView = window.innerWidth < 768;
+
+    window.addEventListener('resize', () => {
+      const nowMobile = window.innerWidth < 768;
+      if (nowMobile !== isMobileView) {
+        isMobileView = nowMobile;
+        renderCustomers();
+      }
+    });
+
+    // Web Audio API Synthesizer (No external sound files needed)
+    let audioCtx = null;
+    function playTone(freq, type, duration) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio errors if blocked by browser autoplay policy
+      }
+    }
+
+    // Switch Language
+    function setLang(lang, btnEl) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.className = 'lang-btn bg-slate-800 border border-slate-600 text-slate-200 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-xs sm:text-sm transition active:scale-95';
+      });
+      if (btnEl) {
+        btnEl.className = 'lang-btn bg-rose-600 border border-amber-400 text-white font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm transition active:scale-95 shadow';
+      }
+      updateUI();
+    }
+
+    // Render static decorative SVG clusters
+    function renderStaticIcons() {
+      const hintIcons = document.getElementById('tray-hint-icons');
+      if (hintIcons) {
+        hintIcons.innerHTML = `
+          <span class="w-4 h-4 inline-block">${SVGS.soja}</span>
+          <span class="w-4 h-4 inline-block">${SVGS.wasabi}</span>
+          <span class="w-4 h-4 inline-block">${SVGS.ginger}</span>
+        `;
+      }
+      const heroIcons = document.getElementById('modal-hero-icons');
+      if (heroIcons) {
+        heroIcons.innerHTML = `
+          <div class="w-12 h-12">${SVGS.nigiri}</div>
+          <div class="w-12 h-12">${SVGS.dragon}</div>
+          <div class="w-12 h-12">${SVGS.big_hoso}</div>
+        `;
+      }
+    }
+
+    // Update all UI text labels
+    function updateUI() {
+      const t = I18N[currentLang];
+      document.getElementById('ui-title').textContent = t.title;
+      document.getElementById('lbl-score').textContent = t.score;
+      document.getElementById('lbl-level').textContent = t.level;
+      document.getElementById('lbl-served').textContent = t.served;
+      document.getElementById('lbl-missed').textContent = t.missed;
+      document.getElementById('lbl-tray').textContent = t.tray;
+      document.getElementById('btn-clear').textContent = t.clear;
+      document.getElementById('lbl-sushi-types').textContent = t.sushiTypes;
+      document.getElementById('lbl-tap-hint').textContent = t.tapHint;
+      document.getElementById('lbl-condiments').textContent = t.condiments;
+      document.getElementById('btn-menu').textContent = t.menuBtn;
+      document.getElementById('menu-modal-title').textContent = t.menuModalTitle;
+      document.getElementById('btn-close-menu').textContent = t.closeMenu;
+      document.getElementById('lbl-pause').textContent = isPaused ? t.pausedBtn : t.pauseBtn;
+      document.getElementById('pause-title').textContent = t.pauseTitle;
+      document.getElementById('pause-desc').textContent = t.pauseDesc;
+      document.getElementById('btn-resume').textContent = t.resumeBtn;
+      const printerTitleEl = document.getElementById('lbl-printer-title');
+      if (printerTitleEl) printerTitleEl.textContent = t.printerTitle;
+
+      if (!isPlaying && missedCount >= 5) {
+        document.getElementById('modal-title').textContent = t.gameOverTitle;
+        document.getElementById('modal-desc').innerHTML = `${t.gameOverDesc} <b class="text-amber-400">${servedCount}</b> (${score} CHF)`;
+        document.getElementById('btn-start').textContent = t.restartBtn;
+      } else if (!isPlaying) {
+        document.getElementById('modal-title').textContent = t.modalTitle;
+        document.getElementById('modal-desc').innerHTML = t.modalDesc;
+        document.getElementById('btn-start').textContent = t.startBtn;
+      }
+
+      renderStaticIcons();
+      renderIngredientButtons();
+      renderTray();
+      renderCustomers();
+      renderMenuModal();
+    }
+
+    // Render Sushi & Condiment Buttons with custom SVGs
+    function renderIngredientButtons() {
+      const sushiContainer = document.getElementById('sushi-buttons');
+      sushiContainer.innerHTML = '';
+      for (const [key, data] of Object.entries(COMPONENTS)) {
+        const btn = document.createElement('button');
+        btn.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-amber-400 active:scale-95 text-slate-100 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1.5 transition shadow-sm';
+        btn.innerHTML = `
+          <div class="w-11 h-11 flex items-center justify-center">${data.svg}</div>
+          <span class="text-xs font-medium leading-tight text-center">${data[currentLang]}</span>
+        `;
+        btn.onclick = () => addSushi(key);
+        sushiContainer.appendChild(btn);
+      }
+
+      const condContainer = document.getElementById('condiment-buttons');
+      condContainer.innerHTML = '';
+      for (const [key, data] of Object.entries(CONDIMENTS)) {
+        const isAdded = tray.condiments[key];
+        const btn = document.createElement('button');
+        btn.className = isAdded
+          ? 'bg-emerald-800/85 border-2 border-emerald-400 active:scale-95 text-white p-2 rounded-xl flex flex-col items-center justify-center gap-1 transition shadow'
+          : 'bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-700 hover:border-emerald-400 active:scale-95 text-emerald-100 p-2 rounded-xl flex flex-col items-center justify-center gap-1 transition';
+        btn.innerHTML = `
+          <div class="w-9 h-9 flex items-center justify-center">${data.svg}</div>
+          <span class="text-xs font-medium text-center">${data[currentLang]} ${isAdded ? '✓' : ''}</span>
+        `;
+        btn.onclick = () => toggleCondiment(key);
+        condContainer.appendChild(btn);
+      }
+    }
+
+    function addSushi(key) {
+      if (!isPlaying || isPaused) return;
+      tray.items[key] = (tray.items[key] || 0) + 1;
+      playTone(540, 'sine', 0.07);
+      renderTray();
+    }
+
+    function toggleCondiment(key) {
+      if (!isPlaying || isPaused) return;
+      tray.condiments[key] = !tray.condiments[key];
+      playTone(tray.condiments[key] ? 700 : 400, 'triangle', 0.09);
+      renderIngredientButtons();
+      renderTray();
+    }
+
+    function clearTray() {
+      if (isPaused) return;
+      tray = {
+        items: {},
+        condiments: { soja: false, wasabi: false, ginger: false }
+      };
+      playTone(240, 'sawtooth', 0.12);
+      renderIngredientButtons();
+      renderTray();
+    }
+
+    function renderTray() {
+      const container = document.getElementById('tray-items');
+      const condDish = document.getElementById('condiment-compartment');
+      const t = I18N[currentLang];
+      container.innerHTML = '';
+      condDish.innerHTML = '';
+      let totalPieces = 0;
+
+      // Render plated sushi pieces directly on the wooden geta board
+      for (const [key, count] of Object.entries(tray.items)) {
+        if (count > 0) {
+          totalPieces += count;
+          const badge = document.createElement('button');
+          badge.type = 'button';
+          badge.className = 'badge-pop bg-stone-900/90 hover:bg-stone-800 text-amber-50 px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow-md cursor-pointer border-b-2 border-stone-950 ring-1 ring-amber-200/30 transition';
+          badge.innerHTML = `
+            <span class="w-6 h-6 inline-block shrink-0 drop-shadow">${COMPONENTS[key].svg}</span>
+            <span class="font-medium">${COMPONENTS[key][currentLang]}</span>
+            <b class="bg-amber-400 text-slate-950 px-1.5 py-0.2 rounded-md text-[11px]">×${count}</b>
+          `;
+          badge.onclick = () => {
+            if (isPaused) return;
+            tray.items[key]--;
+            if (tray.items[key] <= 0) delete tray.items[key];
+            playTone(360, 'sine', 0.06);
+            renderTray();
+          };
+          container.appendChild(badge);
+        }
+      }
+
+      if (totalPieces === 0) {
+        container.innerHTML = `<div class="w-full text-center text-amber-950/55 text-xs italic py-6">${t.emptyPlate}</div>`;
+      }
+
+      // Render Soja, Wasabi, Ginger inside the built-in ceramic side dish compartment
+      let activeCondCount = 0;
+      for (const [key, active] of Object.entries(tray.condiments)) {
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.onclick = () => toggleCondiment(key);
+        slot.title = CONDIMENTS[key][currentLang];
+        if (active) {
+          activeCondCount++;
+          slot.className = 'badge-pop w-6 h-6 rounded-full bg-emerald-900/80 ring-1 ring-emerald-400 p-0.5 flex items-center justify-center cursor-pointer transition';
+          slot.innerHTML = CONDIMENTS[key].svg;
+        } else {
+          slot.className = 'w-6 h-6 rounded-full border border-dashed border-slate-500/70 p-0.5 flex items-center justify-center opacity-30 hover:opacity-70 cursor-pointer transition';
+          slot.innerHTML = CONDIMENTS[key].svg;
+        }
+        condDish.appendChild(slot);
+      }
+
+      document.getElementById('tray-count').textContent = totalPieces;
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function startGame() {
+      score = 0;
+      level = 1;
+      servedCount = 0;
+      missedCount = 0;
+      orderTicketCounter = 100;
+      customers = [];
+      isPaused = false;
+      clearTray();
+      isPlaying = true;
+      document.getElementById('start-modal').style.display = 'none';
+      document.getElementById('pause-modal').classList.add('hidden');
+      document.getElementById('pause-modal').classList.remove('flex');
+      const pauseBtn = document.getElementById('btn-pause');
+      if (pauseBtn) pauseBtn.disabled = false;
+      updateUI();
+      updateStats();
+
+      spawnCustomer();
+      setTimeout(() => { if (isPlaying && !isPaused) spawnCustomer(); }, 2200);
+
+      clearInterval(gameLoop);
+      gameLoop = setInterval(tick, 250);
+    }
+
+    function togglePause() {
+      if (!isPlaying) return;
+      isPaused = !isPaused;
+      const pauseModal = document.getElementById('pause-modal');
+      if (isPaused) {
+        pauseModal.classList.remove('hidden');
+        pauseModal.classList.add('flex');
+      } else {
+        pauseModal.classList.add('hidden');
+        pauseModal.classList.remove('flex');
+      }
+      updateUI();
+    }
+
+    // All 8 possible customer condiment combinations (none, 1, 2, or all 3)
+    const CONDIMENT_PROFILES = [
+      { soja: true, wasabi: true, ginger: true },
+      { soja: true, wasabi: true, ginger: false },
+      { soja: true, wasabi: false, ginger: true },
+      { soja: true, wasabi: false, ginger: false },
+      { soja: false, wasabi: true, ginger: true },
+      { soja: false, wasabi: true, ginger: false },
+      { soja: false, wasabi: false, ginger: true },
+      { soja: false, wasabi: false, ginger: false }
+    ];
+
+    function spawnCustomer() {
+      if (!isPlaying || isPaused || customers.length >= 3) return;
+      const recipe = MENU[Math.floor(Math.random() * MENU.length)];
+      const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
+      const profile = CONDIMENT_PROFILES[Math.floor(Math.random() * CONDIMENT_PROFILES.length)];
+      // Extended patience time: 65 to 110 seconds, scaling gently by level
+      const maxTime = Math.max(65, 110 - (level * 3));
+      orderTicketCounter++;
+      const tableNum = Math.floor(Math.random() * 12) + 1;
+
+      // Play subtle thermal receipt printer feed sound on mobile
+      if (isMobileView) {
+        playTone(920, 'square', 0.04);
+        setTimeout(() => playTone(1150, 'square', 0.05), 55);
+      }
+
+      customers.push({
+        uid: Date.now() + Math.random(),
+        ticketNo: orderTicketCounter,
+        tableNum,
+        isNew: true,
+        avatar,
+        recipe,
+        condiments: { ...profile },
+        timeLeft: maxTime,
+        maxTime
+      });
+      renderCustomers();
+    }
+
+    function tick() {
+      if (!isPlaying || isPaused) return;
+
+      if (customers.length < 3 && Math.random() < 0.12) {
+        spawnCustomer();
+      }
+
+      let needRender = false;
+      for (let i = customers.length - 1; i >= 0; i--) {
+        customers[i].timeLeft -= 0.25;
+        if (customers[i].timeLeft <= 0) {
+          customers.splice(i, 1);
+          missedCount++;
+          playTone(150, 'sawtooth', 0.3);
+          showToast(I18N[currentLang].missedToast);
+          updateStats();
+          needRender = true;
+
+          if (missedCount >= 5) {
+            endGame();
+            return;
+          }
+        } else {
+          const bar = document.getElementById(`bar-${customers[i].uid}`);
+          const secEl = document.getElementById(`sec-${customers[i].uid}`);
+          const card = document.getElementById(`card-${customers[i].uid}`);
+          if (secEl) {
+            secEl.textContent = `${Math.ceil(customers[i].timeLeft)}s`;
+          }
+          if (bar) {
+            const pct = Math.max(0, (customers[i].timeLeft / customers[i].maxTime) * 100);
+            bar.style.width = pct + '%';
+            if (pct < 25) {
+              bar.className = 'h-full bg-rose-500 transition-all duration-200';
+              if (card) card.classList.add('customer-urgent');
+            } else if (pct < 55) {
+              bar.className = 'h-full bg-amber-400 transition-all duration-200';
+            }
+          }
+        }
+      }
+
+      if (needRender) renderCustomers();
+    }
+
+    function serveCustomer(uid) {
+      if (!isPlaying || isPaused) return;
+      const idx = customers.findIndex(c => c.uid === uid);
+      if (idx === -1) return;
+
+      const cust = customers[idx];
+      const req = cust.recipe.req;
+
+      // Verify customer's exact condiment preferences (Soja, Wasabi, Ginger)
+      if (
+        Boolean(tray.condiments.soja) !== Boolean(cust.condiments.soja) ||
+        Boolean(tray.condiments.wasabi) !== Boolean(cust.condiments.wasabi) ||
+        Boolean(tray.condiments.ginger) !== Boolean(cust.condiments.ginger)
+      ) {
+        playTone(175, 'square', 0.25);
+        showToast(I18N[currentLang].wrongOrder);
+        return;
+      }
+
+      // Verify exact sushi items & quantities
+      const reqKeys = Object.keys(req);
+      const trayKeys = Object.keys(tray.items);
+      if (reqKeys.length !== trayKeys.length) {
+        playTone(175, 'square', 0.25);
+        showToast(I18N[currentLang].wrongOrder);
+        return;
+      }
+
+      for (const k of reqKeys) {
+        if (tray.items[k] !== req[k]) {
+          playTone(175, 'square', 0.25);
+          showToast(I18N[currentLang].wrongOrder);
+          return;
+        }
+      }
+
+      // Order matched!
+      const tip = Math.round((cust.timeLeft / cust.maxTime) * 5);
+      const earned = cust.recipe.price + tip;
+      score += earned;
+      servedCount++;
+      level = Math.floor(servedCount / 5) + 1;
+
+      playTone(587.33, 'sine', 0.1);
+      setTimeout(() => playTone(880, 'sine', 0.22), 100);
+
+      showToast(`${I18N[currentLang].perfect}${earned} CHF`);
+      customers.splice(idx, 1);
+      clearTray();
+      updateStats();
+      renderCustomers();
+
+      if (customers.length === 0) {
+        setTimeout(() => { if (isPlaying) spawnCustomer(); }, 600);
+      }
+    }
+
+    function renderCustomers() {
+      const container = document.getElementById('customers-container');
+      container.innerHTML = '';
+      const t = I18N[currentLang];
+
+      if (customers.length === 0 && isPlaying) {
+        container.innerHTML = `
+          <div class="col-span-full bg-slate-800/50 border border-dashed border-slate-700 rounded-xl p-8 text-center text-slate-400 text-sm">
+            ${t.waitingCust}
+          </div>`;
+        return;
+      }
+
+      customers.forEach(c => {
+        const pct = Math.max(0, (c.timeLeft / c.maxTime) * 100);
+        const barColor = pct < 25 ? 'bg-rose-500' : (pct < 55 ? 'bg-amber-400' : 'bg-emerald-500');
+        const card = document.createElement('div');
+        card.id = `card-${c.uid}`;
+
+        // Render mini visual icons for the required sushi components
+        const miniIcons = Object.keys(c.recipe.req)
+          .map(k => `<span class="w-5 h-5 inline-block">${COMPONENTS[k].svg}</span>`)
+          .join('');
+
+        // Render customer's individual condiment choice pills
+        const wantedConds = Object.keys(CONDIMENTS).filter(k => c.condiments[k]);
+
+        if (isMobileView) {
+          // MOBILE MODE: Thermal Kitchen Receipt Ticket printed from POS printer
+          const animClass = c.isNew ? 'ticket-print-anim' : '';
+          c.isNew = false;
+          card.className = `thermal-receipt rounded-t-sm border-x border-t border-slate-300 p-3 flex flex-col justify-between mb-1.5 ${animClass} ${pct < 25 ? 'ring-2 ring-rose-500' : ''}`;
+
+          const receiptCondsHtml = wantedConds.length > 0
+            ? wantedConds.map(k => `
+                <span class="inline-flex items-center gap-1 bg-emerald-100 border border-emerald-600/50 text-emerald-950 px-1.5 py-0.5 rounded text-[11px] font-bold">
+                  <span class="w-3.5 h-3.5 inline-block">${CONDIMENTS[k].svg}</span>
+                  <span>+ ${CONDIMENTS[k][currentLang]}</span>
+                </span>
+              `).join('')
+            : `<span class="inline-flex items-center bg-slate-200 border border-slate-400/60 text-slate-700 px-2 py-0.5 rounded text-[11px] font-mono italic">${t.noCondiments}</span>`;
+
+          card.innerHTML = `
+            <div>
+              <!-- Receipt Top Perforated Line & Ticket Metadata -->
+              <div class="flex items-center justify-between border-b-2 border-dashed border-slate-400 pb-1.5 mb-2 font-mono text-xs">
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-slate-900 text-amber-300 font-bold px-2 py-0.5 rounded text-[11px]">${t.ticketPrefix}${c.ticketNo}</span>
+                  <span class="text-slate-700 font-bold text-[11px]">• ${t.tableLabel} ${c.tableNum}</span>
+                </div>
+                <span class="font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded text-[11px]">${c.recipe.price} CHF</span>
+              </div>
+
+              <!-- Dish Title & Sushi Icons -->
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="text-base font-extrabold text-slate-950 tracking-tight">${c.recipe.name}</div>
+                <div class="flex items-center gap-1 bg-slate-200/90 px-2 py-1 rounded border border-slate-300 shrink-0">
+                  ${miniIcons}
+                </div>
+              </div>
+
+              <!-- Printed Recipe Lines -->
+              <div class="bg-white/90 border border-dashed border-slate-400 p-2 rounded mb-2.5 space-y-1.5">
+                <div class="font-bold text-xs text-slate-900 leading-snug">▪ ${c.recipe.desc[currentLang]}</div>
+                <div class="flex flex-wrap items-center gap-1 pt-1 border-t border-dashed border-slate-300">
+                  <span class="text-[10px] text-slate-600 font-bold uppercase mr-0.5">${t.condReqLabel}</span>
+                  ${receiptCondsHtml}
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <div class="flex-1 h-2 bg-slate-300 rounded-full overflow-hidden border border-slate-400/50">
+                  <div id="bar-${c.uid}" class="h-full ${barColor} transition-all duration-200" style="width:${pct}%;"></div>
+                </div>
+                <span id="sec-${c.uid}" class="text-[11px] font-mono font-bold text-slate-800 w-8 text-right shrink-0">${Math.ceil(c.timeLeft)}s</span>
+              </div>
+              <button onclick="serveCustomer(${c.uid})" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold py-2 px-3 rounded-lg text-xs shadow transition">
+                ✓ ${t.serveBtn}
+              </button>
+            </div>
+          `;
+        } else {
+          // DESKTOP MODE: Customer Cards
+          c.isNew = false;
+          card.className = `bg-slate-800 border-2 border-slate-600 rounded-xl p-3 flex flex-col justify-between shadow-lg ${pct < 25 ? 'customer-urgent' : ''}`;
+
+          const condBadgesHtml = wantedConds.length > 0
+            ? wantedConds.map(k => `
+                <span class="inline-flex items-center gap-1 bg-emerald-950/90 border border-emerald-500/60 text-emerald-200 px-1.5 py-0.5 rounded-md text-[10px] font-medium">
+                  <span class="w-3.5 h-3.5 inline-block">${CONDIMENTS[k].svg}</span>
+                  <span>${CONDIMENTS[k][currentLang]}</span>
+                </span>
+              `).join('')
+            : `<span class="inline-flex items-center bg-slate-800 border border-slate-600 text-slate-400 px-2 py-0.5 rounded-md text-[10px] italic">${t.noCondiments}</span>`;
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="text-2xl bg-slate-700 w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-inner">${c.avatar}</div>
+                  <div class="min-w-0">
+                    <div class="text-sm sm:text-base font-bold text-amber-400 truncate">${c.recipe.name}</div>
+                    <div class="text-xs text-emerald-400 font-bold">${c.recipe.price} CHF</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 bg-slate-900/80 px-2 py-1 rounded-lg border border-slate-700/80 shrink-0">
+                  ${miniIcons}
+                </div>
+              </div>
+              <div class="bg-slate-900/75 p-2 rounded-lg text-xs text-slate-200 mb-2.5 space-y-1.5 border border-slate-700/60">
+                <div class="font-medium leading-snug">${c.recipe.desc[currentLang]}</div>
+                <div class="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-800">
+                  <span class="text-[10px] text-slate-400 font-bold mr-0.5">${t.condReqLabel}</span>
+                  ${condBadgesHtml}
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-2.5">
+                <div class="flex-1 h-2 bg-slate-950 rounded-full overflow-hidden">
+                  <div id="bar-${c.uid}" class="h-full ${barColor} transition-all duration-200" style="width:${pct}%;"></div>
+                </div>
+                <span id="sec-${c.uid}" class="text-[11px] font-mono text-slate-400 w-8 text-right shrink-0">${Math.ceil(c.timeLeft)}s</span>
+              </div>
+              <button onclick="serveCustomer(${c.uid})" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold py-2 px-3 rounded-lg text-xs sm:text-sm shadow transition">
+                ${t.serveBtn}
+              </button>
+            </div>
+          `;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function updateStats() {
+      document.getElementById('val-score').textContent = score;
+      document.getElementById('val-level').textContent = level;
+      document.getElementById('val-served').textContent = servedCount;
+      document.getElementById('val-missed').textContent = missedCount;
+    }
+
+    function endGame() {
+      isPlaying = false;
+      isPaused = false;
+      clearInterval(gameLoop);
+      const pauseBtn = document.getElementById('btn-pause');
+      if (pauseBtn) pauseBtn.disabled = true;
+      document.getElementById('pause-modal').classList.add('hidden');
+      document.getElementById('pause-modal').classList.remove('flex');
+      updateUI();
+      document.getElementById('start-modal').style.display = 'flex';
+    }
+
+    function toggleMenuModal(show) {
+      const modal = document.getElementById('menu-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderMenuModal() {
+      const list = document.getElementById('recipe-list');
+      list.innerHTML = '';
+      MENU.forEach(item => {
+        const miniIcons = Object.keys(item.req)
+          .map(k => `<span class="w-5 h-5 inline-block">${COMPONENTS[k].svg}</span>`)
+          .join('');
+        const div = document.createElement('div');
+        div.className = 'bg-slate-900/80 p-3 rounded-xl border-l-4 border-emerald-500 shadow-sm';
+        div.innerHTML = `
+          <div class="flex justify-between items-center mb-1">
+            <strong class="text-amber-400">${item.name}</strong>
+            <div class="flex items-center gap-2">
+              <span class="flex items-center gap-1">${miniIcons}</span>
+              <span class="text-emerald-400 font-bold text-xs">${item.price} CHF</span>
+            </div>
+          </div>
+          <div class="text-slate-200 mb-1">${item.desc[currentLang]}</div>
+          <div class="text-[11px] text-slate-400 flex items-center gap-1">
+            <span class="w-3.5 h-3.5 inline-block">${SVGS.soja}</span>
+            <span class="w-3.5 h-3.5 inline-block">${SVGS.wasabi}</span>
+            <span class="w-3.5 h-3.5 inline-block">${SVGS.ginger}</span>
+            <span>${I18N[currentLang].menuCondNote}</span>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // Initialize UI on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateUI();
+    });
+  </script>
+</body>
+</html>
