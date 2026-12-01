@@ -4,11 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག</title>
+    <!-- Load Noto Sans Tibetan & Jomolhari for crisp Tibetan typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jomolhari&family=Noto+Sans+Tibetan:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        :root {
+            --gold-light: #fde047;
+            --gold-main: #eab308;
+            --gold-dark: #a16207;
+            --maroon-deep: #450a0a;
+            --maroon-mid: #7f1d1d;
+        }
+
         * {
             box-sizing: border-box;
             user-select: none;
@@ -18,245 +27,1742 @@
 
         body {
             font-family: 'Noto Sans Tibetan', 'Jomolhari', sans-serif;
-            background: radial-gradient(circle at 50% 15%, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+            background: radial-gradient(circle at 50% 20%, #7f1d1d 0%, #3b0712 45%, #170a1c 100%);
             min-height: 100vh;
             margin: 0;
-            color: #f8fafc;
+            color: #fefce8;
+            overflow-x: hidden;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 12px;
         }
 
-        .jewel-shell {
-            background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
-            border: 2px solid #eab308;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(234, 179, 8, 0.14);
+        /* Subtle Traditional Mandala/Geometric Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            opacity: 0.07;
+            pointer-events: none;
+            background-image: radial-gradient(#fbbf24 1.5px, transparent 1.5px), radial-gradient(#fbbf24 1.5px, #00000000 1.5px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            z-index: 0;
+        }
+
+        /* Ornate Tibetan Border Frame */
+        .tibetan-frame {
+            background: linear-gradient(145deg, rgba(69, 10, 10, 0.94), rgba(30, 11, 36, 0.96));
+            border: 3px solid #eab308;
+            box-shadow: 
+                0 0 0 3px #7f1d1d,
+                0 0 0 5px #ca8a04,
+                0 20px 50px rgba(0, 0, 0, 0.75),
+                inset 0 0 25px rgba(234, 179, 8, 0.15);
             border-radius: 22px;
         }
 
-        .stat-card {
-            background: rgba(2, 6, 23, 0.75);
-            border: 1px solid rgba(250, 204, 21, 0.35);
+        .gold-badge {
+            background: linear-gradient(180deg, #fef08a 0%, #eab308 50%, #a16207 100%);
+            color: #450a0a;
+            border: 2px solid #fef9c3;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255,255,255,0.8);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .stat-box {
+            background: rgba(20, 6, 18, 0.75);
+            border: 1.5px solid rgba(234, 179, 8, 0.5);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
             border-radius: 14px;
         }
 
-        .card-tile {
-            aspect-ratio: 1 / 1;
-            border-radius: 14px;
-            background: linear-gradient(145deg, #1d4ed8, #1e1b4b);
-            border: 2px solid rgba(250, 204, 21, 0.55);
-            box-shadow: 0 4px 0 #0f172a, 0 8px 14px rgba(0, 0, 0, 0.4);
+        /* Game Board Container */
+        #board-wrapper {
+            position: relative;
+            width: min(92vw, 450px);
+            height: min(92vw, 450px);
+            background: rgba(18, 7, 22, 0.88);
+            border: 3px solid #ca8a04;
+            border-radius: 18px;
+            padding: 6px;
+            box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.9), 0 10px 25px rgba(0, 0, 0, 0.55);
+            touch-action: none;
+        }
+
+        #grid-bg {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            width: 100%;
+            height: 100%;
+            gap: 4px;
+        }
+
+        /* Recessed Square Grid Cells (གྲུ་བཞིའི་ནོར་བུའི་སྒྲོམ) */
+        .grid-cell {
+            background: rgba(255, 255, 255, 0.035);
+            border-radius: 10px;
+            border: 1px solid rgba(234, 179, 8, 0.14);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+        }
+
+        #tiles-layer {
+            position: absolute;
+            inset: 6px;
+            pointer-events: none;
+        }
+
+        /* Polished Square Jewel Tiles with Rounded Corners */
+        .tile {
+            position: absolute;
+            width: calc((100% - 28px) / 8);
+            height: calc((100% - 28px) / 8);
+            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
-            position: relative;
+            pointer-events: auto;
+            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.25s ease-out, top 0.28s cubic-bezier(0.25, 0.9, 0.35, 1.15), opacity 0.2s ease;
+            will-change: transform, left, top;
+            z-index: 2;
+            overflow: hidden;
         }
 
-        .card-tile:hover {
-            transform: translateY(-2px);
-            border-color: #fde047;
+        /* Polished Top Gloss Highlight */
+        .tile::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            right: 4px;
+            height: 44%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.08) 100%);
+            border-radius: 10px 10px 16px 16px;
+            pointer-events: none;
+            z-index: 2;
         }
 
-        .card-tile.revealed,
-        .card-tile.matched {
-            background: linear-gradient(145deg, #fef08a, #eab308);
-            color: #1e1b4b;
+        /* Inner Faceted Jewel Rim */
+        .tile::after {
+            content: '';
+            position: absolute;
+            inset: 2.5px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .tile-letter {
+            font-family: 'Noto Sans Tibetan', 'Jomolhari', serif;
+            font-weight: 800;
+            font-size: clamp(1.25rem, 5.2vw, 1.85rem);
+            line-height: 1;
+            color: #ffffff;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.65), 0 0 8px rgba(0, 0, 0, 0.35);
+            z-index: 3;
+            transform: translateY(-1px);
+        }
+
+        /* 6 Distinct Square Jewel Themes */
+        /* 0: Ruby Red */
+        .jewel-0 {
+            background: linear-gradient(145deg, #fb7185 0%, #e11d48 52%, #881337 100%);
+            box-shadow: 0 4px 0 #4c0519, 0 6px 10px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.65);
+            border: 1.5px solid #fda4af;
+        }
+        /* 1: Sapphire Blue */
+        .jewel-1 {
+            background: linear-gradient(145deg, #38bdf8 0%, #0284c7 52%, #0c4a6e 100%);
+            box-shadow: 0 4px 0 #082f49, 0 6px 10px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.65);
+            border: 1.5px solid #7dd3fc;
+        }
+        /* 2: Emerald Green */
+        .jewel-2 {
+            background: linear-gradient(145deg, #34d399 0%, #059669 52%, #064e3b 100%);
+            box-shadow: 0 4px 0 #022c22, 0 6px 10px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.65);
+            border: 1.5px solid #6ee7b7;
+        }
+        /* 3: Amber Gold */
+        .jewel-3 {
+            background: linear-gradient(145deg, #fde047 0%, #eab308 52%, #a16207 100%);
+            box-shadow: 0 4px 0 #422006, 0 6px 10px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.85);
+            border: 1.5px solid #fef08a;
+        }
+        .jewel-3 .tile-letter {
+            color: #422006;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        /* 4: Amethyst Purple */
+        .jewel-4 {
+            background: linear-gradient(145deg, #c084fc 0%, #9333ea 52%, #4c1d95 100%);
+            box-shadow: 0 4px 0 #2e1065, 0 6px 10px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.65);
+            border: 1.5px solid #d8b4fe;
+        }
+        /* 5: Topaz Orange */
+        .jewel-5 {
+            background: linear-gradient(145deg, #fb923c 0%, #ea580c 52%, #7c2d12 100%);
+            box-shadow: 0 4px 0 #431407, 0 6px 10px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.65);
+            border: 1.5px solid #fdba74;
+        }
+
+        /* Special Power-up: Line Clear (Match 4) */
+        .special-line {
+            animation: pulseLine 1.2s infinite alternate;
+            border: 2px solid #fef08a;
+        }
+        .special-line .line-indicator {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .line-h::after {
+            content: '';
+            width: 92%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ffffff, #fef08a, #ffffff, transparent);
+            box-shadow: 0 0 8px #fef08a;
+            border-radius: 4px;
+        }
+        .line-v::after {
+            content: '';
+            height: 92%;
+            width: 4px;
+            background: linear-gradient(180deg, transparent, #ffffff, #fef08a, #ffffff, transparent);
+            box-shadow: 0 0 8px #fef08a;
+            border-radius: 4px;
+        }
+
+        /* Special Power-up: Auspicious Rainbow Jewel (Match 5) */
+        .special-rainbow {
+            background: conic-gradient(from 0deg, #f43f5e, #f59e0b, #eab308, #10b981, #0ea5e9, #8b5cf6, #f43f5e) !important;
+            box-shadow: 0 4px 0 #311042, 0 0 14px #fde047, inset 0 0 8px rgba(255,255,255,0.9) !important;
+            border: 2px solid #ffffff !important;
+            animation: spinGlow 3s linear infinite;
+        }
+        .special-rainbow .tile-letter {
+            color: #ffffff !important;
+            text-shadow: 0 0 6px #000000, 0 2px 4px #000000 !important;
+            font-size: clamp(1.3rem, 5.4vw, 1.95rem);
+        }
+
+        @keyframes pulseLine {
+            from { filter: brightness(1); box-shadow: 0 0 6px #fde047; }
+            to { filter: brightness(1.25); box-shadow: 0 0 16px #fef08a; }
+        }
+
+        @keyframes spinGlow {
+            0% { filter: hue-rotate(0deg) brightness(1.1); }
+            100% { filter: hue-rotate(360deg) brightness(1.1); }
+        }
+
+        .tile.selected {
+            transform: scale(1.13);
+            z-index: 10;
+            box-shadow: 0 0 0 3px #ffffff, 0 0 20px #fde047, 0 8px 15px rgba(0,0,0,0.6) !important;
+        }
+
+        .tile.hint {
+            animation: hintBounce 0.8s ease-in-out infinite;
+        }
+        @keyframes hintBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); box-shadow: 0 0 16px #fde047; }
+        }
+
+        .tile.popping {
+            transform: scale(1.32) !important;
+            opacity: 0 !important;
+            transition: transform 0.22s ease-out, opacity 0.22s ease-out !important;
+            z-index: 15;
+        }
+
+        /* Floating Score / Combo Text */
+        .floating-text {
+            position: absolute;
+            font-weight: 800;
+            pointer-events: none;
+            z-index: 30;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(234, 179, 8, 0.8);
+            animation: floatUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translate(-50%, 0) scale(0.7); opacity: 0; }
+            20% { transform: translate(-50%, -12px) scale(1.15); opacity: 1; }
+            100% { transform: translate(-50%, -52px) scale(0.95); opacity: 0; }
+        }
+
+        /* Jewel Shatter Particles */
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 25;
+            animation: particleFly 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes particleFly {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0) rotate(180deg); opacity: 0; }
+        }
+
+        /* Line Clear Beam Effect */
+        .beam-flash {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.95), #ffffff, rgba(254, 240, 138, 0.95), transparent);
+            box-shadow: 0 0 20px #fde047;
+            z-index: 20;
+            pointer-events: none;
+            animation: beamFade 0.35s ease-out forwards;
+        }
+
+        @keyframes beamFade {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.15); }
+        }
+
+        /* Custom Buttons */
+        .btn-tibetan {
+            background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
+            color: #450a0a;
+            font-weight: 700;
+            border: 2px solid #fef08a;
+            box-shadow: 0 4px 0 #713f12, 0 6px 12px rgba(0, 0, 0, 0.45);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+        }
+        .btn-tibetan:hover {
+            filter: brightness(1.08);
+        }
+        .btn-tibetan:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #713f12, 0 2px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        .btn-maroon {
+            background: linear-gradient(180deg, #991b1b 0%, #450a0a 100%);
+            color: #fef08a;
+            font-weight: 700;
+            border: 1.5px solid #eab308;
+            box-shadow: 0 3px 0 #290505, 0 5px 10px rgba(0, 0, 0, 0.4);
+            transition: transform 0.1s ease, filter 0.15s ease;
+        }
+        .btn-maroon:hover {
+            filter: brightness(1.15);
+        }
+        .btn-maroon:active {
+            transform: translateY(2px);
+        }
+
+        /* Progress Bar */
+        .progress-track {
+            background: rgba(15, 5, 15, 0.85);
+            border: 1.5px solid rgba(234, 179, 8, 0.6);
+            border-radius: 999px;
+            overflow: hidden;
+            height: 13px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #fde047, #22c55e);
+            border-radius: 999px;
+            transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.7);
+        }
+
+        /* Level Grid Pills */
+        .level-pill {
+            background: rgba(25, 8, 22, 0.8);
+            border: 1.5px solid rgba(234, 179, 8, 0.35);
+            transition: all 0.15s ease;
+        }
+        .level-pill.unlocked {
+            border-color: #eab308;
+            color: #fef08a;
+        }
+        .level-pill.completed {
+            background: linear-gradient(180deg, rgba(22, 163, 74, 0.35), rgba(6, 78, 59, 0.65));
+            border-color: #4ade80;
+            color: #dcfce7;
+        }
+        .level-pill.current {
+            background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
+            color: #450a0a;
+            font-weight: 800;
             border-color: #ffffff;
         }
 
-        .card-tile.matched {
-            background: linear-gradient(145deg, #6ee7b7, #059669);
-            color: #06281e;
-            border-color: #d1fae5;
-            transform: scale(0.97);
-        }
-
-        .card-letter {
-            font-size: clamp(1.35rem, 5.5vw, 2.1rem);
+        /* Active 6 Consonants Legend Pill (Square Jewel Style) */
+        .legend-jewel {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
             font-weight: 800;
-            line-height: 1.2;
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
         }
 
-        .btn-gold {
-            background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
-            color: #1e1b4b;
-            font-weight: 800;
-            border: 1.5px solid #fef9c3;
-            box-shadow: 0 3px 0 #854d0e;
+        @keyframes victoryPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.08) rotate(3deg); }
         }
-
-        .btn-gold:active {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0 #854d0e;
+        .victory-emblem {
+            animation: victoryPulse 1.6s ease-in-out infinite;
         }
     </style>
 </head>
-<body>
-    <main class="jewel-shell w-full max-w-[480px] p-4 sm:p-5 flex flex-col gap-4">
-        <!-- Header -->
-        <header class="flex items-center justify-between gap-2">
-            <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold text-yellow-300">
-                    གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག
-                </h1>
-                <p class="text-xs text-slate-300">བེ་རི་བ་ནོར་བུ། • bodyig.one</p>
-            </div>
-            <button id="btn-reset" class="btn-gold px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
-                བསྐྱར་འགོ།
+<body class="p-2 sm:p-4">
+    <div class="bg-pattern"></div>
+
+    <!-- Main Game Container -->
+    <main class="tibetan-frame relative z-10 w-full max-w-[500px] p-3 sm:p-5 flex flex-col items-center gap-2.5">
+        
+        <!-- Header: Title & Utility Controls -->
+        <header class="w-full flex items-center justify-between gap-2">
+            <button id="btn-help" class="btn-maroon px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shrink-0" title="རྩེད་སྟངས།">
+                <svg class="w-4 h-4 text-yellow-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>རྩེད་སྟངས།</span>
             </button>
+
+            <div class="text-center flex-1 min-w-0">
+                <div class="inline-flex items-center gap-1 justify-center">
+                    <span class="text-yellow-400 text-xs sm:text-sm">❖</span>
+                    <h1 class="text-base sm:text-xl font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 via-yellow-400 to-amber-500 drop-shadow truncate">
+                        གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག
+                    </h1>
+                    <span class="text-yellow-400 text-xs sm:text-sm">❖</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-levels" class="btn-maroon px-2.5 py-2 rounded-xl text-xs cursor-pointer" title="རིམ་པ་ ༡–༥༠">
+                    ༡–༥༠
+                </button>
+                <button id="btn-sound" class="btn-maroon p-2 rounded-xl cursor-pointer" title="སྒྲ་སྒོ་འབྱེད་རྒྱག">
+                    <svg id="icon-sound-on" class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <svg id="icon-sound-off" class="w-4 h-4 sm:w-5 sm:h-5 text-red-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                    </svg>
+                </button>
+            </div>
         </header>
 
-        <!-- Stats -->
-        <section class="grid grid-cols-3 gap-2 text-center">
-            <div class="stat-card py-2 px-2">
-                <div class="text-xs text-yellow-300/90">རིམ་པ།</div>
-                <div id="hud-level" class="text-xl font-extrabold text-yellow-400">༡</div>
+        <!-- HUD: Level, Moves, Score & Target -->
+        <section class="w-full grid grid-cols-3 gap-2 text-center">
+            <button id="btn-level-pill" class="stat-box py-1.5 px-2 flex flex-col items-center justify-center cursor-pointer hover:border-yellow-400 transition" title="རིམ་པ་འདེམས་པ།">
+                <span class="text-xs text-yellow-300/90 font-semibold">རིམ་པ། (༥༠)</span>
+                <span id="ui-level" class="text-xl sm:text-2xl font-extrabold text-yellow-400">༡</span>
+            </button>
+
+            <div class="stat-box py-1.5 px-2 flex flex-col items-center justify-center relative">
+                <span class="text-xs text-yellow-300/90 font-semibold">གོམ་པ།</span>
+                <span id="ui-moves" class="text-xl sm:text-2xl font-extrabold text-emerald-400 transition-colors">༢༤</span>
             </div>
-            <div class="stat-card py-2 px-2">
-                <div class="text-xs text-yellow-300/90">མཉམ་སྒྲིག</div>
-                <div id="hud-pairs" class="text-xl font-extrabold text-emerald-400">༠/༦</div>
-            </div>
-            <div class="stat-card py-2 px-2">
-                <div class="text-xs text-yellow-300/90">གོམ་པ།</div>
-                <div id="hud-moves" class="text-xl font-extrabold text-sky-300">༠</div>
+
+            <div class="stat-box py-1.5 px-2 flex flex-col items-center justify-center">
+                <span class="text-xs text-yellow-300/90 font-semibold">སྐར་གྲངས།</span>
+                <div class="text-base sm:text-lg font-extrabold text-white leading-tight">
+                    <span id="ui-score">0</span>
+                    <span class="text-xs text-yellow-400/80">/ <span id="ui-target">1000</span></span>
+                </div>
             </div>
         </section>
 
-        <!-- Board -->
-        <div id="board" class="grid grid-cols-4 gap-2.5 sm:gap-3 my-1"></div>
+        <!-- Target Progress Bar & Active 6 Consonants Legend -->
+        <div class="w-full flex flex-col gap-1.5 px-1">
+            <div class="w-full flex items-center gap-2">
+                <span class="text-xs font-bold text-yellow-300 whitespace-nowrap">དམིགས་ཚད།</span>
+                <div class="progress-track flex-1">
+                    <div id="ui-progress" class="progress-fill" style="width: 0%;"></div>
+                </div>
+                <span id="ui-percent" class="text-xs font-bold text-yellow-200 w-9 text-right">0%</span>
+            </div>
 
-        <!-- Status -->
-        <footer class="flex items-center justify-between text-xs text-slate-300 pt-1">
-            <span id="status-text">གསལ་བྱེད་ནོར་བུ་གཅིག་པ་གཉིས་མཉམ་དུ་སྒྲིགས།</span>
-            <span class="text-yellow-300/80">ཀ་ཁ་ག་ང་...</span>
+            <!-- Legend Bar Showing Active 6 Consonants of Current Level -->
+            <div class="w-full flex items-center justify-between bg-black/45 border border-yellow-500/35 rounded-xl px-2.5 py-1">
+                <span id="ui-consonant-group-label" class="text-[11px] sm:text-xs font-semibold text-yellow-200">
+                    རིམ་པའི་གསལ་བྱེད།
+                </span>
+                <div id="ui-active-consonants" class="flex items-center gap-1.5"></div>
+            </div>
+        </div>
+
+        <!-- 8x8 Game Board -->
+        <div id="board-wrapper">
+            <div id="grid-bg"></div>
+            <div id="tiles-layer"></div>
+            
+            <div id="board-toast" class="hidden absolute inset-0 z-30 flex items-center justify-center bg-black/60 rounded-xl backdrop-blur-xs">
+                <div class="gold-badge px-6 py-3 rounded-2xl text-lg sm:text-xl font-extrabold animate-bounce">
+                    དཀྲུག་བཞིན་པ...
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Action Bar & Maker Credit -->
+        <footer class="w-full flex items-center justify-between gap-2 pt-0.5">
+            <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-1.5 text-xs text-yellow-200/90">
+                    <span class="inline-block w-2 h-2 rounded-full bg-yellow-400 animate-pulse shrink-0"></span>
+                    <span id="ui-status-msg" class="truncate">ནོར་བུ་གསུམ་མཉམ་དུ་སྒྲིགས།</span>
+                </div>
+                <span class="text-[11px] text-yellow-300/70 mt-0.5">བཟོ་མཁན། བེ་རི་བ་ནོར་བུ། • bodyig.one</span>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-hint" class="btn-maroon px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+                    ལམ་སྟོན།
+                </button>
+                <button id="btn-restart" class="btn-maroon px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+                    བསྐྱར་འགོ།
+                </button>
+            </div>
         </footer>
     </main>
 
+    <!-- Level Selector Modal (1 to 50) -->
+    <div id="modal-levels" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-xs">
+        <div class="tibetan-frame w-full max-w-md p-5 flex flex-col gap-3 max-h-[88vh]">
+            <div class="flex items-center justify-between border-b border-yellow-500/30 pb-2.5">
+                <h2 class="text-lg sm:text-xl font-extrabold text-yellow-300">❖ རིམ་པ་ ༡ ནས་ ༥༠ བར། ❖</h2>
+                <button id="btn-close-levels" class="text-yellow-300 hover:text-white text-2xl font-bold leading-none px-2 cursor-pointer">&times;</button>
+            </div>
+            <div class="flex items-center justify-between text-xs text-yellow-100/85">
+                <span>ལྗང་ཁུ་ནི་རྒྱལ་ཟིན་པའི་རིམ་པ། གསེར་མདོག་ནི་ད་ལྟའི་རིམ་པ།</span>
+                <span id="levels-completed-count" class="text-emerald-300 font-bold">༠ / ༥༠</span>
+            </div>
+            <div id="levels-grid" class="grid grid-cols-5 gap-2 overflow-y-auto py-1 pr-1"></div>
+        </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div id="modal-help" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+        <div class="tibetan-frame w-full max-w-md p-5 sm:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-yellow-500/30 pb-3">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-yellow-300">❖ རྩེད་སྟངས་ལམ་སྟོན། ❖</h2>
+                <button id="btn-close-help" class="text-yellow-300 hover:text-white text-2xl font-bold leading-none px-2 cursor-pointer">&times;</button>
+            </div>
+
+            <div class="space-y-3 text-sm sm:text-base text-yellow-50 leading-relaxed">
+                <div class="bg-black/35 p-3 rounded-xl border border-yellow-500/20">
+                    <p class="font-bold text-yellow-300 mb-1">༡། གཞི་རྩའི་སྒྲིག་སྟངས།</p>
+                    <p>གཡས་གཡོན་ནམ་གོང་འོག་ཏུ་ཡོད་པའི་བོད་ཡིག་གི་ནོར་བུ་གཉིས་ཕན་ཚུན་བརྗེས་ནས། གསལ་བྱེད་གཅིག་པ་ <span class="text-yellow-300 font-bold">གསུམ་ (༣)</span> ཐད་ཀར་སྒྲིག་དགོས།</p>
+                </div>
+
+                <div class="bg-black/35 p-3 rounded-xl border border-yellow-500/20">
+                    <p class="font-bold text-yellow-300 mb-1">༢། ནུས་ལྡན་ནོར་བུ། (Power-Ups)</p>
+                    <ul class="space-y-2 mt-1.5">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg jewel-1 special-line line-h flex items-center justify-center font-bold text-sm shrink-0">ཁ</span>
+                            <span>ཡིག་འབྲུ་ <span class="text-yellow-300 font-bold">བཞི་ (༤)</span> མཉམ་སྒྲིག་བྱས་ན། ཕྲེང་བའམ་ཀ་བ་ཧྲིལ་པོ་གཙང་སེལ་བྱེད་པའི་ནོར་བུ་ཐོབ།</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg special-rainbow flex items-center justify-center font-bold text-sm shrink-0">ༀ</span>
+                            <span>ཡིག་འབྲུ་ <span class="text-yellow-300 font-bold">ལྔ་ (༥)</span> མཉམ་སྒྲིག་བྱས་ན། བཀྲ་ཤིས་འཇའ་ཚོན་ནོར་བུ་ཐོབ། དེ་ཡིག་འབྲུ་གང་ཞིག་དང་བརྗེས་ན་པང་ལེབ་སྟེང་གི་ཡིག་འབྲུ་དེ་རིགས་ཚང་མ་གཙང་སེལ་བྱེད།</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-black/35 p-3 rounded-xl border border-yellow-500/20">
+                    <p class="font-bold text-yellow-300 mb-1">༣། གསལ་བྱེད་ ༣༠ དང་རིམ་པ་ ༥༠།</p>
+                    <p>རིམ་པ་ ༡ ནས་ ༥ བར་གསལ་བྱེད་སུམ་ཅུ་ (ཀ་ནས་ཨ་བར་) སྡེ་ཚན་རེར་ཡིག་འབྲུ་ ༦ རེ་བྱས་ནས་སློབ་སྦྱོང་བྱེད་ཅིང་། རིམ་པ་ ༦ ནས་ ༥༠ བར་གསལ་བྱེད་སྣ་ཚོགས་མཉམ་བསྲེས་ཀྱིས་འགྲན་སྡུར་བྱེད་དགོས།</p>
+                </div>
+            </div>
+
+            <button id="btn-start-play" class="btn-tibetan w-full py-3 rounded-xl text-lg cursor-pointer mt-1">
+                རྩེད་མོ་འགོ་འཛུགས།
+            </button>
+        </div>
+    </div>
+
+    <!-- Level Complete / Grand Victory / Game Over Modal -->
+    <div id="modal-end" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-xs">
+        <div class="tibetan-frame w-full max-w-sm p-6 flex flex-col items-center text-center gap-4">
+            <div id="end-emblem" class="w-16 h-16 rounded-2xl gold-badge flex items-center justify-center text-3xl font-extrabold shadow-lg">
+                ༀ
+            </div>
+            
+            <h2 id="end-title" class="text-2xl sm:text-3xl font-extrabold text-yellow-300">
+                རིམ་པ་རྒྱལ་སོང་།
+            </h2>
+            
+            <p id="end-subtitle" class="text-sm sm:text-base text-yellow-100/90 leading-relaxed">
+                བཀྲ་ཤིས་བདེ་ལེགས། ཁྱེད་ཀྱིས་དམིགས་ཚད་ལེགས་པར་འགྲུབ་སོང་།
+            </p>
+
+            <div class="stat-box w-full py-3 px-4 flex justify-around items-center">
+                <div>
+                    <div class="text-xs text-yellow-300/80">ཐོབ་པའི་སྐར་གྲངས།</div>
+                    <div id="end-score" class="text-2xl font-extrabold text-white">1250</div>
+                </div>
+                <div class="h-8 w-px bg-yellow-500/30"></div>
+                <div>
+                    <div class="text-xs text-yellow-300/80">དམིགས་ཚད།</div>
+                    <div id="end-target" class="text-2xl font-extrabold text-yellow-400">1000</div>
+                </div>
+            </div>
+
+            <button id="btn-end-action" class="btn-tibetan w-full py-3 rounded-xl text-lg cursor-pointer">
+                རིམ་པ་རྗེས་མ།
+            </button>
+        </div>
+    </div>
+
     <script>
-        const CONSONANTS = [
-            'ཀ', 'ཁ', 'ག', 'ང', 'ཅ', 'ཆ', 'ཇ', 'ཉ',
-            'ཏ', 'ཐ', 'ད', 'ན', 'པ', 'ཕ', 'བ', 'མ',
-            'ཙ', 'ཚ', 'ཛ', 'ཝ', 'ཞ', 'ཟ', 'འ', 'ཡ',
+        /**
+         * གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག (Consonant Jewel Matching)
+         * བཟོ་མཁན། བེ་རི་བ་ནོར་བུ། • bodyig.one
+         */
+
+        const ROWS = 8;
+        const COLS = 8;
+        const MAX_LEVEL = 50;
+
+        // Full 30 Tibetan Consonants in traditional alphabetical order
+        const ALL_CONSONANTS = [
+            'ཀ', 'ཁ', 'ག', 'ང', 'ཅ', 'ཆ',
+            'ཇ', 'ཉ', 'ཏ', 'ཐ', 'ད', 'ན',
+            'པ', 'ཕ', 'བ', 'མ', 'ཙ', 'ཚ',
+            'ཛ', 'ཝ', 'ཞ', 'ཟ', 'འ', 'ཡ',
             'ར', 'ལ', 'ཤ', 'ས', 'ཧ', 'ཨ'
         ];
 
+        // 6 Jewel Color Palettes mapped dynamically to each level's 6 consonants
+        const JEWEL_PALETTE = [
+            { id: 0, name: 'པདྨ་རཱ་ག', color: '#fb7185' },
+            { id: 1, name: 'ཨིནྡྲ་ནཱི་ལ', color: '#38bdf8' },
+            { id: 2, name: 'མརྒད', color: '#34d399' },
+            { id: 3, name: 'གསེར་མདོག', color: '#fde047' },
+            { id: 4, name: 'མཐོན་མཐིང་།', color: '#c084fc' },
+            { id: 5, name: 'བྱུ་རུ', color: '#fb923c' }
+        ];
+
+        // Active 6 tile definitions for the current level
+        let ACTIVE_TILE_TYPES = [];
+
+        const PRAISE_WORDS = [
+            'ལེགས་སོ།',
+            'ངོ་མཚར་ཆེ།',
+            'བཀྲ་ཤིས་བདེ་ལེགས།',
+            'མཆོག་ཏུ་གྱུར་པ།',
+            'རྩེ་གྲ་རེད།'
+        ];
+
         const TIBETAN_DIGITS = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
-        function toTib(n) {
-            return String(n).split('').map(ch => TIBETAN_DIGITS[Number(ch)] ?? ch).join('');
+        function toTibetanNum(num) {
+            return String(num).split('').map(d => TIBETAN_DIGITS[parseInt(d, 10)] ?? d).join('');
         }
 
-        let level = 1;
-        let moves = 0;
-        let matchedPairs = 0;
-        let totalPairs = 6;
-        let firstCard = null;
-        let lockBoard = false;
-
-        const boardEl = document.getElementById('board');
-        const hudLevel = document.getElementById('hud-level');
-        const hudPairs = document.getElementById('hud-pairs');
-        const hudMoves = document.getElementById('hud-moves');
-        const statusText = document.getElementById('status-text');
-
-        function shuffle(arr) {
-            const copy = arr.slice();
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
+        // Compute the 6 Tibetan consonants for any level 1–50
+        function getConsonantsForLevel(lvl) {
+            if (lvl <= 5) {
+                // Levels 1-5 teach all 30 consonants sequentially in groups of 6
+                const startIdx = (lvl - 1) * 6;
+                return {
+                    chars: ALL_CONSONANTS.slice(startIdx, startIdx + 6),
+                    label: `སྡེ་ཚན་ ${toTibetanNum(lvl)} པ།`
+                };
             }
-            return copy;
+            if (lvl <= 10) {
+                // Levels 6-10 cycle through the 5 groups again with higher targets
+                const groupIdx = (lvl - 1) % 5;
+                const startIdx = groupIdx * 6;
+                return {
+                    chars: ALL_CONSONANTS.slice(startIdx, startIdx + 6),
+                    label: `སྡེ་ཚན་ ${toTibetanNum(groupIdx + 1)} པ།`
+                };
+            }
+            // Levels 11-50 use deterministic progressive combinations across all 30 consonants
+            const chars = [];
+            const step = ((lvl * 7) % 13) + 1;
+            let cursor = (lvl * 5) % ALL_CONSONANTS.length;
+            while (chars.length < 6) {
+                const candidate = ALL_CONSONANTS[cursor % ALL_CONSONANTS.length];
+                if (!chars.includes(candidate)) {
+                    chars.push(candidate);
+                }
+                cursor += step;
+            }
+            return {
+                chars,
+                label: 'གསལ་བྱེད་མཉམ་བསྲེས།'
+            };
         }
 
-        function updateHUD() {
-            hudLevel.textContent = toTib(level);
-            hudPairs.textContent = `${toTib(matchedPairs)}/${toTib(totalPairs)}`;
-            hudMoves.textContent = toTib(moves);
+        function getLevelConfig(lvl) {
+            const clamped = Math.max(1, Math.min(MAX_LEVEL, lvl));
+            const target = Math.round(1000 + (clamped - 1) * 750 + Math.pow(clamped - 1, 1.55) * 140);
+            const moves = Math.max(16, Math.min(24, 24 - Math.floor((clamped - 1) / 6)));
+            const consonantSet = getConsonantsForLevel(clamped);
+            return { level: clamped, target, moves, consonantSet };
         }
 
-        function setupLevel(lvl) {
-            level = lvl;
-            moves = 0;
-            matchedPairs = 0;
-            firstCard = null;
-            lockBoard = false;
+        // Persistent completion state in localStorage
+        const STORAGE_KEY = 'tibetan_square_jewel_match3_completed_v1';
+        function loadCompletedLevels() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return new Set(Array.isArray(arr) ? arr : []);
+            } catch {
+                return new Set();
+            }
+        }
+        function saveCompletedLevel(lvl) {
+            completedLevels.add(lvl);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedLevels)));
+            } catch {}
+        }
+        let completedLevels = loadCompletedLevels();
 
-            // 6 pairs (12 tiles) in 4x3 on early levels, 8 pairs (16 tiles) in 4x4 from level 2+
-            totalPairs = lvl === 1 ? 6 : 8;
-            const chosenLetters = shuffle(CONSONANTS).slice(0, totalPairs);
-            const deck = shuffle([...chosenLetters, ...chosenLetters]);
+        // Web Audio API Sound Effects
+        class SoundEffects {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+            toggleMute() {
+                this.muted = !this.muted;
+                return this.muted;
+            }
+            playSelect() {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(580, now);
+                osc.frequency.exponentialRampToValueAtTime(840, now + 0.08);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            }
+            playSwap() {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(340, now);
+                osc.frequency.exponentialRampToValueAtTime(510, now + 0.12);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            }
+            playInvalid() {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.linearRampToValueAtTime(120, now + 0.18);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.18);
+            }
+            playMatch(combo = 1) {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const baseNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+                const freq = baseNotes[Math.min(combo - 1, baseNotes.length - 1)];
 
-            boardEl.innerHTML = '';
-            boardEl.className = totalPairs === 6
-                ? 'grid grid-cols-4 gap-2.5 sm:gap-3 my-1'
-                : 'grid grid-cols-4 gap-2.5 sm:gap-3 my-1';
+                [1, 1.5].forEach((mult, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = idx === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(freq * mult, now + idx * 0.04);
+                    gain.gain.setValueAtTime(0.18 / (idx + 1), now + idx * 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35 + idx * 0.04);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.04);
+                    osc.stop(now + 0.36 + idx * 0.04);
+                });
+            }
+            playPowerup() {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+                notes.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, now + i * 0.045);
+                    gain.gain.setValueAtTime(0.16, now + i * 0.045);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.3);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.045);
+                    osc.stop(now + i * 0.045 + 0.31);
+                });
+            }
+            playLevelUp(isGrand = false) {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const melody = isGrand
+                    ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 1318.5, 1567.98]
+                    : [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+                const times = isGrand
+                    ? [0, 0.1, 0.2, 0.3, 0.42, 0.56, 0.72, 0.88]
+                    : [0, 0.12, 0.24, 0.36, 0.52, 0.66];
+                melody.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, now + times[i]);
+                    gain.gain.setValueAtTime(0.22, now + times[i]);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + times[i] + 0.38);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + times[i]);
+                    osc.stop(now + times[i] + 0.39);
+                });
+            }
+            playGameOver() {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const notes = [440, 392, 349.23, 293.66];
+                notes.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, now + i * 0.18);
+                    gain.gain.setValueAtTime(0.18, now + i * 0.18);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.3);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.18);
+                    osc.stop(now + i * 0.18 + 0.32);
+                });
+            }
+        }
 
-            deck.forEach((char) => {
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.className = 'card-tile';
-                card.dataset.char = char;
+        const sfx = new SoundEffects();
 
-                const span = document.createElement('span');
-                span.className = 'card-letter';
-                span.textContent = '❖';
-                card.appendChild(span);
+        // Game State
+        let board = [];
+        let nextTileUid = 1;
+        let level = 1;
+        let score = 0;
+        let targetScore = 1000;
+        let movesLeft = 24;
+        let selectedTile = null;
+        let isProcessing = false;
+        let hintTimeout = null;
 
-                card.addEventListener('click', () => handleCardClick(card, span));
-                boardEl.appendChild(card);
+        let dragStartTile = null;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        // DOM References
+        const gridBg = document.getElementById('grid-bg');
+        const tilesLayer = document.getElementById('tiles-layer');
+        const uiLevel = document.getElementById('ui-level');
+        const uiMoves = document.getElementById('ui-moves');
+        const uiScore = document.getElementById('ui-score');
+        const uiTarget = document.getElementById('ui-target');
+        const uiProgress = document.getElementById('ui-progress');
+        const uiPercent = document.getElementById('ui-percent');
+        const uiActiveConsonants = document.getElementById('ui-active-consonants');
+        const uiConsonantGroupLabel = document.getElementById('ui-consonant-group-label');
+        const boardToast = document.getElementById('board-toast');
+
+        const modalHelp = document.getElementById('modal-help');
+        const modalEnd = document.getElementById('modal-end');
+        const modalLevels = document.getElementById('modal-levels');
+        const levelsGrid = document.getElementById('levels-grid');
+        const levelsCompletedCount = document.getElementById('levels-completed-count');
+
+        function buildGridBackground() {
+            gridBg.innerHTML = '';
+            for (let i = 0; i < ROWS * COLS; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell';
+                gridBg.appendChild(cell);
+            }
+        }
+
+        function getCellPosition(row, col) {
+            return {
+                left: `calc(${col} * ((100% + 4px) / 8))`,
+                top: `calc(${row} * ((100% + 4px) / 8))`
+            };
+        }
+
+        function createTile(row, col, type, special = null, startRowOffset = 0) {
+            const tile = {
+                uid: nextTileUid++,
+                type: type,
+                special: special,
+                row: row,
+                col: col,
+                el: null
+            };
+
+            const el = document.createElement('div');
+            el.className = `tile jewel-${type}`;
+            if (special === 'line-h' || special === 'line-v') {
+                el.classList.add('special-line');
+            } else if (special === 'rainbow') {
+                el.classList.add('special-rainbow');
+            }
+
+            const letterSpan = document.createElement('span');
+            letterSpan.className = 'tile-letter';
+            letterSpan.textContent = special === 'rainbow' ? 'ༀ' : ACTIVE_TILE_TYPES[type].char;
+            el.appendChild(letterSpan);
+
+            if (special === 'line-h' || special === 'line-v') {
+                const lineInd = document.createElement('div');
+                lineInd.className = `line-indicator ${special}`;
+                el.appendChild(lineInd);
+            }
+
+            const initialPos = getCellPosition(row - startRowOffset, col);
+            el.style.left = initialPos.left;
+            el.style.top = initialPos.top;
+
+            el.addEventListener('pointerdown', (e) => handlePointerDown(e, tile));
+
+            tilesLayer.appendChild(el);
+            tile.el = el;
+
+            if (startRowOffset > 0) {
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        updateTileDOMPosition(tile);
+                    });
+                });
+            }
+
+            return tile;
+        }
+
+        function updateTileDOMPosition(tile) {
+            if (!tile || !tile.el) return;
+            const pos = getCellPosition(tile.row, tile.col);
+            tile.el.style.left = pos.left;
+            tile.el.style.top = pos.top;
+        }
+
+        function renderActiveConsonantsLegend(consonantSet) {
+            uiConsonantGroupLabel.textContent = consonantSet.label;
+            uiActiveConsonants.innerHTML = '';
+
+            ACTIVE_TILE_TYPES.forEach((item) => {
+                const badge = document.createElement('span');
+                badge.className = `legend-jewel jewel-${item.id}`;
+                badge.textContent = item.char;
+                badge.style.color = item.id === 3 ? '#422006' : '#ffffff';
+                uiActiveConsonants.appendChild(badge);
             });
-
-            statusText.textContent = 'གསལ་བྱེད་ནོར་བུ་གཅིག་པ་གཉིས་མཉམ་དུ་སྒྲིགས།';
-            updateHUD();
         }
 
-        function handleCardClick(card, span) {
-            if (lockBoard) return;
-            if (card.classList.contains('revealed') || card.classList.contains('matched')) return;
+        function startLevel(lvl) {
+            const cfg = getLevelConfig(lvl);
+            level = cfg.level;
+            score = 0;
+            targetScore = cfg.target;
+            movesLeft = cfg.moves;
+            selectedTile = null;
+            isProcessing = false;
 
-            card.classList.add('revealed');
-            span.textContent = card.dataset.char;
+            // Map the 6 jewel colors to this level's 6 Tibetan consonants
+            ACTIVE_TILE_TYPES = JEWEL_PALETTE.map((pal, idx) => ({
+                ...pal,
+                char: cfg.consonantSet.chars[idx]
+            }));
 
-            if (!firstCard) {
-                firstCard = { card, span };
+            renderActiveConsonantsLegend(cfg.consonantSet);
+            updateHUD();
+            generateValidBoard();
+            scheduleHint();
+        }
+
+        function generateValidBoard() {
+            tilesLayer.innerHTML = '';
+            board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    let validTypes = [0, 1, 2, 3, 4, 5];
+
+                    if (c >= 2 && board[r][c - 1].type === board[r][c - 2].type) {
+                        validTypes = validTypes.filter(t => t !== board[r][c - 1].type);
+                    }
+                    if (r >= 2 && board[r - 1][c].type === board[r - 2][c].type) {
+                        validTypes = validTypes.filter(t => t !== board[r - 1][c].type);
+                    }
+
+                    const chosenType = validTypes[Math.floor(Math.random() * validTypes.length)];
+                    board[r][c] = createTile(r, c, chosenType, null, ROWS - r);
+                }
+            }
+
+            if (!findAnyValidMove()) {
+                generateValidBoard();
+            }
+        }
+
+        function handlePointerDown(e, tile) {
+            if (isProcessing || movesLeft <= 0) return;
+            e.preventDefault();
+            sfx.init();
+            clearHint();
+
+            dragStartTile = tile;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+        }
+
+        window.addEventListener('pointermove', (e) => {
+            if (!dragStartTile || isProcessing) return;
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            const threshold = 24;
+
+            if (Math.abs(dx) > threshold || Math.abs(dy) > threshold) {
+                let targetR = dragStartTile.row;
+                let targetC = dragStartTile.col;
+
+                if (Math.abs(dx) > Math.abs(dy)) {
+                    targetC += dx > 0 ? 1 : -1;
+                } else {
+                    targetR += dy > 0 ? 1 : -1;
+                }
+
+                const startTile = dragStartTile;
+                dragStartTile = null;
+
+                if (targetR >= 0 && targetR < ROWS && targetC >= 0 && targetC < COLS) {
+                    const targetTile = board[targetR][targetC];
+                    clearSelection();
+                    attemptSwap(startTile, targetTile);
+                }
+            }
+        });
+
+        window.addEventListener('pointerup', () => {
+            if (!dragStartTile || isProcessing) {
+                dragStartTile = null;
                 return;
             }
 
-            moves++;
-            updateHUD();
+            const clickedTile = dragStartTile;
+            dragStartTile = null;
 
-            if (firstCard.card.dataset.char === card.dataset.char) {
-                firstCard.card.classList.remove('revealed');
-                firstCard.card.classList.add('matched');
-                card.classList.remove('revealed');
-                card.classList.add('matched');
-                firstCard = null;
-                matchedPairs++;
-                updateHUD();
-                statusText.textContent = `ལེགས་སོ། «${card.dataset.char}» མཉམ་སྒྲིག་བྱུང་སོང་།`;
-
-                if (matchedPairs === totalPairs) {
-                    statusText.textContent = `བཀྲ་ཤིས་བདེ་ལེགས། རིམ་པ་ ${toTib(level)} འགྲུབ་སོང་།`;
-                    setTimeout(() => setupLevel(level + 1), 900);
-                }
+            if (!selectedTile) {
+                selectTile(clickedTile);
+            } else if (selectedTile === clickedTile) {
+                clearSelection();
+            } else if (areAdjacent(selectedTile, clickedTile)) {
+                const first = selectedTile;
+                clearSelection();
+                attemptSwap(first, clickedTile);
             } else {
-                lockBoard = true;
-                const prev = firstCard;
-                firstCard = null;
-                setTimeout(() => {
-                    prev.card.classList.remove('revealed');
-                    prev.span.textContent = '❖';
-                    card.classList.remove('revealed');
-                    span.textContent = '❖';
-                    lockBoard = false;
-                }, 650);
+                selectTile(clickedTile);
+            }
+        });
+
+        function selectTile(tile) {
+            clearSelection();
+            selectedTile = tile;
+            if (tile && tile.el) {
+                tile.el.classList.add('selected');
+                sfx.playSelect();
             }
         }
 
-        document.getElementById('btn-reset').addEventListener('click', () => setupLevel(level));
-        setupLevel(1);
+        function clearSelection() {
+            if (selectedTile && selectedTile.el) {
+                selectedTile.el.classList.remove('selected');
+            }
+            selectedTile = null;
+        }
+
+        function areAdjacent(t1, t2) {
+            return Math.abs(t1.row - t2.row) + Math.abs(t1.col - t2.col) === 1;
+        }
+
+        async function attemptSwap(tileA, tileB) {
+            if (!tileA || !tileB || isProcessing) return;
+            isProcessing = true;
+            sfx.playSwap();
+
+            swapTilesInBoard(tileA, tileB);
+            await sleep(260);
+
+            if (tileA.special === 'rainbow' || tileB.special === 'rainbow') {
+                movesLeft--;
+                updateHUD();
+                await triggerRainbowCombo(tileA, tileB);
+                await resolveCascades(1);
+                finishTurn();
+                return;
+            }
+
+            const matchGroups = findAllMatchGroups();
+            if (matchGroups.length === 0) {
+                sfx.playInvalid();
+                swapTilesInBoard(tileA, tileB);
+                await sleep(260);
+                isProcessing = false;
+                scheduleHint();
+                return;
+            }
+
+            movesLeft--;
+            updateHUD();
+            await resolveCascades(1, [tileA, tileB]);
+            finishTurn();
+        }
+
+        function swapTilesInBoard(t1, t2) {
+            const r1 = t1.row, c1 = t1.col;
+            const r2 = t2.row, c2 = t2.col;
+
+            board[r1][c1] = t2;
+            board[r2][c2] = t1;
+
+            t1.row = r2; t1.col = c2;
+            t2.row = r1; t2.col = c1;
+
+            updateTileDOMPosition(t1);
+            updateTileDOMPosition(t2);
+        }
+
+        function findAllMatchGroups() {
+            const groups = [];
+
+            for (let r = 0; r < ROWS; r++) {
+                let c = 0;
+                while (c < COLS) {
+                    const current = board[r][c];
+                    if (!current || current.special === 'rainbow') {
+                        c++;
+                        continue;
+                    }
+                    let run = [current];
+                    let nextC = c + 1;
+                    while (nextC < COLS && board[r][nextC] && board[r][nextC].special !== 'rainbow' && board[r][nextC].type === current.type) {
+                        run.push(board[r][nextC]);
+                        nextC++;
+                    }
+                    if (run.length >= 3) {
+                        groups.push({ tiles: run, orientation: 'h' });
+                    }
+                    c = nextC;
+                }
+            }
+
+            for (let c = 0; c < COLS; c++) {
+                let r = 0;
+                while (r < ROWS) {
+                    const current = board[r][c];
+                    if (!current || current.special === 'rainbow') {
+                        r++;
+                        continue;
+                    }
+                    let run = [current];
+                    let nextR = r + 1;
+                    while (nextR < ROWS && board[nextR][c] && board[nextR][c].special !== 'rainbow' && board[nextR][c].type === current.type) {
+                        run.push(board[nextR][c]);
+                        nextR++;
+                    }
+                    if (run.length >= 3) {
+                        groups.push({ tiles: run, orientation: 'v' });
+                    }
+                    r = nextR;
+                }
+            }
+
+            return groups;
+        }
+
+        async function triggerRainbowCombo(tileA, tileB) {
+            sfx.playPowerup();
+            const tilesToClear = new Set();
+            tilesToClear.add(tileA);
+            tilesToClear.add(tileB);
+
+            if (tileA.special === 'rainbow' && tileB.special === 'rainbow') {
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        if (board[r][c]) tilesToClear.add(board[r][c]);
+                    }
+                }
+                showFloatingText(4, 4, 'ཀུན་གསལ་འོད་ཟེར། +1000', '#fde047', true);
+                score += 1000;
+            } else {
+                const rainbow = tileA.special === 'rainbow' ? tileA : tileB;
+                const other = rainbow === tileA ? tileB : tileA;
+                const targetType = other.type;
+
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        if (board[r][c] && board[r][c].type === targetType) {
+                            tilesToClear.add(board[r][c]);
+                        }
+                    }
+                }
+                const pts = tilesToClear.size * 40;
+                score += pts;
+                showFloatingText(other.row, other.col, `འཇའ་ཚོན་ནུས་པ། +${pts}`, '#fde047', true);
+            }
+
+            await clearTileSet(tilesToClear);
+            await applyGravityAndRefill();
+        }
+
+        async function resolveCascades(combo, swappedTiles = []) {
+            let currentCombo = combo;
+
+            while (true) {
+                const groups = findAllMatchGroups();
+                if (groups.length === 0) break;
+
+                const tilesToClear = new Set();
+                const specialsToCreate = [];
+
+                groups.forEach(group => {
+                    group.tiles.forEach(t => tilesToClear.add(t));
+
+                    if (group.tiles.length >= 5) {
+                        const anchor = group.tiles.find(t => swappedTiles.includes(t)) || group.tiles[Math.floor(group.tiles.length / 2)];
+                        specialsToCreate.push({
+                            row: anchor.row,
+                            col: anchor.col,
+                            type: anchor.type,
+                            special: 'rainbow'
+                        });
+                    } else if (group.tiles.length === 4) {
+                        const anchor = group.tiles.find(t => swappedTiles.includes(t)) || group.tiles[1];
+                        specialsToCreate.push({
+                            row: anchor.row,
+                            col: anchor.col,
+                            type: anchor.type,
+                            special: group.orientation === 'h' ? 'line-h' : 'line-v'
+                        });
+                    }
+                });
+
+                let expanded = true;
+                while (expanded) {
+                    expanded = false;
+                    for (const t of Array.from(tilesToClear)) {
+                        if (t.special === 'line-h') {
+                            createBeamFlash(t.row, true);
+                            for (let c = 0; c < COLS; c++) {
+                                if (board[t.row][c] && !tilesToClear.has(board[t.row][c])) {
+                                    tilesToClear.add(board[t.row][c]);
+                                    expanded = true;
+                                }
+                            }
+                        } else if (t.special === 'line-v') {
+                            createBeamFlash(t.col, false);
+                            for (let r = 0; r < ROWS; r++) {
+                                if (board[r][t.col] && !tilesToClear.has(board[r][t.col])) {
+                                    tilesToClear.add(board[r][t.col]);
+                                    expanded = true;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                const basePoints = tilesToClear.size * 20;
+                const earned = basePoints * currentCombo;
+                score += earned;
+                updateHUD();
+
+                sfx.playMatch(currentCombo);
+
+                const sampleTile = Array.from(tilesToClear)[0];
+                if (sampleTile) {
+                    const label = currentCombo > 1 
+                        ? `${PRAISE_WORDS[(currentCombo - 2) % PRAISE_WORDS.length]} +${earned}`
+                        : `+${earned}`;
+                    showFloatingText(sampleTile.row, sampleTile.col, label, currentCombo > 1 ? '#fde047' : '#ffffff', currentCombo > 1);
+                }
+
+                await clearTileSet(tilesToClear);
+
+                specialsToCreate.forEach(sp => {
+                    if (!board[sp.row][sp.col]) {
+                        sfx.playPowerup();
+                        board[sp.row][sp.col] = createTile(sp.row, sp.col, sp.type, sp.special, 0);
+                    }
+                });
+
+                await applyGravityAndRefill();
+
+                swappedTiles = [];
+                currentCombo++;
+            }
+        }
+
+        async function clearTileSet(tileSet) {
+            tileSet.forEach(tile => {
+                if (tile && tile.el) {
+                    spawnParticles(tile.row, tile.col, ACTIVE_TILE_TYPES[tile.type].color);
+                    tile.el.classList.add('popping');
+                }
+                if (tile && board[tile.row][tile.col] === tile) {
+                    board[tile.row][tile.col] = null;
+                }
+            });
+
+            await sleep(220);
+
+            tileSet.forEach(tile => {
+                if (tile && tile.el && tile.el.parentNode) {
+                    tile.el.remove();
+                }
+            });
+        }
+
+        async function applyGravityAndRefill() {
+            let maxDrop = 0;
+
+            for (let c = 0; c < COLS; c++) {
+                let emptySpaces = 0;
+                for (let r = ROWS - 1; r >= 0; r--) {
+                    if (board[r][c] === null) {
+                        emptySpaces++;
+                    } else if (emptySpaces > 0) {
+                        const movingTile = board[r][c];
+                        const newRow = r + emptySpaces;
+                        board[newRow][c] = movingTile;
+                        board[r][c] = null;
+                        movingTile.row = newRow;
+                        updateTileDOMPosition(movingTile);
+                        if (emptySpaces > maxDrop) maxDrop = emptySpaces;
+                    }
+                }
+
+                for (let i = 0; i < emptySpaces; i++) {
+                    const targetRow = emptySpaces - 1 - i;
+                    const randType = Math.floor(Math.random() * ACTIVE_TILE_TYPES.length);
+                    board[targetRow][c] = createTile(targetRow, c, randType, null, emptySpaces);
+                    if (emptySpaces > maxDrop) maxDrop = emptySpaces;
+                }
+            }
+
+            if (maxDrop > 0) {
+                await sleep(290);
+            }
+        }
+
+        function findAnyValidMove() {
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    const t1 = board[r][c];
+                    if (!t1) continue;
+
+                    if (t1.special === 'rainbow') {
+                        if (c + 1 < COLS) return [t1, board[r][c + 1]];
+                        if (r + 1 < ROWS) return [t1, board[r + 1][c]];
+                    }
+
+                    if (c + 1 < COLS && board[r][c + 1]) {
+                        const t2 = board[r][c + 1];
+                        if (t2.special === 'rainbow' || testSwapCreatesMatch(t1, t2)) {
+                            return [t1, t2];
+                        }
+                    }
+
+                    if (r + 1 < ROWS && board[r + 1][c]) {
+                        const t2 = board[r + 1][c];
+                        if (t2.special === 'rainbow' || testSwapCreatesMatch(t1, t2)) {
+                            return [t1, t2];
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
+        function testSwapCreatesMatch(t1, t2) {
+            const r1 = t1.row, c1 = t1.col;
+            const r2 = t2.row, c2 = t2.col;
+            board[r1][c1] = t2;
+            board[r2][c2] = t1;
+
+            const hasMatch = hasMatchAt(r1, c1) || hasMatchAt(r2, c2);
+
+            board[r1][c1] = t1;
+            board[r2][c2] = t2;
+
+            return hasMatch;
+        }
+
+        function hasMatchAt(r, c) {
+            const tile = board[r][c];
+            if (!tile || tile.special === 'rainbow') return false;
+            const type = tile.type;
+
+            let hCount = 1;
+            let left = c - 1;
+            while (left >= 0 && board[r][left] && board[r][left].special !== 'rainbow' && board[r][left].type === type) {
+                hCount++; left--;
+            }
+            let right = c + 1;
+            while (right < COLS && board[r][right] && board[r][right].special !== 'rainbow' && board[r][right].type === type) {
+                hCount++; right++;
+            }
+            if (hCount >= 3) return true;
+
+            let vCount = 1;
+            let up = r - 1;
+            while (up >= 0 && board[up][c] && board[up][c].special !== 'rainbow' && board[up][c].type === type) {
+                vCount++; up--;
+            }
+            let down = r + 1;
+            while (down < ROWS && board[down][c] && board[down][c].special !== 'rainbow' && board[down][c].type === type) {
+                vCount++; down++;
+            }
+            return vCount >= 3;
+        }
+
+        async function shuffleBoardIfNeeded() {
+            if (findAnyValidMove()) return;
+
+            boardToast.classList.remove('hidden');
+            await sleep(700);
+
+            let attempts = 0;
+            do {
+                const allTiles = [];
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        allTiles.push(board[r][c]);
+                    }
+                }
+                for (let i = allTiles.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [allTiles[i], allTiles[j]] = [allTiles[j], allTiles[i]];
+                }
+                let idx = 0;
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        const t = allTiles[idx++];
+                        t.row = r;
+                        t.col = c;
+                        board[r][c] = t;
+                        updateTileDOMPosition(t);
+                    }
+                }
+                attempts++;
+            } while ((findAllMatchGroups().length > 0 || !findAnyValidMove()) && attempts < 50);
+
+            if (attempts >= 50) {
+                generateValidBoard();
+            }
+
+            await sleep(300);
+            boardToast.classList.add('hidden');
+        }
+
+        async function finishTurn() {
+            updateHUD();
+
+            if (score >= targetScore) {
+                isProcessing = false;
+                saveCompletedLevel(level);
+                sfx.playLevelUp(level >= MAX_LEVEL);
+                showEndModal(true);
+                return;
+            }
+
+            if (movesLeft <= 0) {
+                isProcessing = false;
+                sfx.playGameOver();
+                showEndModal(false);
+                return;
+            }
+
+            await shuffleBoardIfNeeded();
+            isProcessing = false;
+            scheduleHint();
+        }
+
+        function showEndModal(isWin) {
+            clearHint();
+            const emblem = document.getElementById('end-emblem');
+            const title = document.getElementById('end-title');
+            const subtitle = document.getElementById('end-subtitle');
+            const endScore = document.getElementById('end-score');
+            const endTarget = document.getElementById('end-target');
+            const actionBtn = document.getElementById('btn-end-action');
+
+            endScore.textContent = score;
+            endTarget.textContent = targetScore;
+            emblem.classList.remove('victory-emblem');
+
+            if (isWin) {
+                emblem.textContent = 'ༀ';
+                if (level >= MAX_LEVEL) {
+                    emblem.classList.add('victory-emblem');
+                    title.textContent = 'གངས་ལྗོངས་རྒྱལ་ཁའི་མཚན་རྟགས།';
+                    title.className = 'text-xl sm:text-2xl font-extrabold text-yellow-300';
+                    subtitle.textContent = 'བཀྲ་ཤིས་བདེ་ལེགས། ཁྱེད་ཀྱིས་གསལ་བྱེད་ ༣༠ དང་རིམ་པ་ ༥༠ ཧྲིལ་པོ་ལེགས་པར་འགྲུབ་སོང་།';
+                    actionBtn.textContent = 'རིམ་པ་ ༡ ནས་བསྐྱར་རྩེད།';
+                    actionBtn.onclick = () => {
+                        modalEnd.classList.add('hidden');
+                        modalEnd.classList.remove('flex');
+                        startLevel(1);
+                    };
+                } else {
+                    title.textContent = `རིམ་པ་ ${toTibetanNum(level)} རྒྱལ་སོང་།`;
+                    title.className = 'text-2xl sm:text-3xl font-extrabold text-yellow-300';
+                    subtitle.textContent = `བཀྲ་ཤིས་བདེ་ལེགས། རིམ་པ་ ${toTibetanNum(level + 1)} ལ་འགྲོ་ཆོག`;
+                    actionBtn.textContent = `རིམ་པ་ ${toTibetanNum(level + 1)} ལ་འགྲོ།`;
+                    actionBtn.onclick = () => {
+                        modalEnd.classList.add('hidden');
+                        modalEnd.classList.remove('flex');
+                        startLevel(level + 1);
+                    };
+                }
+            } else {
+                emblem.textContent = '❖';
+                title.textContent = 'གོམ་པ་རྫོགས་སོང་།';
+                title.className = 'text-2xl sm:text-3xl font-extrabold text-rose-400';
+                subtitle.textContent = `རིམ་པ་ ${toTibetanNum(level)} ལ་སེམས་ཤུགས་མ་ཆག ཡང་བསྐྱར་ཚོད་ལྟ་གནང་དང་།`;
+                actionBtn.textContent = 'ཡང་བསྐྱར་རྩེད་པ།';
+                actionBtn.onclick = () => {
+                    modalEnd.classList.add('hidden');
+                    modalEnd.classList.remove('flex');
+                    startLevel(level);
+                };
+            }
+
+            modalEnd.classList.remove('hidden');
+            modalEnd.classList.add('flex');
+        }
+
+        function openLevelsModal() {
+            levelsGrid.innerHTML = '';
+            levelsCompletedCount.textContent = `${toTibetanNum(completedLevels.size)} / ༥༠`;
+
+            for (let l = 1; l <= MAX_LEVEL; l++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = toTibetanNum(l);
+                btn.className = 'level-pill py-2 rounded-xl text-sm font-bold cursor-pointer unlocked';
+
+                if (l === level) {
+                    btn.classList.add('current');
+                } else if (completedLevels.has(l)) {
+                    btn.classList.add('completed');
+                }
+
+                btn.addEventListener('click', () => {
+                    if (isProcessing) return;
+                    sfx.playSelect();
+                    modalLevels.classList.add('hidden');
+                    modalLevels.classList.remove('flex');
+                    startLevel(l);
+                });
+
+                levelsGrid.appendChild(btn);
+            }
+            modalLevels.classList.remove('hidden');
+            modalLevels.classList.add('flex');
+        }
+
+        function spawnParticles(row, col, color) {
+            const centerX = ((col + 0.5) / COLS) * 100;
+            const centerY = ((row + 0.5) / ROWS) * 100;
+
+            for (let i = 0; i < 7; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = `${centerX}%`;
+                p.style.top = `${centerY}%`;
+                p.style.backgroundColor = color;
+                p.style.boxShadow = `0 0 6px ${color}`;
+
+                const angle = (Math.PI * 2 * i) / 7 + (Math.random() * 0.5);
+                const dist = 25 + Math.random() * 35;
+                p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+
+                tilesLayer.appendChild(p);
+                setTimeout(() => p.remove(), 560);
+            }
+        }
+
+        function showFloatingText(row, col, text, color = '#ffffff', isBig = false) {
+            const el = document.createElement('div');
+            el.className = 'floating-text';
+            el.textContent = text;
+            el.style.left = `${Math.min(82, Math.max(18, ((col + 0.5) / COLS) * 100))}%`;
+            el.style.top = `${((row + 0.3) / ROWS) * 100}%`;
+            el.style.color = color;
+            el.style.fontSize = isBig ? '1.15rem' : '0.95rem';
+
+            tilesLayer.appendChild(el);
+            setTimeout(() => el.remove(), 960);
+        }
+
+        function createBeamFlash(index, isHorizontal) {
+            const beam = document.createElement('div');
+            beam.className = 'beam-flash';
+            if (isHorizontal) {
+                beam.style.left = '0';
+                beam.style.right = '0';
+                beam.style.top = `calc(${index} * ((100% + 4px) / 8) + 2%)`;
+                beam.style.height = '8%';
+            } else {
+                beam.style.top = '0';
+                beam.style.bottom = '0';
+                beam.style.left = `calc(${index} * ((100% + 4px) / 8) + 2%)`;
+                beam.style.width = '8%';
+            }
+            tilesLayer.appendChild(beam);
+            setTimeout(() => beam.remove(), 360);
+        }
+
+        function scheduleHint() {
+            clearHint();
+            hintTimeout = setTimeout(() => {
+                if (isProcessing) return;
+                const pair = findAnyValidMove();
+                if (pair) {
+                    pair[0].el?.classList.add('hint');
+                    pair[1].el?.classList.add('hint');
+                }
+            }, 4500);
+        }
+
+        function clearHint() {
+            if (hintTimeout) clearTimeout(hintTimeout);
+            document.querySelectorAll('.tile.hint').forEach(el => el.classList.remove('hint'));
+        }
+
+        function updateHUD() {
+            uiLevel.textContent = toTibetanNum(level);
+            uiMoves.textContent = toTibetanNum(movesLeft);
+            uiScore.textContent = score;
+            uiTarget.textContent = targetScore;
+
+            if (movesLeft <= 5) {
+                uiMoves.className = 'text-xl sm:text-2xl font-extrabold text-rose-400 animate-pulse';
+            } else {
+                uiMoves.className = 'text-xl sm:text-2xl font-extrabold text-emerald-400';
+            }
+
+            const pct = Math.min(100, Math.round((score / targetScore) * 100));
+            uiProgress.style.width = `${pct}%`;
+            uiPercent.textContent = `${pct}%`;
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        document.getElementById('btn-sound').addEventListener('click', () => {
+            const isMuted = sfx.toggleMute();
+            document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted);
+        });
+
+        document.getElementById('btn-levels').addEventListener('click', openLevelsModal);
+        document.getElementById('btn-level-pill').addEventListener('click', openLevelsModal);
+        document.getElementById('btn-close-levels').addEventListener('click', () => {
+            modalLevels.classList.add('hidden');
+            modalLevels.classList.remove('flex');
+        });
+
+        document.getElementById('btn-help').addEventListener('click', () => {
+            modalHelp.classList.remove('hidden');
+            modalHelp.classList.add('flex');
+        });
+
+        document.getElementById('btn-close-help').addEventListener('click', () => {
+            modalHelp.classList.add('hidden');
+            modalHelp.classList.remove('flex');
+        });
+
+        document.getElementById('btn-start-play').addEventListener('click', () => {
+            sfx.init();
+            modalHelp.classList.add('hidden');
+            modalHelp.classList.remove('flex');
+        });
+
+        document.getElementById('btn-hint').addEventListener('click', () => {
+            if (isProcessing) return;
+            clearHint();
+            const pair = findAnyValidMove();
+            if (pair) {
+                sfx.playSelect();
+                pair[0].el?.classList.add('hint');
+                pair[1].el?.classList.add('hint');
+            }
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', () => {
+            if (isProcessing) return;
+            sfx.playSwap();
+            startLevel(level);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            buildGridBackground();
+            startLevel(1);
+        });
     </script>
 </body>
 </html>
