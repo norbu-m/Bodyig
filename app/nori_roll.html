@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="bo" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>སུ་ཤི་མ་ནི་ཡ། — Nori Rolls / Australian Style Sushi Rolls</title>
+
+  <!-- Google Fonts: Noto Sans Tibetan & Inter for crisp legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Tibetan:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Tibetan"', '"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"Inter"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling & touch optimization */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 18px;
+    }
+
+    body {
+      font-family: 'Noto Sans Tibetan', 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    /* Hide scrollbars on horizontal pill strips while keeping scroll functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom subtle transitions for checklist rows */
+    .ingredient-row {
+      transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+    }
+    .ingredient-row:active {
+      transform: scale(0.992);
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-stone-200 dark:border-zinc-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center min-w-0">
+        <div class="min-w-0">
+          <h1 id="app-title" class="flex items-center">
+            <!-- Populated dynamically with clean Tibetan or SUSHI MANIA wordmark -->
+          </h1>
+          <p id="app-subtitle" class="text-[11px] sm:text-xs text-stone-500 dark:text-zinc-400 truncate mt-0.5 font-semibold">
+            Nori Rolls / Australian Style Sushi Rolls
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Right Controls: Flag Buttons + Settings Gear -->
+      <div class="flex items-center gap-1 shrink-0 relative">
+        <!-- Compact Flag Language Switcher -->
+        <div class="inline-flex rounded-xl bg-stone-100 dark:bg-zinc-800 p-0.5 border border-stone-200 dark:border-zinc-700" role="group" aria-label="Language Switcher">
+          <button type="button" onclick="setLang('bo')" id="lang-btn-bo" title="བོད་ཡིག (Tibetan)" aria-label="བོད་ཡིག (Tibetan)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-base sm:text-lg flex items-center justify-center transition-all">
+            <svg class="w-5 h-3.5 sm:w-6 sm:h-4 rounded-[2px] shadow-xs overflow-hidden shrink-0" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Outer Yellow Border (Left, Top, Right) -->
+              <rect width="60" height="40" fill="#FACC15" />
+              <!-- Inner Flag Field -->
+              <g transform="translate(2.5, 2.5)">
+                <rect width="55" height="37.5" fill="#1D4ED8" />
+                <!-- 12 Radiating Red & Blue Rays -->
+                <polygon points="27.5,25 0,0 13,0" fill="#DC2626" />
+                <polygon points="27.5,25 22,0 33,0" fill="#DC2626" />
+                <polygon points="27.5,25 42,0 55,0" fill="#DC2626" />
+                <polygon points="27.5,25 55,7 55,16" fill="#DC2626" />
+                <polygon points="27.5,25 55,23 55,31" fill="#DC2626" />
+                <polygon points="27.5,25 0,7 0,16" fill="#DC2626" />
+                <polygon points="27.5,25 0,23 0,31" fill="#DC2626" />
+                <!-- White Snow Mountain -->
+                <polygon points="0,37.5 27.5,14 55,37.5" fill="#FFFFFF" />
+                <!-- Rising Golden Sun -->
+                <circle cx="27.5" cy="14" r="5" fill="#FACC15" />
+                <!-- Two Snow Lions (Simplified Gold/White Emblems) -->
+                <circle cx="22.5" cy="28" r="3" fill="#F59E0B" />
+                <circle cx="32.5" cy="28" r="3" fill="#F59E0B" />
+                <circle cx="27.5" cy="23.5" r="2.2" fill="#DC2626" />
+              </g>
+            </svg>
+          </button>
+          <button type="button" onclick="setLang('de')" id="lang-btn-de" title="Deutsch" aria-label="Deutsch" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-base sm:text-lg flex items-center justify-center transition-all">
+            🇩🇪
+          </button>
+          <button type="button" onclick="setLang('en')" id="lang-btn-en" title="English" aria-label="English" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-base sm:text-lg flex items-center justify-center transition-all">
+            🇬🇧
+          </button>
+        </div>
+
+        <!-- Settings Gear Button -->
+        <button
+          type="button"
+          id="settings-toggle-btn"
+          onclick="toggleSettingsMenu(event)"
+          title="སྒྲིག་འགོད། / Settings"
+          aria-label="སྒྲིག་འགོད། / Settings"
+          aria-expanded="false"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 border border-stone-200 dark:border-zinc-700 flex items-center justify-center text-stone-700 dark:text-zinc-200 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+
+        <!-- Settings Dropdown Popover -->
+        <div
+          id="settings-dropdown"
+          class="hidden absolute right-0 top-12 w-72 sm:w-80 rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 shadow-2xl p-4 z-50 space-y-4"
+        >
+          <!-- Font Size Section -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span id="settings-font-label" class="text-sm font-bold text-stone-700 dark:text-zinc-200">
+                ཡི་གེའི་ཆེ་ཆུང་།
+              </span>
+              <span id="font-size-badge" class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                ཡིག་ཆེན།
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="changeFontScale(-1)"
+                class="py-2.5 px-3 rounded-xl bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 border border-stone-200 dark:border-zinc-700 font-extrabold text-sm text-stone-800 dark:text-zinc-100 transition-colors"
+              >
+                A- <span id="settings-font-smaller" class="font-medium text-xs opacity-75">ཆུང་དུ།</span>
+              </button>
+              <button
+                type="button"
+                onclick="changeFontScale(1)"
+                class="py-2.5 px-3 rounded-xl bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 border border-stone-200 dark:border-zinc-700 font-extrabold text-sm text-stone-800 dark:text-zinc-100 transition-colors"
+              >
+                A+ <span id="settings-font-larger" class="font-medium text-xs opacity-75">ཆེ་རུ།</span>
+              </button>
+            </div>
+          </div>
+
+          <hr class="border-stone-200 dark:border-zinc-800" />
+
+          <!-- Day / Night Theme Toggle -->
+          <div class="flex items-center justify-between gap-2">
+            <span id="settings-theme-label" class="text-sm font-bold text-stone-700 dark:text-zinc-200">
+              ཉིན་མཚན་ཚོས་གཞི།
+            </span>
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              onclick="toggleTheme()"
+              class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 border border-stone-200 dark:border-zinc-700 text-sm font-bold flex items-center gap-2 transition-colors"
+            >
+              <span id="theme-icon" class="text-base">🌙</span>
+              <span id="theme-status-text">མཚན་མོ།</span>
+            </button>
+          </div>
+
+          <!-- Keep Screen Awake Toggle -->
+          <div class="flex items-center justify-between gap-2">
+            <span id="settings-wake-label" class="text-sm font-bold text-stone-700 dark:text-zinc-200">
+              བརྙན་ཤེལ་གསལ་འཛིན།
+            </span>
+            <div class="inline-flex rounded-xl bg-stone-100 dark:bg-zinc-800 p-0.5 border border-stone-200 dark:border-zinc-700">
+              <button
+                type="button"
+                id="wakelock-btn-on"
+                onclick="setWakeLockState(true)"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all"
+              >
+                ☀️ ཁ་ཕྱེ།
+              </button>
+              <button
+                type="button"
+                id="wakelock-btn-off"
+                onclick="setWakeLockState(false)"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all"
+              >
+                🌙 ཁ་བརྒྱབ།
+              </button>
+            </div>
+          </div>
+
+          <!-- Show German Ingredient Subtitles Toggle -->
+          <div id="settings-de-row" class="flex items-center justify-between gap-2">
+            <span id="settings-de-label" class="text-sm font-bold text-stone-700 dark:text-zinc-200">
+              DE མིང་སྟོན་པ།
+            </span>
+            <button
+              type="button"
+              id="de-subtitle-toggle"
+              onclick="toggleGermanSubtitles()"
+              class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold transition-colors"
+            >
+              ✓ སྟོན་བཞིན་པ།
+            </button>
+          </div>
+
+          <!-- Tibetan vs Western Digits Toggle (Shown in Tibetan mode) -->
+          <div id="settings-digits-row" class="flex items-center justify-between gap-2">
+            <span id="settings-digits-label" class="text-sm font-bold text-stone-700 dark:text-zinc-200">
+              ཨང་གྲངས་རྣམ་པ།
+            </span>
+            <div class="inline-flex rounded-xl bg-stone-100 dark:bg-zinc-800 p-0.5 border border-stone-200 dark:border-zinc-700">
+              <button
+                type="button"
+                id="digits-btn-tib"
+                onclick="setTibetanDigitsMode(true)"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all"
+              >
+                བོད་ཨང་ (༨༠)
+              </button>
+              <button
+                type="button"
+                id="digits-btn-west"
+                onclick="setTibetanDigitsMode(false)"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all"
+              >
+                དབྱིན་ཨང་ (80)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roll Selector Strip -->
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 pb-3 pt-1">
+      <div id="roll-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" role="tablist">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Prep Control Bar: Batch Multiplier + Search + View Switcher -->
+    <section class="bg-white dark:bg-zinc-900 rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-zinc-800 shadow-sm space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Batch Multiplier -->
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="multiplier-label" class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-stone-600 dark:text-zinc-300">
+            ལྡབ་གྲངས། (Batch):
+          </span>
+          <div class="inline-flex items-center gap-1.5 bg-stone-100 dark:bg-zinc-800 p-1.5 rounded-xl border border-stone-200 dark:border-zinc-700">
+            <button type="button" onclick="setMultiplier(1)" data-mult="1" class="mult-btn px-3 py-1.5 rounded-lg text-sm sm:text-base font-extrabold transition-all">x1</button>
+            <button type="button" onclick="setMultiplier(2)" data-mult="2" class="mult-btn px-3 py-1.5 rounded-lg text-sm sm:text-base font-extrabold transition-all">x2</button>
+            <button type="button" onclick="setMultiplier(3)" data-mult="3" class="mult-btn px-3 py-1.5 rounded-lg text-sm sm:text-base font-extrabold transition-all">x3</button>
+            <button type="button" onclick="setMultiplier(5)" data-mult="5" class="mult-btn px-3 py-1.5 rounded-lg text-sm sm:text-base font-extrabold transition-all">x5</button>
+            <button type="button" onclick="setMultiplier(10)" data-mult="10" class="mult-btn px-3 py-1.5 rounded-lg text-sm sm:text-base font-extrabold transition-all">x10</button>
+          </div>
+          <!-- Custom Batch Input -->
+          <div class="flex items-center gap-1.5">
+            <label for="custom-mult" class="sr-only">Custom Multiplier</label>
+            <input
+              id="custom-mult"
+              type="number"
+              min="1"
+              max="200"
+              value="1"
+              onchange="setMultiplier(parseInt(this.value, 10) || 1)"
+              class="w-16 sm:w-20 px-2.5 py-2 text-center text-base font-extrabold rounded-xl bg-stone-100 dark:bg-zinc-800 border border-stone-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+        </div>
+
+        <!-- View Mode Toggle: Focus vs All Cards vs 6 Labels -->
+        <div class="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+          <button
+            type="button"
+            id="view-single-btn"
+            onclick="setViewMode('single')"
+            class="px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold border transition-all"
+          >
+            <span id="view-single-text">རེ་རེ་བཞིན་ལྟ་བ།</span>
+          </button>
+          <button
+            type="button"
+            id="view-all-btn"
+            onclick="setViewMode('all')"
+            class="px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold border transition-all"
+          >
+            <span id="view-all-text">ཚང་མ་མཉམ་དུ་ལྟ་བ།</span>
+          </button>
+          <button
+            type="button"
+            id="view-labels-btn"
+            onclick="setViewMode('labels')"
+            class="px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold border transition-all"
+          >
+            <span id="view-labels-text">🏷️ ཁ་བྱང་ཤོག་བུ། (6)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Filter Bar -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-stone-400 pointer-events-none">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="སུ་ཤི་འཚོལ་བ... (Search roll or ingredient)"
+            class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-stone-100 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+          <button
+            type="button"
+            id="clear-search-btn"
+            onclick="clearSearch()"
+            class="hidden absolute inset-y-0 right-3 flex items-center text-stone-400 hover:text-stone-600 dark:hover:text-zinc-200"
+            aria-label="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div id="toast-banner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-stone-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-5 py-3 rounded-full shadow-xl text-base font-bold flex items-center gap-2.5 transition-opacity">
+      <span id="toast-msg"></span>
+    </div>
+
+    <!-- Recipe Display Container -->
+    <div id="recipes-container" class="space-y-6">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Quick Previous / Next Roll Navigation (Shown in Single Roll Mode) -->
+    <div id="single-nav-footer" class="flex items-center justify-between gap-3 pt-1">
+      <button
+        type="button"
+        onclick="navigateRoll(-1)"
+        class="flex-1 py-4 px-4 rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-sm hover:bg-stone-50 dark:hover:bg-zinc-800 active:scale-[0.99] transition-all flex items-center justify-center gap-2 font-extrabold text-base sm:text-lg"
+      >
+        <span>←</span>
+        <span id="prev-roll-label">སྔོན་མ།</span>
+      </button>
+      <button
+        type="button"
+        onclick="navigateRoll(1)"
+        class="flex-1 py-4 px-4 rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-sm hover:bg-stone-50 dark:hover:bg-zinc-800 active:scale-[0.99] transition-all flex items-center justify-center gap-2 font-extrabold text-base sm:text-lg"
+      >
+        <span id="next-roll-label">རྗེས་མ།</span>
+        <span>→</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-4 py-6 text-center text-sm text-stone-500 dark:text-zinc-400">
+    <p id="footer-note">Nori Rolls / Australian Style Sushi Rolls — ཐབ་ཚང་གི་ལས་ཀའི་ཆེད་དུ་བཟོས།</p>
+    <p id="footer-author" class="mt-1 font-bold text-stone-700 dark:text-zinc-300">བཟོ་མཁན། ནོར་བུ།</p>
+  </footer>
+
+  <script>
+    /**
+     * Convert Western digits (0-9) to Tibetan digits (༠-༩)
+     */
+    function toTibetanDigits(str) {
+      const tibDigits = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
+      return String(str).replace(/[0-9]/g, d => tibDigits[Number(d)]);
+    }
+
+    /**
+     * Format numbers cleanly using European comma separator
+     */
+    function formatWeight(num) {
+      const rounded = Math.round(num * 10) / 10;
+      return rounded.toString().replace('.', ',');
+    }
+
+    /**
+     * Format quantity + unit according to active language:
+     * - Tibetan ('bo'): "གྷ་རམ་ ༨༠" / "གྷ་རམ་ 80" or "གྲངས་ ༡" / "གྲངས་ 1"
+     * - German ('de') & English ('en'): "80 g" or "1 Stk."
+     */
+    function formatQuantityDisplay(qty, unit) {
+      const numStr = formatWeight(qty);
+      if (state.lang === 'bo') {
+        const displayNum = state.useTibetanDigits ? toTibetanDigits(numStr) : numStr;
+        const numClass = state.useTibetanDigits ? '' : 'font-mono';
+        if (unit === 'g') {
+          return `<span class="text-sm sm:text-base font-bold text-stone-500 dark:text-zinc-400 mr-1">གྷ་རམ་</span><span class="${numClass}">${displayNum}</span>`;
+        }
+        return `<span class="text-sm sm:text-base font-bold text-stone-500 dark:text-zinc-400 mr-1">གྲངས་</span><span class="${numClass}">${displayNum}</span>`;
+      }
+      return `<span>${numStr}</span> <span class="text-xs sm:text-sm font-extrabold text-stone-500 dark:text-zinc-400 ml-0.5">${unit}</span>`;
+    }
+
+    /**
+     * Multilingual UI Strings (Tibetan, German, English)
+     */
+    const UI_STRINGS = {
+      bo: {
+        appTitleHtml: `<span class="text-2xl sm:text-3xl font-black tracking-tight leading-none"><span class="text-stone-900 dark:text-white">སུ་ཤི་</span><span class="text-red-600 dark:text-red-500">མ་ནི་ཡ།</span></span>`,
+        appSubtitle: 'Nori Rolls / Australian Style Sushi Rolls',
+        multiplierLabel: 'ལྡབ་གྲངས། (Batch):',
+        viewSingle: 'རེ་རེ་བཞིན་ལྟ་བ།',
+        viewAll: 'ཚང་མ་མཉམ་དུ་ལྟ་བ།',
+        viewLabels: '🏷️ ཁ་བྱང་ཤོག་བུ། (6)',
+        searchPlaceholder: 'སུ་ཤི་འཚོལ་བ... (Search roll or ingredient)',
+        prevRoll: 'སྔོན་མ།',
+        nextRoll: 'རྗེས་མ།',
+        footerNote: 'Nori Rolls / Australian Style Sushi Rolls — ཐབ་ཚང་གི་ལས་ཀའི་ཆེད་དུ་བཟོས།',
+        footerAuthor: 'བཟོ་མཁན། ནོར་བུ།',
+        settingsFontLabel: 'ཡི་གེའི་ཆེ་ཆུང་།',
+        settingsFontSmaller: 'ཆུང་དུ།',
+        settingsFontLarger: 'ཆེ་རུ།',
+        settingsThemeLabel: 'ཉིན་མཚན་ཚོས་གཞི།',
+        settingsWakeLabel: 'བརྙན་ཤེལ་གསལ་འཛིན།',
+        settingsDeLabel: 'DE མིང་སྟོན་པ།',
+        deShown: '✓ སྟོན་བཞིན་པ།',
+        deHidden: '✕ སྦས་པ།',
+        themeLight: 'ཉིན་མོ།',
+        themeDark: 'མཚན་མོ།',
+        wakeOn: '☀️ ཁ་ཕྱེ།',
+        wakeOff: '🌙 ཁ་བརྒྱབ།',
+        noResults: 'འཚོལ་བཤེར་བྱས་པའི་སུ་ཤི་མ་རྙེད།',
+        labelsSectionTitle: 'ཐུམ་སྒྲིལ་ཁ་བྱང་ཤོག་བུ། (6 Labels)',
+        labelsSectionHint: 'ཤོག་བུ་གང་རུང་ལ་མནན་ན་རྒྱུ་ཆ་དང་ལྗིད་ཚད་ཁ་ཕྱེ་ཐུབ།',
+        checkedProgress: 'གྲ་སྒྲིག་ཟིན་པ།',
+        resetChecklist: 'བསྐྱར་སྒྲིག',
+        labelStickerHeader: 'ཐུམ་སྒྲིལ་ཁ་བྱང་ཤོག་བུ།',
+        duplicateSheetNote: 'ཐོ་གཞུང་ནང་སུ་ཤི་འདི་ཚར་གཉིས་བཀོད་འདུག་ཀྱང་རྒྱུ་ཆ་དང་ལྗིད་ཚད་གཅིག་པ་རེད།',
+        ingredientHeader: 'རྒྱུ་ཆ། (Zutaten)',
+        weightHeader: 'ལྗིད་ཚད། (Gewicht)',
+        total2Label: 'ཁྱོན་བསྡོམས། (2 Stk.)',
+        total1Label: 'ཁྱོན་བསྡོམས། (1 Stk.)',
+        toastFontSize: 'ཡི་གེའི་ཆེ་ཆུང་བསྒྱུར་ཟིན།',
+        toastReset: 'ཐོ་གཞུང་བསྐྱར་སྒྲིག་བྱས་ཟིན།',
+        toastWakeOn: 'བརྙན་ཤེལ་གསལ་འཛིན་ཁ་ཕྱེ་ཟིན།',
+        toastWakeOff: 'བརྙན་ཤེལ་གསལ་འཛིན་ཁ་བརྒྱབ་ཟིན།',
+        toastWakeUnsupported: 'ཁ་པར་འདིར་བརྙན་ཤེལ་གསལ་འཛིན་རྒྱབ་སྐྱོར་མི་འདུག'
+      },
+      de: {
+        appTitleHtml: `
+          <svg class="h-6 sm:h-7 w-auto" viewBox="0 0 450 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SUSHI MANIA">
+            <g class="fill-stone-900 dark:fill-white">
+              <path d="M18 3H23V9H38V14H17C12.5 14 10 16.5 10 20C10 23.5 12.5 25.5 17 25.5H31C37 25.5 41 29.2 41 34.8C41 40.5 36.5 44 29.5 44H6V39H29C33.2 39 35.8 37.2 35.8 34.6C35.8 32 33.2 30.5 29 30.5H16.5C9.5 30.5 5 26.2 5 20C5 13.8 9.5 9 16.5 9H18V3Z"/>
+              <path d="M49 9H54.5V29C54.5 32.5 57 34.5 61 34.5H74C78 34.5 80.5 32.5 80.5 29V9H86V29.5C86 35.5 81.8 39.5 74.5 39.5H70V45H65V39.5H60.5C53.2 39.5 49 35.5 49 29.5V9Z"/>
+              <path d="M107 3H112V9H127V14H106C101.5 14 99 16.5 99 20C99 23.5 101.5 25.5 106 25.5H120C126 25.5 130 29.2 130 34.8C130 40.5 125.5 44 118.5 44H95V39H118C122.2 39 124.8 37.2 124.8 34.6C124.8 32 122.2 30.5 118 30.5H105.5C98.5 30.5 94 26.2 94 20C94 13.8 98.5 9 105.5 9H107V3Z"/>
+              <path d="M139 7H144.5V21H165V7H170.5V43H165V26H144.5V43H139V7Z"/>
+              <circle cx="184" cy="9.5" r="5.2"/>
+              <path d="M181 18H198C203.5 18 207.2 15.8 209 12L213.8 14.2C211.2 19.8 205.5 23 198 23H186.5V43H181V18Z"/>
+            </g>
+            <g fill="#DC2626">
+              <path d="M241 3H246V9H270C275.5 9 279 12.5 279 18V43H273.5V18.5C273.5 15.5 271.8 14 268.8 14H260.5V39H255.2V14H246V34C246 39.5 242.5 43.2 237 44L235.8 39C239.2 38.4 240.5 36.5 240.5 33.5V9H241V3Z"/>
+              <path d="M292 9H310C315.5 9 319 12.5 319 18V43H313.5V26.5H297.5V34C297.5 39.5 294 43.2 288.5 44L287.3 39C290.7 38.4 292 36.5 292 33.5V9ZM297.5 14V21.5H319C322.5 21.5 324.8 20 326 17.5L330.2 19.5C328.2 23.8 324.2 26.5 319 26.5H313.5V18.5C313.5 15.5 311.8 14 308.8 14H297.5Z"/>
+              <path d="M338 9H361C366.5 9 370 12.5 370 18V43H364.5V18.5C364.5 15.5 362.8 14 359.8 14H343.5V34C343.5 39.5 340 43.2 334.5 44L333.3 39C336.7 38.4 338 36.5 338 33.5V9Z"/>
+              <circle cx="383" cy="9.5" r="5.2"/>
+              <path d="M380 18H397C402.5 18 406.2 15.8 408 12L412.8 14.2C410.2 19.8 404.5 23 397 23H385.5V43H380V18Z"/>
+              <path d="M407 9H425C430.5 9 434 12.5 434 18V43H428.5V26.5H412.5V34C412.5 39.5 409 43.2 403.5 44L402.3 39C405.7 38.4 407 36.5 407 33.5V9ZM412.5 14V21.5H434C437.5 21.5 439.8 20 441 17.5L445.2 19.5C443.2 23.8 439.2 26.5 434 26.5H428.5V18.5C428.5 15.5 426.8 14 423.8 14H412.5Z"/>
+            </g>
+          </svg>
+        `,
+        appSubtitle: 'Nori Rolls / Australian Style Sushi Rolls',
+        multiplierLabel: 'Menge / Batch:',
+        viewSingle: 'Einzelansicht',
+        viewAll: 'Alle Rollen',
+        viewLabels: '🏷️ Etiketten (6)',
+        searchPlaceholder: 'Rolle oder Zutat suchen...',
+        prevRoll: 'Zurück',
+        nextRoll: 'Weiter',
+        footerNote: 'Nori Rolls / Australian Style Sushi Rolls — Küchen-Vorbereitungshilfe',
+        footerAuthor: 'Erstellt von Norbu',
+        settingsFontLabel: 'Schriftgröße',
+        settingsFontSmaller: 'Kleiner',
+        settingsFontLarger: 'Größer',
+        settingsThemeLabel: 'Tag / Nacht Modus',
+        settingsWakeLabel: 'Bildschirm wach halten',
+        settingsDeLabel: 'DE Namen anzeigen',
+        deShown: '✓ Aktiv',
+        deHidden: '✕ Aus',
+        themeLight: 'Tag',
+        themeDark: 'Nacht',
+        wakeOn: '☀️ Ein',
+        wakeOff: '🌙 Aus',
+        noResults: 'Keine passende Rolle gefunden.',
+        labelsSectionTitle: 'Verpackungs-Etiketten (6 Labels)',
+        labelsSectionHint: 'Tippen Sie auf ein Etikett, um das Rezept zu öffnen.',
+        checkedProgress: 'Vorbereitet',
+        resetChecklist: 'Zurücksetzen',
+        labelStickerHeader: 'Verpackungs-Etikett',
+        duplicateSheetNote: 'Hinweis: Diese Rolle ist im Blatt zweimal mit identischen Zutaten aufgeführt.',
+        ingredientHeader: 'Zutaten',
+        weightHeader: 'Gewicht',
+        total2Label: 'Total (2 Stk.)',
+        total1Label: 'Total (1 Stk.)',
+        toastFontSize: 'Schriftgröße angepasst',
+        toastReset: 'Checkliste zurückgesetzt',
+        toastWakeOn: 'Bildschirm bleibt wach',
+        toastWakeOff: 'Bildschirm-Sperre normal',
+        toastWakeUnsupported: 'Wake Lock wird auf diesem Gerät nicht unterstützt'
+      },
+      en: {
+        appTitleHtml: `
+          <svg class="h-6 sm:h-7 w-auto" viewBox="0 0 450 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SUSHI MANIA">
+            <g class="fill-stone-900 dark:fill-white">
+              <path d="M18 3H23V9H38V14H17C12.5 14 10 16.5 10 20C10 23.5 12.5 25.5 17 25.5H31C37 25.5 41 29.2 41 34.8C41 40.5 36.5 44 29.5 44H6V39H29C33.2 39 35.8 37.2 35.8 34.6C35.8 32 33.2 30.5 29 30.5H16.5C9.5 30.5 5 26.2 5 20C5 13.8 9.5 9 16.5 9H18V3Z"/>
+              <path d="M49 9H54.5V29C54.5 32.5 57 34.5 61 34.5H74C78 34.5 80.5 32.5 80.5 29V9H86V29.5C86 35.5 81.8 39.5 74.5 39.5H70V45H65V39.5H60.5C53.2 39.5 49 35.5 49 29.5V9Z"/>
+              <path d="M107 3H112V9H127V14H106C101.5 14 99 16.5 99 20C99 23.5 101.5 25.5 106 25.5H120C126 25.5 130 29.2 130 34.8C130 40.5 125.5 44 118.5 44H95V39H118C122.2 39 124.8 37.2 124.8 34.6C124.8 32 122.2 30.5 118 30.5H105.5C98.5 30.5 94 26.2 94 20C94 13.8 98.5 9 105.5 9H107V3Z"/>
+              <path d="M139 7H144.5V21H165V7H170.5V43H165V26H144.5V43H139V7Z"/>
+              <circle cx="184" cy="9.5" r="5.2"/>
+              <path d="M181 18H198C203.5 18 207.2 15.8 209 12L213.8 14.2C211.2 19.8 205.5 23 198 23H186.5V43H181V18Z"/>
+            </g>
+            <g fill="#DC2626">
+              <path d="M241 3H246V9H270C275.5 9 279 12.5 279 18V43H273.5V18.5C273.5 15.5 271.8 14 268.8 14H260.5V39H255.2V14H246V34C246 39.5 242.5 43.2 237 44L235.8 39C239.2 38.4 240.5 36.5 240.5 33.5V9H241V3Z"/>
+              <path d="M292 9H310C315.5 9 319 12.5 319 18V43H313.5V26.5H297.5V34C297.5 39.5 294 43.2 288.5 44L287.3 39C290.7 38.4 292 36.5 292 33.5V9ZM297.5 14V21.5H319C322.5 21.5 324.8 20 326 17.5L330.2 19.5C328.2 23.8 324.2 26.5 319 26.5H313.5V18.5C313.5 15.5 311.8 14 308.8 14H297.5Z"/>
+              <path d="M338 9H361C366.5 9 370 12.5 370 18V43H364.5V18.5C364.5 15.5 362.8 14 359.8 14H343.5V34C343.5 39.5 340 43.2 334.5 44L333.3 39C336.7 38.4 338 36.5 338 33.5V9Z"/>
+              <circle cx="383" cy="9.5" r="5.2"/>
+              <path d="M380 18H397C402.5 18 406.2 15.8 408 12L412.8 14.2C410.2 19.8 404.5 23 397 23H385.5V43H380V18Z"/>
+              <path d="M407 9H425C430.5 9 434 12.5 434 18V43H428.5V26.5H412.5V34C412.5 39.5 409 43.2 403.5 44L402.3 39C405.7 38.4 407 36.5 407 33.5V9ZM412.5 14V21.5H434C437.5 21.5 439.8 20 441 17.5L445.2 19.5C443.2 23.8 439.2 26.5 434 26.5H428.5V18.5C428.5 15.5 426.8 14 423.8 14H412.5Z"/>
+            </g>
+          </svg>
+        `,
+        appSubtitle: 'Nori Rolls / Australian Style Sushi Rolls',
+        multiplierLabel: 'Batch Multiplier:',
+        viewSingle: 'Single Roll',
+        viewAll: 'All Rolls',
+        viewLabels: '🏷️ Labels (6)',
+        searchPlaceholder: 'Search roll or ingredient...',
+        prevRoll: 'Previous',
+        nextRoll: 'Next',
+        footerNote: 'Nori Rolls / Australian Style Sushi Rolls — Kitchen Prep Reference',
+        footerAuthor: 'Created by Norbu',
+        settingsFontLabel: 'Font Size',
+        settingsFontSmaller: 'Smaller',
+        settingsFontLarger: 'Larger',
+        settingsThemeLabel: 'Day / Night Theme',
+        settingsWakeLabel: 'Keep Screen Awake',
+        settingsDeLabel: 'Show DE Names',
+        deShown: '✓ Shown',
+        deHidden: '✕ Hidden',
+        themeLight: 'Day',
+        themeDark: 'Night',
+        wakeOn: '☀️ On',
+        wakeOff: '🌙 Off',
+        noResults: 'No matching rolls found.',
+        labelsSectionTitle: 'Packaging Labels (6 Labels)',
+        labelsSectionHint: 'Tap any label to jump directly to its recipe.',
+        checkedProgress: 'Prepped',
+        resetChecklist: 'Reset',
+        labelStickerHeader: 'Packaging Label',
+        duplicateSheetNote: 'Note: Listed twice on the prep sheet with identical ingredients and weights.',
+        ingredientHeader: 'Ingredients',
+        weightHeader: 'Weight',
+        total2Label: 'Total (2 pcs)',
+        total1Label: 'Total (1 pc)',
+        toastFontSize: 'Font size updated',
+        toastReset: 'Checklist reset',
+        toastWakeOn: 'Screen wake lock enabled',
+        toastWakeOff: 'Screen wake lock disabled',
+        toastWakeUnsupported: 'Screen wake lock is not supported on this browser'
+      }
+    };
+
+    const FONT_SCALES = [16, 18, 20, 22];
+    const FONT_SCALE_LABELS = {
+      bo: ['འབྲིང་།', 'ཆེ་བ།', 'ཤིན་ཏུ་ཆེ།', 'ཆེ་ཤོས།'],
+      de: ['Normal', 'Groß', 'Sehr groß', 'Maximal'],
+      en: ['Normal', 'Large', 'Extra Large', 'Max']
+    };
+
+    /**
+     * Exact Recipe Dataset with Verified Weights & Official Packaging Label Colors
+     */
+    const RECIPES = [
+      {
+        id: 'flamed-salmon-teriyaki',
+        category: {
+          bo: 'Nori Rolls / Australian Style (x2)',
+          de: 'Nori Rolls / Australian Style (x2 Stk.)',
+          en: 'Nori Rolls / Australian Style (x2 pcs)'
+        },
+        name: {
+          bo: 'མེར་བསྲེགས་ཉ་ཤ་ཊེ་རི་ཡ་ཀི།',
+          de: 'Flamed Salmon Teriyaki',
+          en: 'Flamed Salmon Teriyaki'
+        },
+        labelMeta: {
+          title: 'Flamed Salmon Teriyaki',
+          hex: '#EA7600',
+          price: '6.50 CHF',
+          unitPrice: '4.33 CHF / 100g',
+          netWeight: '150 g'
+        },
+        badgeTheme: 'orange',
+        total2: 321,
+        total1: 160.5,
+        ingredients: [
+          { bo: 'ནོ་རི་ཤོག་བུ། 1/1', de: 'Nori-Blatt 1/1', en: 'Nori Sheet 1/1', qty: 1, unit: 'Stk.' },
+          { bo: 'སུ་ཤི་འབྲས།', de: 'Sushi-Reis', en: 'Sushi Rice', qty: 170, unit: 'g' },
+          { bo: 'ཉ་ཤ་སལ་མོན་མེར་བསྲེགས།', de: 'Lachs-Tatar (Aburi)', en: 'Flamed Salmon Tartare (Aburi)', qty: 80, unit: 'g' },
+          { bo: 'ཊེ་རི་ཡ་ཀི་ཁུ་བ།', de: 'Teriyaki-Sauce', en: 'Teriyaki Sauce', qty: 25, unit: 'g' },
+          { bo: 'ཏིལ་ནག་པོ།', de: 'Schwarzer Sesam', en: 'Black Sesame Seeds', qty: 2, unit: 'g' },
+          { bo: 'སྒོག་ལོ་ཕྲ་མོ།', de: 'Schnittlauch', en: 'Chives', qty: 3, unit: 'g' },
+          { bo: 'ཀ་ཀུ་རི། (ཆུ་གོང་།)', de: 'Gurke', en: 'Cucumber', qty: 40, unit: 'g' }
+        ]
+      },
+      {
+        id: 'green-harmony',
+        category: {
+          bo: 'Nori Rolls / Australian Style (x2)',
+          de: 'Nori Rolls / Australian Style (x2 Stk.)',
+          en: 'Nori Rolls / Australian Style (x2 pcs)'
+        },
+        name: {
+          bo: 'སྔོ་ལྗང་མཐུན་སྦྱོར།',
+          de: 'Green Harmony',
+          en: 'Green Harmony'
+        },
+        labelMeta: {
+          title: 'Green Harmony',
+          hex: '#658D1B',
+          price: '6.50 CHF',
+          unitPrice: '4.33 CHF / 100g',
+          netWeight: '150 g'
+        },
+        isDuplicateInSheet: true,
+        badgeTheme: 'green',
+        total2: 306,
+        total1: 153,
+        ingredients: [
+          { bo: 'ནོ་རི་ཤོག་བུ། 1/1', de: 'Nori-Blatt 1/1', en: 'Nori Sheet 1/1', qty: 1, unit: 'Stk.' },
+          { bo: 'སུ་ཤི་འབྲས།', de: 'Sushi-Reis', en: 'Sushi Rice', qty: 170, unit: 'g' },
+          { bo: 'ཨ་ཝོ་ཀ་ཌོ། (སྣུམ་འབྲས།)', de: 'Avocado', en: 'Avocado', qty: 80, unit: 'g' },
+          { bo: 'སྦངས་པའི་ཀ་ཀུ་རི། (Mirin, སྐྱུར་རྩི།)', de: 'Marinierte Gurke (Mirin, Essig)', en: 'Marinated Cucumber (Mirin, Vinegar)', qty: 50, unit: 'g' },
+          { bo: 'སྤོད་ལོ་དྲི་ཞིམ་སོས་པ།', de: 'Frische Minze', en: 'Fresh Mint', qty: 5, unit: 'g' }
+        ]
+      },
+      {
+        id: 'spicy-tuna-kick',
+        category: {
+          bo: 'Nori Rolls / Australian Style (x2)',
+          de: 'Nori Rolls / Australian Style (x2 Stk.)',
+          en: 'Nori Rolls / Australian Style (x2 pcs)'
+        },
+        name: {
+          bo: 'ཊུ་ན་ཉ་ཤ་ཁ་ཚ།',
+          de: 'Spicy Tuna Kick',
+          en: 'Spicy Tuna Kick'
+        },
+        labelMeta: {
+          title: 'Spicy Tuna Kick',
+          hex: '#005596',
+          price: '6.50 CHF',
+          unitPrice: '4.33 CHF / 100g',
+          netWeight: '150 g'
+        },
+        badgeTheme: 'blue',
+        total2: 321,
+        total1: 160.5,
+        ingredients: [
+          { bo: 'ནོ་རི་ཤོག་བུ། 1/1', de: 'Nori-Blatt 1/1', en: 'Nori Sheet 1/1', qty: 1, unit: 'Stk.' },
+          { bo: 'སུ་ཤི་འབྲས།', de: 'Sushi-Reis', en: 'Sushi Rice', qty: 170, unit: 'g' },
+          { bo: 'ཊུ་ན་ཉ་ཤ་བརྡུངས་མ།', de: 'Thunfisch-Tatar', en: 'Tuna Tartare', qty: 80, unit: 'g' },
+          { bo: 'ཤི་ཆི་མི་ཁུ་བ།', de: 'Shichimi-Sauce', en: 'Shichimi Sauce', qty: 20, unit: 'g' },
+          { bo: 'སི་ར་ཆ་ཁ་ཚ་ཁུ་བ།', de: 'Sriracha-Sauce', en: 'Sriracha Sauce', qty: 20, unit: 'g' },
+          { bo: 'ཚལ་ལོ་སིལ་མ།', de: 'Eisbergsalatblatt', en: 'Iceberg Lettuce Leaf', qty: 20, unit: 'g' },
+          { bo: 'བཙོང་བརྔོས་མ།', de: 'Röstzwiebeln', en: 'Crispy Fried Onions', qty: 5, unit: 'g' },
+          { bo: 'སྒོག་ལོ་ཕྲ་མོ།', de: 'Schnittlauch', en: 'Chives', qty: 5, unit: 'g' }
+        ]
+      },
+      {
+        id: 'tropical-tempura-shrimp',
+        category: {
+          bo: 'Nori Rolls / Australian Style (x2)',
+          de: 'Nori Rolls / Australian Style (x2 Stk.)',
+          en: 'Nori Rolls / Australian Style (x2 pcs)'
+        },
+        name: {
+          bo: 'ཚ་བའི་ཡུལ་གྱི་སྡིག་སྲིན་བརྔོས་མ།',
+          de: 'Tropical Tempura Shrimp',
+          en: 'Tropical Tempura Shrimp'
+        },
+        labelMeta: {
+          title: 'Tropical Tempura Shrimp',
+          hex: '#F0767B',
+          price: '6.50 CHF',
+          unitPrice: '4.33 CHF / 100g',
+          netWeight: '150 g'
+        },
+        badgeTheme: 'pink',
+        total2: 321,
+        total1: 160.5,
+        ingredients: [
+          { bo: 'ནོ་རི་ཤོག་བུ། 1/1', de: 'Nori-Blatt 1/1', en: 'Nori Sheet 1/1', qty: 1, unit: 'Stk.' },
+          { bo: 'སུ་ཤི་འབྲས།', de: 'Sushi-Reis', en: 'Sushi Rice', qty: 170, unit: 'g' },
+          { bo: 'ཊེམ་པུ་ར་སྡིག་སྲིན་བརྔོས་མ།', de: 'Tempura-Garnelen', en: 'Tempura Shrimp', qty: 70, unit: 'g' },
+          { bo: 'ཚལ་ལོ་སིལ་མ།', de: 'Eisbergsalatblätter', en: 'Iceberg Lettuce Leaves', qty: 20, unit: 'g' },
+          { bo: 'ཀ་ཀུ་རི། (ཆུ་གོང་།)', de: 'Gurke', en: 'Cucumber', qty: 20, unit: 'g' },
+          { bo: 'ཨམ་འབྲས། (Mango)', de: 'Mango', en: 'Mango', qty: 20, unit: 'g' },
+          { bo: 'སི་ར་ཆ་མ་ཡོ་ནེ་སི།', de: 'Sriracha-Mayonnaise', en: 'Sriracha Mayonnaise', qty: 20, unit: 'g' }
+        ]
+      },
+      {
+        id: 'tuna-cucumber-crunch',
+        category: {
+          bo: 'Nori Rolls / Australian Style (x2)',
+          de: 'Nori Rolls / Australian Style (x2 Stk.)',
+          en: 'Nori Rolls / Australian Style (x2 pcs)'
+        },
+        name: {
+          bo: 'ཊུ་ན་ཉ་ཤ་བཙོས་མ་དང་ཀ་ཀུ་རི།',
+          de: 'Tuna Cucumber Crunch',
+          en: 'Tuna Cucumber Crunch'
+        },
+        labelMeta: {
+          title: 'Tuna Cucumber Crunch',
+          hex: '#5D89B4',
+          price: '6.50 CHF',
+          unitPrice: '4.33 CHF / 100g',
+          netWeight: '150 g'
+        },
+        badgeTheme: 'steel',
+        total2: 321,
+        total1: 160.5,
+        ingredients: [
+          { bo: 'ནོ་རི་ཤོག་བུ། 1/1', de: 'Nori-Blatt 1/1', en: 'Nori Sheet 1/1', qty: 1, unit: 'Stk.' },
+          { bo: 'སུ་ཤི་འབྲས།', de: 'Sushi-Reis', en: 'Sushi Rice', qty: 170, unit: 'g' },
+          { bo: 'མེ་ཌི་ཊེ་རེ་ནི་ཡན་ཊུ་ན་བཙོས་མ།', de: 'Mediterrane Thunfischfüllung (gekochter Thunfisch)', en: 'Mediterranean Tuna Filling (cooked tuna)', qty: 100, unit: 'g' },
+          { bo: 'ཀ་ཀུ་རི། (ཆུ་གོང་།)', de: 'Gurke', en: 'Cucumber', qty: 50, unit: 'g' }
+        ]
+      },
+      {
+        id: 'nori-roll-yuzu-splash-salmon',
+        category: {
+          bo: 'Fresh Rolls / Australian Style (x2)',
+          de: 'Fresh Rolls / Australian Style (x2 Stk.)',
+          en: 'Fresh Rolls / Australian Style (x2 pcs)'
+        },
+        name: {
+          bo: 'ཡུ་ཛུ་སལ་མོན་ཉ་ཤ་སུ་ཤི།',
+          de: 'Nori Roll Yuzu Splash Salmon',
+          en: 'Nori Roll Yuzu Splash Salmon'
+        },
+        labelMeta: {
+          title: 'Yuzu Splash Salmon',
+          hex: '#F6A800',
+          price: '6.50 CHF',
+          unitPrice: '4.33 CHF / 100g',
+          netWeight: '150 g'
+        },
+        badgeTheme: 'yellow',
+        total2: 321,
+        total1: 160.5,
+        ingredients: [
+          { bo: 'ནོ་རི་ཤོག་བུ། 1/1', de: 'Nori-Blatt 1/1', en: 'Nori Sheet 1/1', qty: 1, unit: 'Stk.' },
+          { bo: 'སུ་ཤི་འབྲས།', de: 'Sushi-Reis', en: 'Sushi Rice', qty: 170, unit: 'g' },
+          { bo: 'ཉ་ཤ་སལ་མོན་བརྡུངས་མ།', de: 'Lachs-Tatar', en: 'Salmon Tartare', qty: 70, unit: 'g' },
+          { bo: 'ཡུ་ཛུ་ཁ་ཚ་ཁུ་བ།', de: 'Spicy-Yuzu-Sauce', en: 'Spicy Yuzu Sauce', qty: 15, unit: 'g' },
+          { bo: 'ཨམ་འབྲས། (Mango)', de: 'Mango', en: 'Mango', qty: 25, unit: 'g' },
+          { bo: 'ཀ་ཀུ་རི། (ཆུ་གོང་།)', de: 'Gurke', en: 'Cucumber', qty: 40, unit: 'g' }
+        ]
+      }
+    ];
+
+    /**
+     * Application State
+     */
+    const state = {
+      lang: 'bo',
+      selectedRollId: RECIPES[0].id,
+      multiplier: 1,
+      viewMode: 'single',
+      searchQuery: '',
+      showGermanSubtitles: true,
+      useTibetanDigits: true,
+      checkedItems: {},
+      wakeLock: null,
+      wakeLockActive: false,
+      fontScaleIndex: 1
+    };
+
+    /**
+     * Toggle between Tibetan digits (༨༠) and Western digits (80) in Tibetan UI
+     */
+    function setTibetanDigitsMode(useTibetan) {
+      state.useTibetanDigits = useTibetan;
+      renderAll();
+    }
+
+    /**
+     * Format numbers cleanly using European comma separator
+     */
+    function formatWeight(num) {
+      const rounded = Math.round(num * 10) / 10;
+      return rounded.toString().replace('.', ',');
+    }
+
+    /**
+     * Toggle Settings Popover
+     */
+    function toggleSettingsMenu(event) {
+      if (event) event.stopPropagation();
+      const dropdown = document.getElementById('settings-dropdown');
+      const btn = document.getElementById('settings-toggle-btn');
+      const isHidden = dropdown.classList.contains('hidden');
+      if (isHidden) {
+        dropdown.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        dropdown.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    // Close settings dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('settings-dropdown');
+      const btn = document.getElementById('settings-toggle-btn');
+      if (dropdown && !dropdown.classList.contains('hidden')) {
+        if (!dropdown.contains(e.target) && !btn.contains(e.target)) {
+          dropdown.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+
+    /**
+     * Adjust global font size scale
+     */
+    function changeFontScale(delta) {
+      const nextIndex = Math.min(FONT_SCALES.length - 1, Math.max(0, state.fontScaleIndex + delta));
+      if (nextIndex !== state.fontScaleIndex) {
+        state.fontScaleIndex = nextIndex;
+        document.documentElement.style.fontSize = FONT_SCALES[state.fontScaleIndex] + 'px';
+        showToast(`${UI_STRINGS[state.lang].toastFontSize} (${FONT_SCALE_LABELS[state.lang][state.fontScaleIndex]})`);
+        renderAll();
+      }
+    }
+
+    /**
+     * Set UI Language ('bo' | 'de' | 'en')
+     */
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      renderAll();
+    }
+
+    /**
+     * Set Batch Multiplier
+     */
+    function setMultiplier(mult) {
+      const validMult = Math.max(1, Math.min(200, Number(mult) || 1));
+      state.multiplier = validMult;
+      const customInput = document.getElementById('custom-mult');
+      if (customInput) customInput.value = validMult;
+      renderAll();
+    }
+
+    /**
+     * Switch View Mode ('single' | 'all' | 'labels')
+     */
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      renderAll();
+    }
+
+    /**
+     * Select a specific roll tab (and switch back to single roll focus if in labels view)
+     */
+    function selectRoll(rollId) {
+      state.selectedRollId = rollId;
+      if (state.viewMode === 'labels') {
+        state.viewMode = 'single';
+      }
+      renderAll();
+    }
+
+    /**
+     * Navigate Previous (-1) or Next (+1) roll
+     */
+    function navigateRoll(direction) {
+      const filtered = getFilteredRecipes();
+      if (filtered.length === 0) return;
+      const currentIdx = filtered.findIndex(r => r.id === state.selectedRollId);
+      const safeIdx = currentIdx === -1 ? 0 : currentIdx;
+      const nextIdx = (safeIdx + direction + filtered.length) % filtered.length;
+      state.selectedRollId = filtered[nextIdx].id;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Search Input Handlers
+     */
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      }
+      const filtered = getFilteredRecipes();
+      if (filtered.length > 0 && !filtered.some(r => r.id === state.selectedRollId)) {
+        state.selectedRollId = filtered[0].id;
+      }
+      renderAll();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      renderAll();
+    }
+
+    /**
+     * Toggle German ingredient names alongside Tibetan/English
+     */
+    function toggleGermanSubtitles() {
+      state.showGermanSubtitles = !state.showGermanSubtitles;
+      renderAll();
+    }
+
+    /**
+     * Toggle Ingredient Checked State
+     */
+    function toggleIngredientCheck(rollId, idx) {
+      const key = `${rollId}-${idx}`;
+      state.checkedItems[key] = !state.checkedItems[key];
+      renderRecipes();
+    }
+
+    /**
+     * Reset all checked ingredients for a specific roll
+     */
+    function resetRollChecklist(rollId) {
+      const recipe = RECIPES.find(r => r.id === rollId);
+      if (!recipe) return;
+      recipe.ingredients.forEach((_, idx) => {
+        delete state.checkedItems[`${rollId}-${idx}`];
+      });
+      showToast(UI_STRINGS[state.lang].toastReset);
+      renderRecipes();
+    }
+
+    /**
+     * Toggle Light / Dark Theme
+     */
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.contains('dark');
+      if (isDark) {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+      } else {
+        htmlEl.classList.remove('light');
+        htmlEl.classList.add('dark');
+      }
+      renderAll();
+    }
+
+    /**
+     * Screen Wake Lock API (Explicit On / Off Controls)
+     */
+    async function setWakeLockState(enable) {
+      const strings = UI_STRINGS[state.lang];
+      if (!enable) {
+        if (state.wakeLock) {
+          try {
+            await state.wakeLock.release();
+          } catch (e) {}
+          state.wakeLock = null;
+        }
+        state.wakeLockActive = false;
+        showToast(strings.toastWakeOff);
+        renderAll();
+        return;
+      }
+
+      if (!('wakeLock' in navigator)) {
+        showToast(strings.toastWakeUnsupported);
+        return;
+      }
+
+      try {
+        if (!state.wakeLockActive) {
+          state.wakeLock = await navigator.wakeLock.request('screen');
+          state.wakeLockActive = true;
+          showToast(strings.toastWakeOn);
+          state.wakeLock.addEventListener('release', () => {
+            state.wakeLockActive = false;
+            renderAll();
+          });
+        }
+      } catch (err) {
+        state.wakeLockActive = false;
+        showToast(strings.toastWakeUnsupported);
+      }
+      renderAll();
+    }
+
+    /**
+     * Non-blocking Toast Banner
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-msg');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2600);
+    }
+
+    /**
+     * Filter recipes by search query across Tibetan, German, and English fields
+     */
+    function getFilteredRecipes() {
+      if (!state.searchQuery) return RECIPES;
+      const q = state.searchQuery;
+      return RECIPES.filter(r => {
+        const nameMatch =
+          r.name.bo.toLowerCase().includes(q) ||
+          r.name.de.toLowerCase().includes(q) ||
+          r.name.en.toLowerCase().includes(q);
+        const ingMatch = r.ingredients.some(ing =>
+          ing.bo.toLowerCase().includes(q) ||
+          ing.de.toLowerCase().includes(q) ||
+          ing.en.toLowerCase().includes(q)
+        );
+        return nameMatch || ingMatch;
+      });
+    }
+
+    /**
+     * Theme Badge & Card Header Helpers
+     */
+    function getBadgeClasses(theme, isSelected) {
+      if (isSelected) {
+        switch (theme) {
+          case 'orange': return 'bg-[#EA7600] text-white border-[#EA7600] shadow-md';
+          case 'green':  return 'bg-[#658D1B] text-white border-[#658D1B] shadow-md';
+          case 'blue':   return 'bg-[#005596] text-white border-[#005596] shadow-md';
+          case 'pink':   return 'bg-[#F0767B] text-white border-[#F0767B] shadow-md';
+          case 'steel':  return 'bg-[#5D89B4] text-white border-[#5D89B4] shadow-md';
+          case 'yellow': return 'bg-[#F6A800] text-stone-950 border-[#F6A800] shadow-md';
+        }
+      }
+      return 'bg-stone-100 dark:bg-zinc-800 text-stone-700 dark:text-zinc-200 border-stone-200 dark:border-zinc-700 hover:bg-stone-200 dark:hover:bg-zinc-700';
+    }
+
+    function getHeaderTintClasses(theme) {
+      switch (theme) {
+        case 'orange': return 'bg-orange-50/90 dark:bg-orange-950/30 border-orange-200 dark:border-orange-900/60';
+        case 'green':  return 'bg-lime-50/90 dark:bg-lime-950/30 border-lime-200 dark:border-lime-900/60';
+        case 'blue':   return 'bg-blue-50/90 dark:bg-blue-950/30 border-blue-200 dark:border-blue-900/60';
+        case 'pink':   return 'bg-rose-50/90 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/60';
+        case 'steel':  return 'bg-sky-50/90 dark:bg-sky-950/30 border-sky-200 dark:border-sky-900/60';
+        case 'yellow': return 'bg-amber-50/90 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900/60';
+        default:       return 'bg-stone-50 dark:bg-zinc-800 border-stone-200 dark:border-zinc-700';
+      }
+    }
+
+    /**
+     * Render Packaging Label Sticker Preview (Matches the 6 Sushi Mania Seigaiha wave labels)
+     */
+    function renderPackagingLabelSticker(recipe, interactive = false) {
+      const m = recipe.labelMeta;
+      const wavePatternId = `seigaiha-${recipe.id}-${interactive ? 'grid' : 'card'}`;
+      const wrapperTag = interactive ? 'button' : 'div';
+      const interactiveAttrs = interactive
+        ? `type="button" onclick="selectRoll('${recipe.id}')" class="w-full text-left group transition-transform active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded-xl"`
+        : `class="w-full"`;
+
+      return `
+        <${wrapperTag} ${interactiveAttrs}>
+          <div class="relative overflow-hidden rounded-lg bg-[#FAF9F6] text-stone-900 border border-stone-300 dark:border-zinc-600 shadow-sm pt-2.5 pb-0 select-none">
+            <!-- Top Row: Left Barcode/Symbols + Stacked SUSHI MANIA, Right 6.50 CHF -->
+            <div class="px-3 sm:px-5 flex items-start justify-between gap-2">
+              <!-- Left Block (Positioned at ~20% from left like the real label) -->
+              <div class="flex items-center gap-2 sm:gap-3 ml-[14%] sm:ml-[18%]">
+                <!-- Mini Vertical Barcode & Recycling/Info Marks -->
+                <div class="flex items-center gap-1 opacity-75">
+                  <div class="flex items-end gap-[1.5px] h-4">
+                    <span class="w-[1.5px] h-full bg-stone-800"></span>
+                    <span class="w-[1px] h-3.5 bg-stone-800"></span>
+                    <span class="w-[2px] h-full bg-stone-800"></span>
+                    <span class="w-[1px] h-3 bg-stone-800"></span>
+                    <span class="w-[1.5px] h-full bg-stone-800"></span>
+                    <span class="w-[1px] h-3.5 bg-stone-800"></span>
+                    <span class="w-[2px] h-full bg-stone-800"></span>
+                  </div>
+                  <div class="w-2.5 h-3.5 border border-stone-700 rounded-[1px] flex flex-col justify-between p-[1px]">
+                    <span class="w-full h-[1px] bg-stone-700"></span>
+                    <span class="w-full h-[1px] bg-stone-700"></span>
+                  </div>
+                </div>
+
+                <!-- Stacked 2-Line SUSHI MANIA Logo (Matches label top-left) -->
+                <div class="flex flex-col leading-none">
+                  <svg class="h-2.5 sm:h-3 w-auto" viewBox="0 0 218 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SUSHI">
+                    <g fill="#18181B">
+                      <path d="M18 3H23V9H38V14H17C12.5 14 10 16.5 10 20C10 23.5 12.5 25.5 17 25.5H31C37 25.5 41 29.2 41 34.8C41 40.5 36.5 44 29.5 44H6V39H29C33.2 39 35.8 37.2 35.8 34.6C35.8 32 33.2 30.5 29 30.5H16.5C9.5 30.5 5 26.2 5 20C5 13.8 9.5 9 16.5 9H18V3Z"/>
+                      <path d="M49 9H54.5V29C54.5 32.5 57 34.5 61 34.5H74C78 34.5 80.5 32.5 80.5 29V9H86V29.5C86 35.5 81.8 39.5 74.5 39.5H70V45H65V39.5H60.5C53.2 39.5 49 35.5 49 29.5V9Z"/>
+                      <path d="M107 3H112V9H127V14H106C101.5 14 99 16.5 99 20C99 23.5 101.5 25.5 106 25.5H120C126 25.5 130 29.2 130 34.8C130 40.5 125.5 44 118.5 44H95V39H118C122.2 39 124.8 37.2 124.8 34.6C124.8 32 122.2 30.5 118 30.5H105.5C98.5 30.5 94 26.2 94 20C94 13.8 98.5 9 105.5 9H107V3Z"/>
+                      <path d="M139 7H144.5V21H165V7H170.5V43H165V26H144.5V43H139V7Z"/>
+                      <circle cx="184" cy="9.5" r="5.2"/>
+                      <path d="M181 18H198C203.5 18 207.2 15.8 209 12L213.8 14.2C211.2 19.8 205.5 23 198 23H186.5V43H181V18Z"/>
+                    </g>
+                  </svg>
+                  <svg class="h-2.5 sm:h-3 w-auto mt-[1px]" viewBox="0 0 215 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MANIA">
+                    <g fill="#DC2626">
+                      <path d="M11 3H16V9H40C45.5 9 49 12.5 49 18V43H43.5V18.5C43.5 15.5 41.8 14 38.8 14H30.5V39H25.2V14H16V34C16 39.5 12.5 43.2 7 44L5.8 39C9.2 38.4 10.5 36.5 10.5 33.5V9H11V3Z"/>
+                      <path d="M62 9H80C85.5 9 89 12.5 89 18V43H83.5V26.5H67.5V34C67.5 39.5 64 43.2 58.5 44L57.3 39C60.7 38.4 62 36.5 62 33.5V9ZM67.5 14V21.5H89C92.5 21.5 94.8 20 96 17.5L100.2 19.5C98.2 23.8 94.2 26.5 89 26.5H83.5V18.5C83.5 15.5 81.8 14 78.8 14H67.5Z"/>
+                      <path d="M108 9H131C136.5 9 140 12.5 140 18V43H134.5V18.5C134.5 15.5 132.8 14 129.8 14H113.5V34C113.5 39.5 110 43.2 104.5 44L103.3 39C106.7 38.4 108 36.5 108 33.5V9Z"/>
+                      <circle cx="153" cy="9.5" r="5.2"/>
+                      <path d="M150 18H167C172.5 18 176.2 15.8 178 12L182.8 14.2C180.2 19.8 174.5 23 167 23H155.5V43H150V18Z"/>
+                      <path d="M177 9H195C200.5 9 204 12.5 204 18V43H198.5V26.5H182.5V34C182.5 39.5 179 43.2 173.5 44L172.3 39C175.7 38.4 177 36.5 177 33.5V9ZM182.5 14V21.5H204C207.5 21.5 209.8 20 211 17.5L215.2 19.5C213.2 23.8 209.2 26.5 204 26.5H198.5V18.5C198.5 15.5 196.8 14 193.8 14H182.5Z"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Right Block: 6.50 CHF + 4.33 CHF / 100g (Positioned at ~75% from left) -->
+              <div class="text-right leading-none mr-[12%] sm:mr-[16%]">
+                <div class="text-[11px] sm:text-xs font-extrabold font-mono text-stone-900">${m.price}</div>
+                <div class="text-[8px] sm:text-[9px] font-semibold font-mono text-stone-500 mt-0.5">${m.unitPrice}</div>
+              </div>
+            </div>
+
+            <!-- Middle Row: Center NORI ROLL + Right-aligned 150 g -->
+            <div class="relative flex items-center justify-center px-3 mt-1 mb-0.5">
+              <span class="text-sm sm:text-base font-extrabold tracking-[0.06em] text-stone-900 uppercase">
+                NORI ROLL
+              </span>
+              <span class="absolute right-[13%] sm:right-[17%] text-[10px] sm:text-xs font-bold font-mono text-stone-700">
+                ${m.netWeight}
+              </span>
+            </div>
+
+            <!-- Bottom Wave Band: Outer Seigaiha Waves + Center Scalloped Solid Color Panel -->
+            <div class="relative h-12 sm:h-14 w-full overflow-hidden">
+              <!-- Repeating Seigaiha Wave SVG across entire width -->
+              <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <pattern id="${wavePatternId}" x="0" y="0" width="44" height="30" patternUnits="userSpaceOnUse">
+                    <!-- Back Row Waves -->
+                    <circle cx="0" cy="14" r="20" fill="#FAF9F6" stroke="${m.hex}" stroke-width="3.2" />
+                    <circle cx="0" cy="14" r="13" fill="none" stroke="${m.hex}" stroke-width="2.8" />
+                    <circle cx="0" cy="14" r="6" fill="none" stroke="${m.hex}" stroke-width="2.5" />
+                    <circle cx="44" cy="14" r="20" fill="#FAF9F6" stroke="${m.hex}" stroke-width="3.2" />
+                    <circle cx="44" cy="14" r="13" fill="none" stroke="${m.hex}" stroke-width="2.8" />
+                    <circle cx="44" cy="14" r="6" fill="none" stroke="${m.hex}" stroke-width="2.5" />
+                    <!-- Front Row Center Wave -->
+                    <circle cx="22" cy="28" r="20" fill="#FAF9F6" stroke="${m.hex}" stroke-width="3.2" />
+                    <circle cx="22" cy="28" r="13" fill="none" stroke="${m.hex}" stroke-width="2.8" />
+                    <circle cx="22" cy="28" r="6" fill="none" stroke="${m.hex}" stroke-width="2.5" />
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#${wavePatternId})" />
+              </svg>
+
+              <!-- Center Solid Scalloped-Top Color Panel (Matches the exact label center block) -->
+              <div class="relative z-10 mx-auto w-[46%] sm:w-[44%] h-full flex flex-col justify-end">
+                <!-- Scalloped Cloud/Wave Top Edge SVG -->
+                <svg class="w-full h-3.5 block -mb-[1px]" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,20 L0,10 Q20,0 40,10 Q60,0 80,10 Q100,0 120,10 Q140,0 160,10 Q180,0 200,10 L200,20 Z" fill="${m.hex}" />
+                </svg>
+                <!-- Solid Color Body with Handwritten Script Title -->
+                <div
+                  class="w-full flex-1 flex items-center justify-center px-2 pb-1 text-center"
+                  style="background-color: ${m.hex};"
+                >
+                  <span
+                    class="text-white font-bold text-base sm:text-xl leading-none tracking-wide drop-shadow-xs truncate"
+                    style="font-family: 'Caveat', cursive, sans-serif;"
+                  >
+                    ${m.title}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </${wrapperTag}>
+      `;
+    }
+
+    /**
+     * Render Static UI Labels
+     */
+    function renderStaticStrings() {
+      const s = UI_STRINGS[state.lang];
+      document.getElementById('app-title').innerHTML = s.appTitleHtml;
+      document.getElementById('app-subtitle').textContent = s.appSubtitle;
+      document.getElementById('multiplier-label').textContent = s.multiplierLabel;
+      document.getElementById('view-single-text').textContent = s.viewSingle;
+      document.getElementById('view-all-text').textContent = s.viewAll;
+      document.getElementById('view-labels-text').textContent = s.viewLabels;
+      document.getElementById('search-input').placeholder = s.searchPlaceholder;
+      document.getElementById('prev-roll-label').textContent = s.prevRoll;
+      document.getElementById('next-roll-label').textContent = s.nextRoll;
+      document.getElementById('footer-note').textContent = s.footerNote;
+      document.getElementById('footer-author').textContent = s.footerAuthor;
+
+      // Settings Dropdown Translations
+      document.getElementById('settings-font-label').textContent = s.settingsFontLabel;
+      document.getElementById('settings-font-smaller').textContent = s.settingsFontSmaller;
+      document.getElementById('settings-font-larger').textContent = s.settingsFontLarger;
+      document.getElementById('settings-theme-label').textContent = s.settingsThemeLabel;
+      document.getElementById('settings-wake-label').textContent = s.settingsWakeLabel;
+      document.getElementById('settings-de-label').textContent = s.settingsDeLabel;
+
+      const fontSizeBadge = document.getElementById('font-size-badge');
+      if (fontSizeBadge) {
+        fontSizeBadge.textContent = FONT_SCALE_LABELS[state.lang][state.fontScaleIndex];
+      }
+
+      // Highlight active language flag button
+      ['bo', 'de', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (!btn) return;
+        if (state.lang === code) {
+          btn.className = 'w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-base sm:text-lg flex items-center justify-center bg-emerald-600 shadow-sm scale-105 transition-all';
+        } else {
+          btn.className = 'w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-base sm:text-lg flex items-center justify-center opacity-60 hover:opacity-100 hover:bg-stone-200/70 dark:hover:bg-zinc-700/70 transition-all';
+        }
+      });
+
+      // Highlight active multiplier button
+      document.querySelectorAll('.mult-btn').forEach(btn => {
+        const val = Number(btn.getAttribute('data-mult'));
+        if (val === state.multiplier) {
+          btn.className = 'mult-btn px-3 py-1.5 rounded-lg text-sm sm:text-base font-extrabold bg-emerald-600 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'mult-btn px-3 py-1.5 rounded-lg text-sm sm:text-base font-extrabold text-stone-700 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-700 transition-all';
+        }
+      });
+
+      // Highlight View Mode buttons
+      const singleBtn = document.getElementById('view-single-btn');
+      const allBtn = document.getElementById('view-all-btn');
+      const labelsBtn = document.getElementById('view-labels-btn');
+      const activeViewCls = 'px-3.5 py-2 rounded-xl text-sm sm:text-base font-extrabold bg-stone-900 text-white dark:bg-zinc-100 dark:text-zinc-900 border border-stone-900 dark:border-zinc-100 transition-all';
+      const inactiveViewCls = 'px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold bg-stone-100 text-stone-700 dark:bg-zinc-800 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 transition-all';
+
+      singleBtn.className = state.viewMode === 'single' ? activeViewCls : inactiveViewCls;
+      allBtn.className = state.viewMode === 'all' ? activeViewCls : inactiveViewCls;
+      labelsBtn.className = state.viewMode === 'labels' ? activeViewCls : inactiveViewCls;
+
+      // Update German subtitle toggle inside settings dropdown
+      const deRow = document.getElementById('settings-de-row');
+      const deToggle = document.getElementById('de-subtitle-toggle');
+      const digitsRow = document.getElementById('settings-digits-row');
+      const tibDigitBtn = document.getElementById('digits-btn-tib');
+      const westDigitBtn = document.getElementById('digits-btn-west');
+
+      if (state.lang === 'de') {
+        deRow.classList.add('hidden');
+      } else {
+        deRow.classList.remove('hidden');
+        deToggle.textContent = state.showGermanSubtitles ? s.deShown : s.deHidden;
+        deToggle.className = state.showGermanSubtitles
+          ? 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold transition-colors'
+          : 'px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-zinc-800 text-stone-600 dark:text-zinc-400 border border-stone-200 dark:border-zinc-700 text-sm font-bold transition-colors';
+      }
+
+      if (state.lang === 'bo') {
+        digitsRow.classList.remove('hidden');
+        const activeDigitCls = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow-xs transition-all';
+        const inactiveDigitCls = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-stone-700 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-700 transition-all';
+        tibDigitBtn.className = state.useTibetanDigits ? activeDigitCls : inactiveDigitCls;
+        westDigitBtn.className = !state.useTibetanDigits ? activeDigitCls : inactiveDigitCls;
+      } else {
+        digitsRow.classList.add('hidden');
+      }
+
+      // Update Theme button inside settings dropdown
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-status-text').textContent = isDark ? s.themeLight : s.themeDark;
+
+      // Update Wake Lock On / Off buttons inside settings dropdown
+      const wakeOnBtn = document.getElementById('wakelock-btn-on');
+      const wakeOffBtn = document.getElementById('wakelock-btn-off');
+      if (wakeOnBtn && wakeOffBtn) {
+        wakeOnBtn.textContent = s.wakeOn;
+        wakeOffBtn.textContent = s.wakeOff;
+        if (state.wakeLockActive) {
+          wakeOnBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-stone-950 shadow-xs transition-all';
+          wakeOffBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-stone-700 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-700 transition-all';
+        } else {
+          wakeOnBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-stone-700 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-700 transition-all';
+          wakeOffBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-stone-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xs transition-all';
+        }
+      }
+    }
+
+    /**
+     * Render Horizontal Roll Tabs
+     */
+    function renderRollTabs() {
+      const container = document.getElementById('roll-tabs');
+      const filtered = getFilteredRecipes();
+
+      container.innerHTML = filtered.map((recipe, index) => {
+        const isSelected = state.viewMode !== 'labels' && recipe.id === state.selectedRollId;
+        const primaryName = recipe.name[state.lang];
+        const secondaryName = state.lang !== 'de' ? recipe.name.de : '';
+        const badgeCls = getBadgeClasses(recipe.badgeTheme, isSelected);
+
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isSelected}"
+            onclick="selectRoll('${recipe.id}')"
+            class="shrink-0 px-4 py-2.5 rounded-xl border text-left transition-all flex items-center gap-2.5 ${badgeCls}"
+          >
+            <span class="w-3 h-3 rounded-full shrink-0 border border-white/60" style="background-color: ${recipe.labelMeta.hex};"></span>
+            <span class="text-sm font-extrabold opacity-80">${index + 1}.</span>
+            <div class="leading-tight">
+              <div class="text-sm sm:text-base font-extrabold whitespace-nowrap">${primaryName}</div>
+              ${secondaryName ? `<div class="text-xs opacity-85 whitespace-nowrap">${secondaryName}</div>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Render Recipe Cards or 6 Labels Overview
+     */
+    function renderRecipes() {
+      const container = document.getElementById('recipes-container');
+      const navFooter = document.getElementById('single-nav-footer');
+      const s = UI_STRINGS[state.lang];
+      const filtered = getFilteredRecipes();
+
+      if (filtered.length === 0) {
+        navFooter.classList.add('hidden');
+        container.innerHTML = `
+          <div class="bg-white dark:bg-zinc-900 rounded-2xl p-10 text-center border border-stone-200 dark:border-zinc-800">
+            <p class="text-xl font-bold text-stone-500 dark:text-zinc-400">${s.noResults}</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Dedicated 6 Labels Overview Mode
+      if (state.viewMode === 'labels') {
+        navFooter.classList.add('hidden');
+        container.innerHTML = `
+          <section class="bg-white dark:bg-zinc-900 rounded-3xl p-4 sm:p-6 border border-stone-200 dark:border-zinc-800 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 dark:border-zinc-800 pb-3">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-black text-stone-900 dark:text-white">${s.labelsSectionTitle}</h2>
+                <p class="text-sm text-stone-500 dark:text-zinc-400 mt-0.5">${s.labelsSectionHint}</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-zinc-800 text-xs font-extrabold text-stone-700 dark:text-zinc-200 self-start">
+                6.50 CHF · 150 g
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${filtered.map(recipe => `
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="text-sm font-extrabold text-stone-800 dark:text-zinc-200">${recipe.name[state.lang]}</span>
+                    <span class="text-xs font-bold text-stone-500 dark:text-zinc-400">${recipe.name.de}</span>
+                  </div>
+                  ${renderPackagingLabelSticker(recipe, true)}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      const recipesToRender = state.viewMode === 'single'
+        ? [filtered.find(r => r.id === state.selectedRollId) || filtered[0]]
+        : filtered;
+
+      navFooter.classList.toggle('hidden', state.viewMode !== 'single' || filtered.length <= 1);
+
+      container.innerHTML = recipesToRender.map(recipe => {
+        const headerTint = getHeaderTintClasses(recipe.badgeTheme);
+        const total2Html = formatQuantityDisplay(recipe.total2 * state.multiplier, 'g');
+        const total1Html = formatQuantityDisplay(recipe.total1 * state.multiplier, 'g');
+
+        const checkedCount = recipe.ingredients.reduce((acc, _, idx) => {
+          return acc + (state.checkedItems[`${recipe.id}-${idx}`] ? 1 : 0);
+        }, 0);
+        const totalCount = recipe.ingredients.length;
+
+        const rowsHtml = recipe.ingredients.map((ing, idx) => {
+          const isChecked = !!state.checkedItems[`${recipe.id}-${idx}`];
+          const qtyDisplayHtml = formatQuantityDisplay(ing.qty * state.multiplier, ing.unit);
+          const primaryIngName = ing[state.lang];
+          const showSubDe = state.lang !== 'de' && state.showGermanSubtitles;
+
+          return `
+            <div
+              role="checkbox"
+              aria-checked="${isChecked}"
+              tabindex="0"
+              onclick="toggleIngredientCheck('${recipe.id}', ${idx})"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleIngredientCheck('${recipe.id}', ${idx});}"
+              class="ingredient-row cursor-pointer px-4 sm:px-6 py-4 flex items-center justify-between gap-4 border-b border-stone-200/80 dark:border-zinc-800 last:border-b-0 ${
+                isChecked
+                  ? 'bg-emerald-50/70 dark:bg-emerald-950/25 opacity-60'
+                  : 'hover:bg-stone-50 dark:hover:bg-zinc-800/50'
+              }"
+            >
+              <!-- Left: Checkbox + Ingredient Name -->
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors ${
+                  isChecked
+                    ? 'bg-emerald-600 border-emerald-600 text-white'
+                    : 'border-stone-300 dark:border-zinc-600 bg-white dark:bg-zinc-900'
+                }">
+                  ${isChecked ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-lg sm:text-xl font-bold leading-snug ${isChecked ? 'line-through text-stone-500 dark:text-zinc-400' : 'text-stone-900 dark:text-zinc-100'}">
+                    ${primaryIngName}
+                  </div>
+                  ${showSubDe ? `<div class="text-sm sm:text-base font-medium text-stone-500 dark:text-zinc-400 mt-0.5">${ing.de}</div>` : ''}
+                </div>
+              </div>
+
+              <!-- Right: Exact Scaled Weight (Refined comfortable size) -->
+              <div class="text-right shrink-0">
+                <span class="${state.lang === 'bo' ? 'font-sans' : 'font-mono'} text-lg sm:text-xl font-extrabold tracking-tight ${
+                  isChecked ? 'text-stone-400 dark:text-zinc-500' : 'text-stone-950 dark:text-white'
+                }">
+                  ${qtyDisplayHtml}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-white dark:bg-zinc-900 rounded-3xl border border-stone-200 dark:border-zinc-800 shadow-md overflow-hidden">
+            <!-- Recipe Card Header -->
+            <div class="px-4 sm:px-6 py-4 sm:py-5 border-b ${headerTint} flex flex-col gap-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/85 dark:bg-zinc-900/80 text-stone-700 dark:text-zinc-300 border border-stone-200/80 dark:border-zinc-700 mb-2">
+                    ${recipe.category[state.lang]}
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-stone-900 dark:text-white leading-tight">
+                    ${recipe.name[state.lang]}
+                  </h2>
+                  ${state.lang !== 'de' ? `<p class="text-base sm:text-lg font-bold text-stone-600 dark:text-zinc-300 mt-1">${recipe.name.de}</p>` : ''}
+                </div>
+
+                <!-- Checklist Progress & Reset -->
+                <div class="flex items-center gap-2.5 self-start sm:self-end">
+                  <span class="text-sm sm:text-base font-extrabold px-3.5 py-1.5 rounded-xl bg-white/90 dark:bg-zinc-900/90 border border-stone-200 dark:border-zinc-700 text-stone-700 dark:text-zinc-200">
+                    ${s.checkedProgress}: ${checkedCount}/${totalCount}
+                  </span>
+                  ${checkedCount > 0 ? `
+                    <button
+                      type="button"
+                      onclick="resetRollChecklist('${recipe.id}')"
+                      class="text-sm sm:text-base font-bold px-3.5 py-1.5 rounded-xl bg-stone-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:opacity-90 transition-opacity"
+                    >
+                      ${s.resetChecklist}
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Matching Packaging Label Preview Strip -->
+              <div class="pt-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-stone-500 dark:text-zinc-400 mb-1.5 flex items-center gap-1.5">
+                  <span>🏷️ ${s.labelStickerHeader}</span>
+                </div>
+                ${renderPackagingLabelSticker(recipe, false)}
+              </div>
+
+              ${recipe.isDuplicateInSheet ? `
+                <div class="text-xs sm:text-sm font-medium text-lime-900 dark:text-lime-200 bg-lime-200/60 dark:bg-lime-900/40 px-3.5 py-2 rounded-xl">
+                  ℹ️ ${s.duplicateSheetNote}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Table Column Header -->
+            <div class="px-4 sm:px-6 py-3 bg-stone-100/80 dark:bg-zinc-800/80 border-b border-stone-200 dark:border-zinc-800 flex items-center justify-between text-sm sm:text-base font-extrabold uppercase tracking-wider text-stone-600 dark:text-zinc-300">
+              <span>${s.ingredientHeader}</span>
+              <span>${s.weightHeader} ${state.multiplier > 1 ? `(x${state.multiplier})` : ''}</span>
+            </div>
+
+            <!-- Ingredients List -->
+            <div class="divide-y divide-stone-200/80 dark:divide-zinc-800">
+              ${rowsHtml}
+            </div>
+
+            <!-- Totals Footer (2 Stk. & 1 Stk.) -->
+            <div class="bg-stone-900 dark:bg-zinc-950 text-white px-4 sm:px-6 py-4 sm:py-5 space-y-2.5 border-t border-stone-800">
+              <div class="flex items-center justify-between">
+                <span class="text-base sm:text-lg font-extrabold text-stone-300">
+                  ${s.total2Label} ${state.multiplier > 1 ? `× ${state.multiplier}` : ''}
+                </span>
+                <span class="${state.lang === 'bo' ? 'font-sans' : 'font-mono'} text-xl sm:text-2xl font-black text-emerald-400">
+                  ${total2Html}
+                </span>
+              </div>
+              <div class="flex items-center justify-between pt-2.5 border-t border-stone-800">
+                <span class="text-sm sm:text-base font-bold text-stone-400">
+                  ${s.total1Label} ${state.multiplier > 1 ? `× ${state.multiplier}` : ''}
+                </span>
+                <span class="${state.lang === 'bo' ? 'font-sans' : 'font-mono'} text-lg sm:text-xl font-extrabold text-stone-100">
+                  ${total1Html}
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Master Render Function
+     */
+    function renderAll() {
+      renderStaticStrings();
+      renderRollTabs();
+      renderRecipes();
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.style.fontSize = FONT_SCALES[state.fontScaleIndex] + 'px';
+      renderAll();
+    });
+  </script>
+</body>
+</html>
