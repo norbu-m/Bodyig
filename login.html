@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ཐོ་འཇུག་དང་ཐོ་འགོད། — bodyig.one</title>
+    <link rel="icon" type="image/svg+xml" href="picsvg.svg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts Fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tibetan:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Theme Configuration (Matches bodyig.one) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF7F2',
+                        surface: '#FFFFFF',
+                        ink: '#1E1B18',
+                        muted: '#645C54',
+                        maroon: '#7A1C1C',
+                        'maroon-dark': '#521010',
+                        saffron: '#D97706',
+                        'saffron-light': '#FEF3C7',
+                        borderwarm: '#E8DFD3'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Tibetan', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @font-face {
+            font-family: 'Monlam Uni OuChan2';
+            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20OuChan2.ttf') format('truetype');
+            font-display: swap;
+        }
+        body {
+            font-family: 'Monlam Uni OuChan2', 'Noto Sans Tibetan', 'Inter', sans-serif;
+            background-color: #FAF7F2;
+            color: #1E1B18;
+            line-height: 1.8;
+        }
+        .glossy-navy-bar {
+            background: linear-gradient(180deg, #1E3A8A 0%, #0F172A 52%, #090D16 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(9, 13, 22, 0.22);
+            border-bottom: 1px solid rgba(147, 197, 253, 0.25);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-paper text-ink antialiased selection:bg-maroon selection:text-white">
+
+    <!-- TOP UTILITY BAR -->
+    <header class="glossy-navy-bar text-white px-4 py-2.5">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+            <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-200 hover:text-white transition">
+                <span>←</span>
+                <span data-i18n="backHome">གཙོ་ངོས་སུ་ལོག་པ། (bodyig.one)</span>
+            </a>
+
+            <!-- Language Switcher -->
+            <div class="inline-flex items-center bg-white/10 rounded-lg p-0.5 border border-white/15">
+                <button type="button" onclick="setAuthLang('bo')" id="auth-lang-bo"
+                    class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition">བོད་ཡིག</button>
+                <button type="button" onclick="setAuthLang('de')" id="auth-lang-de"
+                    class="px-2.5 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white transition font-sans">Deutsch</button>
+                <button type="button" onclick="setAuthLang('en')" id="auth-lang-en"
+                    class="px-2.5 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white transition font-sans">English</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN AUTH CARD -->
+    <main class="flex-1 flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-surface rounded-2xl border border-borderwarm p-6 sm:p-8 shadow-sm">
+
+            <!-- Brand Logo & Title -->
+            <div class="text-center mb-5">
+                <div class="w-16 h-16 mx-auto rounded-full bg-white p-0.5 border border-borderwarm shadow-xs flex items-center justify-center overflow-hidden mb-3">
+                    <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="150" cy="150" r="146" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+                        <circle cx="150" cy="150" r="98" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
+                        <path d="M 55,193 L 86,144 L 103,124 L 116,96 L 125,103 L 146,66 L 165,98 L 174,89 L 194,126 L 210,144 L 245,193 Z"
+                              fill="#FFFFFF" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
+                        <text x="150" y="138" text-anchor="middle" font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="28" font-weight="700" fill="#111111">བོད་</text>
+                        <text x="150" y="172" text-anchor="middle" font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="26" font-weight="700" fill="#111111">སྐད་ཡིག</text>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold text-maroon" data-i18n="title">བོད་ཡིག་དྲ་བར་ཐོ་འཇུག</h1>
+                <p class="text-xs text-muted mt-1" data-i18n="subtitle">མཉེན་ཆས་དང་རྩེད་རིགས་ཁག་བེད་སྤྱོད་གཏོང་བར་ཐོ་འཇུག་གནང་རོགས།</p>
+            </div>
+
+            <!-- Tabs: Login vs Sign Up -->
+            <div class="grid grid-cols-2 gap-1.5 bg-paper p-1 rounded-xl border border-borderwarm mb-5">
+                <button type="button" id="tab-login" onclick="switchAuthMode('login')"
+                    class="py-2 rounded-lg text-xs sm:text-sm font-bold bg-maroon text-white shadow-2xs transition" data-i18n="tabLogin">
+                    ཐོ་འཇུག (Login)
+                </button>
+                <button type="button" id="tab-signup" onclick="switchAuthMode('signup')"
+                    class="py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink transition" data-i18n="tabSignup">
+                    ཐོ་འགོད་གསར་པ། (Sign Up)
+                </button>
+            </div>
+
+            <!-- Error / Success Alert Box -->
+            <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-medium border"></div>
+
+            <!-- Form -->
+            <form id="auth-form" class="flex flex-col gap-3.5">
+                <!-- Name field (Visible only on Sign Up) -->
+                <div id="name-field-wrap" class="hidden">
+                    <label class="block text-xs font-bold text-ink mb-1" data-i18n="nameLabel">མཚན།</label>
+                    <input type="text" id="auth-name" placeholder="དཔེར་ན། བཀྲ་ཤིས།"
+                        class="w-full rounded-xl border border-borderwarm bg-paper px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-ink mb-1" data-i18n="emailLabel">གློག་འཕྲིན་ཁ་བྱང་། (Email)</label>
+                    <input type="email" id="auth-email" required placeholder="name@example.com"
+                        class="w-full rounded-xl border border-borderwarm bg-paper px-3.5 py-2.5 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-maroon">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-bold text-ink" data-i18n="passLabel">གསང་ཨང་། (Password)</label>
+                        <button type="button" id="forgot-pass-btn" class="text-[11px] text-maroon hover:underline font-medium" data-i18n="forgotPass">
+                            གསང་ཨང་བརྗེད་སོང་ངམ།
+                        </button>
+                    </div>
+                    <input type="password" id="auth-password" required minlength="6" placeholder="••••••••"
+                        class="w-full rounded-xl border border-borderwarm bg-paper px-3.5 py-2.5 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-maroon">
+                </div>
+
+                <button type="submit" id="submit-btn"
+                    class="mt-1 w-full py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold shadow-sm transition cursor-pointer"
+                    data-i18n="submitLogin">
+                    ཐོ་འཇུག་བྱེད་པ།
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative my-5">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-borderwarm"></div>
+                </div>
+                <div class="relative flex justify-center text-xs">
+                    <span class="bg-surface px-3 text-muted" data-i18n="orDivider">ཡང་ན།</span>
+                </div>
+            </div>
+
+            <!-- Google Sign-In Button -->
+            <button type="button" id="google-signin-btn"
+                class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-paper text-ink border border-borderwarm text-xs sm:text-sm font-bold shadow-2xs transition flex items-center justify-center gap-2.5 cursor-pointer
