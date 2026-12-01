@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ཐོ་འཇུག་དང་ཐོ་འགོད། — bodyig.one</title>
+    <title>བོད་ཡིག་དྲ་བ། — bodyig.one</title>
     <link rel="icon" type="image/svg+xml" href="picsvg.svg">
 
     <!-- Tailwind CSS -->
@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tibetan:wght@400;600;700&display=swap" rel="stylesheet">
 
+    <!-- Tailwind Theme Configuration -->
     <script>
         tailwind.config = {
             theme: {
@@ -43,292 +44,525 @@
             src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20OuChan2.ttf') format('truetype');
             font-display: swap;
         }
+        @font-face {
+            font-family: 'Monlam Uni Lakdi';
+            src: url('https://ai.tibet-corner.ch/Monlam_Uni_Lakdi_Ouchen.ttf') format('truetype');
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Monlam Uni Sans Serif';
+            src: url('https://ai.tibet-corner.ch/Monlam_Uni_Sans_Serif.ttf') format('truetype');
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Monlam Uni Soryang';
+            src: url('https://ai.tibet-corner.ch/MonlamUniSoryang-Variable.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        :root {
+            --portal-font: 'Monlam Uni OuChan2', 'Noto Sans Tibetan', 'Inter', sans-serif;
+            --portal-scale: 1;
+        }
+
         body {
-            font-family: 'Monlam Uni OuChan2', 'Noto Sans Tibetan', 'Inter', sans-serif;
+            font-family: var(--portal-font);
+            font-size: calc(16px * var(--portal-scale));
+            line-height: 1.8;
             background-color: #FAF7F2;
             color: #1E1B18;
-            line-height: 1.8;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
+
         .glossy-navy-bar {
             background: linear-gradient(180deg, #1E3A8A 0%, #0F172A 52%, #090D16 100%);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(9, 13, 22, 0.22);
             border-bottom: 1px solid rgba(147, 197, 253, 0.25);
         }
+
+        html.dark body {
+            background-color: #111318;
+            color: #F3F4F6;
+        }
+        html.dark .bg-surface {
+            background-color: #1B1F27;
+        }
+        html.dark .bg-paper {
+            background-color: #151820;
+        }
+        html.dark .text-ink {
+            color: #F3F4F6;
+        }
+        html.dark .text-muted {
+            color: #9CA3AF;
+        }
+        html.dark .border-borderwarm {
+            border-color: #2D3340;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-paper text-ink antialiased selection:bg-maroon selection:text-white">
 
-    <!-- Top Utility Bar -->
-    <header class="glossy-navy-bar sticky top-0 z-40 text-white px-3 sm:px-5 py-2">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-            <!-- Trilingual Switcher -->
-            <div class="inline-flex items-center bg-white/10 rounded-lg p-0.5 border border-white/15">
-                <button type="button" onclick="setLang('bo')" id="lang-bo"
-                    class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 shadow-xs transition">བོད་ཡིག</button>
-                <button type="button" onclick="setLang('de')" id="lang-de"
-                    class="px-2.5 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white transition font-sans">Deutsch</button>
-                <button type="button" onclick="setLang('en')" id="lang-en"
-                    class="px-2.5 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white transition font-sans">English</button>
-            </div>
-
-            <a href="index.html" class="text-xs font-bold text-amber-200 hover:text-white transition flex items-center gap-1">
-                <span>←</span>
-                <span data-i18n="backHome">མདུན་ངོས་སུ་ཕྱིར་ལོག</span>
-            </a>
-        </div>
-    </header>
-
-    <!-- Main Auth Card -->
-    <main class="flex-1 flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-surface rounded-2xl border border-borderwarm p-6 sm:p-7 shadow-sm">
-            
-            <!-- Brand Emblem -->
-            <div class="flex flex-col items-center text-center mb-5">
-                <div class="w-16 h-16 rounded-full bg-white p-0.5 border border-borderwarm shadow-xs mb-2">
-                    <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <!-- TOP BAR -->
+    <header class="glossy-navy-bar text-white sticky top-0 z-30 px-3 sm:px-6 py-2">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Brand -->
+            <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-full bg-white p-0.5 border border-amber-300/70 flex items-center justify-center overflow-hidden">
+                    <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <circle cx="150" cy="150" r="146" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
                         <circle cx="150" cy="150" r="98" fill="#FFFFFF" stroke="#111111" stroke-width="4" />
                         <path d="M 55,193 L 86,144 L 103,124 L 116,96 L 125,103 L 146,66 L 165,98 L 174,89 L 194,126 L 210,144 L 245,193 Z"
                               fill="#FFFFFF" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
-                        <text x="150" y="132" text-anchor="middle" font-size="26" font-weight="700" fill="#111111">བོད་</text>
-                        <text x="150" y="164" text-anchor="middle" font-size="25" font-weight="700" fill="#111111">སྐད་ཡིག</text>
+                        <text x="150" y="138" text-anchor="middle" font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="28" font-weight="700" fill="#111111">བོད་</text>
+                        <text x="150" y="172" text-anchor="middle" font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="26" font-weight="700" fill="#111111">སྐད་ཡིག</text>
                     </svg>
                 </div>
-                <h1 class="text-xl font-bold text-maroon">bodyig.one</h1>
-                <p class="text-xs text-muted" data-i18n="subtitle">བོད་ཀྱི་སྐད་ཡིག་དང་མཉེན་ཆས་སྟེགས་བུ།</p>
-            </div>
-
-            <!-- Tabs: Login vs Sign Up -->
-            <div class="grid grid-cols-2 gap-1 bg-paper p-1 rounded-xl border border-borderwarm mb-5">
-                <button type="button" onclick="switchMode('login')" id="tab-login"
-                    class="py-2 rounded-lg text-xs sm:text-sm font-bold bg-maroon text-white shadow-xs transition" data-i18n="tabLogin">
-                    ཐོ་འཇུག
-                </button>
-                <button type="button" onclick="switchMode('signup')" id="tab-signup"
-                    class="py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink transition" data-i18n="tabSignup">
-                    ཐོ་འགོད།
-                </button>
-            </div>
-
-            <!-- Form -->
-            <form id="auth-form" class="flex flex-col gap-3.5">
-                <div id="name-field" class="hidden">
-                    <label class="block text-xs font-bold text-ink mb-1" data-i18n="lblName">མིང་ཆ་ཚང་།</label>
-                    <input type="text" id="user-name" placeholder="བསྟན་འཛིན།"
-                        class="w-full rounded-xl border border-borderwarm bg-paper px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-maroon">
-                </div>
-
                 <div>
-                    <label class="block text-xs font-bold text-ink mb-1" data-i18n="lblEmail">གློག་འཕྲིན་ཁ་བྱང་། (Email)</label>
-                    <input type="email" id="user-email" required placeholder="name@example.com"
-                        class="w-full rounded-xl border border-borderwarm bg-paper px-3 py-2 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-maroon">
+                    <span class="font-bold text-sm sm:text-base tracking-wide text-amber-200 block leading-tight">bodyig.one</span>
+                    <span class="text-[11px] text-blue-100/80 block leading-tight" data-i18n="tagline">བོད་ཡིག་མཉེན་ཆས་དང་རྩེད་རིགས་དྲ་བ།</span>
+                </div>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center gap-4 text-xs font-bold">
+                <a href="#software" class="hover:text-amber-300 transition" data-i18n="nav.software">མཉེན་ཆས།</a>
+                <a href="#games" class="hover:text-amber-300 transition" data-i18n="nav.games">རྩེད་མོ།</a>
+                <a href="#links" class="hover:text-amber-300 transition" data-i18n="nav.links">འབྲེལ་ཡོད་དྲ་བ།</a>
+            </nav>
+
+            <!-- Right Controls: Language + Auth -->
+            <div class="flex items-center gap-2">
+                <div class="inline-flex items-center bg-white/10 rounded-lg p-0.5 border border-white/15">
+                    <button type="button" onclick="setLang('bo')" id="lang-bo"
+                        class="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition">བོད</button>
+                    <button type="button" onclick="setLang('de')" id="lang-de"
+                        class="px-2 py-0.5 rounded-md text-xs font-medium text-blue-100 hover:text-white transition font-sans">DE</button>
+                    <button type="button" onclick="setLang('en')" id="lang-en"
+                        class="px-2 py-0.5 rounded-md text-xs font-medium text-blue-100 hover:text-white transition font-sans">EN</button>
                 </div>
 
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs font-bold text-ink" data-i18n="lblPassword">གསང་ཨང་། (Password)</label>
-                        <button type="button" id="forgot-btn" onclick="handleResetPassword()"
-                            class="text-[11px] text-maroon hover:underline font-medium" data-i18n="forgotPwd">
-                            གསང་ཨང་བརྗེད་སོང་ངམ།
-                        </button>
-                    </div>
-                    <input type="password" id="user-password" required minlength="6" placeholder="••••••••"
-                        class="w-full rounded-xl border border-borderwarm bg-paper px-3 py-2 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-maroon">
+                <!-- Dynamic Auth Button / User Profile Area -->
+                <div id="auth-area">
+                    <a href="login.html" id="login-link-btn"
+                       class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-xs transition">
+                        <span>👤</span>
+                        <span data-i18n="auth.loginBtn">ཐོ་འཇུག</span>
+                    </a>
                 </div>
-
-                <button type="submit" id="submit-btn"
-                    class="w-full py-2.5 mt-1 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold shadow-xs transition" data-i18n="loginBtn">
-                    ནང་དུ་འཛུལ།
-                </button>
-            </form>
-
-            <!-- Divider -->
-            <div class="relative my-4 flex items-center justify-center">
-                <div class="border-t border-borderwarm w-full"></div>
-                <span class="bg-surface px-2 text-[11px] text-muted" data-i18n="orText">ཡང་ན།</span>
             </div>
-
-            <!-- Google Login Button -->
-            <button type="button" id="google-btn"
-                class="w-full py-2.5 rounded-xl bg-white hover:bg-paper text-ink border border-borderwarm text-xs sm:text-sm font-bold shadow-2xs transition flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" viewBox="0 0 24 24">
-                    <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
-                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
-                    <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
-                    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21 7.4 24 12 24z"/>
-                </svg>
-                <span data-i18n="googleBtn">Google ཐོག་ནས་ཐོ་འཇུག</span>
-            </button>
-
-            <!-- Status / Error Message -->
-            <div id="status-box" class="hidden mt-4 p-3 rounded-xl text-xs font-semibold text-center"></div>
         </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+        <!-- HERO & DISPLAY CONTROLS -->
+        <section class="bg-surface rounded-2xl border border-borderwarm p-5 sm:p-7 shadow-2xs">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-maroon" data-i18n="hero.title">
+                        བེ་རི་བ་ནོར་བུའི་བོད་ཡིག་དྲ་ཚིགས།
+                    </h1>
+                    <p class="text-xs sm:text-sm text-muted mt-1" data-i18n="hero.desc">
+                        བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས། སློབ་སྦྱོང་དང་རྩེད་རིགས་ཁག་རིན་མེད་ཐོག་བེད་སྤྱོད་གཏོང་ཐུབ།
+                    </p>
+                </div>
+
+                <!-- Font, Size & Theme Controls -->
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <select id="font-select" onchange="changeFont(this.value)"
+                        class="rounded-lg border border-borderwarm bg-paper px-2.5 py-1.5 text-xs font-medium focus:outline-none">
+                        <option value="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif">Monlam OuChan 2</option>
+                        <option value="'Monlam Uni Lakdi', 'Noto Sans Tibetan', sans-serif">Monlam Lakdi</option>
+                        <option value="'Monlam Uni Sans Serif', 'Noto Sans Tibetan', sans-serif">Monlam Sans Serif</option>
+                        <option value="'Monlam Uni Soryang', 'Noto Sans Tibetan', sans-serif">Monlam Soryang</option>
+                    </select>
+
+                    <button type="button" onclick="adjustScale(-0.1)"
+                        class="px-2.5 py-1.5 rounded-lg border border-borderwarm bg-paper hover:bg-saffron-light/50 font-bold">A-</button>
+                    <button type="button" onclick="adjustScale(0.1)"
+                        class="px-2.5 py-1.5 rounded-lg border border-borderwarm bg-paper hover:bg-saffron-light/50 font-bold">A+</button>
+                    <button type="button" onclick="toggleTheme()"
+                        class="px-2.5 py-1.5 rounded-lg border border-borderwarm bg-paper hover:bg-saffron-light/50 font-bold"
+                        data-i18n="themeBtn">ཉིན་/མཚན།</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOFTWARE SECTION -->
+        <section id="software" class="space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-maroon flex items-center gap-2" data-i18n="sec.software">
+                <span>💻</span> བོད་ཡིག་མཉེན་ཆས་ཁག
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Tibetan Office -->
+                <a href="office.html" data-protected-app="true"
+                   class="group bg-surface rounded-2xl border border-borderwarm p-5 hover:border-maroon hover:shadow-sm transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-blue-950 text-amber-300 font-bold flex items-center justify-center text-base mb-3">W</div>
+                        <h3 class="font-bold text-base group-hover:text-maroon transition" data-i18n="app.office.title">
+                            བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས།
+                        </h3>
+                        <p class="text-xs text-muted mt-1" data-i18n="app.office.desc">
+                            ཡིག་རིགས་རྩོམ་སྒྲིག རེའུ་མིག་དང་དངུལ་རྩིས་དེབ། དཔེ་གཞི་ཁག་བེད་སྤྱོད་གཏོང་བ།
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-bold text-maroon" data-i18n="openApp">ཁ་ཕྱེ་བ། →</span>
+                </a>
+
+                <!-- Birth Year Astrology Calculator -->
+                <a href="https://bodyig.one/lotag.html"
+                   class="group bg-surface rounded-2xl border border-borderwarm p-5 hover:border-maroon hover:shadow-sm transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-maroon font-bold flex items-center justify-center text-lg mb-3">🗓️</div>
+                        <h3 class="font-bold text-base group-hover:text-maroon transition" data-i18n="app.lotag.title">
+                            སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཐབས།
+                        </h3>
+                        <p class="text-xs text-muted mt-1" data-i18n="app.lotag.desc">
+                            སྐྱེས་ཚེས་ལ་གཞིགས་པའི་བོད་ལོ། ལོ་རྟགས། འབྱུང་བ། རབ་བྱུང་དང་སྨེ་བ་བརྟག་པ།
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-bold text-maroon" data-i18n="openApp">ཁ་ཕྱེ་བ། →</span>
+                </a>
+
+                <!-- Tibetan Learning -->
+                <a href="https://bodyig.one/software/learntibetan.html" data-protected-app="true"
+                   class="group bg-surface rounded-2xl border border-borderwarm p-5 hover:border-maroon hover:shadow-sm transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-saffron-light text-maroon font-bold flex items-center justify-center text-lg mb-3">📚</div>
+                        <h3 class="font-bold text-base group-hover:text-maroon transition" data-i18n="app.learn.title">
+                            བོད་ཡིག་སློབ་སྦྱོང་རྩེད་ཆས།
+                        </h3>
+                        <p class="text-xs text-muted mt-1" data-i18n="app.learn.desc">
+                            གསལ་བྱེད་སུམ་ཅུ། དབྱངས་བཞི། ཚིག་མཛོད་དང་དྲི་བ་བརྒྱུད་བོད་ཡིག་སྦྱོང་བ།
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-bold text-maroon" data-i18n="openApp">ཁ་ཕྱེ་བ། →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- GAMES SECTION -->
+        <section id="games" class="space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-maroon flex items-center gap-2" data-i18n="sec.games">
+                <span>🎮</span> བོད་ཡིག་རྩེད་མོ་ཁག
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Momo Maker -->
+                <a href="https://bodyig.one/app/momomake.html" data-protected-app="true"
+                   class="group bg-surface rounded-2xl border border-borderwarm p-5 hover:border-maroon hover:shadow-sm transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-ink font-bold flex items-center justify-center text-lg mb-3">🥟</div>
+                        <h3 class="font-bold text-base group-hover:text-maroon transition" data-i18n="game.momo.title">
+                            མོག་མོག་བཟོ་བ།
+                        </h3>
+                        <p class="text-xs text-muted mt-1" data-i18n="game.momo.desc">
+                            མོག་མོག་བཟོ་བའི་རྩེད་མོ་སྤྲོ་པོ།
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-bold text-maroon" data-i18n="openApp">ཁ་ཕྱེ་བ། →</span>
+                </a>
+
+                <!-- Sushi Master -->
+                <a href="https://bodyig.one/game/sushimaster.html" data-protected-app="true"
+                   class="group bg-surface rounded-2xl border border-borderwarm p-5 hover:border-maroon hover:shadow-sm transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-ink font-bold flex items-center justify-center text-lg mb-3">🍣</div>
+                        <h3 class="font-bold text-base group-hover:text-maroon transition" data-i18n="game.sushi.title">
+                            སུ་ཤི་མ་བྱན།
+                        </h3>
+                        <p class="text-xs text-muted mt-1" data-i18n="game.sushi.desc">
+                            སུ་ཤི་བཟོ་བའི་དུས་ཚོད་དང་འཆར་གཞིའི་རྩེད་མོ།
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-bold text-maroon" data-i18n="openApp">ཁ་ཕྱེ་བ། →</span>
+                </a>
+
+                <!-- Norbu Game -->
+                <a href="norbugame.html" data-protected-app="true"
+                   class="group bg-surface rounded-2xl border border-borderwarm p-5 hover:border-maroon hover:shadow-sm transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-ink font-bold flex items-center justify-center text-lg mb-3">🧠</div>
+                        <h3 class="font-bold text-base group-hover:text-maroon transition" data-i18n="game.norbu.title">
+                            དྲན་ཤེས་དང་རྩེད་མོ་ཁག
+                        </h3>
+                        <p class="text-xs text-muted mt-1" data-i18n="game.norbu.desc">
+                            དྲན་ཤེས་སྦྱོང་བརྡར་དང་བོད་ཡིག་རྩེད་རིགས་ཁག
+                        </p>
+                    </div>
+                    <span class="mt-4 inline-block text-xs font-bold text-maroon" data-i18n="openApp">ཁ་ཕྱེ་བ། →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- RELATED LINKS -->
+        <section id="links" class="bg-surface rounded-2xl border border-borderwarm p-5">
+            <h2 class="text-base font-bold text-maroon mb-3" data-i18n="sec.links">འབྲེལ་ཡོད་དྲ་ཚིགས་ཁག</h2>
+            <div class="flex flex-wrap gap-3 text-xs font-bold">
+                <a href="https://gyalwarinpoche.com" target="_blank" rel="noopener"
+                   class="px-3 py-1.5 rounded-lg bg-paper border border-borderwarm hover:border-maroon transition">༸རྒྱལ་བ་རིན་པོ་ཆེའི་དྲ་བ།</a>
+                <a href="http://www.mentsee.org" target="_blank" rel="noopener"
+                   class="px-3 py-1.5 rounded-lg bg-paper border border-borderwarm hover:border-maroon transition">བོད་ཀྱི་སྨན་རྩིས་ཁང་།</a>
+                <a href="https://swisstibet.ch" target="_blank" rel="noopener"
+                   class="px-3 py-1.5 rounded-lg bg-paper border border-borderwarm hover:border-maroon transition">སུད་སི་བོད་རིགས་མི་མང་།</a>
+            </div>
+        </section>
+
     </main>
 
-    <!-- Firebase Authentication Logic -->
+    <!-- FOOTER -->
+    <footer class="border-t border-borderwarm bg-surface py-4 px-4 text-center text-xs text-muted">
+        <span data-i18n="footer.credit">བཟོ་སྐྲུན་པ། བེ་རི་བ་ནོར་བུ།</span> — <a href="mailto:info@bodyig.one" class="underline hover:text-maroon">info@bodyig.one</a>
+    </footer>
+
+    <!-- LOGIN REQUIRED MODAL (ཐབས་ལམ་ ༢) -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-2xs p-4">
+        <div class="w-full max-w-sm bg-surface rounded-2xl border border-borderwarm p-6 shadow-xl text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-saffron-light text-maroon flex items-center justify-center text-xl font-bold mb-3">
+                🔐
+            </div>
+            <h3 class="text-lg font-bold text-maroon" data-i18n="modal.title">ཐོ་འཇུག་གནང་རོགས།</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed" data-i18n="modal.desc">
+                མཉེན་ཆས་དང་རྩེད་མོ་འདི་བེད་སྤྱོད་གཏོང་བར་ཐོག་མར་ཐོ་འཇུག་གམ་ཐོ་འགོད་གནང་དགོས།
+            </p>
+            <div class="mt-5 flex flex-col gap-2.5">
+                <a href="login.html"
+                   class="w-full py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-bold transition"
+                   data-i18n="modal.goLogin">
+                    ཐོ་འཇུག་ / ཐོ་འགོད་ལ་འགྲོ་བ།
+                </a>
+                <button type="button" onclick="closeLoginModal()"
+                        class="w-full py-2 px-4 rounded-xl border border-borderwarm bg-paper hover:bg-surface text-xs font-bold text-muted transition cursor-pointer"
+                        data-i18n="modal.cancel">
+                    ཕྱིར་འཐེན།
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI & TRANSLATIONS SCRIPT -->
+    <script>
+        let currentLang = 'bo';
+
+        const translations = {
+            bo: {
+                tagline: "བོད་ཡིག་མཉེན་ཆས་དང་རྩེད་རིགས་དྲ་བ།",
+                "nav.software": "མཉེན་ཆས།",
+                "nav.games": "རྩེད་མོ།",
+                "nav.links": "འབྲེལ་ཡོད་དྲ་བ།",
+                "auth.loginBtn": "ཐོ་འཇུག",
+                "auth.logoutBtn": "ཕྱིར་འཐེན།",
+                "hero.title": "བེ་རི་བ་ནོར་བུའི་བོད་ཡིག་དྲ་ཚིགས།",
+                "hero.desc": "བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས། སློབ་སྦྱོང་དང་རྩེད་རིགས་ཁག་རིན་མེད་ཐོག་བེད་སྤྱོད་གཏོང་ཐུབ།",
+                themeBtn: "ཉིན་/མཚན།",
+                "sec.software": "བོད་ཡིག་མཉེན་ཆས་ཁག",
+                "sec.games": "བོད་ཡིག་རྩེད་མོ་ཁག",
+                "sec.links": "འབྲེལ་ཡོད་དྲ་ཚིགས་ཁག",
+                "app.office.title": "བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས།",
+                "app.office.desc": "ཡིག་རིགས་རྩོམ་སྒྲིག རེའུ་མིག་དང་དངུལ་རྩིས་དེབ། དཔེ་གཞི་ཁག་བེད་སྤྱོད་གཏོང་བ།",
+                "app.lotag.title": "སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཐབས།",
+                "app.lotag.desc": "སྐྱེས་ཚེས་ལ་གཞིགས་པའི་བོད་ལོ། ལོ་རྟགས། འབྱུང་བ། རབ་བྱུང་དང་སྨེ་བ་བརྟག་པ།",
+                "app.learn.title": "བོད་ཡིག་སློབ་སྦྱོང་རྩེད་ཆས།",
+                "app.learn.desc": "གསལ་བྱེད་སུམ་ཅུ། དབྱངས་བཞི། ཚིག་མཛོད་དང་དྲི་བ་བརྒྱུད་བོད་ཡིག་སྦྱོང་བ།",
+                "game.momo.title": "མོག་མོག་བཟོ་བ།",
+                "game.momo.desc": "མོག་མོག་བཟོ་བའི་རྩེད་མོ་སྤྲོ་པོ།",
+                "game.sushi.title": "སུ་ཤི་མ་བྱན།",
+                "game.sushi.desc": "སུ་ཤི་བཟོ་བའི་དུས་ཚོད་དང་འཆར་གཞིའི་རྩེད་མོ།",
+                "game.norbu.title": "དྲན་ཤེས་དང་རྩེད་མོ་ཁག",
+                "game.norbu.desc": "དྲན་ཤེས་སྦྱོང་བརྡར་དང་བོད་ཡིག་རྩེད་རིགས་ཁག",
+                openApp: "ཁ་ཕྱེ་བ། →",
+                "footer.credit": "བཟོ་སྐྲུན་པ། བེ་རི་བ་ནོར་བུ།",
+                "modal.title": "ཐོ་འཇུག་གནང་རོགས།",
+                "modal.desc": "མཉེན་ཆས་དང་རྩེད་མོ་འདི་བེད་སྤྱོད་གཏོང་བར་ཐོག་མར་ཐོ་འཇུག་གམ་ཐོ་འགོད་གནང་དགོས།",
+                "modal.goLogin": "ཐོ་འཇུག་ / ཐོ་འགོད་ལ་འགྲོ་བ།",
+                "modal.cancel": "ཕྱིར་འཐེན།"
+            },
+            de: {
+                tagline: "Tibetische Apps, Lernspiele & Portal",
+                "nav.software": "Software",
+                "nav.games": "Spiele",
+                "nav.links": "Links",
+                "auth.loginBtn": "Login",
+                "auth.logoutBtn": "Logout",
+                "hero.title": "Tibetisches Webportal von Norbu",
+                "hero.desc": "Tibetische Büro-Software, Lern-Tools und Browser-Spiele kostenlos nutzen.",
+                themeBtn: "Tag/Nacht",
+                "sec.software": "Tibetische Software",
+                "sec.games": "Tibetische Spiele",
+                "sec.links": "Weiterführende Links",
+                "app.office.title": "Tibetische Büro-Software",
+                "app.office.desc": "Textverarbeitung, Tabellen, Vorlagen und Haushaltsbuch.",
+                "app.lotag.title": "Tibetischer Geburtsjahr-Rechner",
+                "app.lotag.desc": "Tierkreiszeichen, Element, Rabjung und Mewa anhand des Geburtsdatums.",
+                "app.learn.title": "Tibetisch lernen",
+                "app.learn.desc": "Konsonanten, Vokale, Wörter und Quiz für Tibetisch.",
+                "game.momo.title": "Momo Maker",
+                "game.momo.desc": "Interaktives Momo-Zubereitungsspiel.",
+                "game.sushi.title": "Sushi Master",
+                "game.sushi.desc": "Zeitmanagement-Spiel rund um Sushi.",
+                "game.norbu.title": "Gedächtnis & Spiele",
+                "game.norbu.desc": "Gedächtnistraining und tibetische Spiele.",
+                openApp: "Öffnen →",
+                "footer.credit": "Erstellt von Norbu",
+                "modal.title": "Anmeldung erforderlich",
+                "modal.desc": "Bitte melden Sie sich an oder erstellen Sie ein Konto, um diese App zu öffnen.",
+                "modal.goLogin": "Zum Login / Registrieren",
+                "modal.cancel": "Abbrechen"
+            },
+            en: {
+                tagline: "Tibetan Software, Learning & Games Portal",
+                "nav.software": "Software",
+                "nav.games": "Games",
+                "nav.links": "Links",
+                "auth.loginBtn": "Login",
+                "auth.logoutBtn": "Logout",
+                "hero.title": "Tibetan Web Portal by Norbu",
+                "hero.desc": "Access free Tibetan office tools, educational apps, and browser games.",
+                themeBtn: "Day/Night",
+                "sec.software": "Tibetan Software",
+                "sec.games": "Tibetan Games",
+                "sec.links": "Related Links",
+                "app.office.title": "Tibetan Office Suite",
+                "app.office.desc": "Documents, spreadsheets, templates, and ledgers.",
+                "app.lotag.title": "Tibetan Birth Year & Astrology Tool",
+                "app.lotag.desc": "Calculate Tibetan year sign, element, rabjung, and mewa from birth date.",
+                "app.learn.title": "Tibetan Learning App",
+                "app.learn.desc": "Learn Tibetan script, vowels, vocabulary, and quizzes.",
+                "game.momo.title": "Momo Maker",
+                "game.momo.desc": "Interactive momo-making game.",
+                "game.sushi.title": "Sushi Master",
+                "game.sushi.desc": "Fast-paced sushi preparation game.",
+                "game.norbu.title": "Memory & Games",
+                "game.norbu.desc": "Memory trainer and Tibetan mini-games.",
+                openApp: "Open →",
+                "footer.credit": "Created by Norbu",
+                "modal.title": "Sign in required",
+                "modal.desc": "Please log in or sign up to launch this app or game.",
+                "modal.goLogin": "Go to Login / Sign Up",
+                "modal.cancel": "Cancel"
+            }
+        };
+
+        function setLang(lang) {
+            currentLang = lang;
+            ['bo', 'de', 'en'].forEach(c => {
+                const btn = document.getElementById('lang-' + c);
+                if (!btn) return;
+                btn.className = c === lang
+                    ? 'px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition' + (c !== 'bo' ? ' font-sans' : '')
+                    : 'px-2 py-0.5 rounded-md text-xs font-medium text-blue-100 hover:text-white transition' + (c !== 'bo' ? ' font-sans' : '');
+            });
+
+            const dict = translations[lang] || translations.bo;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+        }
+
+        function changeFont(fontVal) {
+            document.documentElement.style.setProperty('--portal-font', fontVal);
+        }
+
+        function adjustScale(delta) {
+            const current = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--portal-scale')) || 1;
+            const next = Math.min(1.3, Math.max(0.85, +(current + delta).toFixed(2)));
+            document.documentElement.style.setProperty('--portal-scale', next);
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function openLoginModal() {
+            const modal = document.getElementById('login-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('login-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+    </script>
+
+    <!-- =====================================================================
+         FIREBASE AUTHENTICATION & PROTECTED APP GATEWAY (ཐབས་ལམ་ ༢)
+         ===================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import {
-            getAuth,
-            createUserWithEmailAndPassword,
-            signInWithEmailAndPassword,
-            updateProfile,
-            GoogleAuthProvider,
-            signInWithPopup,
-            sendPasswordResetEmail
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-        // འདིར་ཁྱེད་ཀྱི་ Firebase ཨང་རྟགས་རྣམས་བཅུག་དགོས།
         const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT.firebaseapp.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            apiKey: "AIzaSyAK3NTRwjMIyGlYwNnWlrW5iz3Ol0kh8DI",
+            authDomain: "bodyig-auth.firebaseapp.com",
+            projectId: "bodyig-auth",
+            storageBucket: "bodyig-auth.firebasestorage.app",
+            messagingSenderId: "574778115072",
+            appId: "1:574778115072:web:ee7991e630e762c245c4e5",
+            measurementId: "G-7NW6ZN68Y8"
         };
 
         const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
         const auth = getAuth(app);
-        const googleProvider = new GoogleAuthProvider();
+        const authArea = document.getElementById('auth-area');
 
-        let mode = 'login';
-        let lang = 'bo';
+        let currentUser = null;
 
-        const i18n = {
-            bo: {
-                backHome: "མདུན་ངོས་སུ་ཕྱིར་ལོག",
-                subtitle: "བོད་ཀྱི་སྐད་ཡིག་དང་མཉེན་ཆས་སྟེགས་བུ།",
-                tabLogin: "ཐོ་འཇུག",
-                tabSignup: "ཐོ་འགོད།",
-                lblName: "མིང་ཆ་ཚང་།",
-                lblEmail: "གློག་འཕྲིན་ཁ་བྱང་། (Email)",
-                lblPassword: "གསང་ཨང་། (Password)",
-                forgotPwd: "གསང་ཨང་བརྗེད་སོང་ངམ།",
-                loginBtn: "ནང་དུ་འཛུལ།",
-                signupBtn: "ཐོ་འགོད་བྱོས།",
-                orText: "ཡང་ན།",
-                googleBtn: "Google ཐོག་ནས་ཐོ་འཇུག",
-                successMsg: "✓ ལེགས་གྲུབ་བྱུང་སོང་། མདུན་ངོས་སུ་འཁྲིད་བཞིན་ཡོད...",
-                resetSent: "✓ གསང་ཨང་གསར་བཟོའི་འབྲེལ་ཐག་ཁྱེད་ཀྱི་གློག་འཕྲིན་ནང་བཏང་ཟིན།",
-                enterEmailFirst: "ཐོག་མར་ཁྱེད་ཀྱི་གློག་འཕྲིན་ཁ་བྱང་འབྲི་རོགས།"
-            },
-            de: {
-                backHome: "Zurück zur Startseite",
-                subtitle: "Tibetische Sprache & Software-Plattform",
-                tabLogin: "Anmelden",
-                tabSignup: "Registrieren",
-                lblName: "Vollständiger Name",
-                lblEmail: "E-Mail-Adresse",
-                lblPassword: "Passwort",
-                forgotPwd: "Passwort vergessen?",
-                loginBtn: "Anmelden",
-                signupBtn: "Konto erstellen",
-                orText: "oder",
-                googleBtn: "Mit Google fortfahren",
-                successMsg: "✓ Erfolgreich! Weiterleitung zur Startseite...",
-                resetSent: "✓ Link zum Zurücksetzen des Passworts wurde per E-Mail gesendet.",
-                enterEmailFirst: "Bitte geben Sie zuerst Ihre E-Mail-Adresse ein."
-            },
-            en: {
-                backHome: "Back to Home",
-                subtitle: "Tibetan Language & Software Workspace",
-                tabLogin: "Login",
-                tabSignup: "Sign Up",
-                lblName: "Full Name",
-                lblEmail: "Email Address",
-                lblPassword: "Password",
-                forgotPwd: "Forgot password?",
-                loginBtn: "Sign In",
-                signupBtn: "Create Account",
-                orText: "or",
-                googleBtn: "Continue with Google",
-                successMsg: "✓ Success! Redirecting to home page...",
-                resetSent: "✓ Password reset link sent to your email.",
-                enterEmailFirst: "Please enter your email address first."
-            }
-        };
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (!authArea) return;
 
-        window.switchMode = (newMode) => {
-            mode = newMode;
-            const activeCls = "py-2 rounded-lg text-xs sm:text-sm font-bold bg-maroon text-white shadow-xs transition";
-            const inactiveCls = "py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-ink transition";
+            const dict = translations[currentLang] || translations.bo;
 
-            document.getElementById('tab-login').className = mode === 'login' ? activeCls : inactiveCls;
-            document.getElementById('tab-signup').className = mode === 'signup' ? activeCls : inactiveCls;
-            document.getElementById('name-field').classList.toggle('hidden', mode === 'login');
-            document.getElementById('forgot-btn').classList.toggle('hidden', mode === 'signup');
-            document.getElementById('submit-btn').textContent = mode === 'login' ? i18n[lang].loginBtn : i18n[lang].signupBtn;
-            document.getElementById('status-box').classList.add('hidden');
-        };
+            if (user) {
+                const displayName = user.displayName || user.email.split('@')[0];
+                const photoHTML = user.photoURL
+                    ? `<img src="${user.photoURL}" alt="" class="w-5 h-5 rounded-full border border-amber-300 object-cover">`
+                    : `<span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-bold text-[11px] flex items-center justify-center">👤</span>`;
 
-        window.setLang = (newLang) => {
-            lang = newLang;
-            ['bo', 'de', 'en'].forEach(c => {
-                const b = document.getElementById('lang-' + c);
-                b.className = c === lang
-                    ? "px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 shadow-xs transition" + (c !== 'bo' ? ' font-sans' : '')
-                    : "px-2.5 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white transition" + (c !== 'bo' ? ' font-sans' : '');
-            });
+                authArea.innerHTML = `
+                    <div class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-lg px-2 py-1 text-xs">
+                        ${photoHTML}
+                        <span class="font-semibold text-amber-200 max-w-[85px] sm:max-w-[130px] truncate">${displayName}</span>
+                        <button type="button" id="logout-btn"
+                            class="ml-1 px-1.5 py-0.5 rounded bg-rose-600/80 hover:bg-rose-600 text-white text-[11px] font-bold transition cursor-pointer"
+                            data-i18n="auth.logoutBtn">${dict['auth.logoutBtn'] || 'ཕྱིར་འཐེན།'}</button>
+                    </div>
+                `;
 
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const k = el.getAttribute('data-i18n');
-                if (i18n[lang][k]) el.textContent = i18n[lang][k];
-            });
-            document.getElementById('submit-btn').textContent = mode === 'login' ? i18n[lang].loginBtn : i18n[lang].signupBtn;
-        };
-
-        function showStatus(msg, isError = false) {
-            const box = document.getElementById('status-box');
-            box.textContent = msg;
-            box.className = isError
-                ? "mt-4 p-3 rounded-xl text-xs font-semibold text-center bg-rose-50 text-rose-800 border border-rose-200 block"
-                : "mt-4 p-3 rounded-xl text-xs font-semibold text-center bg-emerald-50 text-emerald-800 border border-emerald-200 block";
-        }
-
-        document.getElementById('auth-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('user-email').value.trim();
-            const password = document.getElementById('user-password').value;
-            const name = document.getElementById('user-name').value.trim();
-
-            try {
-                if (mode === 'signup') {
-                    const cred = await createUserWithEmailAndPassword(auth, email, password);
-                    if (name) await updateProfile(cred.user, { displayName: name });
-                } else {
-                    await signInWithEmailAndPassword(auth, email, password);
-                }
-                showStatus(i18n[lang].successMsg, false);
-                setTimeout(() => { window.location.href = "index.html"; }, 1000);
-            } catch (err) {
-                showStatus(err.message, true);
+                document.getElementById('logout-btn').addEventListener('click', async () => {
+                    await signOut(auth);
+                });
+            } else {
+                authArea.innerHTML = `
+                    <a href="login.html" id="login-link-btn"
+                       class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-xs transition">
+                        <span>👤</span>
+                        <span data-i18n="auth.loginBtn">${dict['auth.loginBtn'] || 'ཐོ་འཇུག'}</span>
+                    </a>
+                `;
             }
         });
 
-        document.getElementById('google-btn').addEventListener('click', async () => {
-            try {
-                await signInWithPopup(auth, googleProvider);
-                showStatus(i18n[lang].successMsg, false);
-                setTimeout(() => { window.location.href = "index.html"; }, 1000);
-            } catch (err) {
-                showStatus(err.message, true);
+        // སྲུང་སྐྱོབ་བྱས་པའི་མཉེན་ཆས་དང་རྩེད་མོ་རྣམས་ལ་མནན་སྐབས་ཐོ་འཇུག་བྱས་ཡོད་མེད་བརྟག་པ།
+        document.addEventListener('click', (e) => {
+            const protectedLink = e.target.closest('a[data-protected-app="true"]');
+            if (protectedLink && !currentUser) {
+                e.preventDefault();
+                openLoginModal();
             }
         });
-
-        window.handleResetPassword = async () => {
-            const email = document.getElementById('user-email').value.trim();
-            if (!email) {
-                showStatus(i18n[lang].enterEmailFirst, true);
-                return;
-            }
-            try {
-                await sendPasswordResetEmail(auth, email);
-                showStatus(i18n[lang].resetSent, false);
-            } catch (err) {
-                showStatus(err.message, true);
-            }
-        };
     </script>
 </body>
 </html>
