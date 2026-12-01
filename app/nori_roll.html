@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>སུ་ཤི་མ་ནི་ཡ། — Nori Rolls / Australian Style Sushi Rolls</title>
 
-  <!-- Web App Icon / Favicon & Home Screen Touch Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2318181B'/%3E%3Ccircle cx='256' cy='215' r='125' fill='%23059669'/%3E%3Ccircle cx='256' cy='215' r='106' fill='%23FAF9F6'/%3E%3Ccircle cx='256' cy='215' r='54' fill='%23EA7600'/%3E%3Ccircle cx='236' cy='198' r='22' fill='%23658D1B'/%3E%3Ccircle cx='278' cy='230' r='16' fill='%23F6A800'/%3E%3Ctext x='256' y='405' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='54' fill='%23FFFFFF' letter-spacing='3'%3ESUSHI%3C/text%3E%3Ctext x='256' y='458' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='48' fill='%23DC2626' letter-spacing='4'%3EMANIA%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2318181B'/%3E%3Ccircle cx='256' cy='215' r='125' fill='%23059669'/%3E%3Ccircle cx='256' cy='215' r='106' fill='%23FAF9F6'/%3E%3Ccircle cx='256' cy='215' r='54' fill='%23EA7600'/%3E%3Ccircle cx='236' cy='198' r='22' fill='%23658D1B'/%3E%3Ccircle cx='278' cy='230' r='16' fill='%23F6A800'/%3E%3Ctext x='256' y='405' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='54' fill='%23FFFFFF' letter-spacing='3'%3ESUSHI%3C/text%3E%3Ctext x='256' y='458' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='48' fill='%23DC2626' letter-spacing='4'%3EMANIA%3C/text%3E%3C/svg%3E" />
+  <!-- Web App Icon / Favicon & Home Screen Touch Icon (PNG generated dynamically via Canvas for iOS/Android support) -->
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180" href="" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="སུ་ཤི་མ་ནི་ཡ།" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sushi Mania" />
   <meta name="theme-color" content="#18181B" />
 
   <!-- Google Fonts: Noto Sans Tibetan & Inter for crisp legibility -->
@@ -1570,8 +1571,83 @@
     // Initialize Application on Load
     window.addEventListener('DOMContentLoaded', () => {
       document.documentElement.style.fontSize = FONT_SCALES[state.fontScaleIndex] + 'px';
+      generatePngAppIcons();
       renderAll();
     });
+
+    /**
+     * Generate crisp PNG Web App Icons on an HTML5 Canvas so iOS Safari and Android Chrome
+     * render the custom Sushi Roll + SUSHI MANIA icon instead of a single letter fallback.
+     */
+    function generatePngAppIcons() {
+      try {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Solid Dark Charcoal Background (iOS automatically rounds corners)
+        ctx.fillStyle = '#18181B';
+        ctx.fillRect(0, 0, size, size);
+
+        // Subtle outer border ring
+        ctx.strokeStyle = '#27272A';
+        ctx.lineWidth = 12;
+        ctx.strokeRect(6, 6, size - 12, size - 12);
+
+        // Nori Outer Seaweed Circle
+        ctx.beginPath();
+        ctx.arc(256, 205, 132, 0, Math.PI * 2);
+        ctx.fillStyle = '#059669';
+        ctx.fill();
+
+        // White Sushi Rice Circle
+        ctx.beginPath();
+        ctx.arc(256, 205, 110, 0, Math.PI * 2);
+        ctx.fillStyle = '#FAF9F6';
+        ctx.fill();
+
+        // Center Salmon Filling
+        ctx.beginPath();
+        ctx.arc(256, 205, 56, 0, Math.PI * 2);
+        ctx.fillStyle = '#EA7600';
+        ctx.fill();
+
+        // Avocado Accent
+        ctx.beginPath();
+        ctx.arc(234, 186, 24, 0, Math.PI * 2);
+        ctx.fillStyle = '#658D1B';
+        ctx.fill();
+
+        // Mango / Yuzu Accent
+        ctx.beginPath();
+        ctx.arc(280, 222, 18, 0, Math.PI * 2);
+        ctx.fillStyle = '#F6A800';
+        ctx.fill();
+
+        // "SUSHI" Text in White
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 58px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SUSHI', 256, 396);
+
+        // "MANIA" Text in Red
+        ctx.fillStyle = '#DC2626';
+        ctx.font = '900 52px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('MANIA', 256, 452);
+
+        const pngDataUrl = canvas.toDataURL('image/png');
+        const appleIcon = document.getElementById('dynamic-apple-icon');
+        const favIcon = document.getElementById('dynamic-favicon');
+        if (appleIcon) appleIcon.href = pngDataUrl;
+        if (favIcon) favIcon.href = pngDataUrl;
+      } catch (e) {
+        // Fallback safely if canvas export is restricted
+      }
+    }
   </script>
 </body>
 </html>
