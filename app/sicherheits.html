@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="bo" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>སུ་ཤི་མ་ནི་ཡ།/ཨེ་ཤི་ཡ་ཞིམ་མགྱོགས་ཟ་མ། | Sushi Mania/Asia DELI – ASGS & HACCP Safety Hub</title>
+
+  <!-- Tailwind CSS with Class-Based Dark Mode -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#dc2626'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: ONLY Jomolhari for Tibetan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --base-font-size: 16px;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Tibetan Typography: ONLY Jomolhari, generous line-height, zero letter-spacing */
+    html[lang="bo"] body,
+    .bo-text,
+    [data-lang="bo"] {
+      font-family: 'Jomolhari', serif !important;
+      line-height: 1.8 !important;
+      letter-spacing: 0 !important;
+    }
+
+    .latin-text {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .safety-card {
+      border-radius: 1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .safety-card:hover {
+      box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.25);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 selection:bg-red-500/20 selection:text-red-500 transition-colors duration-200">
+
+  <!-- TOP UTILITY BAR: FONT-SIZE SELECTOR + A-/A+ + LIVE TIBETAN GREETING + THEME TOGGLE -->
+  <div class="bg-slate-950 text-slate-200 border-b border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <!-- Compact Font-Size Selector Only (No Font-Family Selector) -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700/90 rounded-xl px-2.5 py-1">
+          <span class="px-1.5 py-0.5 rounded bg-red-600 text-white font-bold text-[11px]">Aa</span>
+          <label for="fontSizeSelect" class="sr-only">Font Size</label>
+          <select id="fontSizeSelect" onchange="setFontSize(parseInt(this.value, 10))" aria-label="Font Size"
+            class="bg-transparent text-white text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer pr-1">
+            <option value="14" class="bg-slate-900 text-white">14px (S)</option>
+            <option value="16" selected class="bg-slate-900 text-white">16px (M)</option>
+            <option value="19" class="bg-slate-900 text-white">19px (L)</option>
+            <option value="22" class="bg-slate-900 text-white">22px (XL)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center bg-slate-900 p-0.5 rounded-xl border border-slate-800">
+          <button type="button" onclick="adjustFontSize(-1)" title="A-" aria-label="Decrease font size"
+            class="px-2 py-1 rounded-lg hover:bg-slate-800 text-slate-300 font-bold transition cursor-pointer">A-</button>
+          <button type="button" onclick="resetFontSize()" id="fontSizePercentBadge" title="100%" aria-label="Reset font size"
+            class="hidden sm:inline-block px-2 py-1 rounded-lg hover:bg-slate-800 text-amber-300 font-bold transition cursor-pointer">100%</button>
+          <button type="button" onclick="adjustFontSize(1)" title="A+" aria-label="Increase font size"
+            class="px-2 py-1 rounded-lg hover:bg-slate-800 text-slate-300 font-bold transition cursor-pointer">A+</button>
+        </div>
+      </div>
+
+      <!-- Center Jomolhari Status -->
+      <div class="hidden md:flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-3 py-1 rounded-xl">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="bo-text text-sm text-amber-300">བཀྲ་ཤིས་བདེ་ལེགས། • ལས་ཡུལ་བདེ་འཇགས་དང་འཕྲོད་བསྟེན།</span>
+      </div>
+
+      <!-- Light / Dark Mode Toggle -->
+      <button type="button" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 font-semibold transition cursor-pointer">
+        <span id="themeIcon">☀️</span>
+        <span class="hidden sm:inline text-xs" id="themeLabel">Light</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN BRAND HEADER & FLAG-ONLY LANGUAGE CONTROLS -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm sticky top-0 z-40 transition-colors">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-900 dark:bg-slate-800 flex items-center justify-center shadow-md shrink-0 border border-slate-700">
+            <span class="text-red-600 font-black text-lg sm:text-xl tracking-tighter">SM</span>
+          </div>
+          <div class="min-w-0">
+            <h1 id="brandTitleContainer" class="text-base sm:text-xl md:text-2xl font-extrabold tracking-tight leading-snug">
+              <!-- Rendered dynamically -->
+            </h1>
+            <p id="brandSubtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
+              ASGS &amp; HACCP • Sicherheitsregeln (50 Seiten)
+            </p>
+          </div>
+        </div>
+
+        <!-- COMPACT FLAG-ONLY BUTTONS + SYMBOL-ONLY BILINGUAL TOGGLE (⇄) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0" role="group" aria-label="Language Controls">
+          <!-- 1. Tibetan Snow Lion Flag SVG ONLY (No Text) -->
+          <button type="button" onclick="setLangMode('bo')" id="btn-lang-bo"
+            title="བོད་ཡིག" aria-label="Tibetan"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition cursor-pointer border p-1.5">
+            <svg viewBox="0 0 60 40" class="w-7 h-5 rounded-[3px] shadow-xs overflow-hidden" aria-hidden="true">
+              <rect width="60" height="40" fill="#003399" />
+              <!-- Red & Blue Sun Rays -->
+              <polygon points="30,22 0,0 10,0" fill="#D52B1E" />
+              <polygon points="30,22 20,0 30,0" fill="#D52B1E" />
+              <polygon points="30,22 40,0 50,0" fill="#D52B1E" />
+              <polygon points="30,22 60,0 60,10" fill="#D52B1E" />
+              <polygon points="30,22 60,20 60,28" fill="#D52B1E" />
+              <polygon points="30,22 0,10 0,20" fill="#D52B1E" />
+              <!-- White Snow Mountain -->
+              <polygon points="4,40 30,17 56,40" fill="#FFFFFF" />
+              <!-- Golden Rising Sun -->
+              <circle cx="30" cy="14" r="5.5" fill="#FFCC00" />
+              <!-- Two Stylized Snow Lions -->
+              <circle cx="23" cy="31" r="2.3" fill="#059669" />
+              <circle cx="37" cy="31" r="2.3" fill="#059669" />
+              <circle cx="30" cy="27" r="2.2" fill="#DC2626" />
+              <!-- Gold Border -->
+              <rect x="0.75" y="0.75" width="58.5" height="38.5" fill="none" stroke="#FFCC00" stroke-width="1.5" />
+            </svg>
+          </button>
+
+          <!-- 2. Swiss Flag SVG ONLY for German (No Text) -->
+          <button type="button" onclick="setLangMode('de')" id="btn-lang-de"
+            title="Deutsch (Schweiz)" aria-label="German (Swiss Flag)"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition cursor-pointer border p-1.5">
+            <svg viewBox="0 0 32 32" class="w-6 h-6 rounded-[3px] shadow-xs overflow-hidden" aria-hidden="true">
+              <rect width="32" height="32" fill="#D52B1E" />
+              <rect x="13" y="6" width="6" height="20" fill="#FFFFFF" />
+              <rect x="6" y="13" width="20" height="6" fill="#FFFFFF" />
+            </svg>
+          </button>
+
+          <!-- 3. UK/English Flag SVG ONLY (No Text) -->
+          <button type="button" onclick="setLangMode('en')" id="btn-lang-en"
+            title="English" aria-label="English"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition cursor-pointer border p-1.5">
+            <svg viewBox="0 0 60 40" class="w-7 h-5 rounded-[3px] shadow-xs overflow-hidden" aria-hidden="true">
+              <rect width="60" height="40" fill="#012169" />
+              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" stroke-width="7" />
+              <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4" />
+              <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" stroke-width="12" />
+              <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7" />
+            </svg>
+          </button>
+
+          <!-- 4. Bilingual Toggle Button: ONLY "⇄" symbol (NO flags, NO text) -->
+          <button type="button" onclick="setLangMode('bi')" id="btn-lang-bi"
+            title="⇄" aria-label="Bilingual Toggle"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-lg font-black transition cursor-pointer border">
+            ⇄
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Search + Sticky 7-Tab Navigation -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center gap-2.5">
+        <div class="relative w-full md:w-64 shrink-0">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="search" id="globalSearchInput" oninput="handleSearch(this.value)"
+            placeholder="འཚོལ་ཞིབ། / Suchen / Search..."
+            class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-red-500 transition" />
+          <button type="button" id="clearSearchBtn" onclick="clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <nav id="mainNavTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0 flex-1">
+          <!-- Rendered dynamically -->
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEARCH FILTER BANNER -->
+  <div id="searchStatusBanner" class="hidden bg-amber-50 dark:bg-amber-950/70 border-b border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between text-sm">
+      <span id="searchStatusText" class="font-medium"></span>
+      <button type="button" onclick="clearSearch()" class="px-2.5 py-1 rounded-lg bg-amber-200/80 dark:bg-amber-800 text-amber-950 dark:text-white font-semibold text-xs cursor-pointer">
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="appMainContent" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <!-- FOOTER WITH QUICK EMERGENCY DIALS -->
+  <footer class="bg-slate-900 text-white border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <p class="font-bold text-white">
+          <span class="bo-text">སུ་ཤི་</span><span class="text-red-500 bo-text">མ་ནི་ཡ།</span><span class="bo-text">/ཨེ་ཤི་ཡ་ཞིམ་མགྱོགས་ཟ་མ།</span>
+          <span class="mx-2 text-slate-500">|</span>
+          <span>Sushi</span><span class="text-red-500">Mania</span><span>/Asia DELI</span>
+        </p>
+        <p class="text-slate-400 mt-1">
+          ASGS &amp; HACCP Workplace Safety &amp; Hygiene Hub • EKAS 6508 / ArGV 3
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="tel:144" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow transition">
+          🚑 144 Sanität
+        </a>
+        <a href="tel:118" class="px-3 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold shadow transition">
+          🚒 118 Feuerwehr
+        </a>
+        <a href="tel:145" class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow transition">
+          ☠️ 145 Tox Info
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & INITIALIZATION (DARK-SLATE DEFAULT + JOMOLHARI ONLY)
+    // =========================================================================
+    let state = {
+      lang: localStorage.getItem('sm_lang') || 'bo', // 'bo', 'de', 'en', 'bi'
+      activeTab: localStorage.getItem('sm_tab') || 'overview',
+      fontSize: parseInt(localStorage.getItem('sm_font_size') || '16', 10),
+      theme: localStorage.getItem('sm_theme') || 'dark',
+      searchQuery: '',
+      checklist: JSON.parse(localStorage.getItem('sm_checklist') || '{}'),
+      quizAnswers: {},
+      expandedRules: {}
+    };
+
+    function applyTypographyAndTheme() {
+      document.documentElement.style.setProperty('--base-font-size', `${state.fontSize}px`);
+      document.documentElement.lang = state.lang === 'en' ? 'en' : (state.lang === 'de' ? 'de' : 'bo');
+
+      const sizeSel = document.getElementById('fontSizeSelect');
+      const pctBadge = document.getElementById('fontSizePercentBadge');
+      if (sizeSel) {
+        const match = Array.from(sizeSel.options).find(o => parseInt(o.value, 10) === state.fontSize);
+        if (match) sizeSel.value = String(state.fontSize);
+      }
+      if (pctBadge) {
+        pctBadge.textContent = `${Math.round((state.fontSize / 16) * 100)}%`;
+      }
+
+      const htmlEl = document.documentElement;
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      if (state.theme === 'dark') {
+        htmlEl.classList.add('dark');
+        if (themeIcon) themeIcon.textContent = '☀️';
+        if (themeLabel) themeLabel.textContent = 'Light';
+      } else {
+        htmlEl.classList.remove('dark');
+        if (themeIcon) themeIcon.textContent = '🌙';
+        if (themeLabel) themeLabel.textContent = 'Dark';
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('sm_theme', state.theme);
+      applyTypographyAndTheme();
+    }
+
+    function setFontSize(px) {
+      const clamped = Math.min(24, Math.max(13, px));
+      state.fontSize = clamped;
+      localStorage.setItem('sm_font_size', String(clamped));
+      applyTypographyAndTheme();
+    }
+
+    function adjustFontSize(delta) {
+      setFontSize(state.fontSize + delta);
+    }
+
+    function resetFontSize() {
+      setFontSize(16);
+      showToast('100% (16px)');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter bg-slate-900 text-white border border-slate-700 px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied!');
+      } catch (e) {
+        showToast('Copy failed – please select manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 2. TRILINGUAL & BILINGUAL HELPERS
+    // =========================================================================
+    function t(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      if (state.lang === 'bi') {
+        return `<span class="bo-text block text-slate-950 dark:text-white">${obj.bo}</span><span class="latin-text block text-slate-600 dark:text-slate-300 text-[0.9em] mt-0.5">${obj.de}</span>`;
+      }
+      if (state.lang === 'bo') {
+        return `<span class="bo-text">${obj.bo}</span>`;
+      }
+      return `<span class="latin-text">${obj[state.lang] || obj.de}</span>`;
+    }
+
+    function tInline(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      if (state.lang === 'bi') {
+        return `<span class="bo-text">${obj.bo}</span> <span class="text-slate-400 mx-1">/</span> <span class="latin-text">${obj.de}</span>`;
+      }
+      if (state.lang === 'bo') {
+        return `<span class="bo-text">${obj.bo}</span>`;
+      }
+      return `<span class="latin-text">${obj[state.lang] || obj.de}</span>`;
+    }
+
+    function rawText(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      return `${obj.bo || ''} ${obj.de || ''} ${obj.en || ''}`;
+    }
+
+    function matchesSearch(objOrStr) {
+      if (!state.searchQuery.trim()) return true;
+      const q = state.searchQuery.toLowerCase().trim();
+      const haystack = typeof objOrStr === 'string' ? objOrStr.toLowerCase() : rawText(objOrStr).toLowerCase();
+      return haystack.includes(q);
+    }
+
+    // =========================================================================
+    // 3. COMPLETE 50-PAGE ASGS & HACCP DATA (ALL 7 TABS)
+    // =========================================================================
+    const NAV_TABS = [
+      { id: 'overview', icon: '🛡️', label: { bo: 'མདུན་ངོས།', de: 'Übersicht', en: 'Overview' } },
+      { id: 'golden', icon: '⭐', label: { bo: 'གསེར་གྱི་སྒྲིག་གཞི།', de: 'Goldene Regeln', en: 'Golden Rules' } },
+      { id: 'sops', icon: '📋', label: { bo: 'ལས་རིམ་དང་འཕྲུལ་ཆས།', de: 'SOPs & Maschinen', en: 'SOPs & Equipment' } },
+      { id: 'emergency', icon: '🚨', label: { bo: 'མྱུར་སྐྱོབ་དང་མེ་སྐྱོན།', de: 'Notfall & Erste Hilfe', en: 'Emergency & First Aid' } },
+      { id: 'haccp', icon: '🌡️', label: { bo: 'HACCP དང་ཞིབ་བཤེར།', de: 'HACCP & Checkliste', en: 'HACCP & Checklist' } },
+      { id: 'forms', icon: '📲', label: { bo: 'སྙན་ཞུ་འབྲི་ཤོག', de: 'Formulare & WhatsApp', en: 'Forms & WhatsApp' } },
+      { id: 'quiz', icon: '🎓', label: { bo: 'ཤེས་བྱ་ཚོད་ལྟ།', de: 'Wissens-Quiz', en: 'Safety Quiz' } }
+    ];
+
+    const EMERGENCY_NUMBERS = [
+      { num: '144', color: 'bg-red-600', icon: '🚑', title: { bo: 'མྱུར་སྐྱོབ་སྨན་བཅོས་རླངས་འཁོར།', de: 'Sanität / Rettungsdienst', en: 'Ambulance / Medical' }, desc: { bo: 'ཚེ་སྲོག་ལ་ཉེན་ཁ་ཡོད་པའི་རྨས་སྐྱོན་དང་ནད་གཞི།', de: 'Lebensbedrohliche Verletzungen & Notfälle', en: 'Life-threatening injuries & medical emergencies' } },
+      { num: '118', color: 'bg-orange-600', icon: '🚒', title: { bo: 'མེ་གསོད་རུ་ཁག', de: 'Feuerwehr', en: 'Fire Brigade' }, desc: { bo: 'མེ་སྐྱོན་དང་དུ་བ། རྫས་འགྱུར་ཕྱིར་ཤོར།', de: 'Brand, Rauchentwicklung, Chemikalienaustritt', en: 'Fire, smoke, chemical spill' } },
+      { num: '117', color: 'bg-blue-700', icon: '🚓', title: { bo: 'ཉེན་རྟོག་པ།', de: 'Polizei', en: 'Police' }, desc: { bo: 'འགྲིམ་འགྲུལ་དོན་རྐྱེན་དང་འཇིགས་སྐུལ་རྩོད་རྙོག', de: 'Verkehrsunfall, Überfall, Bedrohung', en: 'Traffic accident, robbery, threat' } },
+      { num: '145', color: 'bg-purple-700', icon: '☠️', title: { bo: 'དུག་སེལ་མྱུར་སྐྱོབ་ལྟེ་གནས།', de: 'Tox Info Suisse (Vergiftungen)', en: 'Poison Control (Tox Info)' }, desc: { bo: 'གཙང་སྦྲའི་རྫས་འགྱུར་མིད་པ་དང་མིག་ནང་ཤོར་བ།', de: 'Verschlucken/Einatmen von Reinigungsmitteln', en: 'Swallowing or inhaling cleaning chemicals' } },
+      { num: '1414', color: 'bg-rose-700', icon: '🚁', title: { bo: 'རེ་ག་མཁའ་ཐོག་མྱུར་སྐྱོབ།', de: 'REGA Rettungsflugwacht', en: 'REGA Air Rescue' }, desc: { bo: 'མཁའ་ཐོག་མྱུར་སྐྱོབ་དགོས་པའི་ཛ་དྲག', de: 'Luftrettung in schwer zugänglichem Gelände', en: 'Air rescue in remote/difficult terrain' } },
+      { num: '112', color: 'bg-slate-800', icon: '🇪🇺', title: { bo: 'ཡོ་རོབ་སྤྱི་སྤྱོད་མྱུར་སྐྱོབ།', de: 'Euro-Notruf', en: 'European Emergency' }, desc: { bo: 'རྒྱལ་སྤྱིའི་མྱུར་སྐྱོབ་ཁ་པར་ཨང་གྲངས།', de: 'Internationaler Notruf (auch ohne SIM-PIN)', en: 'International emergency number' } }
+    ];
+
+    const SIX_W_QUESTIONS = [
+      { w: 'WO?', bo: 'ག་པར་བྱུང་བ། (ས་གནས་དང་ཁ་བྱང་ཆ་ཚང་།)', de: 'Wo ist es passiert? (Genaue Adresse, Stockwerk, Filiale)', en: 'Where did it happen? (Exact address, floor, branch)' },
+      { w: 'WER?', bo: 'སུས་ཁ་པར་གཏོང་བཞིན་ཡོད་པ། (མིང་དང་ཁ་པར་ཨང་གྲངས།)', de: 'Wer meldet? (Name und Rückrufnummer angeben)', en: 'Who is calling? (Provide your name and callback number)' },
+      { w: 'WAS?', bo: 'ག་རེ་བྱུང་བ། (དོན་རྐྱེན་གྱི་རང་བཞིན།)', de: 'Was ist passiert? (Art des Unfalls, Brand, Schnitt, Sturz)', en: 'What happened? (Type of accident, fire, cut, fall)' },
+      { w: 'WANN?', bo: 'དུས་ཚོད་ག་དུས་བྱུང་བ།', de: 'Wann ist es passiert? (Zeitpunkt des Ereignisses)', en: 'When did it happen? (Time of the incident)' },
+      { w: 'WIE VIELE?', bo: 'མི་ག་ཚོད་ལ་རྨས་སྐྱོན་ཕོག་ཡོད་པ།', de: 'Wie viele Verletzte gibt es und welche Verletzungen?', en: 'How many people are injured and what injuries?' },
+      { w: 'GEFAHREN / WARTEN', bo: 'ཉེན་ཁ་གཞན་དང་ཁ་པར་མ་བཅད་གོང་དྲི་བར་སྒུག་དགོས།', de: 'Welche Gefahren bestehen? Warten auf Rückfragen – nie zuerst auflegen!', en: 'What hazards remain? Wait for follow-up questions – never hang up first!' }
+    ];
+
+    const MISSION_PRINCIPLES = [
+      {
+        title: { bo: '༡. འདྲ་མཉམ་གྱི་གལ་གནད། (Gleichrangigkeit)', de: '1. Gleichrangigkeit der Ziele', en: '1. Equal Priority of Goals' },
+        desc: { bo: 'ལས་མིའི་བདེ་འཇགས་དང་འཕྲོད་བསྟེན་ནི་ཚོང་ལས་ཀྱི་ཁེ་ཕན་དང་འདྲ་མཉམ་ཡིན། བདེ་འཇགས་མེད་ན་ལས་ཀ་མི་བྱེད།', de: 'Arbeitssicherheit und Gesundheitsschutz sind gleichrangig mit wirtschaftlichen Zielen. Keine Arbeit ohne Sicherheit!', en: 'Workplace safety & health have equal priority with business goals. No work without safety!' }
+      },
+      {
+        title: { bo: '༢. མིག་དཔེ་བཟང་པོ། (Vorbildfunktion)', de: '2. Vorbildfunktion', en: '2. Leading by Example' },
+        desc: { bo: 'འགན་འཛིན་དང་ལས་བྱེད་ཚང་མས་རང་ཉིད་ནས་འགོ་བཙུགས་ཏེ་བདེ་འཇགས་སྒྲིག་གཞི་ཁག་ལ་བརྩི་སྲུང་བྱེད་དགོས།', de: 'Vorgesetzte und Mitarbeitende leben die Sicherheitsregeln täglich vor und übernehmen Verantwortung.', en: 'Supervisors and staff lead by example every day and take personal responsibility for safety rules.' }
+      },
+      {
+        title: { bo: '༣. མཚམས་འཇོག་གི་གོམས་གཤིས། (Gelebte Stopp-Kultur)', de: '3. Gelebte Stopp-Kultur', en: '3. Active STOP Culture' },
+        desc: { bo: 'ཉེན་ཁ་མཐོང་མ་ཐག་ «མཚམས་འཇོག» བྱས་ཏེ་ཉེན་ཁ་སེལ་རྗེས་གཞི་ནས་ལས་ཀ་མུ་མཐུད་བྱེད་དགོས།', de: 'Stopp bei Gefahr – Gefahr beheben – erst dann weiterarbeiten! Jede Person hat das Recht und die Pflicht dazu.', en: 'Stop at danger – fix the hazard – only then resume work! Everyone has the right and duty to do so.' }
+      }
+    ];
+
+    const SAFETY_PYRAMID = [
+      { count: '1', label: { bo: 'ཚེ་སྲོག་ཤོར་བའམ་རྨས་སྐྱོན་ཚབས་ཆེན།', de: 'Tödlicher oder schwerer Unfall', en: 'Fatality or Severe Injury' }, width: 'w-2/5', color: 'bg-red-600 text-white' },
+      { count: '300', label: { bo: 'ལས་མཚམས་འཇོག་དགོས་པའི་དོན་རྐྱེན།', de: 'Unfälle mit Arbeitsausfall', en: 'Lost-Time Accidents' }, width: 'w-3/5', color: 'bg-orange-500 text-white' },
+      { count: "3'000", label: { bo: 'རྨས་སྐྱོན་ཆུང་ཙག་དང་སྨན་བཅོས།', de: 'Bagatellunfälle / Erste Hilfe', en: 'Minor First-Aid Injuries' }, width: 'w-3/4', color: 'bg-amber-400 text-slate-950' },
+      { count: "30'000", label: { bo: 'ཉེན་ཁ་ལས་ཐར་ཙམ་བྱུང་བ། (Beinahe-Unfälle)', de: 'Beinahe-Unfälle (Near Misses)', en: 'Near Misses' }, width: 'w-11/12', color: 'bg-sky-600 text-white' },
+      { count: "300'000", label: { bo: 'བདེ་འཇགས་མེད་པའི་བྱ་སྤྱོད་དང་གནས་སྟངས།', de: 'Unsichere Handlungen & Zustände', en: 'Unsafe Acts & Conditions' }, width: 'w-full', color: 'bg-slate-800 text-white' }
+    ];
+
+    const HAZARD_PORTFOLIO = [
+      { type: { bo: 'དངོས་ཁམས་ཉེན་ཁ། (Physikalisch)', de: 'Physikalisch', en: 'Physical' }, examples: { bo: 'གྲི་རྣོན་པོ། འཕྲུལ་འཁོར། ས་ངོས་འདྲེད་ཤོར་བ། ལྗིད་ཚད་འདེགས་པ།', de: 'Scharfe Messer, Maschinen, rutschige Böden, schwere Lasten', en: 'Sharp knives, machinery, slippery floors, heavy lifting' } },
+      { type: { bo: 'རྫས་འགྱུར་ཉེན་ཁ། (Chemisch)', de: 'Chemisch', en: 'Chemical' }, examples: { bo: 'དུག་སེལ་རྫས་འགྱུར། ཚིལ་འཇོམས་གཙང་སྦྲའི་སྨན། མེ་སྦར་རླངས་རྫས།', de: 'Desinfektionsmittel, Fettlöser, Entkalker, Flambiergas', en: 'Disinfectants, degreasers, descalers, torch gas' } },
+      { type: { bo: 'སྐྱེ་དངོས་ཉེན་ཁ། (Biologisch)', de: 'Biologisch', en: 'Biological' }, examples: { bo: 'ཉ་རྗེན་པའི་སྲིན་འབུ། ཟས་རིགས་འབག་བཙོག རྨ་ཁ་ནས་ཁྲག་ཐོན་པ།', de: 'Keime/Bakterien bei rohem Fisch, Kreuzkontamination, offene Wunden', en: 'Bacteria in raw fish, cross-contamination, open wounds' } },
+      { type: { bo: 'ཚ་གྲང་ཉེན་ཁ། (Thermisch)', de: 'Thermisch', en: 'Thermal' }, examples: { bo: 'སྣུམ་ཚ་པོ། སྣོད་ཆས་འཁྲུད་འཕྲུལ་གྱི་རླངས་ཚ། མེ་སྦར་ཡོ་བྱད། འཁྱགས་མཛོད་ (-18°C)།', de: 'Heisses Öl, Spülmaschinen-Dampf, Flambierer, Tiefkühlraum (-18°C)', en: 'Hot oil, dishwasher steam, culinary torch, freezer (-18°C)' } },
+      { type: { bo: 'གློག་གི་ཉེན་ཁ། (Elektrisch)', de: 'Elektrisch', en: 'Electrical' }, examples: { bo: 'གློག་སྐུད་སྐྱོན་ཅན། ལག་པ་རློན་པས་གློག་སྒོ་རེག་པ། གློག་ཆས་སྟེང་ཆུ་གཏོར་བ།', de: 'Defekte Kabel, nasse Hände an Steckdosen, Abspritzen von Displays', en: 'Damaged cables, wet hands on plugs, spraying water on electronics' } },
+      { type: { bo: 'ལུས་པོའི་བཀོད་སྒྲིག་ཉེན་ཁ། (Ergonomisch)', de: 'Ergonomisch', en: 'Ergonomic' }, examples: { bo: 'སྒམ་ལྕི་པོ་ (>15kg) གཅིག་པུས་འདེགས་པ། ལངས་ནས་ལས་ཀ་ཡུན་རིང་བྱེད་པ།', de: 'Heben schwerer Kisten (>15 kg) allein, langes Stehen, Zwangshaltungen', en: 'Lifting heavy boxes (>15 kg) alone, prolonged standing, awkward postures' } },
+      { type: { bo: 'སེམས་ཁམས་ཉེན་ཁ། (Mental)', de: 'Mental / Psychisch', en: 'Mental / Psychosocial' }, examples: { bo: 'ལས་བྲེལ་ཚ་པོ། མགྲོན་པོའི་ཚིག་རྩུབ་དང་འཇིགས་སྐུལ། ངལ་གསོ་མེད་པ།', de: 'Zeitdruck, Kundenaggression, fehlende Pausen, Übermüdung', en: 'Time pressure, customer aggression, skipped breaks, fatigue' } }
+    ];
+
+    const GENERAL_15_RULES = [
+      { num: 1, rule: { bo: 'བདེ་འཇགས་ཀྱི་སློབ་སྟོན་དང་སྒྲིག་གཞི་ཁག་ལ་བརྩི་སྲུང་ནན་པོ་བྱེད་དགོས།', de: 'Sicherheitsvorschriften und Instruktionen konsequent einhalten.', en: 'Strictly follow all safety instructions and regulations.' }, reason: { bo: 'རང་ཉིད་དང་ལས་རོགས་རྣམས་དོན་རྐྱེན་དང་རྨས་སྐྱོན་ལས་སྐྱོབ་པའི་ཆེད།', de: 'Schützt dich und deine Kolleginnen und Kollegen vor schweren Unfällen.', en: 'Protects you and your colleagues from serious accidents.' } },
+      { num: 2, rule: { bo: 'ཉེན་ཁ་མཐོང་མ་ཐག་ «མཚམས་འཇོག» བྱས་ཏེ་ཉེན་ཁ་སེལ་བའམ་འགན་འཛིན་ལ་སྙན་སེང་ཞུ་དགོས།', de: 'Bei Gefahr sofort STOPP sagen, Gefahr beheben oder Vorgesetzten melden.', en: 'Say STOP immediately when spotting danger; fix it or report to supervisor.' }, reason: { bo: 'ཉེན་ཁ་ཆུང་ངུ་དུས་ཐོག་ཏུ་བཀག་ན་དོན་རྐྱེན་ཆེན་པོ་མི་འབྱུང་།', de: 'Frühzeitiges Eingreifen verhindert schwere Unfälle (STOPP-Prinzip).', en: 'Early intervention prevents severe accidents (STOP principle).' } },
+      { num: 3, rule: { bo: 'མི་སྒེར་གྱི་སྲུང་སྐྱོབ་ཡོ་བྱད་ (PSA: ལྕགས་རྩེ་ཅན་གྱི་ལྷམ། ལག་ཤུབས། གྲང་འགོག་སྟོད་ཐུང་) ངེས་པར་དུ་གྱོན་དགོས།', de: 'Persönliche Schutzausrüstung (PSA: Stahlkappenschuhe, Handschuhe, Kälteschutz) tragen.', en: 'Wear required Personal Protective Equipment (PPE: steel-toe shoes, gloves, cold gear).' }, reason: { bo: 'འདྲེད་བརྡར་དང་གྲི་རྨས། རྫས་འགྱུར། གྲང་ངར་བཅས་ལས་ལུས་པོ་སྐྱོབ་པའི་ཆེད།', de: 'Minimiert das Verletzungsrisiko bei Nässe, Kälte, Messern und Chemikalien.', en: 'Minimizes injury risks from wet floors, cold, knives, and chemicals.' } },
+      { num: 4, rule: { bo: 'བྲོས་བྱོལ་ལམ་བུ་དང་མྱུར་སྐྱོབ་སྒོ། མེ་གསོད་ཡོ་བྱད་བཅས་ཀྱི་མདུན་དུ་དངོས་པོ་གང་ཡང་འཇོག་མི་ཆོག', de: 'Fluchtwege, Notausgänge, Feuerlöscher und Verbandskästen stets freihalten.', en: 'Keep escape routes, emergency exits, extinguishers, and first-aid kits clear.' }, reason: { bo: 'ཛ་དྲག་མེ་སྐྱོན་སྐབས་སྐར་ཆ་རེ་རེ་ཚེ་སྲོག་དང་འབྲེལ་བ་ཡོད།', de: 'Im Notfall zählt jede Sekunde für eine schnelle Evakuierung und Rettung.', en: 'In an emergency, every second counts for rapid evacuation and rescue.' } },
+      { num: 5, rule: { bo: 'ས་ངོས་སུ་ཆུ་དང་སྣུམ། ཟས་ལྷག་ཟགས་མ་ཐག་འཕྲལ་དུ་གཙང་མ་བཟོ་དགོས།', de: 'Verschüttete Flüssigkeiten, Öl oder Speisereste sofort aufwischen.', en: 'Wipe up spilled liquids, oil, or food scraps immediately.' }, reason: { bo: 'འདྲེད་བརྡར་ཤོར་ནས་རུས་པ་ཆག་པ་དང་མགོ་བོར་རྨས་སྐྱོན་ཕོག་པ་ལས་སྐྱོབ་པ།', de: 'Sturz- und Rutschunfälle gehören zu den häufigsten Unfallursachen in der Gastronomie.', en: 'Slips and falls are among the most common causes of injury in gastronomy.' } },
+      { num: 6, rule: { bo: 'དངོས་པོ་ལྕི་པོ་ (> 15 kg) གཅིག་པུས་འདེགས་མི་ཆོག པུས་མོ་བཀུག་སྟེ་སྒལ་ཚིགས་དྲང་པོར་བསྲང་དགོས།', de: 'Lasten > 15 kg nicht allein heben; aus den Beinen mit geradem Rücken heben.', en: 'Never lift loads > 15 kg alone; lift with bent knees and a straight back.' }, reason: { bo: 'སྒལ་ཚིགས་དང་རྐེད་པར་གནོད་སྐྱོན་ཚབས་ཆེན་མི་ཡོང་བའི་ཆེད།', de: 'Verhindert akute Bandscheibenvorfälle und chronische Rückenschäden.', en: 'Prevents acute slipped discs and chronic back injuries.' } },
+      { num: 7, rule: { bo: 'འཕྲུལ་འཁོར་འཁོར་བཞིན་པའི་སྐབས་ལག་པ་ནང་དུ་བརྐྱངས་མི་ཆོག གཙང་སྦྲ་མ་བྱས་གོང་གློག་སྒོ་གསོད་དགོས།', de: 'Nie in laufende Maschinen greifen; vor Reinigung ausschalten / Netzstecker ziehen.', en: 'Never reach into running machines; switch off / unplug before cleaning.' }, reason: { bo: 'མཛུབ་མོ་གཅོད་པ་དང་གློག་འཁྱུག་པའི་ཉེན་ཁ་འགོག་པའི་ཆེད།', de: 'Schützt vor schweren Schnitt-, Quetsch- und Stromschlagverletzungen.', en: 'Protects against severe cuts, crushing, and electric shock.' } },
+      { num: 8, rule: { bo: 'གཙང་སྦྲའི་རྫས་འགྱུར་རྣམས་ཤེལ་དམ་གཞན་ནང་བླུགས་མི་ཆོག་པ་དང་མཉམ་དུ་བསྲེ་མི་ཆོག', de: 'Chemikalien niemals in unbeschriftete Flaschen umfüllen und niemals mischen!', en: 'Never transfer chemicals into unlabeled bottles and never mix them!' }, reason: { bo: 'འཐུང་ནོར་ཤོར་བ་དང་དུག་རླངས་འཕྱུར་བའི་ཉེན་ཁ་ཚབས་ཆེན་ཡོད།', de: 'Verwechslungsgefahr (Vergiftung) und Bildung hochgiftiger Dämpfe (z.B. Chlorgas).', en: 'Risk of accidental ingestion (poisoning) and toxic gas formation (e.g., chlorine gas).' } },
+      { num: 9, rule: { bo: 'སྣུམ་ཚ་པོའི་མེ་ལ་ནམ་ཡང་ཆུ་བླུགས་མི་ཆོག མེ་འགོག་རས་གདན་ (Löschdecke) གྱིས་འགེབས་དགོས།', de: 'Fett- oder Ölbrände niemals mit Wasser löschen! Löschdecke oder Fettbrandlöscher nutzen.', en: 'Never extinguish fat/oil fires with water! Use a fire blanket or Class F extinguisher.' }, reason: { bo: 'ཆུ་བླུགས་ན་སྣུམ་འབར་གས་འཐོར་བྱུང་སྟེ་ཚེ་སྲོག་ལ་ཉེན་ཁ་བཟོ།', de: 'Wasser führt zu einer explosionsartigen Fettexplosion mit lebensgefährlichen Verbrennungen.', en: 'Water causes a violent fat explosion with life-threatening burns.' } },
+      { num: 10, rule: { bo: 'རྨས་སྐྱོན་ཕོག་མ་ཐག་ལས་ཀ་མཚམས་བཞག་སྟེ་རྨ་ཁ་གཙང་བཟོ་དང་ཆུ་འགོག་ལག་ཤུབས་གྱོན་དགོས།', de: 'Bei Verletzung Arbeit sofort stoppen, Wunde versorgen & wasserdichten Schutz/Handschuh tragen.', en: 'Stop work immediately upon injury, dress wound & wear watertight cover/glove.' }, reason: { bo: 'རྨ་ཁར་གཉན་ཁ་མི་རྒྱས་པ་དང་ཟས་རིགས་ལ་ཁྲག་གིས་འབག་བཙོག་མི་ཡོང་བའི་ཆེད།', de: 'Verhindert Wundinfektionen und schützt Lebensmittel vor Kontamination (HACCP).', en: 'Prevents wound infection and protects food from contamination (HACCP).' } },
+      { num: 11, rule: { bo: 'ལས་ཀའི་སྐབས་ཆང་རག་དང་བཟི་སྨན་སྤྱོད་མི་ཆོག་ལ་ལག་ཐོགས་ཁ་པར་གྱིས་གཡེང་མི་ཆོག', de: 'Kein Alkohol/Drogen bei der Arbeit; keine Ablenkung durch Privat-Handy.', en: 'No alcohol/drugs at work; no distraction by personal mobile phones.' }, reason: { bo: 'དོ་སྣང་བརླགས་ན་གྲི་དང་འཕྲུལ་འཁོར། རླངས་འཁོར་བཅས་ཀྱི་དོན་རྐྱེན་འབྱུང་སླ།', de: 'Unaufmerksamkeit führt an Messern, Maschinen und im Strassenverkehr sofort zu Unfällen.', en: 'Inattention quickly leads to accidents with knives, machines, and vehicles.' } },
+      { num: 12, rule: { bo: 'ཐབ་ཚང་ནང་རྒྱན་ཆ་དང་ཆུ་ཚོད། སེན་མོ་རིང་པོ། སེན་རྩི་བཅས་བཀག་སྡོམ་ཡིན།', de: 'Kein Schmuck, keine Uhren, keine langen/lackierten Fingernägel in der Produktion.', en: 'No jewelry, watches, or long/painted fingernails in food production.' }, reason: { bo: 'འཕྲུལ་འཁོར་ནང་འཐེན་པའི་ཉེན་ཁ་དང་ཟས་རིགས་འཕྲོད་བསྟེན་ (HACCP) འགོག་སྲུང་ཆེད།', de: 'Verhindert Hängenbleiben an Maschinen sowie Bakterienübertragung und Fremdkörper im Essen.', en: 'Prevents snagging in machinery as well as bacterial contamination and foreign objects in food.' } },
+      { num: 13, rule: { bo: 'གློག་སྐུད་དང་ཡོ་བྱད་སྐྱོན་ཅན་མཐོང་ན་ལམ་སེང་བེད་སྤྱོད་མཚམས་བཞག་སྟེ་འགན་འཛིན་ལ་སྙན་སེང་ཞུ་དགོས།', de: 'Defekte Geräte oder beschädigte Kabel sofort ausser Betrieb nehmen und melden.', en: 'Immediately take defective equipment or damaged cables out of service and report.' }, reason: { bo: 'གློག་འཁྱུག་པ་དང་མེ་སྐྱོན་འབྱུང་བའི་ཉེན་ཁ་འགོག་པའི་ཆེད།', de: 'Schützt vor lebensgefährlichen Stromschlägen und Kabelbränden.', en: 'Protects against fatal electric shocks and electrical fires.' } },
+      { num: 14, rule: { bo: 'འཁྱགས་མཛོད་ཁང་ནང་འཛུལ་སྐབས་ནང་ངོས་ཀྱི་མྱུར་སྐྱོབ་སྒོ་འབྱེད་མཐེབ་གནོན་ལ་ཞིབ་བཤེར་བྱེད་དགོས།', de: 'Vor Betreten von Kühl-/Tiefkühlräumen Notöffnung von innen kennen und prüfen.', en: 'Know and verify the interior emergency release before entering cold/freezer rooms.' }, reason: { bo: 'སྒོ་ཟུག་ནས་ནང་དུ་འཁྱགས་ཤི་ཐེབས་པའི་ཉེན་ཁ་ལས་སྐྱོབ་པའི་ཆེད།', de: 'Verhindert lebensgefährliches Eingeschlossensein bei tiefen Minusgraden.', en: 'Prevents life-threatening entrapment in sub-zero temperatures.' } },
+      { num: 15, rule: { bo: 'དོན་རྐྱེན་ཆུང་ཙག་དང་ཉེན་ཁ་ལས་ཐར་ཙམ་ (Beinahe-Unfälle) ཚང་མ་འགན་འཛིན་ལ་སྙན་སེང་ཞུ་དགོས།', de: 'Jeden Unfall, Bagatellfall und Beinahe-Unfall umgehend dem Vorgesetzten melden.', en: 'Report every accident, minor injury, and near miss to your supervisor immediately.' }, reason: { bo: 'ཉེན་ཁའི་འབྱུང་རྩ་རྩད་གཅོད་བྱས་ཏེ་མ་འོངས་པར་དོན་རྐྱེན་མི་འབྱུང་བར་བྱེད་པ།', de: 'Hilft Gefahrenquellen dauerhaft zu beseitigen und den Versicherungsschutz zu sichern.', en: 'Helps permanently eliminate hazards and secures insurance coverage.' } }
+    ];
+
+    const KNIFE_14_RULES = [
+      { num: 1, rule: { bo: 'གྲི་རྣོན་པོ་དང་སྐྱོན་མེད་པ་ཁོ་ན་བེད་སྤྱོད་གཏོང་དགོས།', de: 'Nur scharfe und unbeschädigte Messer verwenden.', en: 'Use only sharp and undamaged knives.' }, reason: { bo: 'གྲི་རྟུལ་པོར་ཤུགས་མང་པོ་རྒྱག་དགོས་པས་འདྲེད་ཤོར་ནས་རྨས་སྐྱོན་ཕོག་སླ།', de: 'Stumpfe Messer erfordern mehr Kraft und rutschen leichter ab.', en: 'Dull knives require more force and slip easily.' } },
+      { num: 2, rule: { bo: 'གྲི་ནམ་ཡང་སྣོད་འཁྲུད་གཞོང་པ་ (Spülbecken) ཆུ་ནང་འཇོག་མི་ཆོག', de: 'Messer niemals ins Spülbecken oder in trübes Spülwasser legen!', en: 'Never place knives in the sink or soapy water!' }, reason: { bo: 'ཆུ་ནང་གྲི་མི་མཐོང་བས་ལག་པ་བརྐྱངས་སྐབས་རྨས་སྐྱོན་ཚབས་ཆེན་ཕོག', de: 'Unsichtbare Klingen im Wasser führen zu schweren Schnittverletzungen beim Hineingreifen.', en: 'Hidden blades underwater cause severe cuts when reaching into the sink.' } },
+      { num: 3, rule: { bo: 'གཅོད་གདན་ (Schneidebrett) བརྟན་པོའི་སྟེང་ཁོ་ནར་གཅོད་དགོས། ལག་མཐིལ་སྟེང་གཅོད་མི་ཆོག', de: 'Nur auf einer rutschfesten Schneideunterlage schneiden – niemals in der Hand!', en: 'Cut only on a stable, non-slip cutting board – never in your hand!' }, reason: { bo: 'ལག་མཐིལ་སྟེང་གཅོད་ན་གྲི་ཤོར་མ་ཐག་ལག་པར་རྨས་སྐྱོན་ཚབས་ཆེན་ཕོག', de: 'Beim Schneiden in der Hand führt jedes Abrutschen direkt zu tiefen Schnitten.', en: 'Cutting in your hand leads directly to deep cuts if the blade slips.' } },
+      { num: 4, rule: { bo: 'གྲི་བཟུང་ནས་ནམ་ཡང་རྒྱུག་མི་ཆོག གོམ་པ་བརྟན་པོས་འགྲོ་དགོས།', de: 'Niemals mit einem Messer in der Hand rennen.', en: 'Never run while holding a knife.' }, reason: { bo: 'བརྡབ་འཆོས་ཤོར་ན་རང་ཉིད་དང་གཞན་ལ་གྲི་འཛུགས་པའི་ཉེན་ཁ་ཆེ།', de: 'Bei einem Sturz oder Zusammenstoss drohen lebensgefährliche Stichverletzungen.', en: 'A fall or collision could result in life-threatening stab wounds.' } },
+      { num: 5, rule: { bo: 'གྲི་འཁྱེར་སྐབས་གྲི་རྩེ་ཐུར་དུ་གཏད་དེ་བརླ་གཞོགས་སུ་བཟུང་ནས་འགྲོ་དགོས།', de: 'Messer immer mit der Spitze nach unten eng am Oberschenkel tragen.', en: 'Always carry knives with the tip pointing down close to your thigh.' }, reason: { bo: 'མི་གཞན་དང་ཐུག་འཕྲད་བྱུང་ཡང་གྲི་རྩེས་མི་འཛུགས་པའི་ཆེད།', de: 'Verhindert, dass Kolleginnen und Kollegen bei Begegnungen verletzt werden.', en: 'Prevents injuring colleagues when passing each other.' } },
+      { num: 6, rule: { bo: 'གྲི་འཕྱི་སྐབས་གྲི་རྒྱབ་ (Klingenrücken) ཕྱོགས་ནས་རས་ཀྱིས་འཕྱི་དགོས། གྲི་ཁ་ནས་འཕྱི་མི་ཆོག', de: 'Klinge immer vom Messerrücken her abwischen – Schneide zeigt weg von der Hand.', en: 'Always wipe the blade from the spine – keep the sharp edge facing away.' }, reason: { bo: 'གྲི་ཁ་ནས་འཕྱིས་ན་རས་བརྟོལ་ནས་མཛུབ་མོ་གཅོད་པའི་ཉེན་ཁ་ཡོད།', de: 'Beim Wischen über die Schneide schneidet die Klinge durch das Tuch in die Finger.', en: 'Wiping across the sharp edge cuts right through the cloth into your fingers.' } },
+      { num: 7, rule: { bo: 'གྲི་ས་ལ་ལྷུང་སྐབས་ནམ་ཡང་ལག་པས་འཛིན་ཐབས་བྱེད་མི་ཆོག ཕྱིར་ནུར་རྒྱག་དགོས།', de: 'Ein fallendes Messer niemals auffangen! Sofort einen Schritt zurücktreten.', en: 'Never try to catch a falling knife! Step back immediately.' }, reason: { bo: 'ལྷུང་བཞིན་པའི་གྲི་ལ་འཇུས་ན་ལག་མཐིལ་གཏིང་ཟབ་གཅོད་ངེས་ཡིན།', de: 'Ein fallendes Messer hat keine Griffe – das Auffangen führt fast immer zu tiefen Schnitten.', en: 'A falling knife has no handle – catching it almost always causes deep cuts.' } },
+      { num: 8, rule: { bo: 'ལས་ཀ་མ་བྱས་གོང་ཕུ་ཐུང་ཡར་བརྫེས་ཏེ་དམ་པོར་བཟོ་དགོས།', de: 'Ärmel vor der Arbeit eng hochkrempeln.', en: 'Roll up sleeves tightly before starting work.' }, reason: { bo: 'ཕུ་ཐུང་ལྷུག་པོ་གྲི་དང་ཟས་རིགས་ནང་མི་འཁོར་བའི་ཆེད།', de: 'Verhindert Hängenbleiben an Klingen und sorgt für ein freies Sichtfeld.', en: 'Prevents sleeves from catching on blades and keeps your workspace clear.' } },
+      { num: 9, rule: { bo: 'ལས་ཀ་སོ་སོར་འཚམ་པའི་གྲི་ཡང་དག་པ་བེད་སྤྱོད་གཏོང་དགོས།', de: 'Für jede Arbeit das richtige Messer verwenden (nicht als Schraubenzieher/Dosenöffner).', en: 'Use the right knife for the task (never as a screwdriver or can opener).' }, reason: { bo: 'གྲི་ཆག་པ་དང་འདྲེད་ཤོར་བའི་ཉེན་ཁ་འགོག་པའི་ཆེད།', de: 'Zweckentfremdung führt zum Abbrechen der Klinge oder zum Abrutschen.', en: 'Misuse causes blades to snap or slip unpredictably.' } },
+      { num: 10, rule: { bo: 'གྲི་ཁ་རང་ཉིད་ཀྱི་ལུས་པོ་ལས་ཕྱི་ཕྱོགས་སུ་གཏད་དེ་གཅོད་དགོས།', de: 'Immer vom Körper weg schneiden – niemals zum Körper hin.', en: 'Always cut away from your body – never toward yourself.' }, reason: { bo: 'གྲི་ཤོར་ན་ལུས་པོ་དང་བྲང་ཁོག་ལ་མི་ཕོག་པའི་ཆེད།', de: 'Sollte das Messer abrutschen, geht die Bewegung ins Leere statt in den Körper.', en: 'If the knife slips, the blade moves into open space rather than into your body.' } },
+      { num: 11, rule: { bo: 'ཟས་རིགས་འཛིན་པའི་ལག་པའི་མཛུབ་མོ་རྣམས་ནང་དུ་བཀུག་སྟེ་ «སྡེར་མོའི་བཟོ་ལྟ» (Krallengriff) བཟོ་དགོས།', de: 'Fingerspitzen der Haltehand nach innen krümmen (Krallengriff).', en: 'Curl the fingertips of your guiding hand inward (claw grip).' }, reason: { bo: 'མཛུབ་རྩེ་གྲི་ཁ་ནས་སྲུང་སྐྱོབ་བྱེད་པའི་ཐབས་ལམ་མཆོག་ཏུ་གྱུར་པ་ཡིན།', de: 'Die Fingerknöchel führen die Klinge, während die Fingerspitzen sicher geschützt sind.', en: 'Your knuckles guide the blade while keeping fingertips safely out of harm’s way.' } },
+      { num: 12, rule: { bo: 'གྲི་འཁྱེར་ནས་ལས་རོགས་ཀྱི་རྒྱབ་ནས་འགྲོ་སྐབས་སྐད་གསང་མཐོན་པོས་ «གཟབ་གཟབ། རྒྱབ་ན་ཡོད། (Achtung, hinter dir!)» ཞེས་བརྗོད་དགོས།', de: 'Beim Vorbeigehen hinter Kollegen laut warnen: «Achtung, hinter dir!»', en: 'Call out clearly when passing behind colleagues: "Watch out, behind you!"' }, reason: { bo: 'ལས་རོགས་གློ་བུར་དུ་ཁ་ཕྱིར་འཁོར་ན་གྲི་དང་བརྡབ་འཆོས་མི་ཡོང་བའི་ཆེད།', de: 'Verhindert überraschende Drehbewegungen in eine scharfe Klinge hinein.', en: 'Prevents someone from turning unexpectedly into a sharp blade.' } },
+      { num: 13, rule: { bo: 'ལས་རོགས་ཀྱི་གྲི་བེད་སྤྱོད་ལ་དོ་སྣང་བྱེད་པ་དང་ཉེན་ཁ་མཐོང་ན་ཕན་ཚུན་དྲན་སྐུལ་གཏོང་དགོས།', de: 'Auf Kollegen achten, ausreichend Abstand halten und bei Unsicherheit freundlich hinweisen.', en: 'Watch out for colleagues, keep safe spacing, and speak up if something looks unsafe.' }, reason: { bo: 'ཐབ་ཚང་ཆུང་ངུའི་ནང་མཉམ་རུབ་ཀྱིས་བདེ་འཇགས་སྲུང་སྐྱོབ་བྱེད་པའི་ཆེད།', de: 'Teamarbeit und gegenseitige Achtsamkeit verhindern Kollisionen auf engem Raum.', en: 'Teamwork and mutual awareness prevent collisions in tight kitchen spaces.' } },
+      { num: 14, rule: { bo: 'གྲི་བེད་སྤྱོད་ཟིན་རྗེས་འཕྲལ་དུ་གཙང་མ་བཟོས་ཏེ་གྲི་སྣོད་ (Messerblock / Magnetleiste) ནང་འཇོག་དགོས།', de: 'Messer nach Gebrauch sofort reinigen und sicher im Messerblock/an der Magnetleiste versorgen.', en: 'Clean knives immediately after use and store safely in a knife block or magnetic strip.' }, reason: { bo: 'ཅོག་ཙེའི་ཟུར་དུ་བཞག་ན་ས་ལ་ལྷུང་བའམ་རས་འོག་ཏུ་གབ་ནས་རྨས་སྐྱོན་བཟོ།', de: 'Herumliegende Messer (z.B. unter Tüchern) sind eine extreme Verletzungsfalle.', en: 'Knives left lying around (especially under towels) are an extreme hazard.' } }
+    ];
+
+    const DRIVER_10_RULES = [
+      { num: 1, rule: { bo: 'རྐང་འཁོར་དང་གློག་སྒུལ་རྐང་འཁོར་ (E-Bikes) དང་རྐང་ཐང་འགྲོ་མཁན་ལ་དམིགས་བསལ་གཟབ་ནན་བྱེད་དགོས།', de: 'Besondere Vorsicht & Vorfahrt gewähren gegenüber Schwächeren (Velos, E-Bikes, Fussgänger).', en: 'Exercise extra caution & yield to vulnerable road users (bicycles, e-bikes, pedestrians).' }, reason: { bo: 'རྐང་འཁོར་བཞོན་མཁན་མཐོང་དཀའ་ཞིང་མགྱོགས་ཚད་མཐོ་བས་བརྡབ་སྐྱོན་འབྱུང་སླ།', de: 'Zweiräder werden leicht übersehen und haben keine Knautschzone.', en: 'Two-wheelers are easily overlooked and have no protective shell.' } },
+      { num: 2, rule: { bo: 'འཁོར་ལོའི་མིག་ལམ་དུ་མི་མངོན་པའི་ཟུར་ (Toter Winkel) ལ་མགོ་བོ་འཁོར་ནས་ལྟ་དགོས།', de: 'Toten Winkel vor jedem Abbiegen und Spurwechsel konsequent kontrollieren (Schulterblick).', en: 'Always check blind spots (shoulder check) before turning or changing lanes.' }, reason: { bo: 'མེ་ལོང་ནང་མི་མཐོང་བའི་རྐང་འཁོར་དང་རྐང་ཐང་འགྲོ་མཁན་སྲུང་སྐྱོབ་ཆེད།', de: 'Verhindert schwere Abbiegeunfälle mit Fussgängern und Velofahrern.', en: 'Prevents severe turning collisions with pedestrians and cyclists.' } },
+      { num: 3, rule: { bo: 'མདུན་གྱི་རླངས་འཁོར་དང་བར་ཐག་འདང་ངེས་འཇོག་དགོས། (སྐར་ཆ་ ༢ ཀྱི་སྒྲིག་གཞི།)', de: 'Ausreichend Sicherheitsabstand halten (mindestens 2-Sekunden-Regel).', en: 'Maintain sufficient safety distance (minimum 2-second rule).' }, reason: { bo: 'གློ་བུར་དུ་འགོག་མཚམས་འཇོག་དགོས་བྱུང་ཡང་རྒྱབ་ནས་བརྡབ་སྐྱོན་མི་ཡོང་བའི་ཆེད།', de: 'Ermöglicht rechtzeitiges Bremsen bei unerwarteten Stopps.', en: 'Allows timely braking during unexpected stops.' } },
+      { num: 4, rule: { bo: 'རླངས་འཁོར་གཏོང་སྐབས་ལག་ཐོགས་ཁ་པར་ལག་ཏུ་འཛིན་མི་ཆོག སྒྲོམ་སྟེགས་ (Halterung) ནང་འཇོག་དགོས།', de: 'Keine Ablenkung! Smartphone nur in fester Halterung und vor Fahrtantritt einstellen.', en: 'No distraction! Keep smartphone in a fixed mount and configure before driving.' }, reason: { bo: 'སྐར་ཆ་གཉིས་ལ་མིག་གཡེང་ན་རླངས་འཁོར་མི་ཊར་ ༣༠ ལྷག་ལོང་བ་ལྟར་རྒྱུག་གི་ཡོད།', de: 'Ablenkung ist eine Hauptunfallursache im Strassenverkehr und führt zu hohen Bussen.', en: 'Distraction is a leading cause of road crashes and heavy fines.' } },
+      { num: 5, rule: { bo: 'ཆར་པ་དང་ཁངས་། འཁྱགས་པ་ཡོད་སྐབས་མགྱོགས་ཚད་དལ་དུ་གཏོང་དགོས།', de: 'Tempo bei Nässe, Schnee, Eis und schlechter Sicht konsequent anpassen.', en: 'Adjust speed for wet roads, snow, ice, and poor visibility.' }, reason: { bo: 'ལམ་ཁ་འདྲེད་ཤོར་བས་འགོག་མཚམས་བར་ཐག་ (Bremsweg) ལྡབ་མང་པོས་རིང་དུ་འགྲོ།', de: 'Bei Nässe und Glätte verlängert sich der Bremsweg drastisch.', en: 'Wet and icy surfaces dramatically increase braking distances.' } },
+      { num: 6, rule: { bo: 'ཁྲིམས་འགལ་གྱིས་རླངས་འཁོར་འཇོག་མི་ཆོག (རྐང་འཁོར་ལམ་དང་རྐང་ཐང་ལམ། མེ་གསོད་ལམ་བུ་བཅས་སུ་མི་འཇོག)', de: 'Halteverbot beachten (nicht auf Velowegen, Trottoirs oder Feuerwehrzufahrten parkieren).', en: 'Obey no-stopping zones (never park on bike lanes, sidewalks, or fire lanes).' }, reason: { bo: 'གཞན་གྱི་འགྲིམ་འགྲུལ་བདེ་འཇགས་ལ་འགོག་རྐྱེན་དང་ཉེན་ཁ་མི་བཟོ་བའི་ཆེད།', de: 'Gefährdet schwächere Verkehrsteilnehmer und behindert Rettungsfahrzeuge.', en: 'Endangers vulnerable road users and blocks emergency vehicles.' } },
+      { num: 7, rule: { bo: 'རླངས་འཁོར་བཞག་རྗེས་ལག་འགོག་ (Handbremse) འཐེན་པ་དང་རྒྱབ་སྒོ་གྱང་ངོས་སུ་གཏད་དེ་འཇོག་དགོས།', de: 'Fahrzeug sichern (Handbremse, abschliessen) und Heck möglichst nahe Richtung Wand parkieren.', en: 'Secure vehicle (handbrake, lock doors) and park rear doors close to a wall when possible.' }, reason: { bo: 'རླངས་འཁོར་རང་བཞིན་གྱིས་འགྲོ་བ་དང་ཅ་དངོས་རྐུ་འཕྲོག་མི་ཡོང་བའི་ཆེད།', de: 'Schützt vor Wegrollen und erschwert Diebstahl aus dem Laderaum.', en: 'Prevents vehicle rollaway and deters theft from the cargo area.' } },
+      { num: 8, rule: { bo: 'གྲང་ངར་སྐབས་གྱོན་གོས་དྲོན་པོ་དང་ལྕགས་རྩེ་ཅན་གྱི་འདྲེད་འགོག་བདེ་འཇགས་ལྷམ་གྱོན་དགོས།', de: 'Wettergerechte Kleidung und rutschfeste Stahlkappenschuhe beim Be- und Entladen tragen.', en: 'Wear weather-appropriate clothing and slip-resistant steel-toe shoes during loading/unloading.' }, reason: { bo: 'འཁྱགས་པའི་སྟེང་འདྲེད་ཤོར་བ་དང་གྲང་ངད་ཀྱིས་ནད་མི་ཕོག་པའི་ཆེད།', de: 'Schützt vor Unterkühlung und Stürzen auf vereisten Laderampen.', en: 'Protects against hypothermia and falls on icy loading ramps.' } },
+      { num: 9, rule: { bo: 'རླངས་འཁོར་གཏོང་མཁན་ཚང་མས་སྤྱིར་བཏང་གི་བདེ་འཇགས་སྒྲིག་གཞི་ ༡༥ ལའང་བརྩི་སྲུང་བྱེད་དགོས།', de: 'Zusätzlich gelten alle 15 allgemeinen Sicherheitsregeln (inkl. Ladungssicherung & Kühlkette ≤ 5°C).', en: 'Additionally, all 15 general safety rules apply (including cargo securing & cold chain ≤ 5°C).' }, reason: { bo: 'དངོས་ཟོག་སྐྱེལ་འདྲེན་དང་མཛོད་ཁང་ནང་ལས་ཀ་བྱེད་སྐབས་བདེ་འཇགས་ཡོང་ཆེད།', de: 'Sorgt für durchgängige Sicherheit vom Transport bis in die Filiale.', en: 'Ensures seamless safety from transport right into the store.' } },
+      { num: 10, rule: { bo: 'རླངས་འཁོར་གཏོང་མཁན་ཚང་མས་གྲི་བཀོལ་སྤྱོད་ཀྱི་གསེར་གྱི་སྒྲིག་གཞི་ ༡༤ ལའང་བརྩི་སྲུང་བྱེད་དགོས།', de: 'Zusätzlich gelten alle 14 goldenen Messerregeln bei Einsätzen in der Filiale.', en: 'Additionally, all 14 golden knife rules apply when assisting inside branches.' }, reason: { bo: 'ཚོང་ཁང་ནང་རོགས་རམ་བྱེད་སྐབས་གྲིའི་རྨས་སྐྱོན་མི་ཡོང་བའི་ཆེད།', de: 'Verhindert Schnittverletzungen bei Unterstützungsarbeiten in der Produktion.', en: 'Prevents cut injuries when assisting in food production.' } }
+    ];
+
+    const SOPS_DATA = [
+      {
+        id: 'sop1',
+        badge: 'SOP 1',
+        icon: '🧴',
+        title: { bo: 'SOP ༡: དུག་སེལ་རྫས་འགྱུར་བཀོལ་སྤྱོད། (Desinfektionsmittel)', de: 'SOP 1: Desinfektionsmittel (Flächen & Hände)', en: 'SOP 1: Disinfectants (Surface & Hand)' },
+        sections: [
+          {
+            sub: { bo: '༡. ཅོག་ཙེ་དང་ངོས་གཙང་སྦྲ་དུག་སེལ། (Flächen-Desinfektion)', de: '1. Flächen-Desinfektion (ASGS & HACCP)', en: '1. Surface Disinfection (Safety & HACCP)' },
+            points: [
+              { bo: 'ཐོག་མར་སྣུམ་ཚིལ་དང་ཟས་ལྷག་གཙང་མ་བཀྲུས་ཏེ་སྐམ་དུ་འཇུག་དགོས། (དུག་སེལ་སྨན་གྱིས་སྣུམ་ཚིལ་མི་འཇོམས།)', de: 'Erst reinigen & trocknen – Desinfektionsmittel ersetzt keine Reinigung!', en: 'Clean & dry first – disinfectant does not replace cleaning!' },
+              { bo: 'དུག་སེལ་སྨན་བརྒྱབ་རྗེས་སྐར་ཆ་ ༦༠ (60 Sek.) རིང་བཞག་སྟེ་རང་བཞིན་གྱིས་སྐམ་དུ་འཇུག་དགོས།', de: 'Mindestens 60 Sek. Einwirkzeit einhalten und vollständig trocknen lassen vor Lebensmittelkontakt.', en: 'Allow at least 60 seconds contact time and let dry completely before food contact.' },
+              { bo: 'གདོང་ལས་ཕྱི་ཕྱོགས་སུ་གཏད་དེ་གཏོར་དགོས། མེ་འབར་སླ་བའི་རྫས་ཡིན་པས་ཚ་དྲོད་དང་གློག་ཆས་ (Display/Kasse) སྟེང་གཏོར་མི་ཆོག', de: 'Vom Gesicht weg sprühen! Leicht entzündlich – niemals an heisse Flächen, offene Flammen oder Elektronik/Displays sprühen.', en: 'Spray away from face! Highly flammable – never spray on hot surfaces, open flames, or electronics/registers.' },
+              { bo: 'ནམ་ཡང་མིང་བྱང་མེད་པའི་ཤེལ་དམ་གཞན་ནང་བླུགས་མི་ཆོག', de: 'Niemals in andere/unbeschriftete Gefässe umfüllen.', en: 'Never transfer into other/unlabeled containers.' }
+            ]
+          },
+          {
+            sub: { bo: '༢. ལག་པ་དུག་སེལ། (Hand-Desinfektion)', de: '2. Hand-Desinfektion (Geräteschutz & Hygiene)', en: '2. Hand Disinfection (Equipment Protection & Hygiene)' },
+            points: [
+              { bo: 'ཐོག་མར་ལག་པ་འདག་རྫས་ཀྱིས་བཀྲུས་ཏེ་ཤོག་བུས་ཆ་ཚང་སྐམ་པོར་འཕྱི་དགོས། (ལག་པ་རློན་པར་དུག་སེལ་སྨན་བརྒྱབ་ན་ནུས་པ་ཆུང་དུ་འགྲོ།)', de: 'Hände erst waschen und auf komplett trockene Hände auftragen (nasse Hände verdünnen das Mittel!).', en: 'Wash hands first and apply to completely dry hands (wet hands dilute the sanitizer!).' },
+              { bo: 'དུག་སེལ་སྨན་སྐར་ཆ་ ༣༠ རིང་ལག་པར་ཕུར་ཏེ་ཆ་ཚང་སྐམ་པོ་ཆགས་རྗེས་གཞི་ནས་གློག་ཀླད་ (Touchscreen) དང་དངུལ་སྒམ་ལ་རེག་དགོས།', de: 'Vollständig trocknen lassen vor Bedienung von Touchscreen, Waage oder Kasse (Geräteschutz!).', en: 'Let dry completely before operating touchscreens, scales, or registers (protects equipment!).' },
+              { bo: 'པགས་པ་སྲུང་བའི་སྣུམ་ (Hautschutzcreme) དུས་ཐོག་ཏུ་བྱུགས་ཏེ་ལག་པ་མི་སེར་བར་བྱེད་དགོས།', de: 'Regelmässig Hautschutz- und Pflegecreme verwenden.', en: 'Apply skin protection and care cream regularly.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sop2',
+        badge: 'SOP 2',
+        icon: '🔥',
+        title: { bo: 'SOP ༢: མེ་སྦར་ཡོ་བྱད། (Flambierer – Globus / Warme Küche)', de: 'SOP 2: Flambierer (Globus / Warme Küche)', en: 'SOP 2: Culinary Torch (Globus / Hot Kitchen)' },
+        sections: [
+          {
+            sub: { bo: '༡. བེད་སྤྱོད་དང་རླངས་རྫས་བླུགས་སྟངས། (ASGS & HACCP)', de: '1. Sichere Bedienung, Nachfüllen & HACCP', en: '1. Safe Operation, Refilling & HACCP' },
+            points: [
+              { bo: 'ཡོ་བྱད་ཆ་ཚང་གྲང་མོ་ཆགས་རྗེས་ཁོ་ནར་རླངས་རྫས་བླུགས་དགོས། ཚ་དྲོད་དང་དུ་འཐེན་འཕྲུལ་ (Abzugshaube) འོག་ཏུ་བླུགས་མི་ཆོག', de: 'Nur komplett kalt befüllen! Nicht nahe Hitzequellen oder laufender Abzugshaube nachfüllen.', en: 'Refill ONLY when completely cold! Never refill near heat sources or running exhaust hoods.' },
+              { bo: 'མེ་ཐུབ་པའི་ལྕགས་སྡེར་སྟེང་ཁོ་ནར་མེ་སྦར་དགོས། གཅོད་གདན་ (Schneidebrett) སྟེང་གཏན་ནས་མེ་སྦར་མི་ཆོག', de: 'Nicht auf Schneidebrett flambieren, sondern ausschliesslich auf feuerfester Unterlage!', en: 'Do NOT torch on cutting boards – use exclusively a fireproof tray/surface!' },
+              { bo: 'མུ་མཐུད་ནས་སྐར་མ་ ༢ (max. 2 Min.) ལས་མང་བ་མེ་འབར་དུ་འཇུག་མི་ཆོག', de: 'Maximal 2 Min. Dauerbetrieb (Überhitzungs- & Explosionsschutz).', en: 'Maximum 2 minutes continuous operation (overheating & explosion protection).' },
+              { bo: 'སུ་ཤི་མེ་སྦར་ཟིན་མ་ཐག་འཕྲལ་དུ་གྲང་མཛོད་ནང་བཞག་སྟེ་གྲང་ཚད་ (Kühlkette) སླར་གསོ་བྱེད་དགོས།', de: 'Kühlkette sofort wiederherstellen (HACCP-Temperaturgrenzwert ≤ 5°C einhalten).', en: 'Restore cold chain immediately (maintain HACCP temperature limit ≤ 5°C).' }
+            ]
+          },
+          {
+            sub: { bo: '༢. གཙང་སྦྲ་དང་འཕྲུལ་ཆས་སྲུང་སྐྱོབ། (Geräteschutz)', de: '2. Reinigung & Geräteschutz', en: '2. Cleaning & Equipment Protection' },
+            points: [
+              { bo: 'གཙང་སྦྲ་མ་བྱས་གོང་སྒོ་ལྕགས་ «Lock» སྟེང་བསྒྱུར་བ་དང་ཆ་ཚང་གྲང་དུ་འཇུག་དགོས།', de: 'Vor Reinigung Lock-Schalter aktivieren und vollständig abkühlen lassen.', en: 'Engage Lock switch before cleaning and allow to cool completely.' },
+              { bo: 'རས་རློན་པས་ཕྱི་ངོས་འཕྱིས་རྗེས་རས་སྐམ་པོས་འཕྱི་དགོས།', de: 'Nur mit einem feuchten Tuch abwischen und trocken reiben.', en: 'Wipe only with a damp cloth and rub dry.' },
+              { bo: 'ནམ་ཡང་ཆུ་ནང་བསྣུབ་པ་དང་སྣོད་ཆས་འཁྲུད་འཕྲུལ་ (Spülmaschine) ནང་འཇུག་མི་ཆོག', de: 'Absolutes Wasser- und Spülmaschinenverbot!', en: 'Strictly forbidden to immerse in water or put in the dishwasher!' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sop3',
+        badge: 'SOP 3',
+        icon: '🫧',
+        title: { bo: 'SOP ༣: སྣོད་ཆས་འཁྲུད་འཕྲུལ། (Geschirrspülmaschine)', de: 'SOP 3: Geschirrspülmaschine (Betrieb & Geräteschutz)', en: 'SOP 3: Dishwasher (Operation & Protection)' },
+        sections: [
+          {
+            sub: { bo: '༡. ཉིན་རེའི་བེད་སྤྱོད་དང་ HACCP དྲོད་ཚད།', de: '1. Sicherer Betrieb & HACCP-Temperaturen', en: '1. Safe Operation & HACCP Temperatures' },
+            points: [
+              { bo: 'སྣོད་ཆས་ནང་གི་ཟས་ལྷག་རགས་པ་རྣམས་གད་སྙིགས་སྣོད་ནང་བླུགས་རྗེས་འཕྲུལ་འཁོར་ནང་འཇུག་དགོས།', de: 'Grobes vorher abstreifen und Körbe nicht überladen.', en: 'Scrape off coarse food scraps beforehand and do not overload racks.' },
+              { bo: 'འཁྲུད་བཞིན་པའི་སྐབས་སྒོ་བཙན་གྱིས་ཕྱེ་མི་ཆོག སྒོ་ཕྱེ་སྐབས་རླངས་ཚ་མི་ཕོག་པའི་ཆེད་གདོང་ཕྱོགས་གཞན་དུ་འཁོར་དགོས།', de: 'Nicht vorzeitig aufreissen! Beim Öffnen Dampf abwarten und Gesicht wegdrehen (Verbrühungsgefahr).', en: 'Do not yank open mid-cycle! Wait for steam to clear and turn face away (scalding risk).' },
+              { bo: 'དྲོད་ཚད་ཞིབ་བཤེར། འཁྲུད་ཆུ་གཙོ་བོ་ 60–65°C དང་མཐའ་མའི་བཤལ་ཆུ་ཉུང་མཐར་ 80–85°C ཡོད་དགོས།', de: 'Hauptspülung 60–65°C / Nachspülung mind. 80–85°C prüfen. Korb nur an den Griffen entnehmen.', en: 'Verify Main wash 60–65°C / Final rinse min. 80–85°C. Remove racks using handles only.' }
+            ]
+          },
+          {
+            sub: { bo: '༢. ཉིན་མཇུག་གི་གཙང་སྦྲ་དང་འཕྲུལ་ཆས་སྲུང་སྐྱོབ།', de: '2. Reinigung & Geräteschutz', en: '2. Daily Cleaning & Equipment Protection' },
+            points: [
+              { bo: 'གློག་སྒོ་གཙོ་བོ་བསད་རྗེས་སྐར་མ་ ༡༠ (10 Min.) རིང་གྲང་དུ་འཇུག་དགོས།', de: 'Ausschalten und 10 Min. abkühlen lassen vor der Reinigung.', en: 'Switch off and allow 10 minutes to cool before cleaning.' },
+              { bo: 'ལག་ཤུབས་གྱོན་ནས་ཚགས་མ་ (Siebe) གཙང་མ་བཟོ་དགོས། ཤེལ་ཆག་དང་ཤིང་ཐུར་རྣོན་པོར་གཟབ་དགོས།', de: 'Handschuhe tragen! Vorsicht vor Glasscherben und Holzspiesschen im Sieb.', en: 'Wear gloves! Watch out for broken glass and wooden skewers in the sieve.' },
+              { bo: 'མཚན་མོར་འཕྲུལ་འཁོར་གྱི་སྒོ་ཅུང་ཟད་ཕྱེ་ནས་སྐམ་དུ་འཇུག་དགོས། གློག་སྒོར་ཆུ་གཏོར་མི་ཆོག', de: 'Haube über Nacht spaltbreit offen lassen. Kein Hochdruckreiniger und keine Handbrause aufs Display richten!', en: 'Leave hood slightly ajar overnight. Never spray pressure washer or hand shower onto the display!' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sop4',
+        badge: 'SOP 4',
+        icon: '📦',
+        title: { bo: 'SOP ༤: དངོས་པོ་ལྕི་པོ་འདེགས་སྟངས་དང་མཛོད་ཁང་སྒྲིག་གཞི།', de: 'SOP 4: Heben schwerer Lasten & Verräumen von Waren', en: 'SOP 4: Heavy Lifting & Storing Goods' },
+        sections: [
+          {
+            sub: { bo: '༡. ལུས་པོར་གནོད་མེད་དངོས་པོ་འདེགས་སྟངས་དང་ PSA', de: '1. Ergonomisches Heben & Pflicht-PSA', en: '1. Ergonomic Lifting & Mandatory PPE' },
+            points: [
+              { bo: 'ལྗིད་ཚད་ 15 kg ལས་བརྒལ་བའི་དངོས་པོ་ནམ་ཡང་གཅིག་པུས་འདེགས་མི་ཆོག འདྲུད་འཁོར་རམ་ལས་རོགས་མཉམ་དུ་འདེགས་དགོས།', de: 'Lasten > 15 kg immer zu zweit oder mit Hilfsmitteln (Rollwagen/Hubwagen) bewegen.', en: 'Always move loads > 15 kg with two people or using carts/pallet jacks.' },
+              { bo: 'པུས་མོ་བཀུག་སྟེ་སྒལ་ཚིགས་དྲང་པོར་བསྲང་ནས་ཡར་འདེགས་དགོས།', de: 'In die Knie gehen & Rücken gerade halten – niemals mit rundem Rücken heben.', en: 'Bend knees & keep back straight – never lift with a rounded back.' },
+              { bo: 'ལྕགས་རྩེ་ཅན་གྱི་བདེ་འཇགས་ལྷམ་ (Stahlkappenschuhe) དང་འཁྱགས་མཛོད་ནང་གྲང་འགོག་སྟོད་ཐུང་ (Kälteschutzjacke) གྱོན་དགོས།', de: 'PSA tragen: Stahlkappenschuhe und im Tiefkühlraum zwingend Kälteschutzjacke.', en: 'Wear PPE: steel-toe safety shoes and cold-protection jacket inside freezer rooms.' }
+            ]
+          },
+          {
+            sub: { bo: '༢. མཛོད་ཁང་དང་འཁྱགས་མཛོད་བཀོད་སྒྲིག (FIFO & HACCP)', de: '2. Lagerordnung, FIFO & Kühlkette', en: '2. Storage Order, FIFO & Cold Chain' },
+            points: [
+              { bo: 'དངོས་ཟོག་འབྱོར་མ་ཐག་འཁྱགས་མཛོད་དང་གྲང་མཛོད་ཀྱི་དངོས་ཟོག་རྣམས་སྔོན་ལ་མཛོད་ཁང་ནང་འཇུག་དགོས།', de: 'Kühl- und Tiefkühlware immer zuerst verräumen (Kühlkette schützen!).', en: 'Always put away chilled and frozen goods first (protect the cold chain!).' },
+              { bo: 'FIFO སྒྲིག་གཞི་ (སྔོན་ལ་འབྱོར་བ་སྔོན་ལ་སྤྱོད་པ།) དང་དངོས་པོ་ལྕི་བ་བང་ཁྲིའི་འོག་དང་དཀྱིལ་དུ་འཇོག་དགོས།', de: 'FIFO-Prinzip einhalten; schwere Lasten unten/Mitte im Regal lagern, leichte oben.', en: 'Follow FIFO; store heavy loads on bottom/middle shelves and light items on top.' },
+              { bo: 'ཟས་རིགས་ནམ་ཡང་ས་ཐོག་ཏུ་ཐད་ཀར་འཇོག་མི་ཆོག བྲོས་བྱོལ་ལམ་བུ་གཙང་མར་འཇོག་དགོས།', de: 'Nichts direkt auf den Boden lagern (Paletten/Kisten nutzen) und Fluchtwege stets frei halten.', en: 'Never store anything directly on the floor (use pallets/crates) and keep escape routes clear.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sop5',
+        badge: 'MACHINES',
+        icon: '⚙️',
+        title: { bo: 'ཉེན་ཁ་ཡོད་པའི་འཕྲུལ་འཁོར་དང་ལག་ཆ་ཁག', de: 'Maschinen & Arbeitsmittel mit Gefahrenpotenzial', en: 'Machinery & Hazardous Work Equipment' },
+        sections: [
+          {
+            sub: { bo: 'འཕྲུལ་འཁོར་བཀོལ་སྤྱོད་ཀྱི་རྩ་བའི་སྒྲིག་གཞི།', de: 'Verbindliche Sicherheitsvorgaben', en: 'Mandatory Safety Requirements' },
+            points: [
+              { bo: 'ཡིག་ཐོག་གི་སློབ་སྟོན་ (Schriftliche Einweisung) ཐོབ་རྗེས་ཁོ་ནར་འཕྲུལ་འཁོར་བཀོལ་སྤྱོད་བྱེད་ཆོག', de: 'Bedienung nur nach dokumentierter, schriftlicher Einweisung erlaubt.', en: 'Operation permitted only after documented written instruction.' },
+              { bo: 'ཛ་དྲག་གློག་གསོད་མཐེབ་གནོན་ (Not-Aus) ག་པར་ཡོད་མེད་ཤེས་དགོས། འཕྲུལ་འཁོར་འཁོར་བཞིན་པའི་སྐབས་ལག་པ་ནང་དུ་བརྐྱངས་མི་ཆོག', de: 'Position des Not-Aus kennen; niemals Hände in laufende Maschinen greifen.', en: 'Know Emergency-Stop (Not-Aus) location; never put hands into running machines.' },
+              { bo: 'གཙང་སྦྲ་དང་ཞིག་གསོ་བྱེད་སྐབས་གློག་སྒོ་བསད་དེ་གློག་སྐུད་ཕྱིར་འཐེན་དགོས།', de: 'Reinigung und Störungsbehebung ausschliesslich im ausgeschalteten Zustand (Netzstecker ziehen).', en: 'Clean and clear jams exclusively when powered off (unplug power cord).' },
+              { bo: 'སྒེར་གྱི་གྲི་ (Eigene Messer) འགན་འཛིན་ནམ་ SIBE / GL གྱིས་བརྟག་དཔྱད་ཆོག་མཆན་སྤྲད་རྗེས་ཁོ་ནར་བེད་སྤྱོད་གཏོང་ཆོག', de: 'Eigene Messer dürfen nur nach Prüfung und Freigabe durch Führungskraft / SIBE / GL verwendet werden.', en: 'Personal knives may only be used after inspection and approval by Supervisor / SIBE / Management.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const EMERGENCY_DATA = {
+      tiers: [
+        {
+          badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40',
+          title: { bo: 'རིམ་པ་ ༡: རྨས་སྐྱོན་ཆུང་ཙག (Stufe 1: Bagatellfall)', de: 'Stufe 1: Bagatellfall (Erste Hilfe)', en: 'Tier 1: Minor Incident (First Aid)' },
+          steps: [
+            { bo: 'ལས་ཀ་མཚམས་བཞག་སྟེ་མྱུར་སྐྱོབ་སྒམ་ནས་སྨན་བཅོས་བྱེད་པ།', de: 'Arbeit sofort unterbrechen & Erste-Hilfe-Material anwenden.', en: 'Stop work immediately & apply first-aid supplies.' },
+            { bo: 'འགན་འཛིན་ལ་འཕྲལ་དུ་བརྡ་ལན་སྤྲོད་པ།', de: 'Vorgesetzten umgehend informieren.', en: 'Inform supervisor immediately.' },
+            { bo: 'སྨན་བཅོས་ཟིན་ཐོའི་དེབ་ (Verbandbuch Art. 36 ArGV 3) ནང་འགོད་པ།', de: 'Eintrag im Verbandbuch (Art. 36 ArGV 3) / WhatsApp-Meldung.', en: 'Record entry in First Aid Logbook (Art. 36 ArGV 3).' }
+          ]
+        },
+        {
+          badge: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/40',
+          title: { bo: 'རིམ་པ་ ༢: སྨན་པར་བསྟེན་དགོས་པ། (Stufe 2: Arztfall)', de: 'Stufe 2: Arztfall (Arztbesuch nötig)', en: 'Tier 2: Doctor Visit Required' },
+          steps: [
+            { bo: 'ཐོག་མའི་སྨན་བཅོས་བྱས་རྗེས་སྨན་པའམ་སྨན་ཁང་དུ་འགྲོ་བ།', de: 'Erste Hilfe leisten & Arzt oder Notfallpraxis aufsuchen.', en: 'Provide first aid & visit a doctor or urgent care clinic.' },
+            { bo: 'འགན་འཛིན་ལ་འཕྲལ་དུ་སྙན་སེང་ཞུ་བ། (ཆུ་ཚོད་ ༢༤ ནང་ཚུད་ཉེན་སྲུང་སྙན་ཞུ་འབུལ་དགོས།)', de: 'Vorgesetzten sofort melden (Unfallmeldung an UKA innert 24h!).', en: 'Report to supervisor immediately (UKA insurance report within 24h!).' },
+            { bo: 'སྨན་པའི་དཔང་ཡིག་ (Arztzeugnis) འགན་འཛིན་ལ་སྤྲོད་པ།', de: 'Arztzeugnis unverzüglich an Vorgesetzten weiterleiten.', en: 'Forward medical certificate promptly to supervisor.' }
+          ]
+        },
+        {
+          badge: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/40',
+          title: { bo: 'རིམ་པ་ ༣: ཛ་དྲག་མྱུར་སྐྱོབ། (Stufe 3: Notfall 144)', de: 'Stufe 3: Notfall (Rettungsdienst 144)', en: 'Tier 3: Life-Threatening Emergency (144)' },
+          steps: [
+            { bo: 'འཕྲལ་དུ་ 144 ལ་ཁ་པར་གཏོང་བ་དང་ W-དྲི་བ་ ༦ ལ་ལན་འདེབས་པ།', de: 'Sofort Rettungsdienst 144 alarmieren & die 6 W-Fragen beantworten.', en: 'Call Ambulance 144 immediately & answer the 6 W-questions.' },
+            { bo: 'ཚེ་སྲོག་སྐྱོབ་པའི་མྱུར་སྐྱོབ་བྱེད་པ་དང་མྱུར་སྐྱོབ་རླངས་འཁོར་ལ་སྣེ་ལེན་བྱེད་པ།', de: 'Lebensrettende Sofortmassnahmen & Einweiser für Sanität stellen.', en: 'Perform life-saving measures & send someone to guide ambulance.' },
+            { bo: 'འགན་འཛིན་དང་ SIBE ལ་འཕྲལ་དུ་བརྡ་ལན་གཏོང་བ།', de: 'Vorgesetzten und SIBE umgehend benachrichtigen.', en: 'Notify supervisor and Safety Officer (SIBE) immediately.' }
+          ]
+        }
+      ],
+      wounds: [
+        { bo: 'ལས་ཀ་འཕྲལ་དུ་མཚམས་བཞག་སྟེ་རྨ་ཁ་ཆུ་གཙང་མས་བཀྲུ་བ་དང་དུག་སེལ་སྨན་བྱུག་དགོས།', de: 'Arbeit sofort stoppen, Wunde unter fliessendem Wasser spülen & desinfizieren.', en: 'Stop work immediately, rinse wound under running water & disinfect.' },
+        { bo: 'ཁྲག་མང་པོ་ཐོན་ན་གནོན་ཤུགས་རས་དཀྲིས་ (Druckverband) བརྒྱབ་སྟེ་ལག་པ་ཡར་འདེགས་དགོས།', de: 'Bei starker Blutung Druckverband anlegen und betroffenes Körperteil hochlagern.', en: 'For heavy bleeding, apply a pressure bandage and elevate the limb.' },
+        { bo: 'ཟས་རིགས་ལས་ཀའི་ཁུལ་དུ་སྨན་རས་རྐྱང་པ་ (offenes Pflaster) གྱོན་མི་ཆོག ཆུ་འགོག་མཛུབ་ཤུབས་སམ་འགྱིག་ལག་ཤུབས་ངེས་པར་དུ་གྱོན་དགོས།', de: 'KEIN offenes Pflaster im Lebensmittelbereich! Pflaster + zwingend flüssigkeitsdichter Fingerling / Gummihandschuh.', en: 'NO open plaster in food zones! Plaster + mandatory watertight finger cot / rubber glove.' },
+        { bo: 'ཁྲག་གིས་འབག་བཙོག་ཤོར་བའི་ཟས་རིགས་ཚང་མ་འཕྲལ་དུ་གད་སྙིགས་ནང་དོར་དགོས།', de: 'Kontaminierte Lebensmittel sofort entsorgen und Arbeitsfläche desinfizieren.', en: 'Immediately discard contaminated food and disinfect work surfaces.' },
+        { bo: 'སྨན་བཅོས་ཟིན་ཐོའི་དེབ་ (Verbandbuch Art. 36 ArGV 3) ནང་ངེས་པར་དུ་འགོད་དགོས།', de: 'Jede Wundversorgung im Verbandbuch (Art. 36 ArGV 3) protokollieren.', en: 'Log every wound treatment in the First Aid Logbook (Art. 36 ArGV 3).' }
+      ],
+      burns: [
+        { bo: 'ཚ་དྲོད་ཀྱི་འབྱུང་རྩ་འཕྲལ་དུ་གསོད་པའམ་ཕྱིར་འཐེན་བྱེད་དགོས།', de: 'Hitzequelle sofort ausschalten oder entfernen.', en: 'Turn off or remove the heat source immediately.' },
+        { bo: 'སྐར་མ་ ༡༥–༢༠ རིང་ཆུ་དྲོད་འཇམ་ (handwarm - འཁྱགས་ཆུ་མིན།) གྱིས་གྲང་མོ་བཟོ་དགོས།', de: '15–20 Min. mit handwarmem Wasser (NICHT eiskalt!) kühlen.', en: 'Cool for 15–20 minutes with lukewarm water (NOT ice-cold!).' },
+        { bo: 'པགས་པར་འབྱར་བའི་གྱོན་གོས་ནམ་ཡང་བཙན་གྱིས་བཤུ་མི་ཆོག', de: 'Festgebackene Kleidung niemals abreissen!', en: 'Never rip off clothing stuck to the burn!' },
+        { bo: 'འབྱར་བ་མེད་པའི་གཙང་མའི་སྨན་རས་འགེབས་དགོས། ཕྱེ་མ་དང་མར། སོ་སྨན་སོགས་གཏན་ནས་བྱུག་མི་ཆོག་ལ་ཆུ་བུར་བརྟོལ་མི་ཆོག', de: 'Sterile, nicht-verklebende Kompresse auflegen. KEINE Hausmittel (Mehl, Butter, Zahnpasta) und Brandblasen nicht aufstechen!', en: 'Apply sterile non-stick compress. NO home remedies (flour, butter, toothpaste) and never pop blisters!' }
+      ],
+      fire: [
+        { bo: 'རྩ་དོན། «ལྟ་བ་ — བསམ་བློ་གཏོང་བ་ — ལག་ལེན་བསྟར་བ།» (Schauen - Denken - Handeln)', de: 'Grundsatz: «Schauen – Denken – Handeln»', en: 'Principle: "Look – Think – Act"' },
+        { bo: '༡. ཉེན་བརྡ་གཏོང་བ། (Alarmieren): མི་གཞན་ལ་ཉེན་བརྡ་གཏོང་བ་དང་ 118 ལ་ཁ་པར་གཏོང་བ།', de: '1. Alarmieren: Kollegen warnen & Feuerwehr 118 anrufen.', en: '1. Warn: Alert colleagues & call Fire Brigade 118.' },
+        { bo: '༢. མི་སྐྱོབ་པ། (Retten): ཉེན་ཁ་ཅན་གྱི་མི་རྣམས་ཕྱིར་འདོན་པ། སྒོ་དང་སྒེའུ་ཁུང་རྒྱག་པ།', de: '2. Retten: Personen in Sicherheit bringen, Türen & Fenster schliessen (nicht abschliessen).', en: '2. Rescue: Evacuate people to safety, close doors & windows (do not lock).' },
+        { bo: '༣. མེ་གསོད་པ། (Löschen): མེ་གསོད་ཡོ་བྱད་དམ་མེ་འགོག་རས་གདན་ (Löschdecke) སྤྱོད་པ། གློག་སྐས་ནམ་ཡང་བཀོལ་མི་ཆོག', de: '3. Löschen (Feuerlöscher/Löschdecke). NIE Aufzug benutzen! Zum Sammelplatz gehen.', en: '3. Extinguish (extinguisher/fire blanket). NEVER use elevator! Go to assembly point.' }
+      ],
+      ghs: [
+        { code: 'GHS06', icon: '☠️', name: { bo: 'དུག་ཤེད་ཅན།', de: 'Giftig', en: 'Toxic' } },
+        { code: 'GHS02', icon: '🔥', name: { bo: 'མེ་འབར་སླ་བ།', de: 'Leichtentzündlich', en: 'Flammable' } },
+        { code: 'GHS01', icon: '💥', name: { bo: 'འབར་གས་ཉེན་ཁ།', de: 'Explosionsgefährlich', en: 'Explosive' } },
+        { code: 'GHS09', icon: '🐟', name: { bo: 'ཁོར་ཡུག་ལ་གནོད་པ།', de: 'Umweltgefährlich', en: 'Environmental Hazard' } },
+        { code: 'GHS08', icon: '🫁', name: { bo: 'འཕྲོད་བསྟེན་ཉེན་ཁ།', de: 'Gesundheitsschädlich', en: 'Health Hazard' } },
+        { code: 'GHS05', icon: '🧪', name: { bo: 'འཇོམས་བྱེད་རྫས།', de: 'Ätzend', en: 'Corrosive' } },
+        { code: 'GHS07', icon: '⚠️', name: { bo: 'གནོད་སྐྱོན་དང་ཟ་འཕྲུག', de: 'Reizend', en: 'Irritant' } },
+        { code: 'GHS03', icon: '⭕', name: { bo: 'མེ་ཤུགས་སྤེལ་བྱེད།', de: 'Brandfördernd', en: 'Oxidizing' } }
+      ]
+    };
+
+    const HACCP_TEMPS = [
+      { icon: '❄️', zone: { bo: 'འཁྱགས་མཛོད་ཁང་། (Tiefkühl)', de: 'Tiefkühlung', en: 'Freezer Storage' }, temp: '≤ -18 °C', color: 'bg-indigo-500/10 border-indigo-500/30 text-indigo-800 dark:text-indigo-200' },
+      { icon: '🍣', zone: { bo: 'སུ་ཤི་ཉ་རྗེན་པ་དང་གྲང་མཛོད།', de: 'Sushi-Fisch / Kühlung', en: 'Sushi Fish / Chiller' }, temp: '≤ +2 °C bis +5 °C', color: 'bg-sky-500/10 border-sky-500/30 text-sky-800 dark:text-sky-200' },
+      { icon: '♨️', zone: { bo: 'ཟས་རིགས་ཚ་པོ་ཉར་ཚགས། (Heissausgabe)', de: 'Heissausgabe / Warmhaltung', en: 'Hot Holding / Serving' }, temp: '≥ +65 °C', color: 'bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-200' },
+      { icon: '🫧', zone: { bo: 'སྣོད་ཆས་འཁྲུད་འཕྲུལ་བཤལ་ཆུ།', de: 'Spülmaschine Nachspülung', en: 'Dishwasher Final Rinse' }, temp: '≥ 80 °C – 85 °C', color: 'bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-200' }
+    ];
+
+    const CUTTING_BOARDS = [
+      { colorClass: 'bg-blue-600 text-white', name: { bo: 'སྔོན་པོ། (Blau)', de: 'BLAU', en: 'BLUE' }, use: { bo: 'ཉ་རྗེན་པ་དང་མཚོ་ཟས་རིགས།', de: 'Roher Fisch / Meeresfrüchte', en: 'Raw Fish / Seafood' } },
+      { colorClass: 'bg-emerald-600 text-white', name: { bo: 'ལྗང་ཁུ། (Grün)', de: 'GRÜN', en: 'GREEN' }, use: { bo: 'སྔོ་ཚལ་དང་ཤིང་ཏོག', de: 'Gemüse / Salat / Obst', en: 'Vegetables / Salad / Fruit' } },
+      { colorClass: 'bg-white text-slate-900 border-2 border-slate-300', name: { bo: 'དཀར་པོ། (Weiss)', de: 'WEISS', en: 'WHITE' }, use: { bo: 'སུ་ཤི་འབྲས་དང་ཟ་ཆོག་ཟས་རིགས།', de: 'Sushi-Reis / Fertigprodukte / Backwaren', en: 'Sushi Rice / Ready-to-Eat / Bakery' } },
+      { colorClass: 'bg-red-600 text-white', name: { bo: 'དམར་པོ། (Rot)', de: 'ROT', en: 'RED' }, use: { bo: 'ཤ་རྗེན་པ།', de: 'Rohes Fleisch', en: 'Raw Meat' } },
+      { colorClass: 'bg-yellow-400 text-slate-950', name: { bo: 'སེར་པོ། (Gelb)', de: 'GELB', en: 'YELLOW' }, use: { bo: 'བྱ་ཤ་རྗེན་པ།', de: 'Geflügel (roh)', en: 'Raw Poultry' } },
+      { colorClass: 'bg-amber-800 text-white', name: { bo: 'སྨུག་པོ། (Braun)', de: 'BRAUN', en: 'BROWN' }, use: { bo: 'བཙོས་ཟིན་པའི་ཤ་རིགས།', de: 'Gegartes Fleisch', en: 'Cooked Meat' } }
+    ];
+
+    const DAILY_CHECKLIST_GROUPS = [
+      {
+        id: 'opening',
+        title: { bo: '༡. ཞོགས་པའི་ཞིབ་བཤེར། (Morgen-Check)', de: '1. Morgen-Check (Öffnung)', en: '1. Morning Check (Opening)' },
+        items: [
+          { id: 'c1', text: { bo: 'གྲང་མཛོད་ (≤ +5°C) དང་འཁྱགས་མཛོད་ (≤ -18°C) དྲོད་ཚད་ཞིབ་བཤེར་དང་ཐོ་འགོད།', de: 'Kühl- (≤ +2 bis +5°C) und Tiefkühltemperaturen (≤ -18°C) prüfen & protokollieren.', en: 'Check & log chiller (≤ +2 to +5°C) and freezer (≤ -18°C) temperatures.' } },
+          { id: 'c2', text: { bo: 'བྲོས་བྱོལ་ལམ་བུ་དང་མེ་གསོད་ཡོ་བྱད། མྱུར་སྐྱོབ་སྒམ་བཅས་ཀྱི་མདུན་དུ་འགོག་རྐྱེན་མེད་པར་བལྟ་བ།', de: 'Fluchtwege, Feuerlöscher und Verbandskasten auf freien Zugang prüfen.', en: 'Verify escape routes, fire extinguishers, and first-aid kit are unobstructed.' } },
+          { id: 'c3', text: { bo: 'ལྕགས་རྩེ་ཅན་གྱི་བདེ་འཇགས་ལྷམ་གྱོན་པ་དང་ལག་པ་བཀྲུས་ཏེ་དུག་སེལ་བྱེད་པ།', de: 'Rutschfeste Stahlkappenschuhe tragen, Hände waschen & desinfizieren.', en: 'Wear slip-resistant steel-toe shoes, wash & disinfect hands.' } }
+        ]
+      },
+      {
+        id: 'production',
+        title: { bo: '༢. ཉིན་གུང་ལས་ཀའི་སྐབས། (Laufender Betrieb)', de: '2. Laufender Betrieb (Produktion)', en: '2. During Production' },
+        items: [
+          { id: 'c4', text: { bo: 'གཅོད་གདན་ཁ་དོག་དབྱེ་འབྱེད་ (སྔོན་པོ་=ཉ། ལྗང་ཁུ=སྔོ་ཚལ། དཀར་པོ=སུ་ཤི) བརྩི་སྲུང་བྱེད་པ།', de: 'Farbcodierte Schneidebretter einhalten (Blau=Fisch, Grün=Gemüse, Weiss=Sushi-Reis).', en: 'Follow color-coded cutting boards (Blue=Fish, Green=Veg, White=Sushi Rice).' } },
+          { id: 'c5', text: { bo: 'གྲི་སྣོད་འཁྲུད་གཞོང་ནང་མི་འཇོག་པ་དང་སྡེར་མོའི་བཟོ་ལྟས་ (Krallengriff) གཅོད་པ།', de: 'Keine Messer ins Spülbecken legen; Krallengriff und scharfe Klingen nutzen.', en: 'No knives in sink; use claw grip and sharp blades.' } },
+          { id: 'c6', text: { bo: 'མེ་སྦར་ཡོ་བྱད་ (Flambierer) མེ་ཐུབ་ལྕགས་སྡེར་སྟེང་ཁོ་ནར་སྤྱོད་པ་དང་སུ་ཤི་འཕྲལ་དུ་གྲང་བཟོ་བྱེད་པ།', de: 'Flambierer nur auf feuerfester Unterlage nutzen & Kühlkette sofort wiederherstellen.', en: 'Use culinary torch only on fireproof tray & restore cold chain immediately.' } }
+        ]
+      },
+      {
+        id: 'closing',
+        title: { bo: '༣. དགོང་མོའི་གཙང་སྦྲ། (Abend-Reinigung)', de: '3. Abend-Reinigung (Schliessung)', en: '3. Evening Cleaning (Closing)' },
+        items: [
+          { id: 'c7', text: { bo: 'སྣོད་ཆས་འཁྲུད་འཕྲུལ་གློག་བསད་དེ་ཚགས་མ་གཙང་བཟོ་དང་སྒོ་ཅུང་ཟད་ཕྱེ་ནས་འཇོག་པ།', de: 'Geschirrspülmaschine ausschalten, 10 Min. abkühlen, Siebe reinigen & Haube spaltbreit offen lassen.', en: 'Switch off dishwasher, cool 10 min, clean sieves & leave hood slightly ajar.' } },
+          { id: 'c8', text: { bo: 'ཅོག་ཙེ་དང་ཡོ་བྱད་གཙང་འཁྲུད་རྗེས་སྐར་ཆ་ ༦༠ དུག་སེལ་བྱེད་པ།', de: 'Arbeitsflächen reinigen, trocknen und mit 60 Sek. Einwirkzeit desinfizieren.', en: 'Clean surfaces, dry and disinfect with 60s contact time.' } },
+          { id: 'c9', text: { bo: 'རྫས་འགྱུར་ཤེལ་དམ་ཚང་མ་ཁ་བརྒྱབ་སྟེ་མིང་བྱང་མདུན་དུ་གཏད་ནས་བང་ཁྲིར་སྒྲིག་པ།', de: 'Alle Chemikalien verschlossen mit Etikett nach vorne getrennt von Lebensmitteln lagern.', en: 'Store all chemicals tightly closed with labels facing front away from food.' } }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: { bo: '༡. སུད་སིའི་མྱུར་སྐྱོབ་སྨན་བཅོས་རླངས་འཁོར་ (Sanität) གྱི་ཁ་པར་ཨང་གྲངས་ག་རེ་ཡིན་ནམ།', de: '1. Wie lautet die Notrufnummer der Sanität in der Schweiz?', en: '1. What is the Swiss emergency ambulance number?' },
+        options: ['117', '118', '144', '145'],
+        correct: 2,
+        exp: { bo: '144 ནི་སུད་སིའི་མྱུར་སྐྱོབ་སྨན་བཅོས་རླངས་འཁོར་ (Sanität) ཡིན། (117 ཉེན་རྟོག་པ། 118 མེ་གསོད་རུ་ཁག 145 དུག་སེལ་ལྟེ་གནས།)', de: '144 ist die Sanität (117 Polizei, 118 Feuerwehr, 145 Tox Info).', en: '144 is Ambulance (117 Police, 118 Fire, 145 Poison Control).' }
+      },
+      {
+        q: { bo: '༢. སྣུམ་ཚ་པོར་མེ་ཤོར་ན་ཆུ་བླུགས་ཆོག་གམ།', de: '2. Darf man einen Öl- oder Fettbrand mit Wasser löschen?', en: '2. May you extinguish an oil or fat fire with water?' },
+        options: [
+          { bo: 'ཆོག ཆུ་གྲང་མོ་མང་པོ་བླུགས་དགོས།', de: 'Ja, mit viel kaltem Wasser', en: 'Yes, with plenty of cold water' },
+          { bo: 'གཏན་ནས་མི་ཆོག སྣུམ་འབར་གས་འཐོར་བྱུང་སྟེ་ཚེ་སྲོག་ལ་ཉེན་ཁ་ཡོད།', de: 'NIEMALS! Lebensgefährliche Fettexplosion – Löschdecke verwenden.', en: 'NEVER! Life-threatening fat explosion – use a fire blanket.' },
+          { bo: 'སྣུམ་ཉུང་ངུ་ཡིན་ན་ཆོག', de: 'Nur bei kleinen Mengen', en: 'Only for small amounts' }
+        ],
+        correct: 1,
+        exp: { bo: 'ཆུ་དང་སྣུམ་ཚ་པོ་འཕྲད་ན་སྣུམ་འབར་གས་འཐོར་ (Fettexplosion) འབྱུང་བས་མེ་འགོག་རས་གདན་གྱིས་འགེབས་དགོས།', de: 'Wasser verdampft schlagartig und schleudert brennendes Fett explosionsartig durch den Raum.', en: 'Water vaporizes instantly and blasts burning fat across the room.' }
+      },
+      {
+        q: { bo: '༣. དངོས་པོ་ལྕི་པོ་ལྗིད་ཚད་ག་ཚོད་ལས་བརྒལ་ན་གཅིག་པུས་འདེགས་མི་ཆོག་གམ།', de: '3. Ab welchem Gewicht darf eine Last nicht mehr allein gehoben werden?', en: '3. Above what weight must a load never be lifted alone?' },
+        options: ['> 5 kg', '> 15 kg', '> 30 kg', '> 50 kg'],
+        correct: 1,
+        exp: { bo: 'ལྗིད་ཚད་ 15 kg ལས་བརྒལ་ན་འདྲུད་འཁོར་བཀོལ་བའམ་ལས་རོགས་མཉམ་དུ་འདེགས་དགོས།', de: 'Ab > 15 kg müssen Hilfsmittel (Rollwagen/Hubwagen) genutzt oder zu zweit getragen werden.', en: 'Above 15 kg, use carts/pallet jacks or lift together with a colleague.' }
+      },
+      {
+        q: { bo: '༤. ཅོག་ཙེར་དུག་སེལ་སྨན་ (Flächen-Desinfektion) བརྒྱབ་རྗེས་སྐར་ཆ་ག་ཚོད་རིང་འཇོག་དགོས་སམ།', de: '4. Wie lange beträgt die Mindesteinwirkzeit bei der Flächen-Desinfektion?', en: '4. What is the minimum contact time for surface disinfection?' },
+        options: ['5 Sekunden', '15 Sekunden', '60 Sekunden', '10 Minuten'],
+        correct: 2,
+        exp: { bo: 'ཐོག་མར་སྣུམ་ཚིལ་བཀྲུས་ཏེ་སྐམ་རྗེས་དུག་སེལ་སྨན་སྐར་ཆ་ ༦༠ (60 Sek.) རིང་བཞག་སྟེ་སྐམ་དུ་འཇུག་དགོས།', de: 'Nach Reinigung & Trocknung mindestens 60 Sekunden einwirken und trocknen lassen.', en: 'After cleaning & drying, leave on for at least 60 seconds and let dry.' }
+      },
+      {
+        q: { bo: '༥. གྲི་ལག་པ་ནས་ས་ལ་ལྷུང་སྐབས་ག་རེ་བྱེད་དགོས་སམ།', de: '5. Was tust du, wenn dir ein Messer aus der Hand fällt?', en: '5. What should you do if a knife slips out of your hand?' },
+        options: [
+          { bo: 'མགྱོགས་པོར་ལག་པས་འཛིན་ཐབས་བྱེད་དགོས།', de: 'Schnell versuchen, es aufzufangen', en: 'Quickly try to catch it' },
+          { bo: 'ནམ་ཡང་མི་འཛིན་པར་ཕྱིར་ནུར་རྒྱག་དགོས།', de: 'Niemals auffangen – sofort einen Schritt zurücktreten!', en: 'Never catch it – step back immediately!' },
+          { bo: 'རྐང་པས་བཀག་དགོས།', de: 'Mit dem Fuss abbremsen', en: 'Stop it with your foot' }
+        ],
+        correct: 1,
+        exp: { bo: 'ལྷུང་བཞིན་པའི་གྲི་ལ་འཇུས་ན་ལག་མཐིལ་གཏིང་ཟབ་གཅོད་ངེས་ཡིན།', de: 'Ein fallendes Messer hat keine Griffe – zurücktreten schützt Hände und Füsse.', en: 'A falling knife has no handle – stepping back protects hands and feet.' }
+      },
+      {
+        q: { bo: '༦. མེ་སྦར་ཡོ་བྱད་ (Flambierer) མུ་མཐུད་ནས་སྐར་མ་ག་ཚོད་ལས་མང་བ་འབར་དུ་འཇུག་མི་ཆོག་གམ།', de: '6. Wie lange darf der Flambierer maximal im Dauerbetrieb brennen?', en: '6. What is the maximum continuous burn time for the culinary torch?' },
+        options: ['Max. 2 Minuten', 'Max. 10 Minuten', 'Max. 30 Minuten', 'Unbegrenzt'],
+        correct: 0,
+        exp: { bo: 'ཚ་དྲོད་ཆེ་དྲགས་ནས་གས་འཐོར་མི་ཡོང་བའི་ཆེད་མུ་མཐུད་སྐར་མ་ ༢ ལས་མང་བ་སྤྱོད་མི་ཆོག', de: 'Maximal 2 Minuten Dauerbetrieb und nur auf feuerfester Unterlage flambieren.', en: 'Maximum 2 minutes continuous operation, and only on a fireproof surface.' }
+      },
+      {
+        q: { bo: '༧. མེ་སྦར་ཡོ་བྱད་ (Flambierer) སྣོད་ཆས་འཁྲུད་འཕྲུལ་ནང་བཀྲུས་ཆོག་གམ།', de: '7. Darf der Flambierer in der Geschirrspülmaschine gereinigt werden?', en: '7. Can the culinary torch be cleaned in the dishwasher?' },
+        options: [
+          { bo: 'ཆོག', de: 'Ja, im Schonprogramm', en: 'Yes, on gentle cycle' },
+          { bo: 'གཏན་ནས་མི་ཆོག གྲང་མོ་ཆགས་རྗེས་རས་རློན་པས་འཕྱི་དགོས།', de: 'NEIN! Absolutes Wasser-/Spülmaschinenverbot – nur kalt mit feuchtem Tuch abwischen.', en: 'NO! Strictly forbidden in water/dishwasher – wipe with a damp cloth only when cold.' }
+        ],
+        correct: 1,
+        exp: { bo: 'ཆུ་ནང་བསྣུབ་པའམ་སྣོད་ཆས་འཁྲུད་འཕྲུལ་ནང་བཞག་ན་གས་འཐོར་དང་སྐྱོན་ཤོར་བའི་ཉེན་ཁ་ཡོད།', de: 'Absolutes Wasser- und Spülmaschinenverbot!', en: 'Strictly forbidden to immerse in water or put in the dishwasher!' }
+      },
+      {
+        q: { bo: '༨. སྣོད་ཆས་འཁྲུད་འཕྲུལ་གྱི་མཐའ་མའི་བཤལ་ཆུའི་ (Nachspülung) དྲོད་ཚད་ག་ཚོད་ཡོད་དགོས་སམ།', de: '8. Welche Temperatur muss die Nachspülung der Geschirrspülmaschine erreichen?', en: '8. What temperature must the dishwasher final rinse reach?' },
+        options: ['30–40 °C', '50–55 °C', 'Mind. 80–85 °C', '100 °C'],
+        correct: 2,
+        exp: { bo: 'འཁྲུད་ཆུ་གཙོ་བོ་ 60–65°C དང་མཐའ་མའི་བཤལ་ཆུ་ཉུང་མཐར་ 80–85°C ཡོད་དགོས།', de: 'Hauptspülung 60–65°C, Nachspülung mindestens 80–85°C.', en: 'Main wash 60–65°C, final rinse at least 80–85°C.' }
+      },
+      {
+        q: { bo: '༩. ཉ་རྗེན་པ་གཅོད་སྐབས་གཅོད་གདན་ (Schneidebrett) ཁ་དོག་ག་རེ་བེད་སྤྱོད་གཏོང་དགོས་སམ།', de: '9. Welche Schneidebrett-Farbe wird für rohen Fisch verwendet?', en: '9. Which cutting board color is used for raw fish?' },
+        options: [
+          { bo: 'ལྗང་ཁུ། (Grün)', de: 'Grün', en: 'Green' },
+          { bo: 'སྔོན་པོ། (Blau)', de: 'Blau', en: 'Blue' },
+          { bo: 'དམར་པོ། (Rot)', de: 'Rot', en: 'Red' },
+          { bo: 'སེར་པོ། (Gelb)', de: 'Gelb', en: 'Yellow' }
+        ],
+        correct: 1,
+        exp: { bo: 'སྔོན་པོ་ = ཉ་རྗེན་པ། ལྗང་ཁུ་ = སྔོ་ཚལ། དཀར་པོ་ = སུ་ཤི་འབྲས། དམར་པོ་ = ཤ་རྗེན་པ། སེར་པོ་ = བྱ་ཤ། སྨུག་པོ་ = བཙོས་ཤ།', de: 'Blau = Roher Fisch, Grün = Gemüse, Weiss = Sushi-Reis, Rot = Rohes Fleisch, Gelb = Geflügel, Braun = Gegartes Fleisch.', en: 'Blue = Raw Fish, Green = Veg, White = Sushi Rice, Red = Raw Meat, Yellow = Poultry, Brown = Cooked Meat.' }
+      },
+      {
+        q: { bo: '༡༠. ཟས་རིགས་ལས་ཀའི་ཁུལ་དུ་རྨ་ཁར་སྨན་རས་ (Pflaster) རྐྱང་པ་གྱོན་ཆོག་གམ།', de: '10. Darf im Lebensmittelbereich ein offenes Pflaster getragen werden?', en: '10. May an uncovered plaster be worn in food production areas?' },
+        options: [
+          { bo: 'ཆོག', de: 'Ja, wenn es sauber ist', en: 'Yes, if it is clean' },
+          { bo: 'གཏན་ནས་མི་ཆོག སྨན་རས་སྟེང་ཆུ་འགོག་མཛུབ་ཤུབས་སམ་འགྱིག་ལག་ཤུབས་གྱོན་དགོས།', de: 'NEIN! Pflaster + zwingend flüssigkeitsdichter Fingerling / Gummihandschuh darüber.', en: 'NO! Plaster + mandatory watertight finger cot / rubber glove over it.' }
+        ],
+        correct: 1,
+        exp: { bo: 'ཟས་རིགས་འབག་བཙོག་མི་ཡོང་བའི་ཆེད་སྨན་རས་སྟེང་ཆུ་འགོག་མཛུབ་ཤུབས་སམ་ལག་ཤུབས་ངེས་པར་གྱོན་དགོས།', de: 'Kein offenes Pflaster im Lebensmittelbereich; immer im Verbandbuch (Art. 36 ArGV 3) eintragen.', en: 'No open plasters in food zones; always log in First Aid Logbook (Art. 36 ArGV 3).' }
+      },
+      {
+        q: { bo: '༡༡. འཚིག་རྨས་ (Brandwunde) ཕོག་ན་ཆུ་དྲོད་ཚད་གང་འདྲས་སྐར་མ་ག་ཚོད་གྲང་བཟོ་བྱེད་དགོས་སམ།', de: '11. Wie werden Brandwunden richtig gekühlt?', en: '11. How should burns and scalds be cooled properly?' },
+        options: [
+          { bo: 'འཁྱགས་ཆུ་དང་འཁྱགས་པས་སྐར་མ་ ༢', de: '2 Minuten mit Eiswürfeln', en: '2 minutes with ice cubes' },
+          { bo: 'ཆུ་དྲོད་འཇམ་ (handwarm) གྱིས་སྐར་མ་ ༡༥–༢༠', de: '15–20 Minuten mit handwarmem Wasser (nicht eiskalt)', en: '15–20 minutes with lukewarm water (not ice-cold)' },
+          { bo: 'མར་དང་སོ་སྨན་བྱུག་དགོས།', de: 'Mit Butter oder Zahnpasta einreiben', en: 'Apply butter or toothpaste' }
+        ],
+        correct: 1,
+        exp: { bo: 'ཆུ་དྲོད་འཇམ་གྱིས་སྐར་མ་ ༡༥–༢༠ གྲང་མོ་བཟོ་དགོས། འཁྱགས་ཆུ་དང་ཁྱིམ་སྨན་ (མར/ཕྱེ་མ) གཏན་ནས་བཀོལ་མི་ཆོག', de: 'Handwarmes Wasser kühlt schonend; niemals Hausmittel wie Mehl, Butter oder Zahnpasta verwenden.', en: 'Lukewarm water cools gently; never apply home remedies like flour, butter, or toothpaste.' }
+      },
+      {
+        q: { bo: '༡༢. མེ་སྐྱོན་བྱུང་སྐབས་གློག་སྐས་ (Aufzug) བེད་སྤྱོད་གཏོང་ཆོག་གམ།', de: '12. Darf im Brandfall der Aufzug benutzt werden?', en: '12. May you use the elevator during a fire evacuation?' },
+        options: [
+          { bo: 'ཆོག མགྱོགས་པོར་མར་འབབ་ཐུབ།', de: 'Ja, das geht schneller', en: 'Yes, it is faster' },
+          { bo: 'གཏན་ནས་མི་ཆོག སྐས་འཛེགས་བརྒྱུད་འདུ་འཛོམས་ས་ཚིགས་ (Sammelplatz) སུ་འགྲོ་དགོས།', de: 'NIE Aufzug benutzen! Über Treppenhaus zum Sammelplatz gehen.', en: 'NEVER use elevator! Use stairs to proceed to the assembly point.' }
+        ],
+        correct: 1,
+        exp: { bo: 'མེ་སྐྱོན་སྐབས་གློག་ཆད་པ་དང་དུ་བ་འཁྱིལ་བས་གློག་སྐས་ནང་ཚེ་སྲོག་ལ་ཉེན་ཁ་ཡོད།', de: 'Im Brandfall besteht im Aufzug Lebensgefahr durch Stromausfall und Rauchgase.', en: 'Elevators pose life-threatening risks of power failure and smoke inhalation during fires.' }
+      }
+    ];
+
+    // =========================================================================
+    // 4. HEADER & NAVIGATION RENDERER
+    // =========================================================================
+    function renderHeaderAndNav() {
+      const brandEl = document.getElementById('brandTitleContainer');
+      const subEl = document.getElementById('brandSubtitle');
+
+      if (state.lang === 'bo') {
+        brandEl.innerHTML = `<span class="bo-text text-slate-950 dark:text-white">སུ་ཤི་</span><span class="bo-text text-red-600">མ་ནི་ཡ།</span><span class="bo-text text-slate-950 dark:text-white">/ཨེ་ཤི་ཡ་ཞིམ་མགྱོགས་ཟ་མ།</span>`;
+        subEl.innerHTML = `<span class="bo-text">ལས་ཡུལ་བདེ་འཇགས་དང་འཕྲོད་བསྟེན་ལམ་སྟོན། (ASGS &amp; HACCP)</span>`;
+      } else if (state.lang === 'bi') {
+        brandEl.innerHTML = `
+          <span class="bo-text text-slate-950 dark:text-white">སུ་ཤི་</span><span class="bo-text text-red-600">མ་ནི་ཡ།</span><span class="bo-text text-slate-950 dark:text-white">/ཨེ་ཤི་ཡ་ཞིམ་མགྱོགས་ཟ་མ།</span>
+          <span class="mx-1.5 text-slate-300 dark:text-slate-600 font-light">|</span>
+          <span class="latin-text text-slate-950 dark:text-white">Sushi</span><span class="latin-text text-red-600">Mania</span><span class="latin-text text-slate-950 dark:text-white">/Asia DELI</span>
+        `;
+        subEl.innerHTML = `<span class="bo-text">ལས་ཡུལ་བདེ་འཇགས་དང་འཕྲོད་བསྟེན།</span> • <span class="latin-text">ASGS &amp; HACCP Arbeitssicherheit</span>`;
+      } else {
+        brandEl.innerHTML = `<span class="latin-text text-slate-950 dark:text-white">Sushi</span><span class="latin-text text-red-600">Mania</span><span class="latin-text text-slate-950 dark:text-white">/Asia DELI</span>`;
+        subEl.innerHTML = state.lang === 'en'
+          ? 'ASGS &amp; HACCP Workplace Safety &amp; Hygiene Hub • Safety Manual (50 Pages)'
+          : 'ASGS &amp; HACCP Arbeitssicherheit &amp; Hygiene • Sicherheitsregeln (50 Seiten)';
+      }
+
+      // Update active state on the 4 compact buttons
+      ['bo', 'de', 'en', 'bi'].forEach(code => {
+        const btn = document.getElementById(`btn-lang-${code}`);
+        if (!btn) return;
+        const base = code === 'bi'
+          ? 'w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-lg font-black transition cursor-pointer border'
+          : 'w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition cursor-pointer border p-1.5';
+        if (state.lang === code) {
+          btn.className = `${base} bg-red-600 text-white border-red-500 ring-2 ring-red-500/40 shadow-sm`;
+        } else {
+          btn.className = `${base} bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700`;
+        }
+      });
+
+      // Render 7 Navigation Tabs
+      const navEl = document.getElementById('mainNavTabs');
+      navEl.innerHTML = NAV_TABS.map(tab => {
+        const active = state.activeTab === tab.id;
+        return `
+          <button type="button" onclick="setActiveTab('${tab.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 shrink-0 ${
+              active
+                ? 'bg-red-600 text-white shadow-sm'
+                : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
+            }">
+            <span>${tab.icon}</span>
+            <span>${tInline(tab.label)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setLangMode(mode) {
+      state.lang = mode;
+      localStorage.setItem('sm_lang', mode);
+      applyTypographyAndTheme();
+      renderHeaderAndNav();
+      renderMainContent();
+    }
+
+    function setActiveTab(tabId) {
+      state.activeTab = tabId;
+      localStorage.setItem('sm_tab', tabId);
+      renderHeaderAndNav();
+      renderMainContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const banner = document.getElementById('searchStatusBanner');
+      const statusText = document.getElementById('searchStatusText');
+
+      if (val.trim()) {
+        clearBtn.classList.remove('hidden');
+        banner.classList.remove('hidden');
+        statusText.textContent = `🔍 "${val.trim()}"`;
+      } else {
+        clearBtn.classList.add('hidden');
+        banner.classList.add('hidden');
+      }
+      renderMainContent();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('searchStatusBanner').classList.add('hidden');
+      renderMainContent();
+    }
+
+    // =========================================================================
+    // 5. TAB SECTION RENDERERS
+    // =========================================================================
+    const CARD_CLS = 'safety-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs';
+
+    function renderOverviewSection() {
+      const filteredEmergency = EMERGENCY_NUMBERS.filter(n => matchesSearch(n.num) || matchesSearch(n.title) || matchesSearch(n.desc));
+
+      return `
+        <section class="space-y-6">
+          <!-- HERO MOTTO BANNER -->
+          <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-red-700 text-white p-5 sm:p-7 shadow-lg border border-slate-800">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider mb-2">
+              🛡️ ASGS LEITZIEL • BGL M-GRUPPE
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">
+              ${tInline({
+                bo: '«ང་ཚོ་ཚང་མ་བདེ་ཐང་ངང་ཁྱིམ་དུ་ལོག་འདོད་ཡོད།»',
+                de: '«Wir alle wollen gesund nach Hause kommen.»',
+                en: '«We all want to go home healthy and safe.»'
+              })}
+            </h2>
+            <p class="text-sm text-slate-200 mt-2 max-w-3xl">
+              ${tInline({
+                bo: 'ཉེན་ཁ་མཐོང་མ་ཐག་མཚམས་འཇོག — ཉེན་ཁ་སེལ་བ — དེ་ནས་ལས་ཀ་མུ་མཐུད་བྱེད་པ།',
+                de: 'Stopp bei Gefahr – Gefahr beheben – weiterarbeiten! Jede Mitarbeiterin und jeder Mitarbeiter trägt Verantwortung.',
+                en: 'Stop at danger – Fix the hazard – Resume work! Every employee shares safety responsibility.'
+              })}
+            </p>
+          </div>
+
+          <!-- SWISS EMERGENCY SPEED-DIAL CARDS -->
+          <div>
+            <h3 class="text-lg font-extrabold mb-3 flex items-center gap-2">
+              <span>🚨</span>
+              <span>${tInline({ bo: 'སུད་སིའི་མྱུར་སྐྱོབ་ཁ་པར་ཨང་གྲངས། (Direktwahl)', de: 'Schweizer Notrufnummern (Direktwahl)', en: 'Swiss Emergency Numbers (Speed-Dial)' })}</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${filteredEmergency.map(item => `
+                <a href="tel:${item.num}" class="${CARD_CLS} p-4 flex items-start gap-4 group">
+                  <div class="${item.color} text-white rounded-2xl px-3.5 py-2.5 text-center shrink-0 shadow-xs group-hover:scale-105 transition">
+                    <div class="text-lg">${item.icon}</div>
+                    <div class="text-lg font-black tracking-tight">${item.num}</div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-bold">${t(item.title)}</div>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${t(item.desc)}</div>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- INTERNAL CONTACTS + 6 W-QUESTIONS -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="${CARD_CLS} p-5 bg-slate-900 text-white border-slate-800 flex flex-col justify-between space-y-4">
+              <h3 class="text-lg font-extrabold flex items-center gap-2 text-amber-300">
+                <span>📞</span>
+                <span>${tInline({ bo: 'ནང་ཁུལ་འགན་འཛིན་དང་ SIBE འབྲེལ་གཏུགས།', de: 'Interne Kontakte (RL, ASGS & SIBE)', en: 'Internal Management & Safety Contacts' })}</span>
+              </h3>
+              <div class="space-y-3 text-sm">
+                <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs text-slate-400">RL &amp; Auditor D-CH / ASGS-Assistent SUVA</div>
+                    <div class="font-bold text-white text-base">Jens Neumaier</div>
+                  </div>
+                  <a href="tel:+41797241282" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shrink-0 transition">
+                    📞 079 724 12 82
+                  </a>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                  <div class="text-xs text-slate-400">Sicherheitsbeauftragte (SIBE)</div>
+                  <div class="font-bold text-white text-base">Fanny Pilonell</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                  <div class="text-xs text-slate-400">UKA Unfallmeldung</div>
+                  <div class="text-xs text-amber-300 font-semibold mt-0.5">
+                    ${tInline({ bo: 'དོན་རྐྱེན་བྱུང་ནས་ཆུ་ཚོད་ ༢༤ ནང་ཚུད་སྙན་ཞུ་འབུལ་དགོས།', de: 'Unfallmeldung an UKA zwingend innert 24 Stunden!', en: 'Accident report to UKA mandatory within 24 hours!' })}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="${CARD_CLS} p-5">
+              <h3 class="text-lg font-extrabold mb-3 flex items-center gap-2">
+                <span>☎️</span>
+                <span>${tInline({ bo: 'མྱུར་སྐྱོབ་ཁ་པར་གཏོང་སྐབས་ཀྱི་ W-དྲི་བ་ ༦', de: 'Die 6 W-Fragen beim Notruf', en: 'The 6 W-Questions for Emergency Calls' })}</span>
+              </h3>
+              <div class="space-y-2">
+                ${SIX_W_QUESTIONS.map(item => `
+                  <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 flex items-start gap-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-black text-xs shrink-0">${item.w}</span>
+                    <div class="text-xs sm:text-sm">${t(item)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 LEITBILD PRINCIPLES -->
+          <div class="${CARD_CLS} p-5 sm:p-6">
+            <h3 class="text-lg font-extrabold mb-4 flex items-center gap-2">
+              <span>🏛️</span>
+              <span>${tInline({ bo: 'བདེ་འཇགས་དམིགས་ཡུལ་གཙོ་བོ་གསུམ། (Leitbild)', de: 'Leitbild Arbeitssicherheit & Gesundheitsschutz', en: 'Core Safety Mission Principles' })}</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${MISSION_PRINCIPLES.map(p => `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                  <h4 class="font-bold text-red-600 dark:text-red-400 text-base mb-2">${t(p.title)}</h4>
+                  <p class="text-sm text-slate-700 dark:text-slate-300">${t(p.desc)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- ACCIDENT PYRAMID & EMPLOYER / EMPLOYEE DUTIES -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="${CARD_CLS} p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold mb-1 flex items-center gap-2">
+                  <span>🔺</span>
+                  <span>${tInline({ bo: 'བདེ་འཇགས་མཆོད་རྟེན་དཔེ་རིས། (Unfallpyramide)', de: 'Unfallpyramide (1 – 300 – 3\'000 – 30\'000 – 300\'000)', en: 'Safety & Accident Pyramid' })}</span>
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                  ${tInline({ bo: 'ཉེན་ཁ་ཆུང་ངུ་དུས་ཐོག་ཏུ་བཀག་ན་དོན་རྐྱེན་ཚབས་ཆེན་མི་འབྱུང་།', de: 'Jeder gemeldete Beinahe-Unfall verhindert schwere Unfälle.', en: 'Reporting near misses prevents severe workplace accidents.' })}
+                </p>
+              </div>
+              <div class="flex flex-col items-center gap-2 my-auto">
+                ${SAFETY_PYRAMID.map(row => `
+                  <div class="${row.width} ${row.color} rounded-xl px-3 py-1.5 text-center shadow-xs">
+                    <div class="font-black text-xs sm:text-sm">${row.count}</div>
+                    <div class="text-[11px] sm:text-xs opacity-95">${tInline(row.label)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="${CARD_CLS} p-5 border-l-4 border-l-slate-700 dark:border-l-slate-400">
+                <h3 class="text-base sm:text-lg font-extrabold mb-2">
+                  ${tInline({ bo: 'ལས་སྤྲོད་པའི་འགན་འཁྲི། (Pflichten Arbeitgeber)', de: 'Pflichten Arbeitgeber', en: 'Employer Duties' })}
+                </h3>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span><div>${t({ bo: 'ཡིག་ཐོག་སློབ་སྟོན་དང་སྲུང་སྐྱོབ་ཡོ་བྱད་ (PSA) མཁོ་སྤྲོད།', de: 'Instruktion bei Stellenantritt & kostenlose Bereitstellung der PSA.', en: 'Onboarding instruction & free provision of PPE.' })}</div></li>
+                  <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span><div>${t({ bo: 'དོན་རྐྱེན་བྱུང་ན་ཆུ་ཚོད་ ༢༤ ནང་ཚུད་སྙན་ཞུ་འབུལ་བ་དང་སྦྲུམ་མའི་སྲུང་སྐྱོབ་ (Mutterschutz Art. 62 ArGV 1) ལག་བསྟར།', de: '24h-Unfallmeldung sowie konsequenter Mutterschutz (Art. 62 ArGV 1).', en: '24h accident reporting & strict maternity protection (Art. 62 ArGV 1).' })}</div></li>
+                </ul>
+              </div>
+
+              <div class="${CARD_CLS} p-5 border-l-4 border-l-red-600">
+                <h3 class="text-base sm:text-lg font-extrabold mb-2">
+                  ${tInline({ bo: 'ལས་བྱེད་པའི་འགན་འཁྲི། (Pflichten Arbeitnehmer)', de: 'Pflichten Arbeitnehmer', en: 'Employee Duties' })}
+                </h3>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  <li class="flex gap-2"><span class="text-red-500 font-bold">✓</span><div>${t({ bo: 'སྒྲིག་གཞི་བརྩི་སྲུང་དང་ PSA གྱོན་པ། སྲུང་སྐྱོབ་སྒྲིག་ཆས་ཕྱིར་འདོན་མི་ཆོག', de: 'Regeln befolgen, PSA tragen, Schutzeinrichtungen nicht entfernen.', en: 'Follow rules, wear PPE, never remove safety guards.' })}</div></li>
+                  <li class="flex gap-2"><span class="text-red-500 font-bold">✓</span><div>${t({ bo: 'སྐྱོན་ཆ་དང་དོན་རྐྱེན་འཕྲལ་དུ་སྙན་སེང་ཞུ་བ་དང་རིག་པ་དྭངས་གསལ་ངང་ལས་ཀར་ཡོང་བ།', de: 'Mängel & Unfälle sofort melden; nüchtern & arbeitsfähig erscheinen.', en: 'Report defects & accidents immediately; arrive sober & fit for duty.' })}</div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 HAZARD CATEGORIES -->
+          <div class="${CARD_CLS} p-5 sm:p-6">
+            <h3 class="text-lg font-extrabold mb-4 flex items-center gap-2">
+              <span>⚡</span>
+              <span>${tInline({ bo: 'ཉེན་ཁའི་རིགས་ཁག་ ༧ (7 Gefahrenkategorien)', de: '7 Gefahrenkategorien am Arbeitsplatz', en: '7 Workplace Hazard Categories' })}</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              ${HAZARD_PORTFOLIO.filter(h => matchesSearch(h.type) || matchesSearch(h.examples)).map(h => `
+                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60">
+                  <div class="font-bold text-sm mb-1 text-red-600 dark:text-red-400">${t(h.type)}</div>
+                  <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${t(h.examples)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- BREAKS, CUSTOMER AGGRESSION & ERGONOMICS -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="${CARD_CLS} p-5">
+              <h4 class="font-extrabold mb-2 flex items-center gap-2">
+                <span>⏱️</span>
+                <span>${tInline({ bo: 'ངལ་གསོའི་སྒྲིག་གཞི། (Pausen- & Ruhezeiten)', de: 'Pausen- & Ruhezeiten (ArG)', en: 'Breaks & Rest Periods' })}</span>
+              </h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">
+                ${t({
+                  bo: 'ཆུ་ཚོད་ ༥.༥ ལས་མང་ན་སྐར་མ་ ༡༥ དང་། ཆུ་ཚོད་ ༧ ལས་མང་ན་སྐར་མ་ ༣༠། ཆུ་ཚོད་ ༩ ལས་མང་ན་སྐར་མ་ ༦༠ ངལ་གསོ་རྒྱག་དགོས།',
+                  de: 'Ab > 5.5 Std.: mind. 15 Min. Pause; ab > 7 Std.: 30 Min.; ab > 9 Std.: 60 Min. Pause. Regelmässige Pausen beugen Ermüdungsunfällen vor.',
+                  en: '> 5.5h: min. 15 min break; > 7h: 30 min; > 9h: 60 min break. Regular breaks prevent fatigue-related accidents.'
+                })}
+              </p>
+            </div>
+
+            <div class="${CARD_CLS} p-5 border-t-4 border-t-amber-500">
+              <h4 class="font-extrabold mb-2 flex items-center gap-2">
+                <span>🗣️</span>
+                <span>${tInline({ bo: 'མགྲོན་པོའི་ཚིག་རྩུབ་ཞི་འཇགས། (Deeskalation)', de: 'Aggressionen durch Kundschaft', en: 'Customer Aggression (De-escalation)' })}</span>
+              </h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">
+                ${t({
+                  bo: 'ཞི་འཇམ་ངང་བར་ཐག་འཇོག་པ་དང་རྩོད་ལན་མི་རྒྱག་པ། འཇིགས་སྐུལ་བྱུང་ན་འཕྲལ་དུ་འགན་འཛིན་ནམ་ཚོང་ཁང་བདེ་སྲུང་བ་འབོད་དགོས།',
+                  de: 'Ruhig bleiben, Distanz wahren, deeskalieren – nicht provozieren lassen. Bei Drohungen sofort Vorgesetzten oder Sicherheitsdienst rufen!',
+                  en: 'Stay calm, keep distance, de-escalate – do not argue back. Call supervisor or store security immediately if threatened!'
+                })}
+              </p>
+            </div>
+
+            <div class="${CARD_CLS} p-5 border-t-4 border-t-sky-500">
+              <h4 class="font-extrabold mb-2 flex items-center gap-2">
+                <span>🦶</span>
+                <span>${tInline({ bo: 'ཡུན་རིང་ལངས་ནས་ལས་ཀ་བྱེད་པའི་འཕྲོད་བསྟེན།', de: 'Ergonomie / Langes Stehen', en: 'Ergonomics / Prolonged Standing' })}</span>
+              </h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">
+                ${t({
+                  bo: 'ལྷམ་མཐིལ་འཇམ་པོ་ (dämpfende Einlagen) བཀོལ་བ་དང་ལངས་སྟངས་བརྗེ་བ། ལུས་པོ་བརྐྱང་བསྐུམ་གྱི་ལུས་སྦྱོང་ (Ausgleichsübungen) བྱེད་དགོས།',
+                  de: 'Dämpfende Einlagen in den Sicherheitsschuhen nutzen, Standposition wechseln, Gewicht verlagern und regelmässige Ausgleichsübungen machen.',
+                  en: 'Use shock-absorbing insoles in safety shoes, shift stance regularly, and perform simple stretching exercises.'
+                })}
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function toggleRuleCard(key) {
+      state.expandedRules[key] = state.expandedRules[key] === false ? true : false;
+      renderMainContent();
+    }
+
+    function renderRulesCardList(rulesArray, prefix, accentColor) {
+      const filtered = rulesArray.filter(r => matchesSearch(r.rule) || matchesSearch(r.reason) || matchesSearch(String(r.num)));
+      if (!filtered.length) {
+        return `<div class="p-6 text-center text-slate-500 text-sm">No matching rules found for "${state.searchQuery}".</div>`;
+      }
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${filtered.map(item => {
+            const key = `${prefix}_${item.num}`;
+            const isExpanded = state.expandedRules[key] !== false; // Expanded by default for instant readability
+            return `
+              <div onclick="toggleRuleCard('${key}')" class="${CARD_CLS} p-4 flex items-start gap-3.5 cursor-pointer select-none">
+                <div class="w-8 h-8 rounded-xl ${accentColor} text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                  ${item.num}
+                </div>
+                <div class="space-y-1.5 min-w-0 flex-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-bold text-sm sm:text-base">${t(item.rule)}</div>
+                    <span class="text-xs text-slate-400 shrink-0 mt-1">${isExpanded ? '▾' : '▸'}</span>
+                  </div>
+                  ${isExpanded ? `
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/80 px-3 py-2 rounded-lg border border-slate-200/70 dark:border-slate-700">
+                      <span class="font-bold text-slate-800 dark:text-amber-300">💡 ${tInline({ bo: 'རྒྱུ་མཚན།:', de: 'Begründung / Warum:', en: 'Reason / Why:' })}</span>
+                      <div class="mt-0.5">${t(item.reason)}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderGoldenRulesSection() {
+      return `
+        <section class="space-y-8">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h2 class="text-xl font-extrabold flex items-center gap-2">
+                <span>🛡️</span>
+                <span>${tInline({ bo: 'སྤྱིར་བཏང་གི་བདེ་འཇགས་སྒྲིག་གཞི་ ༡༥', de: 'Unsere 15 Sicherheitsregeln', en: 'Our 15 General Safety Rules' })}</span>
+              </h2>
+              <span class="px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold">15 Regeln + Warum</span>
+            </div>
+            ${renderRulesCardList(GENERAL_15_RULES, 'gen', 'bg-slate-800 dark:bg-slate-700')}
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h2 class="text-xl font-extrabold flex items-center gap-2">
+                <span>🔪</span>
+                <span>${tInline({ bo: 'གྲི་བཀོལ་སྤྱོད་ཀྱི་གསེར་གྱི་སྒྲིག་གཞི་ ༡༤', de: 'Unsere 14 goldenen Regeln im Umgang mit Messern', en: 'Our 14 Golden Rules for Handling Knives' })}</span>
+              </h2>
+              <span class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold">14 Messerregeln</span>
+            </div>
+            ${renderRulesCardList(KNIFE_14_RULES, 'knife', 'bg-red-600')}
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h2 class="text-xl font-extrabold flex items-center gap-2">
+                <span>🚐</span>
+                <span>${tInline({ bo: 'རླངས་འཁོར་གཏོང་མཁན་གྱི་བདེ་འཇགས་སྒྲིག་གཞི་ ༡༠', de: 'Unsere 10 Sicherheitsregeln für Chauffeure', en: 'Our 10 Safety Rules for Drivers / Chauffeurs' })}</span>
+              </h2>
+              <span class="px-3 py-1 rounded-full bg-sky-700 text-white text-xs font-bold">10 Fahrerregeln</span>
+            </div>
+            ${renderRulesCardList(DRIVER_10_RULES, 'drv', 'bg-sky-700')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSopsSection() {
+      const filteredSops = SOPS_DATA.filter(sop => {
+        if (matchesSearch(sop.title)) return true;
+        return sop.sections.some(sec => matchesSearch(sec.sub) || sec.points.some(pt => matchesSearch(pt)));
+      });
+
+      return `
+        <section class="space-y-6">
+          <h2 class="text-xl font-extrabold flex items-center gap-2">
+            <span>📋</span>
+            <span>${tInline({ bo: 'ལས་རིམ་ཚད་ལྡན་ལམ་སྟོན། (SOPs & Maschinen)', de: 'Standardarbeitsanweisungen (SOPs) & Maschinen', en: 'Standard Operating Procedures (SOPs) & Equipment' })}</span>
+          </h2>
+
+          <div class="space-y-5">
+            ${filteredSops.map(sop => `
+              <div class="${CARD_CLS} overflow-hidden">
+                <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between gap-3 border-b border-slate-800">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">${sop.icon}</span>
+                    <h3 class="font-extrabold text-base sm:text-lg">${tInline(sop.title)}</h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-black shrink-0">${sop.badge}</span>
+                </div>
+                <div class="p-5 grid grid-cols-1 ${sop.sections.length > 1 ? 'lg:grid-cols-2' : ''} gap-5">
+                  ${sop.sections.map(sec => `
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+                      <h4 class="font-bold text-sm sm:text-base mb-3 pb-2 border-b border-slate-200 dark:border-slate-700 text-red-600 dark:text-red-400">
+                        ${t(sec.sub)}
+                      </h4>
+                      <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                        ${sec.points.map(pt => `
+                          <li class="flex items-start gap-2.5">
+                            <span class="text-red-600 font-black mt-0.5">▸</span>
+                            <div>${t(pt)}</div>
+                          </li>
+                        `).join('')}
+                      </ul>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderEmergencySection() {
+      return `
+        <section class="space-y-6">
+          <!-- 3-LEVEL INCIDENT CLASSIFICATION -->
+          <div>
+            <h2 class="text-xl font-extrabold mb-3 flex items-center gap-2">
+              <span>🚨</span>
+              <span>${tInline({ bo: 'དོན་རྐྱེན་རིམ་པ་གསུམ་གྱི་དབྱེ་བ། (3-Stufen-Klassifikation)', de: '3-Stufen-Ereignisklassifikation & Erste Hilfe', en: '3-Tier Incident Classification & First Aid' })}</span>
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              ${EMERGENCY_DATA.tiers.map(tier => `
+                <div class="${CARD_CLS} p-5">
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${tier.badge} mb-3">
+                    ${tInline(tier.title)}
+                  </span>
+                  <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                    ${tier.steps.map(s => `
+                      <li class="flex items-start gap-2">
+                        <span class="text-red-600 font-bold mt-0.5">•</span>
+                        <div>${t(s)}</div>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- WOUND CARE & BURNS -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="${CARD_CLS} p-5 border-t-4 border-t-red-600">
+              <h3 class="text-lg font-extrabold mb-3 flex items-center gap-2">
+                <span>🩹</span>
+                <span>${tInline({ bo: 'རྨ་ཁ་སྨན་བཅོས་ཚད་ལྡན། (Korrekte Wundversorgung)', de: 'Korrekte Wundversorgung', en: 'Proper Wound Care' })}</span>
+              </h3>
+              <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                ${EMERGENCY_DATA.wounds.filter(w => matchesSearch(w)).map(w => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-red-600 font-bold mt-0.5">•</span>
+                    <div>${t(w)}</div>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="${CARD_CLS} p-5 border-t-4 border-t-orange-500">
+              <h3 class="text-lg font-extrabold mb-3 flex items-center gap-2">
+                <span>🔥</span>
+                <span>${tInline({ bo: 'འཚིག་རྨས་ཐོག་མའི་སྨན་བཅོས། (Erstversorgung Brandwunden)', de: 'Korrekte Erstversorgung Brandwunden', en: 'Proper First Aid for Burns' })}</span>
+              </h3>
+              <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                ${EMERGENCY_DATA.burns.filter(b => matchesSearch(b)).map(b => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-orange-600 font-bold mt-0.5">•</span>
+                    <div>${t(b)}</div>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- FIRE, EVACUATION & FIRST-AID KIT INSPECTION -->
+          <div class="${CARD_CLS} p-5 bg-amber-500/10 border-amber-500/30">
+            <h3 class="text-lg font-extrabold mb-3 flex items-center gap-2">
+              <span>🧯</span>
+              <span>${tInline({ bo: 'མེ་སྐྱོན་དང་ཕྱིར་འཐོན། མྱུར་སྐྱོབ་སྒམ་ཞིབ་བཤེར།', de: 'Brand, Evakuierung & Verbandskästen-Kontrolle', en: 'Fire, Evacuation & First-Aid Kit Check' })}</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+              ${EMERGENCY_DATA.fire.map(f => `
+                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
+                  ${t(f)}
+                </div>
+              `).join('')}
+            </div>
+            <div class="p-3.5 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-bold">
+              ⚠️ ${tInline({
+                bo: 'ཉེན་བརྡ། སྣུམ་ཚ་པོའི་མེ་ལ་ནམ་ཡང་ཆུ་བླུགས་མི་ཆོག (སྣུམ་འབར་གས་འཐོར་འབྱུང་།) མེ་འགོག་རས་གདན་ (Löschdecke) སྤྱོད་དགོས།',
+                de: 'NIE Wasser bei Fett-/Ölbrand -> Fettexplosion! Immer Feuerlöscher oder Löschdecke verwenden. Verbandskästen regelmässig auf Vollständigkeit & Ablaufdatum prüfen!',
+                en: 'NEVER use water on fat/oil fires -> Fat explosion! Always use a fire extinguisher or fire blanket. Regularly check first-aid kits for completeness & expiration dates!'
+              })}
+            </div>
+          </div>
+
+          <!-- GHS CHEMICAL PICTOGRAMS -->
+          <div class="${CARD_CLS} p-5 sm:p-6">
+            <h3 class="text-lg font-extrabold mb-2 flex items-center gap-2">
+              <span>☣️</span>
+              <span>${tInline({ bo: 'རྫས་འགྱུར་ཉེན་བརྡའི་རྟགས་མཚན་ ༨ (GHS-Gefahrensymbole)', de: 'GHS-Gefahrensymbole & Chemikaliensicherheit', en: 'GHS Chemical Hazard Pictograms' })}</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">
+              ${tInline({
+                bo: 'རྫས་འགྱུར་རྣམས་ཤེལ་དམ་གཞན་ནང་བླུགས་པ་དང་ཕན་ཚུན་བསྲེ་བ་གཏན་ནས་བཀག་སྡོམ་ཡིན།',
+                de: 'Niemals umfüllen oder mischen! Etiketten müssen stets gut lesbar sein.',
+                en: 'Never decant or mix chemicals! Labels must always remain clearly legible.'
+              })}
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${EMERGENCY_DATA.ghs.map(g => `
+                <div class="p-3.5 rounded-xl border-2 border-red-500/80 bg-white dark:bg-slate-900 flex flex-col items-center text-center shadow-xs">
+                  <div class="w-12 h-12 rotate-45 border-2 border-red-600 flex items-center justify-center my-2 bg-red-500/10">
+                    <span class="-rotate-45 text-2xl">${g.icon}</span>
+                  </div>
+                  <div class="text-[11px] font-black text-red-600 dark:text-red-400 mt-1">${g.code}</div>
+                  <div class="text-xs sm:text-sm font-bold mt-0.5">${t(g.name)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderHaccpSection() {
+      const totalChecks = DAILY_CHECKLIST_GROUPS.reduce((acc, g) => acc + g.items.length, 0);
+      const checkedCount = Object.values(state.checklist).filter(Boolean).length;
+      const pct = Math.round((checkedCount / totalChecks) * 100);
+
+      return `
+        <section class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Swiss HACCP Temperatures -->
+            <div class="${CARD_CLS} p-5">
+              <h2 class="text-lg font-extrabold mb-3 flex items-center gap-2">
+                <span>🌡️</span>
+                <span>${tInline({ bo: 'སུད་སིའི་ HACCP དྲོད་ཚད་ཚད་གཞི།', de: 'Schweizer HACCP-Temperaturstandards', en: 'Swiss HACCP Temperature Standards' })}</span>
+              </h2>
+              <div class="space-y-2.5">
+                ${HACCP_TEMPS.map(item => `
+                  <div class="p-3.5 rounded-xl border ${item.color} flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="text-xl">${item.icon}</span>
+                      <div class="font-bold text-sm">${t(item.zone)}</div>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-white/90 dark:bg-slate-900 text-slate-900 dark:text-white font-black text-xs sm:text-sm shadow-xs shrink-0">${item.temp}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 6 Color-Coded Cutting Boards -->
+            <div class="${CARD_CLS} p-5">
+              <h3 class="text-lg font-extrabold mb-3 flex items-center gap-2">
+                <span>🎨</span>
+                <span>${tInline({ bo: 'གཅོད་གདན་ཁ་དོག་ ༦ གི་དབྱེ་འབྱེད། (Schneidebretter)', de: 'Farbcodierte Schneidebretter (6 Farben)', en: 'Color-Coded Cutting Board Guide (6 Colors)' })}</span>
+              </h3>
+              <div class="space-y-2">
+                ${CUTTING_BOARDS.map(b => `
+                  <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 flex items-center justify-between gap-3">
+                    <span class="px-3 py-1 rounded-lg font-black text-xs shrink-0 shadow-xs ${b.colorClass}">
+                      ${tInline(b.name)}
+                    </span>
+                    <div class="text-xs sm:text-sm font-semibold text-right">${t(b.use)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE DAILY SHIFT CHECKLIST -->
+          <div class="${CARD_CLS} p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                  <span>✅</span>
+                  <span>${tInline({ bo: 'ཉིན་རེའི་ལས་རེས་བདེ་འཇགས་ཞིབ་བཤེར་ཐོ་གཞུང་།', de: 'Interaktive Tages-Schicht-Checkliste', en: 'Interactive Daily Shift Safety Checklist' })}</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                  ${checkedCount} / ${totalChecks} (${pct}%)
+                </p>
+              </div>
+              <button type="button" onclick="resetChecklist()"
+                class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer self-start">
+                ↺ ${tInline({ bo: 'བསྐྱར་སྒྲིག', de: 'Zurücksetzen', en: 'Reset Checklist' })}
+              </button>
+            </div>
+
+            <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-5 border border-slate-200 dark:border-slate-700">
+              <div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              ${DAILY_CHECKLIST_GROUPS.map(group => `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+                  <h4 class="font-bold text-sm pb-2 border-b border-slate-200 dark:border-slate-700">${t(group.title)}</h4>
+                  <div class="space-y-2.5">
+                    ${group.items.map(item => {
+                      const isChecked = !!state.checklist[item.id];
+                      return `
+                        <label class="flex items-start gap-2.5 cursor-pointer select-none p-2 rounded-lg hover:bg-white dark:hover:bg-slate-900 transition">
+                          <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+                            class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
+                          <span class="text-xs sm:text-sm ${isChecked ? 'line-through text-slate-400' : ''}">
+                            ${t(item.text)}
+                          </span>
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFormsSection() {
+      return `
+        <section class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Digital Forms & WhatsApp Generator -->
+            <div class="${CARD_CLS} p-5 space-y-4">
+              <h2 class="text-lg font-extrabold flex items-center gap-2">
+                <span>📲</span>
+                <span>${tInline({ bo: 'གཞུང་འབྲེལ་སྙན་ཞུ་འབྲི་ཤོག་དང་ WhatsApp གཏོང་ཆས།', de: 'Digitale Formulare & WhatsApp-Generator', en: 'Digital Forms & WhatsApp Generator' })}</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                ${tInline({
+                  bo: 'སྙན་ཞུའི་རིགས་འདེམས་རྗེས་གནས་ཚུལ་བཀང་སྟེ་ WhatsApp བརྒྱུད་འགན་འཛིན་ལ་ཐད་ཀར་གཏོང་ཐུབ།',
+                  de: 'Wähle das passende Formular und teile die Meldung direkt per WhatsApp mit Führungskraft / RL & Auditor D-CH / SIBE / GL.',
+                  en: 'Select the matching form and share the report directly via WhatsApp with your Supervisor / Management / SIBE.'
+                })}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Formular / སྙན་ཞུའི་རིགས།</label>
+                  <select id="waFormType" onchange="updateWhatsappPreview()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-800">
+                    <option value="1. Bagatellunfall / Verbandskasten-Entnahme (an Führungskraft)">1. Bagatellunfall / Verbandskasten-Entnahme (an Führungskraft)</option>
+                    <option value="2. Meldeformular Risiko / Verbesserungsvorschlag (an RL & Auditor D-CH / SIBE / GL)">2. Meldeformular Risiko / Verbesserungsvorschlag (an RL &amp; Auditor D-CH / SIBE / GL)</option>
+                    <option value="3. Einweisung / Ereignis-Schulung">3. Einweisung / Ereignis-Schulung</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Filiale / ཚོང་ཁང་།</label>
+                  <input type="text" id="waBranch" oninput="updateWhatsappPreview()" placeholder="z.B. Basel / Zürich..."
+                    class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Name / མིང་།</label>
+                  <input type="text" id="waName" oninput="updateWhatsappPreview()" placeholder="Vorname Nachname"
+                    class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Datum / ཚེས་གྲངས།</label>
+                  <input type="text" id="waDateTime" oninput="updateWhatsappPreview()" value="${new Date().toLocaleDateString('de-CH')}"
+                    class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Massnahme / ཐག་གཅོད།</label>
+                  <input type="text" id="waAction" oninput="updateWhatsappPreview()" placeholder="z.B. Pflaster + Fingerling"
+                    class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-800" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Beschreibung / གནས་ཚུལ་ཞིབ་ཕྲ།</label>
+                <textarea id="waDesc" rows="2" oninput="updateWhatsappPreview()" placeholder="Details zum Ereignis, Risiko oder Vorschlag..."
+                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-800"></textarea>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950 text-emerald-300 font-mono text-xs whitespace-pre-wrap border border-slate-800" id="waPreviewBox"></div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="copyWhatsappMessage()"
+                  class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                  📋 ${tInline({ bo: 'འཕྲིན་ཡིག་འདྲ་བཤུས།', de: 'Nachricht kopieren', en: 'Copy Message' })}
+                </button>
+                <a id="waDirectLink" href="#" target="_blank" rel="noopener"
+                  class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+                  ↗ Share via WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- Form 3: SOP File Naming Rule Helper ("Vor-Nachname Datum") -->
+            <div class="${CARD_CLS} p-5 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                  <span>🗂️</span>
+                  <span>${tInline({ bo: 'སློབ་སྟོན་ཡིག་ཆའི་མིང་འདོགས་སྟངས། (Benennungsregel)', de: 'Einweisung / Ereignis-Schulung Benennungsregel', en: 'Instruction / Training File Naming Rule' })}</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  ${tInline({
+                    bo: 'སྒྲིག་གཞི་ལྟར་སློབ་སྟོན་ཡིག་ཆར་མིང་འདོགས་སྟངས།: "Vor-Nachname Datum"',
+                    de: 'Verbindliche Benennungsregel für unterzeichnete Einweisungen & Schulungen: «Vor-Nachname Datum»',
+                    en: 'Required naming rule for signed instructions & trainings: "Vor-Nachname Datum"'
+                  })}
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Vorname (མིང་།)</label>
+                    <input type="text" id="sopFirstName" oninput="updateSopFilename()" placeholder="Tenzin"
+                      class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-800" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Nachname (རུས་མིང་།)</label>
+                    <input type="text" id="sopLastName" oninput="updateSopFilename()" placeholder="Dorjee"
+                      class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-800" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Datum (ཚེས་གྲངས།)</label>
+                    <input type="text" id="sopDate" oninput="updateSopFilename()" value="${new Date().toLocaleDateString('de-CH')}"
+                      class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-800" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Dateiname / ཡིག་ཆའི་མིང་།:</div>
+                  <div id="sopFilenameOutput" class="font-mono font-bold text-sm sm:text-base mt-0.5 text-red-600 dark:text-amber-300">
+                    Tenzin-Dorjee ${new Date().toLocaleDateString('de-CH')}
+                  </div>
+                </div>
+                <button type="button" onclick="copySopFilename()"
+                  class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition cursor-pointer shrink-0">
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQuizSection() {
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (state.quizAnswers[idx] === q.correct) score++;
+      });
+
+      return `
+        <section class="space-y-6">
+          <div class="${CARD_CLS} p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 text-white">
+            <div>
+              <h2 class="text-xl font-extrabold flex items-center gap-2">
+                <span>🎓</span>
+                <span>${tInline({ bo: 'ASGS & HACCP བདེ་འཇགས་ཤེས་བྱ་ཚོད་ལྟ། (དྲི་བ་ ༡༢)', de: 'ASGS & HACCP Wissens-Quiz (12 Fragen)', en: 'ASGS & HACCP Safety & Hygiene Quiz (12 Questions)' })}</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                ${tInline({
+                  bo: 'ལན་བཏབ་མ་ཐག་འགྲེལ་བཤད་དང་བཅས་ཏེ་འགྲིག་ནོར་འཕྲལ་དུ་མཐོང་ཐུབ།',
+                  de: 'Wähle eine Antwort pro Frage – mit sofortiger Erklärung und Auswertung.',
+                  en: 'Select an answer for each question – instant explanations and score summary.'
+                })}
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-center">
+                <div class="text-xs text-slate-400">Score</div>
+                <div class="text-lg font-black text-emerald-400">${score} / ${QUIZ_QUESTIONS.length}</div>
+              </div>
+              <button type="button" onclick="resetQuiz()"
+                class="px-3.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition cursor-pointer">
+                ↺ Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${QUIZ_QUESTIONS.map((item, qIdx) => {
+              const selected = state.quizAnswers[qIdx];
+              const hasAnswered = selected !== undefined;
+              return `
+                <div class="${CARD_CLS} p-5 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="font-bold text-sm sm:text-base mb-3">${t(item.q)}</div>
+                    <div class="space-y-2">
+                      ${item.options.map((opt, optIdx) => {
+                        let btnClass = 'bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700';
+                        if (hasAnswered) {
+                          if (optIdx === item.correct) {
+                            btnClass = 'bg-emerald-500/15 border-emerald-500 text-emerald-950 dark:text-emerald-200 font-bold';
+                          } else if (optIdx === selected && selected !== item.correct) {
+                            btnClass = 'bg-red-500/15 border-red-500 text-red-950 dark:text-red-200 font-bold';
+                          } else {
+                            btnClass = 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400';
+                          }
+                        }
+                        return `
+                          <button type="button" onclick="answerQuiz(${qIdx}, ${optIdx})"
+                            class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer flex items-center justify-between gap-2 ${btnClass}">
+                            <div>${typeof opt === 'string' ? opt : t(opt)}</div>
+                            ${hasAnswered && optIdx === item.correct ? '<span>✅</span>' : ''}
+                            ${hasAnswered && optIdx === selected && selected !== item.correct ? '<span>❌</span>' : ''}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+
+                  ${hasAnswered ? `
+                    <div class="p-3 rounded-xl text-xs sm:text-sm ${selected === item.correct ? 'bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-950 dark:text-amber-200 border border-amber-500/30'}">
+                      <span class="font-bold">${selected === item.correct ? '✓ Richtig / འགྲིག:' : 'ℹ️ Erklärung / འགྲེལ་བཤད།:'}</span>
+                      <div class="mt-0.5">${t(item.exp)}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${answeredCount === QUIZ_QUESTIONS.length ? `
+            <div class="rounded-2xl p-6 bg-emerald-600 text-white text-center space-y-2 shadow-md">
+              <div class="text-2xl font-black">🎉 ${score} / ${QUIZ_QUESTIONS.length} (${Math.round((score / QUIZ_QUESTIONS.length) * 100)}%)</div>
+              <p class="text-sm text-emerald-100">
+                ${tInline({
+                  bo: 'བཀྲ་ཤིས་བདེ་ལེགས། ཁྱེད་ཀྱིས་བདེ་འཇགས་དང་འཕྲོད་བསྟེན་ཚོད་ལྟ་ལེགས་གྲུབ་བྱུང་སོང་།',
+                  de: 'Herzlichen Glückwunsch! Du hast alle 12 Sicherheits- & HACCP-Fragen abgeschlossen.',
+                  en: 'Congratulations! You have completed all 12 Safety & HACCP quiz questions.'
+                })}
+              </p>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE TOOL HANDLERS
+    // =========================================================================
+    function toggleCheckItem(id) {
+      state.checklist[id] = !state.checklist[id];
+      localStorage.setItem('sm_checklist', JSON.stringify(state.checklist));
+      renderMainContent();
+    }
+
+    function resetChecklist() {
+      state.checklist = {};
+      localStorage.setItem('sm_checklist', JSON.stringify({}));
+      renderMainContent();
+      showToast('Checkliste zurückgesetzt');
+    }
+
+    function updateWhatsappPreview() {
+      const formType = document.getElementById('waFormType')?.value || '1. Bagatellunfall / Verbandskasten-Entnahme';
+      const branch = document.getElementById('waBranch')?.value || '-';
+      const name = document.getElementById('waName')?.value || '-';
+      const dateTime = document.getElementById('waDateTime')?.value || '-';
+      const action = document.getElementById('waAction')?.value || '-';
+      const desc = document.getElementById('waDesc')?.value || '-';
+
+      const msg = `*Sushi Mania / Asia DELI – ASGS Meldung*\n` +
+                  `• *Formular:* ${formType}\n` +
+                  `• *Filiale:* ${branch}\n` +
+                  `• *Name:* ${name}\n` +
+                  `• *Datum:* ${dateTime}\n` +
+                  `• *Massnahme:* ${action}\n` +
+                  `• *Details:* ${desc}`;
+
+      const box = document.getElementById('waPreviewBox');
+      const link = document.getElementById('waDirectLink');
+      if (box) box.textContent = msg;
+      if (link) link.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    function copyWhatsappMessage() {
+      const box = document.getElementById('waPreviewBox');
+      if (box) {
+        copyTextToClipboard(box.textContent, 'WhatsApp-Nachricht kopiert!');
+      }
+    }
+
+    function updateSopFilename() {
+      const first = (document.getElementById('sopFirstName')?.value || 'Vorname').trim();
+      const last = (document.getElementById('sopLastName')?.value || 'Nachname').trim();
+      const date = (document.getElementById('sopDate')?.value || new Date().toLocaleDateString('de-CH')).trim();
+      const out = document.getElementById('sopFilenameOutput');
+      if (out) {
+        out.textContent = `${first}-${last} ${date}`;
+      }
+    }
+
+    function copySopFilename() {
+      const out = document.getElementById('sopFilenameOutput');
+      if (out) {
+        copyTextToClipboard(out.textContent, `Kopiert: ${out.textContent}`);
+      }
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      state.quizAnswers[qIdx] = optIdx;
+      renderMainContent();
+    }
+
+    function resetQuiz() {
+      state.quizAnswers = {};
+      renderMainContent();
+      showToast('Quiz zurückgesetzt');
+    }
+
+    // =========================================================================
+    // 7. MAIN RENDER ORCHESTRATOR
+    // =========================================================================
+    function renderMainContent() {
+      const mainEl = document.getElementById('appMainContent');
+      if (!mainEl) return;
+
+      if (state.searchQuery.trim()) {
+        mainEl.innerHTML = `
+          ${renderOverviewSection()}
+          ${renderGoldenRulesSection()}
+          ${renderSopsSection()}
+          ${renderEmergencySection()}
+        `;
+        return;
+      }
+
+      switch (state.activeTab) {
+        case 'overview':
+          mainEl.innerHTML = renderOverviewSection();
+          break;
+        case 'golden':
+          mainEl.innerHTML = renderGoldenRulesSection();
+          break;
+        case 'sops':
+          mainEl.innerHTML = renderSopsSection();
+          break;
+        case 'emergency':
+          mainEl.innerHTML = renderEmergencySection();
+          break;
+        case 'haccp':
+          mainEl.innerHTML = renderHaccpSection();
+          break;
+        case 'forms':
+          mainEl.innerHTML = renderFormsSection();
+          updateWhatsappPreview();
+          updateSopFilename();
+          break;
+        case 'quiz':
+          mainEl.innerHTML = renderQuizSection();
+          break;
+        default:
+          mainEl.innerHTML = renderOverviewSection();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTypographyAndTheme();
+      renderHeaderAndNav();
+      renderMainContent();
+    });
+  </script>
+</body>
+</html>
