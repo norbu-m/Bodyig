@@ -115,6 +115,31 @@
       animation: fadeSlideUp 0.28s ease-out forwards;
     }
 
+    /* Authentic Deep Indigo / Midnight Navy Stamped Seal (མཚོན་སྔོན་ནག་དམ་ཕྲུག) */
+    .indigo-ink-seal {
+      position: relative;
+      color: #0F294A;
+      border: 3px solid #0F294A;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(15, 41, 74, 0.08), transparent 55%),
+        radial-gradient(circle at 75% 75%, rgba(23, 55, 94, 0.10), transparent 60%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(15, 41, 74, 0.03) 0px, rgba(15, 41, 74, 0.03) 2px, transparent 2px, transparent 5px);
+      box-shadow:
+        inset 0 0 0 2px #FAF6EE,
+        inset 0 0 0 4px #0F294A,
+        0 4px 12px rgba(15, 41, 74, 0.16);
+      filter: contrast(1.06);
+    }
+
+    .indigo-ink-seal::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(15, 41, 74, 0.45);
+      pointer-events: none;
+    }
+
     @media print {
       body * {
         visibility: hidden;
@@ -139,18 +164,31 @@
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-40 bg-[#7A1C1C] dark:bg-[#3A0D0D] text-white border-b-2 border-[#D97706] shadow-md">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand / Title -->
+      <!-- Brand / Title with His Holiness Emoji/Icon (Reddish-brown glasses & palms joined in prayer) -->
       <button type="button" onclick="showView('home')" class="flex items-center gap-3 text-left group focus:outline-none">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#D97706] text-[#561111] flex items-center justify-center shadow-inner shrink-0 border border-amber-300 group-hover:scale-105 transition">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="12" r="3" />
-            <path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2" />
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#D97706] text-[#561111] flex items-center justify-center shadow-inner shrink-0 border-2 border-amber-200 group-hover:scale-105 transition" title="༧གོང་ས་མཆོག • ཕྱག་ཐལ་མོ་སྦྱར་བ།">
+          <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="༧གོང་ས་མཆོག་མིག་ཤེལ་གྲྭ་དམར་མོ་དང་ཕྱག་ཐལ་མོ་སྦྱར་བ།">
+            <!-- Saffron & Maroon Monastic Robe Shoulder -->
+            <path d="M12 58C13 46 21 40 32 40C43 40 51 46 52 58H12Z" fill="#7A1C1C" stroke="#450A0A" stroke-width="2" />
+            <path d="M17 58C18 48 24 43 32 43C40 43 46 48 47 58H17Z" fill="#D97706" />
+            <!-- Head / Face -->
+            <ellipse cx="32" cy="24" rx="13" ry="14" fill="#F6C89F" stroke="#78350F" stroke-width="2" />
+            <!-- Gentle Smile -->
+            <path d="M27.5 30.5C29.2 32.6 34.8 32.6 36.5 30.5" stroke="#5C2D16" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Eyes & Reddish-Brown Framed Glasses -->
+            <circle cx="27.2" cy="23.5" r="1.5" fill="#231F20" />
+            <circle cx="36.8" cy="23.5" r="1.5" fill="#231F20" />
+            <rect x="21.5" y="19.5" width="9.5" height="7.5" rx="2.5" fill="rgba(255,255,255,0.22)" stroke="#8B261D" stroke-width="2.2" />
+            <rect x="33" y="19.5" width="9.5" height="7.5" rx="2.5" fill="rgba(255,255,255,0.22)" stroke="#8B261D" stroke-width="2.2" />
+            <path d="M31 23H33" stroke="#8B261D" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Hands Joined in Prayer (ཕྱག་ཐལ་མོ་སྦྱར་བ།) -->
+            <path d="M32 35C28.5 39.5 25.5 44.5 25 51.5L32 54.5L39 51.5C38.5 44.5 35.5 39.5 32 35Z" fill="#F6C89F" stroke="#78350F" stroke-width="2" stroke-linejoin="round" />
+            <path d="M32 36.5V54" stroke="#B45309" stroke-width="1.6" stroke-linecap="round" />
           </svg>
         </div>
         <div>
-          <div class="text-xs sm:text-sm text-amber-200 font-medium tracking-wide">བོད་ཡིག་དྲ་བ། • bodyig.one</div>
-          <h1 class="text-base sm:text-lg font-bold leading-snug">༧གོང་ས་མཆོག་དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་གྱི་མཛད་འཕྲིན་དྲི་བ།</h1>
+          <h1 class="text-base sm:text-lg font-bold leading-snug">༧གོང་ས་མཆོག་གི་མཛད་རྣམ་དྲི་བ་དྲིས་ལན།</h1>
+          <p class="text-[11px] sm:text-xs text-amber-200 leading-snug">དྲི་བ་ལན་ཐེབས་ན་བོད་ཡིག་དྲ་བས་གཞུང་འབྲེལ་གྱི་གཟེངས་བསྟོད་ལག་ཁྱེར་འཐོབ།</p>
         </div>
       </button>
 
@@ -191,33 +229,21 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
     <!-- VIEW 1: HOME / DECADE CHAPTERS -->
-    <section id="view-home" class="space-y-8 animate-card">
-      <!-- Hero Banner -->
-      <div class="rounded-3xl bg-gradient-to-br from-[#7A1C1C] via-[#651515] to-[#430D0D] text-white p-6 sm:p-10 shadow-xl border border-[#D97706]/50 relative overflow-hidden">
-        <div class="relative z-10 max-w-3xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-medium">
-            <span>༄༅། །སྐུ་ཚེའི་མཛད་རྣམ་ཤེས་བྱའི་དྲི་བ་དྲིས་ལན།</span>
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-bold font-serif-tibetan text-amber-50 leading-relaxed">
-            ༧གོང་ས་སྐྱབས་མགོན་ཆེན་པོ་མཆོག་དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་གྱི་ལོ་རེའི་མཛད་འཕྲིན་དྲི་བ།
-          </h2>
-          <p class="text-sm sm:text-base text-amber-100/90 leading-relaxed">
-            ཕྱི་ལོ་ ༡༩༣༥ ལོར་སྐུ་བལྟམས་པ་ནས་དགུང་གྲངས་ ༩༠ བར་གྱི་ལོ་རེའི་མཛད་འཕྲིན་གལ་ཆེན་རྣམས་ལ་དྲི་བ་རེ་བཀོད་ཡོད། དྲི་བ་བརྒྱ་ཆ་ ༨༠ དང་། ༩༠། ༡༠༠ བཅས་ལ་ལན་ཐེབས་ཚེ་བོད་ཡིག་དྲ་བ་ (bodyig.one) ནས་གཟེངས་བསྟོད་ལག་ཁྱེར་འཐོབ་རྒྱུ་ཡིན།
-          </p>
-
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button type="button" onclick="startQuizRange(1, 90, 'དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་ཆ་ཚང་།')" class="px-6 py-3 rounded-2xl bg-[#D97706] hover:bg-amber-500 text-[#231F20] font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
-              <span>དགུང་གྲངས་ ༡ ནས་འགོ་འཛུགས་པ།</span>
-              <span>→</span>
-            </button>
-            <button type="button" onclick="continueUnanswered()" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm sm:text-base border border-white/20 transition">
-              ལན་མ་བཏབ་པ་ནས་མུ་མཐུད་པ།
-            </button>
-            <button type="button" onclick="showView('certificate')" class="px-5 py-3 rounded-2xl bg-amber-950/60 hover:bg-amber-900/80 text-amber-200 font-semibold text-sm sm:text-base border border-amber-500/40 transition">
-              གཟེངས་བསྟོད་ལག་ཁྱེར་ལྟ་བ།
-            </button>
-          </div>
+    <section id="view-home" class="space-y-6 animate-card">
+      <!-- Compact Action Bar (No duplicate lower hero box) -->
+      <div class="rounded-2xl bg-white dark:bg-[#221E1B] p-4 sm:p-5 border border-[#E6DAC3] dark:border-[#362F2A] shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="startQuizRange(1, 90, 'དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་ཆ་ཚང་།')" class="px-5 py-2.5 rounded-2xl bg-[#7A1C1C] hover:bg-[#561111] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
+            <span>དགུང་གྲངས་ ༡ ནས་འགོ་འཛུགས་པ།</span>
+            <span>→</span>
+          </button>
+          <button type="button" onclick="continueUnanswered()" class="px-4 py-2.5 rounded-2xl bg-[#FAF6EE] dark:bg-[#2E2823] hover:bg-[#EFE6D5] dark:hover:bg-[#3B332D] text-[#561111] dark:text-amber-200 font-semibold text-xs sm:text-sm border border-[#DFC394] dark:border-[#463B33] transition">
+            ལན་མ་བཏབ་པ་ནས་མུ་མཐུད་པ།
+          </button>
         </div>
+        <button type="button" onclick="showView('certificate')" class="px-4 py-2.5 rounded-2xl bg-amber-100 dark:bg-amber-900/40 hover:bg-amber-200 text-amber-950 dark:text-amber-200 font-bold text-xs sm:text-sm border border-amber-300 dark:border-amber-700/60 transition">
+          གཟེངས་བསྟོད་ལག་ཁྱེར་དང་དཔེར་མཚོན་ལྟ་བ།
+        </button>
       </div>
 
       <!-- Award Tiers Overview Cards -->
@@ -399,21 +425,87 @@
         <!-- Dynamic Status Banner (Locked vs Unlocked) -->
         <div id="cert-status-banner" class="rounded-2xl p-5 border-2"></div>
 
-        <!-- Quick Preview / Demo Score Buttons (Optional helper to test 100%, 90%, 80% tiers) -->
-        <div class="rounded-2xl bg-[#FAF6EE] dark:bg-[#1C1816] p-4 border border-dashed border-[#D9B982] dark:border-[#463B33] flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs sm:text-sm text-[#5C554E] dark:text-[#BDB4AA]">
-            <span class="font-bold text-[#7A1C1C] dark:text-amber-300">ལག་ཁྱེར་དཔེ་མཚོན་ལྟ་བ།</span> དྲི་བ་ཆ་ཚང་མ་བཏབ་གོང་ལག་ཁྱེར་རིམ་པ་གསུམ་པོ་ཇི་འདྲ་ཡོད་མེད་ཚོད་ལྟ་བྱེད་ཐུབ།
+        <!-- Read-Only Sample Award Certificate Preview (Does not modify user score) -->
+        <div class="rounded-3xl bg-[#FAF6EE] dark:bg-[#1C1816] p-4 sm:p-6 border border-[#DFC394] dark:border-[#463B33] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 text-xs font-bold">
+              གཟེངས་བསྟོད་ལག་ཁྱེར་གྱི་དཔེར་མཚོན།
+            </span>
+            <span class="text-xs text-[#6E6760] dark:text-[#A89F95]">
+              དཔེར་མཚོན་འདིས་གྲུབ་འབྲས་ལ་འགྱུར་བ་མི་གཏོང་།
+            </span>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="applyDemoScore(90)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
-              དཔེ་མཚོན། ༡༠༠% (ཨང་དང་པོ།)
-            </button>
-            <button type="button" onclick="applyDemoScore(82)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition">
-              དཔེ་མཚོན། ༩༡% (ཨང་གཉིས་པ།)
-            </button>
-            <button type="button" onclick="applyDemoScore(73)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-100 hover:bg-orange-200 text-orange-900 border border-orange-300 transition">
-              དཔེ་མཚོན། ༨༡% (ཨང་གསུམ་པ།)
-            </button>
+
+          <div class="certificate-frame tier-gold cert-font-jomolhari rounded-3xl p-5 sm:p-8 text-[#231F20] overflow-hidden">
+            <div class="border-2 border-[#D97706]/70 rounded-2xl p-5 sm:p-8 relative">
+              <div class="absolute top-3 left-3 w-6 h-6 border-t-4 border-l-4 border-[#7A1C1C] rounded-tl-lg"></div>
+              <div class="absolute top-3 right-3 w-6 h-6 border-t-4 border-r-4 border-[#7A1C1C] rounded-tr-lg"></div>
+              <div class="absolute bottom-3 left-3 w-6 h-6 border-b-4 border-l-4 border-[#7A1C1C] rounded-bl-lg"></div>
+              <div class="absolute bottom-3 right-3 w-6 h-6 border-b-4 border-r-4 border-[#7A1C1C] rounded-br-lg"></div>
+
+              <div class="text-center space-y-2">
+                <div class="text-xs sm:text-sm font-bold text-[#7A1C1C] tracking-widest">
+                  ༄༅། །བོད་ཡིག་དྲ་བ། • BODYIG.ONE
+                </div>
+                <h3 class="text-2xl sm:text-4xl font-bold font-serif-tibetan text-[#7A1C1C] pt-1">
+                  གཟེངས་བསྟོད་ལག་ཁྱེར།
+                </h3>
+                <div class="pt-1">
+                  <span class="inline-block px-5 py-1 rounded-full bg-amber-100 border-2 border-amber-600 text-amber-950 font-bold text-sm sm:text-lg">
+                    ཨང་དང་པོའི་གཟེངས་བསྟོད་ལག་ཁྱེར། (དཔེར་མཚོན།)
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-6 text-center space-y-3">
+                <div class="text-xs sm:text-sm font-bold text-[#561111]">གཟེངས་བསྟོད་འཐོབ་མཁན་གྱི་མཚན།</div>
+                <div class="text-xl sm:text-3xl font-bold text-[#1F1A17] border-b-2 border-[#D97706] inline-block px-6 pb-1">
+                  བསྟན་འཛིན་རྣམ་རྒྱལ།
+                </div>
+
+                <div class="max-w-2xl mx-auto rounded-2xl bg-white/85 border border-[#DFC394] px-4 py-3">
+                  <div class="text-xs font-bold text-[#7A1C1C] mb-1">ལོ་རྒྱུས་མདོ་བསྡུས།</div>
+                  <p class="text-xs sm:text-sm text-[#2D2926]">
+                    བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་ལ་དོ་སྣང་ཆེ་བའི་སློབ་གཉེར་བ་ཞིག་ཡིན།
+                  </p>
+                </div>
+
+                <p class="max-w-3xl mx-auto text-xs sm:text-base text-[#231F20] leading-loose pt-1">
+                  གོང་གསལ་བསྟན་འཛིན་རྣམ་རྒྱལ་མཆོག་ནས་བོད་ཡིག་དྲ་བ་ (bodyig.one) ཡིས་གོ་སྒྲིག་ཞུས་པའི་ «༧གོང་ས་སྐྱབས་མགོན་ཆེན་པོ་མཆོག་དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་གྱི་མཛད་འཕྲིན་དྲི་བ་དྲིས་ལན» གྱི་དྲི་བ་གྲངས་ ༩༠ ནས་ ༩༠ (༡༠༠%) ལ་ལན་ཐེབས་ཏེ་ཨང་དང་པོའི་གཟེངས་བསྟོད་ལག་ཁྱེར་འཐོབ་པའི་དཔེར་མཚོན་ཡིན།
+                </p>
+              </div>
+
+              <div class="mt-7 pt-5 border-t border-[#DFC394] grid grid-cols-1 sm:grid-cols-3 items-center gap-5 text-center">
+                <div class="sm:text-left space-y-1">
+                  <div class="text-xs font-bold text-[#6E6760]">ལག་ཁྱེར་འཐོབ་པའི་ཟླ་ཚེས།</div>
+                  <div class="text-sm sm:text-base font-bold text-[#1F1A17]">ཕྱི་ལོ་ ༢༠༢༥ ཟླ་ ༧ ཚེས་ ༦</div>
+                  <div class="text-xs font-semibold text-[#7A1C1C]">2025-07-06</div>
+                </div>
+
+                <!-- Bottom-Center Official Seal Emblem (www.bodyig.one) -->
+                <div class="flex justify-center">
+                  <div class="w-28 h-28 rounded-full bg-black p-1.5 border-2 border-[#7A1C1C] shadow-md flex items-center justify-center overflow-hidden" title="བོད་ཡིག་དྲ་བའི་ལས་ཐམ། • www.bodyig.one">
+                    <svg class="w-full h-full" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="120" cy="120" r="112" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="4 3" />
+                      <path id="sampleSealRingPath" d="M 120, 120 m -84, 0 a 84,84 0 1,1 168,0 a 84,84 0 1,1 -168,0" fill="none" />
+                      <text fill="#E0F2FE" font-size="14" font-weight="700" letter-spacing="2">
+                        <textPath href="#sampleSealRingPath" startOffset="2%">ཀ་ཁ་ག་ང་། ཅ་ཆ་ཇ་ཉ། ཏ་ཐ་ད་ན། པ་ཕ་བ་མ། ཙ་ཚ་ཛ་ཝ། ཞ་ཟ་འ་ཡ། ར་ལ་ཤ་ས། ཧ་ཨ།</textPath>
+                      </text>
+                      <polygon points="120,58 178,168 62,168" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" />
+                      <text x="120" y="114" text-anchor="middle" fill="#111827" font-size="24" font-weight="800">བོད།</text>
+                      <text x="120" y="140" text-anchor="middle" fill="#111827" font-size="20" font-weight="800">སྐད་ཡིག</text>
+                      <text x="120" y="160" text-anchor="middle" fill="#111827" font-size="14" font-weight="800" font-family="sans-serif">www.bodyig.one</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="sm:text-right space-y-1">
+                  <div class="text-xs font-bold text-[#6E6760]">ལག་ཁྱེར་སྤྲོད་མཁན།</div>
+                  <div class="text-sm sm:text-base font-bold text-[#7A1C1C]">བོད་ཡིག་དྲ་བ། (bodyig.one)</div>
+                  <div class="text-xs font-semibold text-[#561111]">ཤེས་ཡོན་དང་རིག་གཞུང་སྡེ་ཚན།</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -553,7 +645,7 @@
                 ༄༅། །བོད་ཡིག་དྲ་བ། • BODYIG.ONE
               </div>
 
-              <!-- Dharma Wheel Emblem -->
+              <!-- Certificate Emblem (Dharma Wheel on Certificate) -->
               <div class="mx-auto w-14 h-14 rounded-full bg-gradient-to-br from-amber-500 to-amber-700 text-white flex items-center justify-center shadow-md border-2 border-amber-200">
                 <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <circle cx="12" cy="12" r="9" />
@@ -579,22 +671,7 @@
               <div id="cert-view-name" class="text-2xl sm:text-4xl font-bold text-[#1F1A17] border-b-2 border-[#D97706] inline-block px-8 pb-1">
                 བསྟན་འཛིན་རྣམ་རྒྱལ།
               </div>
-
-              <!-- Short Biography Box -->
-              <div class="max-w-2xl mx-auto rounded-2xl bg-white/85 border border-[#DFC394] px-5 py-3.5 shadow-2xs">
-                <div class="text-xs font-bold text-[#7A1C1C] mb-1">ལོ་རྒྱུས་མདོ་བསྡུས།</div>
-                <p id="cert-view-bio" class="text-sm sm:text-base text-[#2D2926] leading-relaxed">
-                  བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་ལ་དོ་སྣང་ཆེ་བའི་སློབ་གཉེར་བ་ཞིག་ཡིན།
-                </p>
-              </div>
-
-              <!-- Official Citation Text -->
-              <p id="cert-view-citation" class="max-w-3xl mx-auto text-sm sm:text-lg text-[#231F20] leading-loose pt-2">
-                གོང་གསལ་བསྟན་འཛིན་རྣམ་རྒྱལ་མཆོག་ནས་བོད་ཡིག་དྲ་བ་ (bodyig.one) ཡིས་གོ་སྒྲིག་ཞུས་པའི་ «༧གོང་ས་སྐྱབས་མགོན་ཆེན་པོ་མཆོག་དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་གྱི་མཛད་འཕྲིན་དྲི་བ་དྲིས་ལན» གྱི་དྲི་བ་གྲངས་ ༩༠ ནས་ ༩༠ (༡༠༠%) ལ་ལན་ཐེབས་ཏེ་གཟེངས་སུ་ཐོན་པའི་གྲུབ་འབྲས་བླངས་པར་ཨང་དང་པོའི་གཟེངས་བསྟོད་ལག་ཁྱེར་འདི་ཉིད་བསྔགས་བརྗོད་དང་བཅས་ཕུལ་བ་ཡིན།
-              </p>
-            </div>
-
-            <!-- Footer: Award Date, Official Red Seal, Issuer -->
+            <!-- Footer: Award Date, Official Indigo Stamp Seal, Issuer -->
             <div class="mt-9 pt-6 border-t border-[#DFC394] grid grid-cols-1 sm:grid-cols-3 items-center gap-6 text-center">
               <!-- Date -->
               <div class="sm:text-left space-y-1">
@@ -603,9 +680,9 @@
                 <div id="cert-view-date-iso" class="text-xs font-semibold text-[#7A1C1C]">2025-07-06</div>
               </div>
 
-              <!-- Traditional Red Tibetan Stamp Seal -->
+              <!-- Authentic Deep Indigo Tibetan Stamp Seal (No Black Center) -->
               <div class="flex justify-center">
-                <div class="w-40 py-2.5 px-3 rounded-2xl border-4 border-double border-red-700 bg-red-50/80 text-red-800 transform -rotate-3 shadow-xs">
+                <div id="cert-view-seal" class="w-40 py-2.5 px-3 rounded-2xl border-[3px] border-dashed border-[#0F294A] bg-transparent text-[#0F294A] ring-2 ring-[#0F294A]/45 ring-offset-2 ring-offset-transparent transform -rotate-3 shadow-xs">
                   <div class="text-base font-bold leading-tight">བོད་ཡིག་དྲ་བ།</div>
                   <div class="text-xs font-extrabold tracking-wider font-sans">bodyig.one</div>
                   <div class="text-[11px] font-semibold mt-0.5">གཟེངས་བསྟོད་ཐམ་ཀ།</div>
@@ -617,6 +694,64 @@
                 <div class="text-xs font-bold text-[#6E6760]">ལག་ཁྱེར་སྤྲོད་མཁན།</div>
                 <div class="text-base sm:text-lg font-bold text-[#7A1C1C]">བོད་ཡིག་དྲ་བ། (bodyig.one)</div>
                 <div class="text-xs font-semibold text-[#561111]">ཤེས་ཡོན་དང་རིག་གཞུང་སྡེ་ཚན།</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Certificate Preview (དཔེར་མཚོན་ལག་ཁྱེར།) with Matching Indigo Seal -->
+        <div class="rounded-3xl bg-white dark:bg-[#221E1B] p-5 sm:p-7 border border-[#DFC394] dark:border-[#3E352E] shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-[#7A1C1C] dark:text-amber-400">དཔེར་མཚོན་ལས་རྟགས་དང་ལག་ཁྱེར།</span>
+              <h3 class="text-lg sm:text-xl font-bold text-[#561111] dark:text-amber-200">གཟེངས་བསྟོད་ལག་ཁྱེར་གྱི་དཔེར་མཚོན།</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 text-xs font-bold">
+              དཔེར་མཚོན་ཙམ།
+            </span>
+          </div>
+
+          <div class="certificate-frame tier-gold cert-font-jomolhari rounded-2xl p-5 sm:p-8 text-[#231F20]">
+            <div class="border border-[#D97706]/70 rounded-xl p-5 sm:p-7 text-center space-y-3">
+              <div class="text-xs sm:text-sm font-bold text-[#7A1C1C] tracking-widest">
+                ༄༅། །བོད་ཡིག་དྲ་བ། • BODYIG.ONE
+              </div>
+              <div class="text-2xl sm:text-4xl font-bold font-serif-tibetan text-[#7A1C1C]">
+                གཟེངས་བསྟོད་ལག་ཁྱེར།
+              </div>
+              <div>
+                <span class="inline-block px-5 py-1 rounded-full bg-amber-100 border border-amber-600 text-amber-950 font-bold text-sm sm:text-base">
+                  ཨང་དང་པོའི་གཟེངས་བསྟོད་ལག་ཁྱེར། (༡༠༠%)
+                </span>
+              </div>
+              <div class="pt-2">
+                <div class="text-xl sm:text-2xl font-bold text-[#1F1A17] border-b border-[#D97706] inline-block px-6 pb-1">
+                  བསྟན་འཛིན་རྣམ་རྒྱལ།
+                </div>
+              </div>
+              <p class="max-w-xl mx-auto text-xs sm:text-sm text-[#2D2926] leading-relaxed">
+                བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་ལ་དོ་སྣང་ཆེ་བའི་སློབ་གཉེར་བ་ཞིག་ཡིན། དྲི་བ་ ༩༠/༩༠ ལ་ལན་འགྲིག་པ་བྱུང་བར་གཟེངས་བསྟོད་ལག་ཁྱེར་དཔེར་མཚོན་འདི་བཀོད་ཡོད།
+              </p>
+
+              <div class="pt-5 border-t border-[#DFC394] grid grid-cols-1 sm:grid-cols-3 items-center gap-4 text-center">
+                <div class="sm:text-left text-xs">
+                  <div class="text-[#6E6760] font-semibold">ལག་ཁྱེར་འཐོབ་པའི་ཟླ་ཚེས།</div>
+                  <div class="font-bold text-[#1F1A17] mt-0.5">ཕྱི་ལོ་ ༢༠༢༥ ཟླ་ ༧ ཚེས་ ༦</div>
+                </div>
+
+                <!-- Sample Seal in Deep Indigo Stamp Ink (Transparent Center, No Black) -->
+                <div class="flex justify-center">
+                  <div id="sample-cert-seal" class="w-36 py-2 px-2.5 rounded-xl border-2 border-dashed border-[#0F294A] bg-transparent text-[#0F294A] ring-2 ring-[#0F294A]/40 ring-offset-1 ring-offset-transparent transform -rotate-3">
+                    <div class="text-sm font-bold leading-tight">བོད་ཡིག་དྲ་བ།</div>
+                    <div class="text-[11px] font-extrabold tracking-wider font-sans">bodyig.one</div>
+                    <div class="text-[10px] font-semibold mt-0.5">དཔེར་མཚོན་ལས་རྟགས།</div>
+                  </div>
+                </div>
+
+                <div class="sm:text-right text-xs">
+                  <div class="text-[#6E6760] font-semibold">ལག་ཁྱེར་སྤྲོད་མཁན།</div>
+                  <div class="font-bold text-[#7A1C1C] mt-0.5">བོད་ཡིག་དྲ་བ། (bodyig.one)</div>
+                </div>
               </div>
             </div>
           </div>
@@ -1283,22 +1418,6 @@
       return `${weight} ${sizePx}px "Jomolhari", "Noto Serif Tibetan", "Tibetan Machine Uni", serif`;
     }
 
-    // Demo Score Helper so user/reviewer can immediately preview 100%, 90%, 80% certificates
-    function applyDemoScore(targetCorrect) {
-      userAnswers = {};
-      QUIZ_DATA.forEach((item, idx) => {
-        if (idx < targetCorrect) {
-          userAnswers[item.age] = { selected: item.answer, isCorrect: true };
-        } else {
-          userAnswers[item.age] = { selected: (item.answer + 1) % 4, isCorrect: false };
-        }
-      });
-      saveState();
-      updateGlobalStats();
-      renderCertificateView();
-      document.getElementById('cert-form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
     // Handle Form Submission to Generate Certificate
     function handleGenerateCertificate(event) {
       event.preventDefault();
@@ -1327,52 +1446,77 @@
     }
 
     // Populate Visual Certificate DOM
-    function renderCertificatePreview(award) {
-      const frame = document.getElementById('certificate-printable-area');
-      frame.classList.remove('tier-gold', 'tier-silver', 'tier-bronze', 'cert-font-jomolhari', 'cert-font-monlam-handwriting');
-      frame.classList.add(award.tierClass);
-      frame.classList.add(certProfile.font === 'monlam' ? 'cert-font-monlam-handwriting' : 'cert-font-jomolhari');
+    // Helper: Draw Bodyig.one Circular Snow-Mountain & Tibetan Alphabet Emblem on HTML5 Canvas
+    function drawBodyigOneSealOnCanvas(ctx, cx, cy, radius) {
+      ctx.save();
+      ctx.translate(cx, cy);
 
-      const rankBadge = document.getElementById('cert-view-rank-badge');
-      rankBadge.textContent = award.title;
-      if (award.tier === 1) {
-        rankBadge.className = 'inline-block px-6 py-1.5 rounded-full bg-amber-100 border-2 border-amber-600 text-amber-950 font-bold text-base sm:text-xl shadow-2xs';
-      } else if (award.tier === 2) {
-        rankBadge.className = 'inline-block px-6 py-1.5 rounded-full bg-slate-100 border-2 border-slate-500 text-slate-900 font-bold text-base sm:text-xl shadow-2xs';
-      } else {
-        rankBadge.className = 'inline-block px-6 py-1.5 rounded-full bg-orange-100 border-2 border-orange-600 text-orange-950 font-bold text-base sm:text-xl shadow-2xs';
-      }
+      // Black circular emblem background with subtle gold ring
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#0B0B0D';
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, radius * 0.035);
+      ctx.strokeStyle = '#D97706';
+      ctx.stroke();
 
-      document.getElementById('cert-view-name').textContent = certProfile.name;
-      document.getElementById('cert-view-bio').textContent = certProfile.bio;
-      document.getElementById('cert-view-date-tib').textContent = formatTibetanDate(certProfile.date);
-      document.getElementById('cert-view-date-iso').textContent = certProfile.date;
+      // Circular Tibetan 30 consonants around the perimeter
+      const ringChars = [
+        '༄༅།', '།ཀ་', 'ཁ་', 'ག་', 'ང་།',
+        'ཅ་', 'ཆ་', 'ཇ་', 'ཉ།',
+        'ཏ་', 'ཐ་', 'ད་', 'ན།',
+        'པ་', 'ཕ་', 'བ་', 'མ།',
+        'ཙ་', 'ཚ་', 'ཛ་', 'ཝ།',
+        'ཞ་', 'ཟ་', 'འ་', 'ཡ།',
+        'ར་', 'ལ་', 'ཤ་', 'ས།',
+        'ཧ་', 'ཨ།།'
+      ];
+      const textR = radius * 0.79;
+      const fontSize = Math.max(8, Math.round(radius * 0.135));
+      ctx.font = `bold ${fontSize}px "Jomolhari", "Noto Sans Tibetan", sans-serif`;
+      ctx.fillStyle = '#DCEBFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
 
-      document.getElementById('cert-view-citation').textContent =
-        `གོང་གསལ་ ${certProfile.name} མཆོག་ནས་བོད་ཡིག་དྲ་བ་ (bodyig.one) ཡིས་གོ་སྒྲིག་ཞུས་པའི་ «༧གོང་ས་སྐྱབས་མགོན་ཆེན་པོ་མཆོག་དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་གྱི་མཛད་འཕྲིན་དྲི་བ་དྲིས་ལན» གྱི་དྲི་བ་གྲངས་ ༩༠ ནས་ ${toTibetanNum(award.correctCount)} (${toTibetanNum(award.percent)}%) ལ་ལན་ཐེབས་ཏེ་གཟེངས་སུ་ཐོན་པའི་གྲུབ་འབྲས་བླངས་པར་ ${award.title} འདི་ཉིད་བསྔགས་བརྗོད་དང་བཅས་ཕུལ་བ་ཡིན།`;
-    }
-
-    // Helper: Wrap Tibetan/Mixed Text on HTML5 Canvas
-    function drawWrappedCanvasText(ctx, text, centerX, startY, maxWidth, lineHeight, maxLines) {
-      const tokens = text.split(/([་།\s]+)/).filter(Boolean);
-      const lines = [];
-      let currentLine = '';
-
-      for (let i = 0; i < tokens.length; i++) {
-        const testLine = currentLine + tokens[i];
-        if (ctx.measureText(testLine).width > maxWidth && currentLine !== '') {
-          lines.push(currentLine.trim());
-          currentLine = tokens[i];
-        } else {
-          currentLine = testLine;
-        }
-      }
-      if (currentLine.trim()) lines.push(currentLine.trim());
-
-      const finalLines = lines.slice(0, maxLines);
-      finalLines.forEach((line, idx) => {
-        ctx.fillText(line, centerX, startY + idx * lineHeight);
+      const startAngle = Math.PI * 0.88; // starts at bottom-left like the logo
+      const totalArc = Math.PI * 1.92;
+      ringChars.forEach((ch, idx) => {
+        const theta = startAngle + (idx / ringChars.length) * totalArc;
+        ctx.save();
+        ctx.rotate(theta);
+        ctx.translate(0, -textR);
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
       });
+
+      // White three-peaked snow mountain silhouette in center
+      const s = radius / 100;
+      ctx.beginPath();
+      ctx.moveTo(0 * s, -64 * s);
+      ctx.lineTo(-21 * s, -24 * s);
+      ctx.lineTo(-32 * s, -31 * s);
+      ctx.lineTo(-60 * s, 36 * s);
+      ctx.lineTo(60 * s, 36 * s);
+      ctx.lineTo(32 * s, -26 * s);
+      ctx.lineTo(21 * s, -19 * s);
+      ctx.closePath();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      // Inside mountain text: བོད་ / སྐད་ཡིག / www.bodyig.one
+      ctx.fillStyle = '#111111';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = `bold ${Math.round(22 * s)}px "Jomolhari", "Noto Serif Tibetan", serif`;
+      ctx.fillText('བོད་', 0, -4 * s);
+
+      ctx.font = `bold ${Math.round(18.5 * s)}px "Jomolhari", "Noto Serif Tibetan", serif`;
+      ctx.fillText('སྐད་ཡིག', 0, 17 * s);
+
+      ctx.font = `bold ${Math.round(10.2 * s)}px sans-serif`;
+      ctx.fillText('www.bodyig.one', 0, 31 * s);
+
+      ctx.restore();
     }
 
     // Export High-Resolution (2000x1420) PNG Certificate via HTML5 Canvas
@@ -1429,107 +1573,22 @@
         ctx.lineWidth = 2;
         ctx.strokeRect(86, 86, W - 172, H - 172);
 
-        // 3. Top Dharma Wheel Emblem
+        // 3. Top Bodyig.one Snow-Mountain & Alphabet Emblem
         const centerX = W / 2;
-        ctx.save();
-        ctx.translate(centerX, 175);
-        ctx.fillStyle = '#B45309';
-        ctx.beginPath();
-        ctx.arc(0, 0, 46, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#FDE68A';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(0, 0, 28, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(0, 0, 9, 0, Math.PI * 2);
-        ctx.stroke();
-        for (let i = 0; i < 8; i++) {
-          const ang = (i * Math.PI) / 4;
-          ctx.beginPath();
-          ctx.moveTo(Math.cos(ang) * 9, Math.sin(ang) * 9);
-          ctx.lineTo(Math.cos(ang) * 28, Math.sin(ang) * 28);
-          ctx.stroke();
-        }
-        ctx.restore();
+        drawBodyigOneSealOnCanvas(ctx, centerX, 178, 62);
 
         // 4. Issuer Header & Main Title
         ctx.textAlign = 'center';
         ctx.fillStyle = '#7A1C1C';
         ctx.font = getCanvasTibetanFont('bold', 28);
-        ctx.fillText('༄༅། །བོད་ཡིག་དྲ་བ། • BODYIG.ONE', centerX, 280);
+        ctx.fillText('༄༅། །བོད་ཡིག་དྲ་བ། • WWW.BODYIG.ONE', centerX, 285);
 
         ctx.fillStyle = '#7A1C1C';
         ctx.font = getCanvasTibetanFont('bold', 74);
-        ctx.fillText('གཟེངས་བསྟོད་ལག་ཁྱེར།', centerX, 375);
+        ctx.fillText('གཟེངས་བསྟོད་ལག་ཁྱེར།', centerX, 378);
 
         // 5. Prize Rank Pill
-        const pillW = 700;
-        const pillH = 76;
-        const pillX = centerX - pillW / 2;
-        const pillY = 415;
-        ctx.fillStyle = award.badgeBg;
-        ctx.beginPath();
-        ctx.roundRect(pillX, pillY, pillW, pillH, 38);
-        ctx.fill();
-        ctx.strokeStyle = award.accentHex;
-        ctx.lineWidth = 4;
-        ctx.stroke();
-
-        ctx.fillStyle = award.pillTextHex;
-        ctx.font = getCanvasTibetanFont('bold', 38);
-        ctx.fillText(award.title, centerX, pillY + 51);
-
-        // 6. Recipient Label & Name
-        ctx.fillStyle = '#561111';
-        ctx.font = getCanvasTibetanFont('600', 28);
-        ctx.fillText('གཟེངས་བསྟོད་འཐོབ་མཁན་གྱི་མཚན།', centerX, 550);
-
-        ctx.fillStyle = '#1F1A17';
-        ctx.font = getCanvasTibetanFont('bold', 62);
-        ctx.fillText(certProfile.name, centerX, 635);
-
-        const nameW = Math.min(Math.max(ctx.measureText(certProfile.name).width + 120, 420), 1200);
-        ctx.strokeStyle = award.accentHex;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(centerX - nameW / 2, 658);
-        ctx.lineTo(centerX + nameW / 2, 658);
-        ctx.stroke();
-
-        // 7. Short Biography Card
-        const bioBoxW = 1480;
-        const bioBoxH = 185;
-        const bioBoxX = centerX - bioBoxW / 2;
-        const bioBoxY = 695;
-        ctx.fillStyle = 'rgba(255, 253, 249, 0.94)';
-        ctx.beginPath();
-        ctx.roundRect(bioBoxX, bioBoxY, bioBoxW, bioBoxH, 24);
-        ctx.fill();
-        ctx.strokeStyle = '#DFC394';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        ctx.fillStyle = '#7A1C1C';
-        ctx.font = getCanvasTibetanFont('bold', 24);
-        ctx.fillText('ལོ་རྒྱུས་མདོ་བསྡུས།', centerX, bioBoxY + 38);
-
-        ctx.fillStyle = '#2D2926';
-        ctx.font = getCanvasTibetanFont('500', 28);
-        drawWrappedCanvasText(ctx, certProfile.bio, centerX, bioBoxY + 86, bioBoxW - 90, 46, 2);
-
-        // 8. Official Achievement Citation
-        const citationText = `གོང་གསལ་ ${certProfile.name} མཆོག་ནས་བོད་ཡིག་དྲ་བ་ (bodyig.one) ཡིས་གོ་སྒྲིག་ཞུས་པའི་ «༧གོང་ས་སྐྱབས་མགོན་ཆེན་པོ་མཆོག་དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་གྱི་མཛད་འཕྲིན་དྲི་བ་དྲིས་ལན» གྱི་དྲི་བ་གྲངས་ ༩༠ ནས་ ${toTibetanNum(award.correctCount)} (${toTibetanNum(award.percent)}%) ལ་ལན་ཐེབས་ཏེ་གཟེངས་སུ་ཐོན་པའི་གྲུབ་འབྲས་བླངས་པར་ ${award.title} འདི་ཉིད་བསྔགས་བརྗོད་དང་བཅས་ཕུལ་བ་ཡིན།`;
-        ctx.fillStyle = '#231F20';
-        ctx.font = getCanvasTibetanFont('500', 30);
-        drawWrappedCanvasText(ctx, citationText, centerX, 945, 1620, 52, 3);
-
-        // 9. Bottom Divider & Footer Columns (Date, Red Seal, Issuer)
+        // 9. Bottom Divider & Footer Columns (Date, Official bodyig.one Seal, Issuer)
         ctx.strokeStyle = '#DFC394';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -1551,23 +1610,23 @@
         ctx.font = 'bold 24px sans-serif';
         ctx.fillText(certProfile.date, 210, 1270);
 
-        // Center: Red Tibetan Stamp Seal
+        // Center: Deep Indigo Tibetan Stamp Seal (Transparent Interior, No Black)
         ctx.save();
         ctx.translate(centerX, 1225);
         ctx.rotate(-0.06);
-        ctx.fillStyle = 'rgba(254, 242, 242, 0.88)';
-        ctx.strokeStyle = '#B91C1C';
+        ctx.strokeStyle = '#0F294A';
         ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.roundRect(-145, -62, 290, 124, 18);
-        ctx.fill();
+        ctx.roundRect(-148, -64, 296, 128, 18);
         ctx.stroke();
 
-        ctx.lineWidth = 2;
-        ctx.strokeRect(-135, -52, 270, 104);
+        ctx.setLineDash([12, 8]);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(-136, -52, 272, 104);
+        ctx.setLineDash([]);
 
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#B91C1C';
+        ctx.fillStyle = '#0F294A';
         ctx.font = getCanvasTibetanFont('bold', 30);
         ctx.fillText('བོད་ཡིག་དྲ་བ།', 0, -10);
         ctx.font = 'bold 24px sans-serif';
@@ -1584,7 +1643,7 @@
 
         ctx.fillStyle = '#7A1C1C';
         ctx.font = getCanvasTibetanFont('bold', 32);
-        ctx.fillText('བོད་ཡིག་དྲ་བ། (bodyig.one)', W - 210, 1232);
+        ctx.fillText('བོད་ཡིག་དྲ་བ། (www.bodyig.one)', W - 210, 1232);
 
         ctx.fillStyle = '#561111';
         ctx.font = getCanvasTibetanFont('500', 24);
