@@ -143,7 +143,7 @@
           </div>
 
           <div class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-2xl">
-            💡 <span id="rightClickHintText">རེའུ་མིག་གི་སྒྲོམ་གང་རུང་ལ་གཡས་གནོན་ (Right-Click) བྱས་ན་ལས་དུས་དང་གུང་སེང་འདེམས་སྒྲོམ་འཆར་ཐུབ།</span>
+            💡 <span id="rightClickHintText">རེའུ་མིག་གི་སྒྲོམ་གང་རུང་ལ་གཡས་གནོན་ (Right-Click) ཡང་ན་ཁ་པར་ངོས་ནས་མཛུབ་མོས་ཡུན་རིང་མནན་ན་ (Long-Press) འདེམས་སྒྲོམ་འཆར་ཐུབ།</span>
           </div>
         </div>
 
@@ -238,7 +238,7 @@
           exportExcel: '📊 Excel (.xlsx) མཚོན་མདོག་ཅན།',
           exportPdf: '📕 PDF ཕབ་ལེན།',
           exportCsv: '📄 CSV ཕབ་ལེན།',
-          rightClickHint: 'རེའུ་མིག་གི་སྒྲོམ་གང་རུང་ལ་གཡས་གནོན་ (Right-Click) བྱས་ན་ལས་དུས་དང་གུང་སེང་འདེམས་སྒྲོམ་འཆར་ཐུབ།',
+          rightClickHint: 'རེའུ་མིག་གི་སྒྲོམ་གང་རུང་ལ་གཡས་གནོན་ (Right-Click) ཡང་ན་ཁ་པར་ངོས་ནས་མཛུབ་མོས་ཡུན་རིང་མནན་ན་ (Long-Press) འདེམས་སྒྲོམ་འཆར་ཐུབ།',
           paletteTitle: 'ལས་དུས་དང་གུང་སེང་འདེམས་སྒྲོམ། (གཡོན་གནོན་ནམ་རེའུ་མིག་ནང་གཡས་གནོན་བྱས་ནས་འདེམས་ཆོག)',
           dateColHeader: 'ཚེས་ / གཟའ།',
           leadPanelTitle: 'ལས་མི་ ༠༡༠ (མགོ་བྱེད) ཀྱི་དམིགས་བསལ་འགན་འཁུར།',
@@ -267,7 +267,7 @@
           exportExcel: '📊 Excel (.xlsx) mit Farben',
           exportPdf: '📕 PDF Herunterladen',
           exportCsv: '📄 CSV Export',
-          rightClickHint: 'Rechtsklick auf eine Zelle öffnet das Schicht- & Frei-Auswahlmenü.',
+          rightClickHint: 'Rechtsklick oder langes Drücken (iPhone/Touch) auf eine Zelle öffnet das Auswahlmenü.',
           paletteTitle: 'Schicht- & Frei-Palette (Linksklick oder Rechtsklick in die Tabelle)',
           dateColHeader: 'Datum / Tag',
           leadPanelTitle: 'Mitarbeiter 010 (Teamleiter) Spezialaufgaben',
@@ -296,7 +296,7 @@
           exportExcel: '📊 Colored Excel (.xlsx)',
           exportPdf: '📕 Download PDF',
           exportCsv: '📄 Export CSV',
-          rightClickHint: 'Right-click any grid cell to open the quick shift & leave selector.',
+          rightClickHint: 'Right-click or touch & hold (iPhone/iPad) any grid cell to open the quick selector.',
           paletteTitle: 'Shift & Leave Palette (Click or Right-Click any cell)',
           dateColHeader: 'Date / Day',
           leadPanelTitle: 'Staff 010 (Team Lead) Special Duties',
@@ -887,7 +887,16 @@
         tfoot.innerHTML = footHtml;
 
         tbody.querySelectorAll('td[data-emp-id]').forEach((cell) => {
+          let longPressTimer = null;
+          let longPressTriggered = false;
+          let touchStartX = 0;
+          let touchStartY = 0;
+
           cell.addEventListener('click', () => {
+            if (longPressTriggered) {
+              longPressTriggered = false;
+              return;
+            }
             const empId = cell.dataset.empId;
             const day = Number(cell.dataset.day);
             setCellCode(empId, day, state.selectedBrush);
@@ -899,6 +908,51 @@
             const empId = cell.dataset.empId;
             const day = Number(cell.dataset.day);
             showContextMenu(e.clientX, e.clientY, empId, day);
+          });
+
+          // ཀུ་ཤུ་ཁ་པར་ (iPhone / iPad) དང་ Touch ངོས་ནས་མཛུབ་མོས་ཡུན་རིང་མནན་ནས་འདེམས་སྒྲོམ་འཆར་བ།
+          cell.addEventListener(
+            'touchstart',
+            (e) => {
+              if (e.touches.length !== 1) return;
+              longPressTriggered = false;
+              const touch = e.touches[0];
+              touchStartX = touch.clientX;
+              touchStartY = touch.clientY;
+              const empId = cell.dataset.empId;
+              const day = Number(cell.dataset.day);
+
+              clearTimeout(longPressTimer);
+              longPressTimer = setTimeout(() => {
+                longPressTriggered = true;
+                if (navigator.vibrate) navigator.vibrate(25);
+                showContextMenu(touchStartX, touchStartY, empId, day);
+              }, 420);
+            },
+            { passive: true }
+          );
+
+          cell.addEventListener(
+            'touchmove',
+            (e) => {
+              if (!longPressTimer || e.touches.length !== 1) return;
+              const touch = e.touches[0];
+              if (Math.abs(touch.clientX - touchStartX) > 10 || Math.abs(touch.clientY - touchStartY) > 10) {
+                clearTimeout(longPressTimer);
+                longPressTimer = null;
+              }
+            },
+            { passive: true }
+          );
+
+          cell.addEventListener('touchend', () => {
+            clearTimeout(longPressTimer);
+            longPressTimer = null;
+          });
+
+          cell.addEventListener('touchcancel', () => {
+            clearTimeout(longPressTimer);
+            longPressTimer = null;
           });
         });
 
