@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="bo" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ཟླ་རེའི་ལས་དུས་འཆར་གཞི་བཟོ་བྱེད། | Monthly Roster Scheduler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Noto Sans Tibetan"', '"Inter"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tibetan:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Noto Sans Tibetan", "Inter", system-ui, sans-serif;
+        user-select: none;
+      }
+      input, select, textarea {
+        user-select: text;
+      }
+      .card-rounded,
+      section,
+      header,
+      footer,
+      table {
+        border-radius: 1.25rem;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        border-radius: 0.85rem;
+      }
+      .roster-cell {
+        border-radius: 0.65rem;
+        transition: transform 0.08s ease, box-shadow 0.12s ease;
+      }
+      .roster-cell:hover {
+        box-shadow: inset 0 0 0 2px rgba(99, 102, 241, 0.45);
+      }
+      .grid-scroll::-webkit-scrollbar {
+        height: 9px;
+        width: 9px;
+      }
+      .grid-scroll::-webkit-scrollbar-track {
+        background: rgba(148, 163, 184, 0.15);
+        border-radius: 9999px;
+      }
+      .grid-scroll::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.45);
+        border-radius: 9999px;
+      }
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: white !important;
+          color: black !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased">
+    <!-- མགོ་བརྗོད་དང་སྤྱི་ཡོངས་སྟངས་འཛིན་སྒྲོམ། -->
+    <header class="sticky top-2 z-30 mx-2 sm:mx-4 mt-2 bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl">
+      <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- མཚན་བྱང་། -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            ལས
+          </div>
+          <div>
+            <h1 id="appTitle" class="text-base sm:text-lg font-bold tracking-tight leading-tight">
+              ཟླ་རེའི་ལས་དུས་འཆར་གཞི་བཟོ་བྱེད།
+            </h1>
+            <p id="appSubtitle" class="text-xs text-slate-500 dark:text-slate-400">
+              SBB1/2/3 · DS · DC · Globus · མགོ་བྱེད་ ༠༡༠
+            </p>
+          </div>
+        </div>
+
+        <!-- ཟླ་བ་དང་སྐད་ཡིག་འདེམས་སྒྲོམ། -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <!-- སྐད་ཡིག -->
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <button type="button" data-lang="bo" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-xl transition">བོད་ཡིག</button>
+            <button type="button" data-lang="de" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-xl transition">DE</button>
+            <button type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-xl transition">EN</button>
+          </div>
+
+          <!-- ལོ་དང་ཟླ་བ། -->
+          <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <button id="prevMonthBtn" type="button" class="px-2.5 py-1.5 rounded-xl hover:bg-white dark:hover:bg-slate-700 text-xs font-bold">◀</button>
+            <select id="monthSelect" class="bg-transparent text-xs font-bold px-2 py-1.5 rounded-xl focus:outline-none"></select>
+            <select id="yearSelect" class="bg-transparent text-xs font-bold px-2 py-1.5 rounded-xl focus:outline-none"></select>
+            <button id="nextMonthBtn" type="button" class="px-2.5 py-1.5 rounded-xl hover:bg-white dark:hover:bg-slate-700 text-xs font-bold">▶</button>
+          </div>
+
+          <!-- མཚན་མོའི་རྣམ་པ། -->
+          <button id="themeToggleBtn" type="button" class="px-3 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            🌓
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1600px] mx-auto px-2 sm:px-4 py-4 space-y-4">
+      <!-- བྱེད་ལས་མཐེབ་གནོན་དང་ཞིབ་བཤེར་བརྡ་ཁྱབ། -->
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm space-y-3 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="autoGenerateBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+              ✨ རང་འགུལ་ལས་དུས་སྒྲིག་པ།
+            </button>
+            <button id="clearRosterBtn" type="button" class="px-3 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-semibold transition">
+              🗑️ ཟླ་འདིའི་རེའུ་མིག་གཙང་སེལ།
+            </button>
+            <button id="exportExcelBtn" type="button" class="px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              📊 Excel (.xlsx) མཚོན་མདོག་ཅན།
+            </button>
+            <button id="exportPdfBtn" type="button" class="px-3 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+              📕 PDF ཕབ་ལེན།
+            </button>
+            <button id="exportCsvBtn" type="button" class="px-3 py-2 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition">
+              📄 CSV ཕབ་ལེན།
+            </button>
+          </div>
+
+          <div class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-2xl">
+            💡 <span id="rightClickHintText">རེའུ་མིག་གི་སྒྲོམ་གང་རུང་ལ་གཡས་གནོན་ (Right-Click) བྱས་ན་ལས་དུས་དང་གུང་སེང་འདེམས་སྒྲོམ་འཆར་ཐུབ།</span>
+          </div>
+        </div>
+
+        <!-- སྒྲིག་གཞི་ཞིབ་བཤེར་བརྡ་ཁྱབ། -->
+        <div id="complianceBanner" class="rounded-2xl p-2.5 text-xs border"></div>
+      </section>
+
+      <!-- ལས་དུས་འདེམས་སྒྲོམ་དང་ཟླ་རེའི་ལས་དུས་རེའུ་མིག་མཉམ་སྦྲེལ་སྒྲོམ། -->
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm space-y-3">
+        <!-- སྟེང་གི་འདེམས་སྒྲོམ་ཕྲེང་གཉིས། -->
+        <div class="no-print space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span id="paletteTitle" class="text-xs font-bold text-slate-600 dark:text-slate-300">
+              ལས་དུས་དང་གུང་སེང་འདེམས་སྒྲོམ། (གཡོན་གནོན་ནམ་རེའུ་མིག་ནང་གཡས་གནོན་བྱས་ནས་འདེམས་ཆོག)
+            </span>
+            <span id="activeBrushBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200"></span>
+          </div>
+          <div id="shiftPalette" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5"></div>
+        </div>
+
+        <!-- ཟླ་རེའི་ལས་དུས་རེའུ་མིག་དངོས། -->
+        <div id="rosterGridContainer" class="overflow-x-auto grid-scroll rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table id="rosterTable" class="w-full border-collapse text-xs">
+            <thead id="rosterThead"></thead>
+            <tbody id="rosterTbody"></tbody>
+            <tfoot id="rosterTfoot"></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <!-- འོག་གི་སྒྲོམ་གཉིས། མགོ་བྱེད་ ༠༡༠ ཡི་དམིགས་བསལ་འགན་འཁུར་དང་དགོངས་ཞུ་ཐོ་འགོད། -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 no-print">
+        <!-- ལས་མི་ ༠༡༠ མགོ་བྱེད་ཀྱི་དམིགས་བསལ་འགན་འཁུར། -->
+        <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 id="leadPanelTitle" class="text-sm font-bold flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+              <span>ལས་མི་ ༠༡༠ (མགོ་བྱེད) ཀྱི་དམིགས་བསལ་འགན་འཁུར།</span>
+            </h2>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-200 font-semibold">
+              Team Lead 010
+            </span>
+          </div>
+          <p id="leadPanelDesc" class="text-xs text-slate-500 dark:text-slate-400">
+            ལས་མི་ ༠༡༠ ཡིས་རྒྱུན་ལྡན་གྱི་ལས་གནས་མི་བྱེད་པར། ཟླ་མཐར་དངོས་ཟོག་ལྷག་མ་རྩིས་རྒྱག་པ་དང་། བདུན་རེའི་གཟའ་པ་སངས་ལ་ཅ་ལག་མངགས་པ། ལས་གནས་སོ་སོར་གཙང་སྦྲ་ཞིབ་བཤེར་བཅས་བྱེད་དགོས།
+          </p>
+          <div id="leadDutiesContainer" class="space-y-2.5"></div>
+        </section>
+
+        <!-- དགོངས་ཞུ་དང་གུང་སེང་ཐོ་འགོད། -->
+        <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+          <h2 id="leavePanelTitle" class="text-sm font-bold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+            <span>དགོངས་ཞུ་དང་གུང་སེང་ཐོ་འགོད།</span>
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="leaveEmpSelect" class="px-3 py-2 text-xs rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></select>
+            <select id="leaveTypeSelect" class="px-3 py-2 text-xs rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></select>
+            <input id="leaveStartInput" type="date" class="px-3 py-2 text-xs rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            <input id="leaveEndInput" type="date" class="px-3 py-2 text-xs rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+          <button id="addLeaveBtn" type="button" class="w-full py-2 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold shadow-sm transition">
+            + དགོངས་ཞུ་རེའུ་མིག་ནང་འགོད་པ།
+          </button>
+          <div id="leaveRecordsList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- གཡས་གནོན་འདེམས་སྒྲོམ་ (Right-Click Context Menu) -->
+    <div
+      id="cellContextMenu"
+      class="hidden fixed z-50 w-64 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-2 space-y-1.5"
+    >
+      <div class="flex items-center justify-between px-2 py-1 border-b border-slate-100 dark:border-slate-800">
+        <span id="contextMenuHeader" class="text-[11px] font-bold text-slate-600 dark:text-slate-300"></span>
+        <button id="closeContextMenuBtn" type="button" class="text-xs text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 px-1.5 py-0.5 rounded-lg">✕</button>
+      </div>
+      <div id="contextMenuItems" class="grid grid-cols-2 gap-1"></div>
+    </div>
+
+    <!-- བརྡ་འཕྲིན་སྒྲོམ་ཆུང་ (Toast) -->
+    <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+    <script>
+      const TRANSLATIONS = {
+        bo: {
+          appTitle: 'ཟླ་རེའི་ལས་དུས་འཆར་གཞི་བཟོ་བྱེད།',
+          appSubtitle: 'SBB1/2/3 · DS · DC · Globus · མགོ་བྱེད་ ༠༡༠',
+          autoGenerate: '✨ རང་འགུལ་ལས་དུས་སྒྲིག་པ།',
+          clearRoster: '🗑️ ཟླ་འདིའི་རེའུ་མིག་གཙང་སེལ།',
+          exportExcel: '📊 Excel (.xlsx) མཚོན་མདོག་ཅན།',
+          exportPdf: '📕 PDF ཕབ་ལེན།',
+          exportCsv: '📄 CSV ཕབ་ལེན།',
+          rightClickHint: 'རེའུ་མིག་གི་སྒྲོམ་གང་རུང་ལ་གཡས་གནོན་ (Right-Click) བྱས་ན་ལས་དུས་དང་གུང་སེང་འདེམས་སྒྲོམ་འཆར་ཐུབ།',
+          paletteTitle: 'ལས་དུས་དང་གུང་སེང་འདེམས་སྒྲོམ། (གཡོན་གནོན་ནམ་རེའུ་མིག་ནང་གཡས་གནོན་བྱས་ནས་འདེམས་ཆོག)',
+          dateColHeader: 'ཚེས་ / གཟའ།',
+          leadPanelTitle: 'ལས་མི་ ༠༡༠ (མགོ་བྱེད) ཀྱི་དམིགས་བསལ་འགན་འཁུར།',
+          leadPanelDesc: 'ལས་མི་ ༠༡༠ ཡིས་རྒྱུན་ལྡན་གྱི་ལས་གནས་མི་བྱེད་པར། ཟླ་མཐར་དངོས་ཟོག་ལྷག་མ་རྩིས་རྒྱག་པ་དང་། བདུན་རེའི་གཟའ་པ་སངས་ལ་ཅ་ལག་མངགས་པ། ལས་གནས་སོ་སོར་གཙང་སྦྲ་ཞིབ་བཤེར་བཅས་བྱེད་དགོས།',
+          leavePanelTitle: 'དགོངས་ཞུ་དང་གུང་སེང་ཐོ་འགོད།',
+          addLeaveBtn: '+ དགོངས་ཞུ་རེའུ་མིག་ནང་འགོད་པ།',
+          workDays: 'ལས་ཉིན།',
+          offDays: 'གུང་སེང་།',
+          totalHours: 'ཆུ་ཚོད་བསྡོམས།',
+          dailySum: 'ཉིན་རེའི་བསྡོམས།',
+          monthEndStock: 'ཟླ་མཐར་དངོས་ཟོག་ལྷག་མ་རྩིས་རྒྱག',
+          fridayOrder: 'གཟའ་པ་སངས་ཅ་ལག་མངགས་པ།',
+          storeCleanCheck: 'ལས་གནས་སོ་སོར་གཙང་སྦྲ་ཞིབ་བཤེར།',
+          done: 'སྒྲུབ་ཟིན།',
+          pending: 'བསྒྲུབ་རྒྱུ།',
+          months: ['ཟླ་ ༡', 'ཟླ་ ༢', 'ཟླ་ ༣', 'ཟླ་ ༤', 'ཟླ་ ༥', 'ཟླ་ ༦', 'ཟླ་ ༧', 'ཟླ་ ༨', 'ཟླ་ ༩', 'ཟླ་ ༡༠', 'ཟླ་ ༡༡', 'ཟླ་ ༡༢'],
+          weekdays: ['ཉི་མ', 'ཟླ་བ', 'མིག་དམར', 'ལྷག་པ', 'ཕུར་བུ', 'པ་སངས', 'སྤེན་པ'],
+          okBanner: '✅ ཉིན་རེའི་ལས་དུས་བཀོད་སྒྲིག་ཚང་མ་སྒྲིག་གཞི་དང་མཐུན་པར་འདུག',
+          warnBannerPrefix: '⚠️ དོ་སྣང་བྱེད་དགོས་པའི་ཉིན་གྲངས།: ',
+        },
+        de: {
+          appTitle: 'Monatlicher Dienstplan',
+          appSubtitle: 'SBB1/2/3 · DS · DC · Globus · Teamleiter 010',
+          autoGenerate: '✨ Auto-Dienstplan',
+          clearRoster: '🗑️ Monat leeren',
+          exportExcel: '📊 Excel (.xlsx) mit Farben',
+          exportPdf: '📕 PDF Herunterladen',
+          exportCsv: '📄 CSV Export',
+          rightClickHint: 'Rechtsklick auf eine Zelle öffnet das Schicht- & Frei-Auswahlmenü.',
+          paletteTitle: 'Schicht- & Frei-Palette (Linksklick oder Rechtsklick in die Tabelle)',
+          dateColHeader: 'Datum / Tag',
+          leadPanelTitle: 'Mitarbeiter 010 (Teamleiter) Spezialaufgaben',
+          leadPanelDesc: 'MA 010 übernimmt keine regulären Schichten: Monatsend-Inventur, wöchentliche Freitagsbestellung und Hygiene-/Reinigungskontrollen der Filialen.',
+          leavePanelTitle: 'Frei / Ferien / Krank eintragen',
+          addLeaveBtn: '+ In Dienstplan eintragen',
+          workDays: 'Arbeitstage',
+          offDays: 'Frei',
+          totalHours: 'Stunden',
+          dailySum: 'Tagessumme',
+          monthEndStock: 'Monatsend-Restbestand zählen',
+          fridayOrder: 'Freitags-Warenbestellung',
+          storeCleanCheck: 'Reinigung & Filialkontrolle',
+          done: 'Erledigt',
+          pending: 'Offen',
+          months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+          weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+          okBanner: '✅ Alle Schichten erfüllen die Vorgaben.',
+          warnBannerPrefix: '⚠️ Abweichungen an folgenden Tagen: ',
+        },
+        en: {
+          appTitle: 'Monthly Roster Scheduler',
+          appSubtitle: 'SBB1/2/3 · DS · DC · Globus · Team Lead 010',
+          autoGenerate: '✨ Auto-Generate Roster',
+          clearRoster: '🗑️ Clear Month',
+          exportExcel: '📊 Colored Excel (.xlsx)',
+          exportPdf: '📕 Download PDF',
+          exportCsv: '📄 Export CSV',
+          rightClickHint: 'Right-click any grid cell to open the quick shift & leave selector.',
+          paletteTitle: 'Shift & Leave Palette (Click or Right-Click any cell)',
+          dateColHeader: 'Date / Day',
+          leadPanelTitle: 'Staff 010 (Team Lead) Special Duties',
+          leadPanelDesc: 'Staff 010 does not work regular store shifts: handles month-end stock count, weekly Friday orders, and store cleanliness inspections.',
+          leavePanelTitle: 'Register Leave / Absence',
+          addLeaveBtn: '+ Apply to Roster',
+          workDays: 'Work Days',
+          offDays: 'Off',
+          totalHours: 'Total Hours',
+          dailySum: 'Daily Sum',
+          monthEndStock: 'Month-End Stock Count',
+          fridayOrder: 'Weekly Friday Ordering',
+          storeCleanCheck: 'Store Cleanliness Inspection',
+          done: 'Done',
+          pending: 'Pending',
+          months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+          weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+          okBanner: '✅ All scheduled shifts meet staffing rules.',
+          warnBannerPrefix: '⚠️ Staffing alerts on days: ',
+        },
+      };
+
+      const SHIFT_ITEMS = [
+        {
+          code: 'SBB1',
+          label: { bo: 'SBB1', de: 'SBB1', en: 'SBB1' },
+          time: '06:00–15:00',
+          hours: 8.4,
+          isWork: true,
+          tileClass: 'bg-[#FFF200] text-slate-950 border border-amber-400',
+          excelBg: '#FFF200',
+          excelFg: '#000000',
+        },
+        {
+          code: 'SBB2',
+          label: { bo: 'SBB2', de: 'SBB2', en: 'SBB2' },
+          time: '08:00–17:00',
+          hours: 8.4,
+          isWork: true,
+          tileClass: 'bg-[#EAD6D6] text-slate-950 border border-rose-300',
+          excelBg: '#EAD6D6',
+          excelFg: '#000000',
+        },
+        {
+          code: 'SBB2_SUN',
+          label: { bo: 'SBB2 ཉི', de: 'SBB2 So', en: 'SBB2 Sun' },
+          time: '09:00–18:00',
+          hours: 8.4,
+          isWork: true,
+          tileClass: 'bg-[#EAD6D6] text-slate-950 border border-rose-400',
+          excelBg: '#EAD6D6',
+          excelFg: '#000000',
+        },
+        {
+          code: 'SBB3',
+          label: { bo: 'SBB3', de: 'SBB3', en: 'SBB3' },
+          time: '10:00–19:00',
+          hours: 8.4,
+          isWork: true,
+          tileClass: 'bg-[#8DB359] text-slate-950 border border-lime-700',
+          excelBg: '#8DB359',
+          excelFg: '#000000',
+        },
+        {
+          code: 'DS',
+          label: { bo: 'DS', de: 'DS', en: 'DS' },
+          time: '06:00–15:00',
+          hours: 8.4,
+          isWork: true,
+          tileClass: 'bg-[#C6D9F1] text-slate-950 border border-blue-300',
+          excelBg: '#C6D9F1',
+          excelFg: '#000000',
+        },
+        {
+          code: 'DC',
+          label: { bo: 'DC', de: 'DC', en: 'DC' },
+          time: '05:30–14:30',
+          hours: 8.4,
+          isWork: true,
+          tileClass: 'bg-[#FFC000] text-slate-950 border border-amber-500',
+          excelBg: '#FFC000',
+          excelFg: '#000000',
+        },
+        {
+          code: 'GLOBUS',
+          label: { bo: 'Globus', de: 'Globus', en: 'Globus' },
+          time: '06:00–15:00',
+          hours: 8.4,
+          isWork: true,
+          tileClass: 'bg-[#FF0000] text-white border border-red-700',
+          excelBg: '#FF0000',
+          excelFg: '#FFFFFF',
+        },
+        {
+          code: 'LEAD_DUTY',
+          label: { bo: 'མགོ་བྱེད།', de: 'Leitung', en: 'Lead' },
+          time: '010',
+          hours: 8.4,
+          isWork: true,
+          tileClass: 'bg-purple-200 text-purple-950 border border-purple-400',
+          excelBg: '#E9D5FF',
+          excelFg: '#3B0764',
+        },
+        {
+          code: 'FREI',
+          label: { bo: 'བདུན་གུང་', de: 'Frei', en: 'Free' },
+          time: 'Off',
+          hours: 0,
+          isWork: false,
+          tileClass: 'bg-[#E2EFDA] text-slate-900 border border-emerald-200',
+          excelBg: '#E2EFDA',
+          excelFg: '#000000',
+        },
+        {
+          code: 'FREI_WE',
+          label: { bo: 'གཟའ་མཇུག', de: 'FREI WE *', en: 'Free WE *' },
+          time: 'WE',
+          hours: 0,
+          isWork: false,
+          tileClass: 'bg-[#E2EFDA] text-slate-900 border border-emerald-400',
+          excelBg: '#E2EFDA',
+          excelFg: '#000000',
+        },
+        {
+          code: 'KONP',
+          label: { bo: 'གུང་འཕར།', de: 'Konp.', en: 'Comp.' },
+          time: 'Comp',
+          hours: 0,
+          isWork: false,
+          tileClass: 'bg-white text-slate-900 border border-slate-300',
+          excelBg: '#FFFFFF',
+          excelFg: '#000000',
+        },
+        {
+          code: 'FREIWUNSCH',
+          label: { bo: 'འདོད་གུང་', de: 'Freiwunsch', en: 'Req Off' },
+          time: 'Req',
+          hours: 0,
+          isWork: false,
+          tileClass: 'bg-[#948A54] text-white border border-stone-600',
+          excelBg: '#948A54',
+          excelFg: '#FFFFFF',
+        },
+        {
+          code: 'FERIEN',
+          label: { bo: 'གུང་རིང་', de: 'Ferien', en: 'Vacation' },
+          time: 'Vac',
+          hours: 0,
+          isWork: false,
+          tileClass: 'bg-[#FF66CC] text-slate-950 border border-pink-500',
+          excelBg: '#FF66CC',
+          excelFg: '#000000',
+        },
+        {
+          code: 'KRANK',
+          label: { bo: 'ནད་དགོངས', de: 'Krank', en: 'Sick' },
+          time: 'Sick',
+          hours: 0,
+          isWork: false,
+          tileClass: 'bg-[#E46C0A] text-white border border-orange-700',
+          excelBg: '#E46C0A',
+          excelFg: '#FFFFFF',
+        },
+        {
+          code: 'CLEAR',
+          label: { bo: 'གཙང་སེལ', de: 'Löschen', en: 'Clear' },
+          time: '—',
+          hours: 0,
+          isWork: false,
+          tileClass: 'bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:text-slate-300',
+          excelBg: '#F8FAFC',
+          excelFg: '#64748B',
+        },
+      ];
+
+      const SHIFT_MAP = Object.fromEntries(SHIFT_ITEMS.map((item) => [item.code, item]));
+
+      function toTibetanDigits(str) {
+        const map = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
+        return String(str).replace(/\d/g, (d) => map[Number(d)]);
+      }
+
+      const DEFAULT_EMPLOYEES = Array.from({ length: 10 }, (_, idx) => {
+        const num = idx + 1;
+        const padded = String(num).padStart(3, '0');
+        const tibPadded = toTibetanDigits(padded);
+        const isLead = num === 10;
+        return {
+          id: `emp_${padded}`,
+          num,
+          isLead,
+          names: {
+            bo: isLead ? `ཨང་ ${tibPadded} (མགོ་བྱེད)` : `ལས་མི་ ${tibPadded}`,
+            de: isLead ? `MA ${padded} (Leitung)` : `MA ${padded}`,
+            en: isLead ? `Staff ${padded} (Lead)` : `Staff ${padded}`,
+          },
+        };
+      });
+
+      const TARGET_WEEKLY_HOURS = 42;
+      const MAX_WEEKLY_WORK_DAYS = 5;
+      const REQUIRED_REST_DAYS_AFTER_FIVE = 2;
+      const HOURS_PER_SHIFT = 8.4;
+      const STORAGE_KEY = 'tibetan_monthly_roster_v5';
+      const now = new Date();
+
+      let state = {
+        lang: 'bo',
+        theme: 'light',
+        year: now.getFullYear(),
+        month: now.getMonth(),
+        selectedBrush: 'SBB1',
+        assignments: {},
+        leaves: [],
+        leadDuties: {},
+      };
+
+      let contextTarget = null;
+
+      function getMonthKey(year = state.year, month = state.month) {
+        return `${year}-${String(month + 1).padStart(2, '0')}`;
+      }
+
+      function getDaysInMonth(year = state.year, month = state.month) {
+        return new Date(year, month + 1, 0).getDate();
+      }
+
+      function getWeekIndexInMonth(day, year = state.year, month = state.month) {
+        const firstDayDow = new Date(year, month, 1).getDay();
+        const mondayOffset = (firstDayDow + 6) % 7;
+        return Math.floor((day - 1 + mondayOffset) / 7);
+      }
+
+      function getEmployeeWeeklyStats(empId, year = state.year, month = state.month) {
+        const daysCount = getDaysInMonth(year, month);
+        const weeks = {};
+        let totalMonthHours = 0;
+
+        for (let d = 1; d <= daysCount; d++) {
+          const wIdx = getWeekIndexInMonth(d, year, month);
+          if (!weeks[wIdx]) {
+            weeks[wIdx] = { weekNum: wIdx + 1, hours: 0, workDays: 0, totalDaysInMonthWeek: 0 };
+          }
+          weeks[wIdx].totalDaysInMonthWeek++;
+          const code = getCellCode(empId, d);
+          const sh = SHIFT_MAP[code];
+          if (sh && sh.isWork) {
+            const h = sh.hours || HOURS_PER_SHIFT;
+            weeks[wIdx].hours = Math.round((weeks[wIdx].hours + h) * 10) / 10;
+            weeks[wIdx].workDays++;
+            totalMonthHours = Math.round((totalMonthHours + h) * 10) / 10;
+          }
+        }
+        return { weeks: Object.values(weeks), totalMonthHours };
+      }
+
+      function t(key) {
+        return TRANSLATIONS[state.lang]?.[key] || TRANSLATIONS.en[key] || key;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Save error:', err);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = { ...state, ...parsed };
+          }
+        } catch (err) {
+          console.error('Load error:', err);
+        }
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(box._timer);
+        box._timer = setTimeout(() => box.classList.add('hidden'), 2400);
+      }
+
+      function getMonthAssignments() {
+        const key = getMonthKey();
+        if (!state.assignments[key]) state.assignments[key] = {};
+        return state.assignments[key];
+      }
+
+      function getCellCode(empId, day) {
+        const m = getMonthAssignments();
+        return m[`${empId}_${day}`] || '';
+      }
+
+      function setCellCode(empId, day, code) {
+        const m = getMonthAssignments();
+        const k = `${empId}_${day}`;
+        if (!code || code === 'CLEAR') {
+          delete m[k];
+        } else {
+          m[k] = code;
+        }
+        saveState();
+      }
+
+      function applyTheme() {
+        const html = document.documentElement;
+        if (state.theme === 'dark') {
+          html.classList.add('dark');
+        } else {
+          html.classList.remove('dark');
+        }
+      }
+
+      function renderSelectors() {
+        const monthSel = document.getElementById('monthSelect');
+        const yearSel = document.getElementById('yearSelect');
+        const months = t('months');
+
+        monthSel.innerHTML = months
+          .map((m, i) => `<option value="${i}" ${i === state.month ? 'selected' : ''}>${m}</option>`)
+          .join('');
+
+        const years = [];
+        for (let y = state.year - 2; y <= state.year + 3; y++) years.push(y);
+        yearSel.innerHTML = years
+          .map((y) => `<option value="${y}" ${y === state.year ? 'selected' : ''}>${state.lang === 'bo' ? toTibetanDigits(y) : y}</option>`)
+          .join('');
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const active = btn.dataset.lang === state.lang;
+          btn.className = `lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-xl transition ${
+            active
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700'
+          }`;
+        });
+
+        document.getElementById('appTitle').textContent = t('appTitle');
+        document.getElementById('appSubtitle').textContent = t('appSubtitle');
+        document.getElementById('autoGenerateBtn').textContent = t('autoGenerate');
+        document.getElementById('clearRosterBtn').textContent = t('clearRoster');
+        document.getElementById('exportExcelBtn').textContent = t('exportExcel');
+        document.getElementById('exportPdfBtn').textContent = t('exportPdf');
+        document.getElementById('exportCsvBtn').textContent = t('exportCsv');
+        document.getElementById('rightClickHintText').textContent = t('rightClickHint');
+        document.getElementById('paletteTitle').textContent = t('paletteTitle');
+        document.getElementById('leadPanelTitle').querySelector('span:last-child').textContent = t('leadPanelTitle');
+        document.getElementById('leadPanelDesc').textContent = t('leadPanelDesc');
+        document.getElementById('leavePanelTitle').querySelector('span:last-child').textContent = t('leavePanelTitle');
+        document.getElementById('addLeaveBtn').textContent = t('addLeaveBtn');
+      }
+
+      function renderPalette() {
+        const palette = document.getElementById('shiftPalette');
+        const activeShift = SHIFT_MAP[state.selectedBrush] || SHIFT_ITEMS[0];
+        document.getElementById('activeBrushBadge').textContent = `${activeShift.label[state.lang]} (${activeShift.time})`;
+
+        palette.innerHTML = SHIFT_ITEMS.map((item) => {
+          const isSelected = state.selectedBrush === item.code;
+          return `
+            <button
+              type="button"
+              data-brush="${item.code}"
+              class="h-11 px-1.5 py-1 rounded-2xl flex flex-col items-center justify-center text-center transition ${item.tileClass} ${
+                isSelected ? 'ring-2 ring-indigo-600 ring-offset-1 dark:ring-offset-slate-900 scale-[1.02] font-bold shadow-sm' : 'opacity-90 hover:opacity-100'
+              }"
+            >
+              <span class="text-[11px] font-bold leading-tight truncate max-w-full">${item.label[state.lang]}</span>
+              <span class="text-[9px] opacity-80 leading-tight">${item.time}</span>
+            </button>
+          `;
+        }).join('');
+
+        palette.querySelectorAll('button[data-brush]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedBrush = btn.dataset.brush;
+            saveState();
+            renderPalette();
+          });
+        });
+      }
+
+      function renderContextMenuItems() {
+        const container = document.getElementById('contextMenuItems');
+        container.innerHTML = SHIFT_ITEMS.map((item) => {
+          return `
+            <button
+              type="button"
+              data-ctx-code="${item.code}"
+              class="px-2 py-1.5 rounded-xl text-left flex flex-col justify-center transition hover:scale-[1.02] ${item.tileClass}"
+            >
+              <span class="text-[11px] font-bold leading-tight">${item.label[state.lang]}</span>
+              <span class="text-[9px] opacity-80 leading-tight">${item.time}</span>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('button[data-ctx-code]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!contextTarget) return;
+            const { empId, day } = contextTarget;
+            setCellCode(empId, day, btn.dataset.ctxCode);
+            hideContextMenu();
+            renderGrid();
+          });
+        });
+      }
+
+      function showContextMenu(x, y, empId, day) {
+        const menu = document.getElementById('cellContextMenu');
+        const header = document.getElementById('contextMenuHeader');
+        const emp = DEFAULT_EMPLOYEES.find((e) => e.id === empId);
+        const dayStr = state.lang === 'bo' ? `ཚེས་ ${toTibetanDigits(day)}` : `Day ${day}`;
+        header.textContent = `${emp ? emp.names[state.lang] : empId} · ${dayStr}`;
+
+        contextTarget = { empId, day };
+        renderContextMenuItems();
+
+        menu.classList.remove('hidden');
+        const rect = menu.getBoundingClientRect();
+        const posX = Math.min(x, window.innerWidth - rect.width - 12);
+        const posY = Math.min(y, window.innerHeight - rect.height - 12);
+        menu.style.left = `${Math.max(8, posX)}px`;
+        menu.style.top = `${Math.max(8, posY)}px`;
+      }
+
+      function hideContextMenu() {
+        const menu = document.getElementById('cellContextMenu');
+        menu.classList.add('hidden');
+        contextTarget = null;
+      }
+
+      function renderGrid() {
+        const thead = document.getElementById('rosterThead');
+        const tbody = document.getElementById('rosterTbody');
+        const tfoot = document.getElementById('rosterTfoot');
+        const daysCount = getDaysInMonth();
+        const weekdays = t('weekdays');
+
+        let headHtml = `<tr class="bg-slate-100 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700">
+          <th class="sticky left-0 z-20 bg-slate-100 dark:bg-slate-800 px-3 py-2.5 text-right font-bold text-slate-700 dark:text-slate-200 border-r border-slate-200 dark:border-slate-700 min-w-[96px]">
+            ${t('dateColHeader')}
+          </th>`;
+
+        DEFAULT_EMPLOYEES.forEach((emp) => {
+          headHtml += `<th class="px-1.5 py-2 text-center font-bold border-r border-slate-200 dark:border-slate-700 min-w-[78px] ${
+            emp.isLead ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-900 dark:text-purple-200' : 'text-slate-800 dark:text-slate-100'
+          }">
+            <div class="text-[11px] leading-tight">${emp.names[state.lang]}</div>
+          </th>`;
+        });
+
+        headHtml += `<th class="px-2 py-2 text-center font-bold text-slate-700 dark:text-slate-200 min-w-[130px] bg-slate-100 dark:bg-slate-800">
+          ${t('dailySum')}
+        </th></tr>`;
+        thead.innerHTML = headHtml;
+
+        let bodyHtml = '';
+        for (let d = 1; d <= daysCount; d++) {
+          const dateObj = new Date(state.year, state.month, d);
+          const dow = dateObj.getDay();
+          const isSun = dow === 0;
+          const dayLabel = state.lang === 'bo' ? toTibetanDigits(String(d).padStart(2, '0')) : String(d).padStart(2, '0');
+          const wdLabel = weekdays[dow];
+
+          let sbbCount = 0;
+          let dsCount = 0;
+          let dcCount = 0;
+          let globusCount = 0;
+
+          bodyHtml += `<tr class="border-b border-slate-200/80 dark:border-slate-800 ${
+            isSun ? 'bg-rose-50/40 dark:bg-rose-950/10' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40'
+          }">`;
+
+          bodyHtml += `<td class="sticky left-0 z-10 px-3 py-1.5 text-right border-r border-slate-200 dark:border-slate-800 font-semibold ${
+            isSun
+              ? 'bg-rose-100/80 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
+          }">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-[11px] opacity-80">${wdLabel}</span>
+              <span class="text-xs font-bold">${dayLabel}</span>
+            </div>
+          </td>`;
+
+          DEFAULT_EMPLOYEES.forEach((emp) => {
+            const code = getCellCode(emp.id, d);
+            const shift = SHIFT_MAP[code];
+
+            if (code.startsWith('SBB')) sbbCount++;
+            if (code === 'DS') dsCount++;
+            if (code === 'DC') dcCount++;
+            if (code === 'GLOBUS') globusCount++;
+
+            const cellClass = shift
+              ? `${shift.tileClass} font-semibold`
+              : isSun
+              ? 'bg-rose-100/35 dark:bg-rose-950/20 text-rose-400'
+              : 'text-slate-400';
+
+            bodyHtml += `<td
+              data-emp-id="${emp.id}"
+              data-day="${d}"
+              class="roster-cell h-11 px-1 py-1 text-center border-r border-slate-200/70 dark:border-slate-800 cursor-pointer ${cellClass}"
+            >
+              ${
+                shift
+                  ? `<div class="text-[11px] font-bold leading-tight">${shift.label[state.lang]}</div>
+                     <div class="text-[9px] opacity-80 leading-tight">${shift.time}</div>`
+                  : `<span class="text-[10px] opacity-40">+</span>`
+              }
+            </td>`;
+          });
+
+          const sunClosedLabel = isSun ? (state.lang === 'bo' ? 'ཉི་མ་སྒོ་རྒྱབ' : 'Sun Closed') : '';
+          bodyHtml += `<td class="px-2 py-1 text-center text-[10px] font-semibold bg-slate-50/70 dark:bg-slate-800/40">
+            <div class="flex flex-wrap items-center justify-center gap-1">
+              <span class="px-1.5 py-0.5 rounded-lg bg-amber-100 text-amber-900">SBB:${sbbCount}</span>
+              ${
+                isSun
+                  ? `<span class="px-1.5 py-0.5 rounded-lg bg-rose-100 text-rose-800">${sunClosedLabel}</span>`
+                  : `<span class="px-1.5 py-0.5 rounded-lg bg-blue-100 text-blue-900">DS:${dsCount}</span>
+                     <span class="px-1.5 py-0.5 rounded-lg bg-orange-100 text-orange-900">DC:${dcCount}</span>
+                     <span class="px-1.5 py-0.5 rounded-lg bg-red-100 text-red-900">G:${globusCount}</span>`
+              }
+            </div>
+          </td></tr>`;
+        }
+        tbody.innerHTML = bodyHtml;
+
+        let footHtml = `<tr class="bg-slate-100 dark:bg-slate-800 font-bold border-t-2 border-slate-300 dark:border-slate-700">
+          <td class="sticky left-0 z-10 bg-slate-100 dark:bg-slate-800 px-3 py-2 text-right border-r border-slate-200 dark:border-slate-700">
+            <div>${t('totalHours')} (42h/བདུན)</div>
+            <div class="text-[10px] font-normal opacity-75">${t('workDays')} / ${t('offDays')}</div>
+          </td>`;
+
+        DEFAULT_EMPLOYEES.forEach((emp) => {
+          let work = 0;
+          let off = 0;
+          for (let d = 1; d <= daysCount; d++) {
+            const c = getCellCode(emp.id, d);
+            const s = SHIFT_MAP[c];
+            if (s) {
+              if (s.isWork) work++;
+              else off++;
+            }
+          }
+          const { weeks, totalMonthHours } = getEmployeeWeeklyStats(emp.id);
+          const fullWeeks = weeks.filter((w) => w.totalDaysInMonthWeek === 7);
+          const allFullWeeks42 = fullWeeks.every((w) => Math.abs(w.hours - TARGET_WEEKLY_HOURS) < 0.05);
+
+          const mHrsStr = state.lang === 'bo' ? `${toTibetanDigits(totalMonthHours)}h` : `${totalMonthHours}h`;
+          const wText = state.lang === 'bo' ? toTibetanDigits(work) : work;
+          const oText = state.lang === 'bo' ? toTibetanDigits(off) : off;
+          const badgeColor = allFullWeeks42
+            ? 'text-emerald-700 dark:text-emerald-400'
+            : 'text-amber-700 dark:text-amber-300';
+
+          const weeklyMiniBadges = weeks
+            .map((w) => {
+              const ok = w.totalDaysInMonthWeek < 7 ? w.hours <= TARGET_WEEKLY_HOURS : Math.abs(w.hours - TARGET_WEEKLY_HOURS) < 0.05;
+              const pillCls = ok
+                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+                : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300';
+              const wLabel = state.lang === 'bo' ? `བ${toTibetanDigits(w.weekNum)}:${toTibetanDigits(w.hours)}h` : `W${w.weekNum}:${w.hours}h`;
+              return `<span class="px-1 py-0.5 rounded ${pillCls} text-[9px] font-bold">${wLabel}</span>`;
+            })
+            .join('');
+
+          footHtml += `<td class="px-1 py-2 text-center border-r border-slate-200 dark:border-slate-700 text-[11px] align-top">
+            <div class="font-extrabold ${badgeColor}">${mHrsStr}</div>
+            <div class="text-[10px] opacity-80 mb-1">
+              <span>${wText}</span>
+              <span class="opacity-40"> / </span>
+              <span>${oText}</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-0.5">${weeklyMiniBadges}</div>
+          </td>`;
+        });
+        footHtml += `<td class="px-2 py-2 text-center text-[10px] text-slate-500">42h / བདུན</td></tr>`;
+        tfoot.innerHTML = footHtml;
+
+        tbody.querySelectorAll('td[data-emp-id]').forEach((cell) => {
+          cell.addEventListener('click', () => {
+            const empId = cell.dataset.empId;
+            const day = Number(cell.dataset.day);
+            setCellCode(empId, day, state.selectedBrush);
+            renderGrid();
+          });
+
+          cell.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            const empId = cell.dataset.empId;
+            const day = Number(cell.dataset.day);
+            showContextMenu(e.clientX, e.clientY, empId, day);
+          });
+        });
+
+        updateComplianceBanner();
+      }
+
+      function updateComplianceBanner() {
+        const banner = document.getElementById('complianceBanner');
+        const daysCount = getDaysInMonth();
+        const alerts = [];
+
+        for (let d = 1; d <= daysCount; d++) {
+          const dow = new Date(state.year, state.month, d).getDay();
+          const isSun = dow === 0;
+          let sbbCodes = [];
+          let otherOpenCount = 0;
+
+          DEFAULT_EMPLOYEES.forEach((emp) => {
+            const c = getCellCode(emp.id, d);
+            if (c.startsWith('SBB')) sbbCodes.push(c);
+            if (c === 'DS' || c === 'DC' || c === 'GLOBUS') otherOpenCount++;
+          });
+
+          if (isSun) {
+            const sbb1Count = sbbCodes.filter((c) => c === 'SBB1').length;
+            const sbb3Count = sbbCodes.filter((c) => c === 'SBB3').length;
+            const onlyAllowedSbb = sbbCodes.every((c) => c === 'SBB1' || c === 'SBB3');
+            const validSunSbb = (sbb1Count === 1 || sbb1Count === 2) && sbb3Count === 1 && onlyAllowedSbb;
+            if (!validSunSbb || otherOpenCount > 0) {
+              alerts.push(state.lang === 'bo' ? toTibetanDigits(d) : String(d));
+            }
+          } else if (sbbCodes.length === 2) {
+            const hasEarly = sbbCodes.includes('SBB1');
+            const hasSecond = sbbCodes.includes('SBB3');
+            if (!hasEarly || !hasSecond) {
+              alerts.push(state.lang === 'bo' ? toTibetanDigits(d) : String(d));
+            }
+          }
+        }
+
+        const weeklyAlerts = [];
+        DEFAULT_EMPLOYEES.forEach((emp) => {
+          const { weeks } = getEmployeeWeeklyStats(emp.id);
+          const badWeeks = weeks.filter((w) => w.totalDaysInMonthWeek === 7 && Math.abs(w.hours - TARGET_WEEKLY_HOURS) >= 0.05);
+          if (badWeeks.length > 0) {
+            weeklyAlerts.push(`${emp.names[state.lang]} (${badWeeks.map((w) => `W${w.weekNum}:${w.hours}h`).join(', ')})`);
+          }
+        });
+
+        const maxSixDaysAlerts = [];
+        DEFAULT_EMPLOYEES.forEach((emp) => {
+          const { weeks } = getEmployeeWeeklyStats(emp.id);
+          const overFiveWeeks = weeks.filter((w) => w.workDays > MAX_WEEKLY_WORK_DAYS);
+          let streak = 0;
+          let violatedFiveTwoRule = false;
+          let violationReason = '';
+          for (let d = 1; d <= daysCount; d++) {
+            const c = getCellCode(emp.id, d);
+            const isWorkDay = !!(c && SHIFT_MAP[c] && SHIFT_MAP[c].isWork);
+            if (isWorkDay) {
+              streak++;
+              if (streak > MAX_WEEKLY_WORK_DAYS) {
+                violatedFiveTwoRule = true;
+                violationReason = '5d+';
+              }
+            } else {
+              if (streak === MAX_WEEKLY_WORK_DAYS && d < daysCount) {
+                const nextC = getCellCode(emp.id, d + 1);
+                const nextIsWork = !!(nextC && SHIFT_MAP[nextC] && SHIFT_MAP[nextC].isWork);
+                if (nextIsWork) {
+                  violatedFiveTwoRule = true;
+                  violationReason = '5w->1off';
+                }
+              }
+              streak = 0;
+            }
+          }
+          if (overFiveWeeks.length > 0 || violatedFiveTwoRule) {
+            const detail = overFiveWeeks.length > 0
+              ? overFiveWeeks.map((w) => `W${w.weekNum}:${w.workDays}d`).join(', ')
+              : violationReason;
+            maxSixDaysAlerts.push(`${emp.names[state.lang]} (${detail})`);
+          }
+        });
+
+        if (alerts.length === 0 && weeklyAlerts.length === 0 && maxSixDaysAlerts.length === 0) {
+          banner.className = 'rounded-2xl p-2.5 text-xs border bg-emerald-50/80 border-emerald-200 text-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-800 dark:text-emerald-200';
+          banner.textContent = t('okBanner');
+        } else {
+          banner.className = 'rounded-2xl p-2.5 text-xs border bg-amber-50/90 border-amber-300 text-amber-900 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200 space-y-1';
+          const parts = [];
+          if (alerts.length > 0) parts.push(`${t('warnBannerPrefix')}${alerts.join(', ')}`);
+          if (maxSixDaysAlerts.length > 0) {
+            const sixPrefix =
+              state.lang === 'bo'
+                ? '🚫 ལས་ཀ་ཉིན་ ༥ རྗེས་གུང་སེང་ཉིན་ ༢ དགོས་པའི་སྒྲིག་འགལ།: '
+                : state.lang === 'de'
+                ? '🚫 Regel 5 Arbeitstage -> 2 Tage frei verletzt: '
+                : '🚫 Violated 5 workdays -> 2 consecutive days off rule: ';
+            parts.push(`${sixPrefix}${maxSixDaysAlerts.join(' | ')}`);
+          }
+          if (weeklyAlerts.length > 0) {
+            const wkPrefix =
+              state.lang === 'bo'
+                ? '⏱️ བདུན་རེར་ཆུ་ཚོད་ ༤༢ མ་ཚང་བའི་ལས་མི།: '
+                : state.lang === 'de'
+                ? '⏱️ Wochensoll 42h Abweichung: '
+                : '⏱️ Weekly 42h target mismatch: ';
+            parts.push(`${wkPrefix}${weeklyAlerts.join(' | ')}`);
+          }
+          banner.innerHTML = parts.map((p) => `<div>${p}</div>`).join('');
+        }
+      }
+
+      function renderLeadDuties() {
+        const container = document.getElementById('leadDutiesContainer');
+        const mKey = getMonthKey();
+        if (!state.leadDuties[mKey]) {
+          state.leadDuties[mKey] = {
+            monthEndStock: false,
+            cleanCheck: false,
+            fridays: {},
+          };
+        }
+        const duties = state.leadDuties[mKey];
+        const daysCount = getDaysInMonth();
+        const fridays = [];
+        for (let d = 1; d <= daysCount; d++) {
+          if (new Date(state.year, state.month, d).getDay() === 5) fridays.push(d);
+        }
+
+        container.innerHTML = `
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <span class="text-xs font-semibold">📦 ${t('monthEndStock')} (${state.lang === 'bo' ? `ཚེས་ ${toTibetanDigits(daysCount)}` : `Day ${daysCount}`})</span>
+            <button type="button" id="toggleMonthEndBtn" class="px-3 py-1 rounded-xl text-xs font-bold transition ${
+              duties.monthEndStock
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+            }">
+              ${duties.monthEndStock ? `✓ ${t('done')}` : t('pending')}
+            </button>
+          </div>
+
+          <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+            <div class="text-xs font-semibold">🛒 ${t('fridayOrder')}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${fridays
+                .map((fd) => {
+                  const checked = !!duties.fridays[fd];
+                  const label = state.lang === 'bo' ? `ཚེས་ ${toTibetanDigits(fd)}` : `Fri ${fd}`;
+                  return `<button type="button" data-friday="${fd}" class="px-2.5 py-1 rounded-xl text-xs font-semibold transition ${
+                    checked
+                      ? 'bg-purple-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                  }">${checked ? '✓ ' : ''}${label}</button>`;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <span class="text-xs font-semibold">✨ ${t('storeCleanCheck')}</span>
+            <button type="button" id="toggleCleanBtn" class="px-3 py-1 rounded-xl text-xs font-bold transition ${
+              duties.cleanCheck
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+            }">
+              ${duties.cleanCheck ? `✓ ${t('done')}` : t('pending')}
+            </button>
+          </div>
+        `;
+
+        document.getElementById('toggleMonthEndBtn').addEventListener('click', () => {
+          duties.monthEndStock = !duties.monthEndStock;
+          saveState();
+          renderLeadDuties();
+        });
+
+        document.getElementById('toggleCleanBtn').addEventListener('click', () => {
+          duties.cleanCheck = !duties.cleanCheck;
+          saveState();
+          renderLeadDuties();
+        });
+
+        container.querySelectorAll('button[data-friday]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const fd = btn.dataset.friday;
+            duties.fridays[fd] = !duties.fridays[fd];
+            saveState();
+            renderLeadDuties();
+          });
+        });
+      }
+
+      function renderLeavePanel() {
+        const empSel = document.getElementById('leaveEmpSelect');
+        const typeSel = document.getElementById('leaveTypeSelect');
+        const list = document.getElementById('leaveRecordsList');
+
+        empSel.innerHTML = DEFAULT_EMPLOYEES.map(
+          (emp) => `<option value="${emp.id}">${emp.names[state.lang]}</option>`
+        ).join('');
+
+        const leaveTypes = ['FERIEN', 'KRANK', 'FREIWUNSCH', 'KONP', 'FREI'];
+        typeSel.innerHTML = leaveTypes
+          .map((code) => `<option value="${code}">${SHIFT_MAP[code].label[state.lang]}</option>`)
+          .join('');
+
+        const mKey = getMonthKey();
+        const filtered = state.leaves.filter((l) => l.monthKey === mKey);
+
+        list.innerHTML = filtered.length
+          ? filtered
+              .map((rec) => {
+                const emp = DEFAULT_EMPLOYEES.find((e) => e.id === rec.empId);
+                const sh = SHIFT_MAP[rec.code];
+                return `<div class="flex items-center justify-between px-3 py-1.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                  <div>
+                    <span class="font-bold">${emp ? emp.names[state.lang] : rec.empId}</span>
+                    <span class="mx-1.5 px-2 py-0.5 rounded-lg text-[10px] font-bold ${sh.tileClass}">${sh.label[state.lang]}</span>
+                    <span class="text-slate-500">${rec.start} → ${rec.end}</span>
+                  </div>
+                  <button type="button" data-del-leave="${rec.id}" class="text-rose-600 hover:text-rose-800 font-bold px-2 py-0.5 rounded-lg">✕</button>
+                </div>`;
+              })
+              .join('')
+          : `<div class="text-xs text-slate-400 text-center py-2">—</div>`;
+
+        list.querySelectorAll('button[data-del-leave]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delLeave;
+            state.leaves = state.leaves.filter((l) => l.id !== id);
+            saveState();
+            renderLeavePanel();
+          });
+        });
+      }
+
+      function generateSmartRoster() {
+        const daysCount = getDaysInMonth();
+        const regularStaff = DEFAULT_EMPLOYEES.filter((e) => !e.isLead);
+        const leadEmp = DEFAULT_EMPLOYEES.find((e) => e.isLead);
+
+        const empWeekHours = {};
+        const empWeekWorkDays = {};
+        const empConsecutiveWorkDays = {};
+        const empMandatoryRestRemaining = {};
+        DEFAULT_EMPLOYEES.forEach((e) => {
+          empWeekHours[e.id] = {};
+          empWeekWorkDays[e.id] = {};
+          empConsecutiveWorkDays[e.id] = 0;
+          empMandatoryRestRemaining[e.id] = 0;
+        });
+
+        const getEmpWkHrs = (empId, wIdx) => empWeekHours[empId][wIdx] || 0;
+        const getEmpWkDays = (empId, wIdx) => empWeekWorkDays[empId][wIdx] || 0;
+        const getEmpStreak = (empId) => empConsecutiveWorkDays[empId] || 0;
+        const isInMandatoryRest = (empId) => (empMandatoryRestRemaining[empId] || 0) > 0;
+        const addEmpWkHrs = (empId, wIdx, h, isActualWork = true) => {
+          empWeekHours[empId][wIdx] = Math.round(((empWeekHours[empId][wIdx] || 0) + h) * 10) / 10;
+          if (isActualWork) {
+            empWeekWorkDays[empId][wIdx] = (empWeekWorkDays[empId][wIdx] || 0) + 1;
+            empConsecutiveWorkDays[empId] = (empConsecutiveWorkDays[empId] || 0) + 1;
+            if (empConsecutiveWorkDays[empId] >= MAX_WEEKLY_WORK_DAYS) {
+              empMandatoryRestRemaining[empId] = REQUIRED_REST_DAYS_AFTER_FIVE;
+            }
+          }
+        };
+        const recordRestDay = (empId) => {
+          empConsecutiveWorkDays[empId] = 0;
+          if ((empMandatoryRestRemaining[empId] || 0) > 0) {
+            empMandatoryRestRemaining[empId] = Math.max(0, empMandatoryRestRemaining[empId] - 1);
+          }
+        };
+
+        for (let d = 1; d <= daysCount; d++) {
+          const wIdx = getWeekIndexInMonth(d);
+          DEFAULT_EMPLOYEES.forEach((emp) => {
+            const cur = getCellCode(emp.id, d);
+            if (cur && SHIFT_MAP[cur] && !SHIFT_MAP[cur].isWork && cur !== 'FREI' && cur !== 'FREI_WE') {
+              addEmpWkHrs(emp.id, wIdx, HOURS_PER_SHIFT, false);
+            }
+          });
+        }
+
+        for (let d = 1; d <= daysCount; d++) {
+          const dow = new Date(state.year, state.month, d).getDay();
+          const isSun = dow === 0;
+          const wIdx = getWeekIndexInMonth(d);
+
+          if (leadEmp) {
+            const curLead = getCellCode(leadEmp.id, d);
+            const isProtectedLeave = curLead && SHIFT_MAP[curLead] && !SHIFT_MAP[curLead].isWork && curLead !== 'FREI' && curLead !== 'FREI_WE';
+            if (!isProtectedLeave) {
+              if (
+                dow !== 0 &&
+                dow !== 6 &&
+                !isInMandatoryRest(leadEmp.id) &&
+                getEmpStreak(leadEmp.id) < MAX_WEEKLY_WORK_DAYS &&
+                getEmpWkDays(leadEmp.id, wIdx) < MAX_WEEKLY_WORK_DAYS &&
+                getEmpWkHrs(leadEmp.id, wIdx) + HOURS_PER_SHIFT <= TARGET_WEEKLY_HOURS
+              ) {
+                setCellCode(leadEmp.id, d, 'LEAD_DUTY');
+                addEmpWkHrs(leadEmp.id, wIdx, HOURS_PER_SHIFT, true);
+              } else {
+                setCellCode(leadEmp.id, d, dow === 0 || dow === 6 ? 'FREI_WE' : 'FREI');
+                recordRestDay(leadEmp.id);
+              }
+            } else {
+              recordRestDay(leadEmp.id);
+            }
+          }
+
+          const sunShifts = d % 2 === 0 ? ['SBB1', 'SBB1', 'SBB3'] : ['SBB1', 'SBB3'];
+          const weekdayShifts = ['SBB1', 'SBB2', 'SBB3', 'DS', 'DC', 'GLOBUS'];
+          const needed = isSun ? sunShifts : weekdayShifts;
+
+          const isEarlyWeekForEmp = (emp) => (emp.num + wIdx) % 2 === 0;
+
+          const baseEligible = regularStaff
+            .filter((emp) => {
+              const cur = getCellCode(emp.id, d);
+              const isProtectedLeave = cur && SHIFT_MAP[cur] && !SHIFT_MAP[cur].isWork && cur !== 'FREI' && cur !== 'FREI_WE';
+              if (isProtectedLeave) return false;
+              if (isInMandatoryRest(emp.id)) return false;
+              if (getEmpStreak(emp.id) >= MAX_WEEKLY_WORK_DAYS) return false;
+              if (getEmpWkDays(emp.id, wIdx) >= MAX_WEEKLY_WORK_DAYS) return false;
+              return getEmpWkHrs(emp.id, wIdx) + HOURS_PER_SHIFT <= TARGET_WEEKLY_HOURS;
+            })
+            .sort((a, b) => getEmpWkHrs(a.id, wIdx) - getEmpWkHrs(b.id, wIdx));
+
+          const assignedToday = new Set();
+          needed.forEach((shiftCode) => {
+            let available = baseEligible.filter((e) => !assignedToday.has(e.id));
+            if (available.length === 0 && isSun) {
+              available = regularStaff.filter((emp) => {
+                if (assignedToday.has(emp.id)) return false;
+                if (isInMandatoryRest(emp.id)) return false;
+                if (getEmpStreak(emp.id) >= MAX_WEEKLY_WORK_DAYS) return false;
+                if (getEmpWkDays(emp.id, wIdx) >= MAX_WEEKLY_WORK_DAYS) return false;
+                const cur = getCellCode(emp.id, d);
+                const isProtectedLeave = cur && SHIFT_MAP[cur] && !SHIFT_MAP[cur].isWork && cur !== 'FREI' && cur !== 'FREI_WE';
+                return !isProtectedLeave;
+              });
+            }
+            if (available.length === 0) return;
+
+            let candidate = null;
+            if (shiftCode === 'SBB1') {
+              candidate = available.find((e) => isEarlyWeekForEmp(e)) || available[0];
+            } else if (shiftCode === 'SBB2' || shiftCode === 'SBB2_SUN' || shiftCode === 'SBB3') {
+              candidate = available.find((e) => !isEarlyWeekForEmp(e)) || available[0];
+            } else {
+              candidate = available[0];
+            }
+
+            if (candidate) {
+              setCellCode(candidate.id, d, shiftCode);
+              addEmpWkHrs(candidate.id, wIdx, HOURS_PER_SHIFT, true);
+              assignedToday.add(candidate.id);
+            }
+          });
+
+          if (!isSun) {
+            const remainingDaysInWeek = Math.max(1, 7 - ((dow + 6) % 7));
+            regularStaff.forEach((emp) => {
+              if (assignedToday.has(emp.id)) return;
+              if (isInMandatoryRest(emp.id)) return;
+              if (getEmpStreak(emp.id) >= MAX_WEEKLY_WORK_DAYS) return;
+              if (getEmpWkDays(emp.id, wIdx) >= MAX_WEEKLY_WORK_DAYS) return;
+              const cur = getCellCode(emp.id, d);
+              const isProtectedLeave = cur && SHIFT_MAP[cur] && !SHIFT_MAP[cur].isWork && cur !== 'FREI' && cur !== 'FREI_WE';
+              if (isProtectedLeave) return;
+
+              const hrsNeeded = Math.round((TARGET_WEEKLY_HOURS - getEmpWkHrs(emp.id, wIdx)) * 10) / 10;
+              const shiftsNeeded = Math.round(hrsNeeded / HOURS_PER_SHIFT);
+              const possibleWorkDaysLeft = remainingDaysInWeek - 1;
+              if (shiftsNeeded > 0 && shiftsNeeded >= possibleWorkDaysLeft) {
+                const extraShift = isEarlyWeekForEmp(emp) ? 'SBB1' : (d % 2 === 0 ? 'SBB2' : 'SBB3');
+                setCellCode(emp.id, d, extraShift);
+                addEmpWkHrs(emp.id, wIdx, HOURS_PER_SHIFT, true);
+                assignedToday.add(emp.id);
+              }
+            });
+          }
+
+          regularStaff.forEach((emp) => {
+            const cur = getCellCode(emp.id, d);
+            const isProtectedLeave = cur && SHIFT_MAP[cur] && !SHIFT_MAP[cur].isWork && cur !== 'FREI' && cur !== 'FREI_WE';
+            if (isProtectedLeave) {
+              recordRestDay(emp.id);
+              return;
+            }
+            if (!assignedToday.has(emp.id)) {
+              setCellCode(emp.id, d, dow === 0 || dow === 6 ? 'FREI_WE' : 'FREI');
+              recordRestDay(emp.id);
+            }
+          });
+        }
+
+        saveState();
+        renderGrid();
+        showToast('✨ ལས་ཀ་ཉིན་ ༥ བྱས་རྗེས་གུང་སེང་ཉིན་ ༢ དང་ཆུ་ཚོད་ ༤༢ ངེས་པར་ཚང་བར་སྒྲིག་ཟིན།');
+      }
+
+      function exportColoredExcel() {
+        const daysCount = getDaysInMonth();
+        const weekdays = t('weekdays');
+        const mName = t('months')[state.month];
+
+        if (typeof XLSX === 'undefined') {
+          showToast('⚠️ Excel མཛོད་ཁང་ཕབ་ལེན་མ་ཐུབ་པས་ CSV བཀོལ་རོགས།');
+          return;
+        }
+
+        const borderStyle = {
+          top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+          bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+          left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+          right: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        };
+
+        const wsData = [];
+        const headerRow = [
+          {
+            v: `${mName} ${state.year}`,
+            s: {
+              fill: { fgColor: { rgb: '1E293B' } },
+              font: { bold: true, color: { rgb: 'FFFFFF' }, sz: 11 },
+              alignment: { horizontal: 'right', vertical: 'center' },
+              border: borderStyle,
+            },
+          },
+          ...DEFAULT_EMPLOYEES.map((e) => ({
+            v: e.names[state.lang],
+            s: {
+              fill: { fgColor: { rgb: '1E293B' } },
+              font: { bold: true, color: { rgb: 'FFFFFF' }, sz: 11 },
+              alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+              border: borderStyle,
+            },
+          })),
+        ];
+        wsData.push(headerRow);
+
+        for (let d = 1; d <= daysCount; d++) {
+          const dow = new Date(state.year, state.month, d).getDay();
+          const isSun = dow === 0;
+          const dayStr = state.lang === 'bo' ? toTibetanDigits(String(d).padStart(2, '0')) : String(d).padStart(2, '0');
+          const dayLabel = `${dayStr} (${weekdays[dow]})`;
+
+          const row = [
+            {
+              v: dayLabel,
+              s: {
+                fill: { fgColor: { rgb: isSun ? 'FFE4E6' : 'F1F5F9' } },
+                font: { bold: true, color: { rgb: isSun ? '9F1239' : '1E293B' }, sz: 10 },
+                alignment: { horizontal: 'right', vertical: 'center' },
+                border: borderStyle,
+              },
+            },
+          ];
+
+          DEFAULT_EMPLOYEES.forEach((emp) => {
+            const code = getCellCode(emp.id, d);
+            const sh = SHIFT_MAP[code];
+            const bgRgb = sh ? sh.excelBg.replace('#', '') : isSun ? 'FFF1F2' : 'FFFFFF';
+            const fgRgb = sh ? sh.excelFg.replace('#', '') : '334155';
+            const txt = sh ? `${sh.label[state.lang]} (${sh.time})` : '';
+
+            row.push({
+              v: txt,
+              s: {
+                fill: { fgColor: { rgb: bgRgb } },
+                font: { bold: !!sh, color: { rgb: fgRgb }, sz: 10 },
+                alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+                border: borderStyle,
+              },
+            });
+          });
+
+          wsData.push(row);
+        }
+
+        const totalRow = [
+          {
+            v: `${t('totalHours')} (42h/W)`,
+            s: {
+              fill: { fgColor: { rgb: 'E2E8F0' } },
+              font: { bold: true, color: { rgb: '0F172A' }, sz: 10 },
+              alignment: { horizontal: 'right', vertical: 'center' },
+              border: borderStyle,
+            },
+          },
+        ];
+
+        DEFAULT_EMPLOYEES.forEach((emp) => {
+          const { weeks, totalMonthHours } = getEmployeeWeeklyStats(emp.id);
+          const wkSummary = weeks.map((w) => `W${w.weekNum}:${w.hours}h`).join(' ');
+          const hText = state.lang === 'bo' ? `${toTibetanDigits(totalMonthHours)}h (${wkSummary})` : `${totalMonthHours}h (${wkSummary})`;
+          totalRow.push({
+            v: hText,
+            s: {
+              fill: { fgColor: { rgb: 'E2E8F0' } },
+              font: { bold: true, color: { rgb: '0F172A' }, sz: 9 },
+              alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+              border: borderStyle,
+            },
+          });
+        });
+        wsData.push(totalRow);
+
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+        ws['!cols'] = [
+          { wch: 15 },
+          ...DEFAULT_EMPLOYEES.map(() => ({ wch: 16 })),
+        ];
+        ws['!rows'] = wsData.map((_, idx) => ({ hpt: idx === 0 ? 28 : 22 }));
+
+        XLSX.utils.book_append_sheet(wb, ws, `Roster_${getMonthKey()}`);
+        XLSX.writeFile(wb, `Roster_${getMonthKey()}.xlsx`);
+        showToast('📊 Excel (.xlsx) མཚོན་མདོག་ཅན་ཉེན་བརྡ་མེད་པར་ཕབ་ལེན་བྱས་ཟིན།');
+      }
+
+      function exportPdfFile() {
+        const mName = t('months')[state.month];
+        const yearStr = state.lang === 'bo' ? toTibetanDigits(state.year) : String(state.year);
+        const daysCount = getDaysInMonth();
+        const weekdays = t('weekdays');
+
+        if (typeof html2pdf === 'undefined') {
+          window.print();
+          return;
+        }
+
+        showToast('📕 PDF བཟོ་བཞིན་པ་ཡིན་པས་ཅུང་ཙམ་སྒུག་རོགས...');
+
+        const wrapper = document.createElement('div');
+        wrapper.style.padding = '14px';
+        wrapper.style.background = '#FFFFFF';
+        wrapper.style.color = '#0F172A';
+        wrapper.style.fontFamily = '"Noto Sans Tibetan", "Inter", sans-serif';
+        wrapper.style.width = '1060px';
+
+        let html = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:2px solid #1E293B; padding-bottom:6px;">
+            <div>
+              <div style="font-size:16px; font-weight:700;">${t('appTitle')} — ${mName} ${yearStr}</div>
+              <div style="font-size:10px; color:#475569;">${t('appSubtitle')} | 42h / MA</div>
+            </div>
+            <div style="font-size:10px; font-weight:600; color:#334155;">${getMonthKey()}</div>
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:9px; text-align:center;">
+            <thead>
+              <tr style="background:#1E293B; color:#FFFFFF;">
+                <th style="border:1px solid #94A3B8; padding:5px 6px; text-align:right; width:78px;">${t('dateColHeader')}</th>
+                ${DEFAULT_EMPLOYEES.map(
+                  (e) => `<th style="border:1px solid #94A3B8; padding:5px 4px;">${e.names[state.lang]}</th>`
+                ).join('')}
+                <th style="border:1px solid #94A3B8; padding:5px 4px; width:110px;">${t('dailySum')}</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        for (let d = 1; d <= daysCount; d++) {
+          const dow = new Date(state.year, state.month, d).getDay();
+          const isSun = dow === 0;
+          const dayLabel = state.lang === 'bo' ? toTibetanDigits(String(d).padStart(2, '0')) : String(d).padStart(2, '0');
+          let sbbCount = 0;
+          let dsCount = 0;
+          let dcCount = 0;
+          let gCount = 0;
+
+          html += `<tr style="background:${isSun ? '#FFF1F2' : '#FFFFFF'};">
+            <td style="border:1px solid #CBD5E1; padding:3.5px 6px; text-align:right; font-weight:700; color:${isSun ? '#9F1239' : '#1E293B'};">
+              ${weekdays[dow]} ${dayLabel}
+            </td>`;
+
+          DEFAULT_EMPLOYEES.forEach((emp) => {
+            const code = getCellCode(emp.id, d);
+            const sh = SHIFT_MAP[code];
+            if (code.startsWith('SBB')) sbbCount++;
+            if (code === 'DS') dsCount++;
+            if (code === 'DC') dcCount++;
+            if (code === 'GLOBUS') gCount++;
+
+            const bg = sh ? sh.excelBg : isSun ? '#FFE4E6' : '#FFFFFF';
+            const fg = sh ? sh.excelFg : '#94A3B8';
+            const content = sh ? `<div style="font-weight:700; line-height:1.15;">${sh.label[state.lang]}</div><div style="font-size:7.5px; opacity:0.85;">${sh.time}</div>` : '';
+
+            html += `<td style="border:1px solid #CBD5E1; padding:3px 2px; background:${bg}; color:${fg};">${content}</td>`;
+          });
+
+          const sunTxt = isSun ? (state.lang === 'bo' ? 'ཉི་མ་སྒོ་རྒྱབ' : 'Sun Closed') : `DS:${dsCount} DC:${dcCount} G:${gCount}`;
+          html += `<td style="border:1px solid #CBD5E1; padding:3px 4px; font-size:8px; font-weight:600; background:#F8FAFC;">SBB:${sbbCount} · ${sunTxt}</td></tr>`;
+        }
+
+        html += `</tbody><tfoot><tr style="background:#E2E8F0; font-weight:700;">
+          <td style="border:1px solid #94A3B8; padding:5px 6px; text-align:right;">${t('totalHours')} (42h/W)</td>`;
+
+        DEFAULT_EMPLOYEES.forEach((emp) => {
+          const { weeks, totalMonthHours } = getEmployeeWeeklyStats(emp.id);
+          const wkSummary = weeks.map((w) => `W${w.weekNum}:${w.hours}h`).join(' ');
+          const hText = state.lang === 'bo'
+            ? `<div>${toTibetanDigits(totalMonthHours)}h</div><div style="font-size:7px; font-weight:500;">${wkSummary}</div>`
+            : `<div>${totalMonthHours}h</div><div style="font-size:7px; font-weight:500;">${wkSummary}</div>`;
+          html += `<td style="border:1px solid #94A3B8; padding:4px 2px;">${hText}</td>`;
+        });
+
+        html += `<td style="border:1px solid #94A3B8; padding:5px 4px;">42h / Week</td></tr></tfoot></table>`;
+        wrapper.innerHTML = html;
+
+        const opt = {
+          margin: [6, 6, 6, 6],
+          filename: `Roster_${getMonthKey()}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
+        };
+
+        html2pdf()
+          .set(opt)
+          .from(wrapper)
+          .save()
+          .then(() => {
+            showToast('📕 PDF མཚོན་མདོག་ཅན་ཐད་ཀར་ཕབ་ལེན་བྱས་ཟིན།');
+          })
+          .catch((err) => {
+            console.error('PDF error:', err);
+            showToast('⚠️ PDF བཟོ་སྐབས་སྐྱོན་ཤོར་བས་དཔར་འདེབས་ (Print -> Save as PDF) བཀོལ་རོགས།');
+            window.print();
+          });
+      }
+
+      function exportCsvFile() {
+        const daysCount = getDaysInMonth();
+        const weekdays = t('weekdays');
+        const rows = [];
+        rows.push([t('dateColHeader'), ...DEFAULT_EMPLOYEES.map((e) => e.names[state.lang])]);
+
+        for (let d = 1; d <= daysCount; d++) {
+          const dow = new Date(state.year, state.month, d).getDay();
+          const row = [`${String(d).padStart(2, '0')} ${weekdays[dow]}`];
+          DEFAULT_EMPLOYEES.forEach((emp) => {
+            const code = getCellCode(emp.id, d);
+            const sh = SHIFT_MAP[code];
+            row.push(sh ? `${sh.label[state.lang]} [${sh.excelBg}]` : '');
+          });
+          rows.push(row);
+        }
+
+        const csvContent = '\ufeff' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Roster_${getMonthKey()}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('📄 CSV ཕབ་ལེན་བྱས་ཟིན།');
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderSelectors();
+        renderPalette();
+        renderGrid();
+        renderLeadDuties();
+        renderLeavePanel();
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        renderAll();
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.lang = btn.dataset.lang;
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('monthSelect').addEventListener('change', (e) => {
+          state.month = Number(e.target.value);
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('yearSelect').addEventListener('change', (e) => {
+          state.year = Number(e.target.value);
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('prevMonthBtn').addEventListener('click', () => {
+          if (state.month === 0) {
+            state.month = 11;
+            state.year--;
+          } else {
+            state.month--;
+          }
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('nextMonthBtn').addEventListener('click', () => {
+          if (state.month === 11) {
+            state.month = 0;
+            state.year++;
+          } else {
+            state.month++;
+          }
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          saveState();
+          applyTheme();
+        });
+
+        document.getElementById('autoGenerateBtn').addEventListener('click', generateSmartRoster);
+
+        document.getElementById('clearRosterBtn').addEventListener('click', () => {
+          state.assignments[getMonthKey()] = {};
+          saveState();
+          renderGrid();
+          showToast('🗑️ ཟླ་འདིའི་རེའུ་མིག་གཙང་སེལ་བྱས་ཟིན།');
+        });
+
+        document.getElementById('exportExcelBtn').addEventListener('click', exportColoredExcel);
+        document.getElementById('exportPdfBtn').addEventListener('click', exportPdfFile);
+        document.getElementById('exportCsvBtn').addEventListener('click', exportCsvFile);
+
+        document.getElementById('addLeaveBtn').addEventListener('click', () => {
+          const empId = document.getElementById('leaveEmpSelect').value;
+          const code = document.getElementById('leaveTypeSelect').value;
+          const start = document.getElementById('leaveStartInput').value;
+          const end = document.getElementById('leaveEndInput').value;
+          if (!start || !end) {
+            showToast('⚠️ འགོ་འཛུགས་དང་མཇུག་སྒྲིལ་ཚེས་གྲངས་འདེམས་རོགས།');
+            return;
+          }
+          const sDate = new Date(start);
+          const eDate = new Date(end);
+          for (let dt = new Date(sDate); dt <= eDate; dt.setDate(dt.getDate() + 1)) {
+            const mKey = getMonthKey(dt.getFullYear(), dt.getMonth());
+            if (!state.assignments[mKey]) state.assignments[mKey] = {};
+            state.assignments[mKey][`${empId}_${dt.getDate()}`] = code;
+          }
+          state.leaves.push({
+            id: String(Date.now()),
+            monthKey: getMonthKey(),
+            empId,
+            code,
+            start,
+            end,
+          });
+          saveState();
+          renderGrid();
+          renderLeavePanel();
+          showToast('✅ དགོངས་ཞུ་རེའུ་མིག་ནང་བཀོད་ཟིན།');
+        });
+
+        document.getElementById('closeContextMenuBtn').addEventListener('click', hideContextMenu);
+        document.addEventListener('click', (e) => {
+          const menu = document.getElementById('cellContextMenu');
+          if (!menu.classList.contains('hidden') && !menu.contains(e.target)) {
+            hideContextMenu();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
