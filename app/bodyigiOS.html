@@ -1,1901 +1,1046 @@
 <!DOCTYPE html>
 <html lang="bo">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>bodyig.one — བོད་ཡིག་དྲ་བའི་མཉེན་ཆས།</title>
-    <link rel="icon" type="image/svg+xml" href="picsvg.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bodyig.one — བེ་རི་བ་ནོར་བུའི་དྲ་ཚིགས།</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Tibetan & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tibetan:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Tibetan"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            tibetan: ['"Noto Sans Tibetan"', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            'ios': '16px',
+            'widget': '24px',
+            'dock': '30px',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      box-sizing: border-box;
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    body {
+      font-family: 'Noto Sans Tibetan', 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #090d16;
+    }
 
-    <!-- Google Fonts Fallbacks (Inter + Noto Sans/Serif Tibetan + Jomolhari) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jomolhari&family=Noto+Sans+Tibetan:wght@400;600;700&family=Noto+Serif+Tibetan:wght@400;600;700&display=swap" rel="stylesheet">
+    /* Custom Scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
 
-    <!-- Tailwind Theme Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        paper: '#FAF7F2',
-                        surface: '#FFFFFF',
-                        ink: '#1E1B18',
-                        muted: '#645C54',
-                        maroon: '#7A1C1C',
-                        'maroon-dark': '#521010',
-                        saffron: '#D97706',
-                        'saffron-light': '#FEF3C7',
-                        borderwarm: '#E8DFD3'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans Tibetan', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    /* Wallpapers */
+    .wallpaper-himalaya {
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.2) 0%, transparent 55%),
+        linear-gradient(170deg, #0b132b 0%, #1c2541 48%, #0f172a 100%);
+    }
 
-    <style>
-        /* =====================================================================
-           MONLAM TIBETAN WEB FONTS (@font-face)
-           ===================================================================== */
-        @font-face {
-            font-family: 'Monlam Lakdi Ouchen';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Lakdi%20Ouchen.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Tsikmachok';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Tsikmachok.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni Chouk';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20Chouk.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni ChoukMatik';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20ChoukMatik.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni Dutsa1';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20Dutsa1.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni Dutsa2';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20Dutsa2.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni OuChan1';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20OuChan1.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni OuChan2';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20OuChan2.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni OuChan3';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20OuChan3.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni OuChan4';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20OuChan4.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni OuChan5';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20OuChan5.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni PayTsik';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20PayTsik.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni Sans Serif';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20Sans%20Serif.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni Tikrang';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20Tikrang.ttf') format('truetype');
-            font-display: swap;
-        }
-        @font-face {
-            font-family: 'Monlam Uni TikTong';
-            src: url('https://ai.tibet-corner.ch/Monlam%20Uni%20TikTong.ttf') format('truetype');
-            font-display: swap;
-        }
+    .wallpaper-potala {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(251, 191, 36, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 25% 40%, rgba(225, 29, 72, 0.28) 0%, transparent 55%),
+        linear-gradient(165deg, #1e1b2e 0%, #3b182c 52%, #13111c 100%);
+    }
 
-        /* =====================================================================
-           BASE TYPOGRAPHY & DEFAULT FONT (Ouchen 2)
-           ===================================================================== */
-        :root {
-            --active-tibetan-font: 'Monlam Uni OuChan2', 'Noto Sans Tibetan', 'Inter', sans-serif;
-            --base-font-size: 16px;
-        }
+    .wallpaper-kailash {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(45, 212, 191, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 15% 75%, rgba(59, 130, 246, 0.25) 0%, transparent 50%),
+        linear-gradient(175deg, #06283d 0%, #134e4a 55%, #041c2c 100%);
+    }
 
-        html {
-            font-size: var(--base-font-size);
-            scroll-behavior: smooth;
-        }
+    .wallpaper-light {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(125, 211, 252, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(196, 181, 253, 0.5) 0%, transparent 50%),
+        linear-gradient(175deg, #e0f2fe 0%, #f1f5f9 55%, #dbeafe 100%);
+    }
 
-        body {
-            font-family: var(--active-tibetan-font);
-            background-color: #FAF7F2;
-            color: #1E1B18;
-            line-height: 1.85;
-            overflow-x: hidden;
-        }
+    /* iOS Squircle Icon styling */
+    .ios-squircle {
+      border-radius: 22.5%;
+      box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+    }
+    .ios-squircle:active {
+      transform: scale(0.88);
+      filter: brightness(0.88);
+    }
 
-        /* Glossy Luminous Deep Navy Top Utility Bar */
-        .glossy-navy-bar {
-            background: linear-gradient(180deg, #1E3A8A 0%, #0F172A 52%, #090D16 100%);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(9, 13, 22, 0.22);
-            border-bottom: 1px solid rgba(147, 197, 253, 0.25);
-        }
+    /* Frosted Glassmorphism */
+    .ios-glass-dark {
+      background: rgba(25, 33, 52, 0.58);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
 
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF7F2;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D6C7B2;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #7A1C1C;
-        }
-    </style>
+    .ios-glass-light {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* Subtle Himalayan Mountain Silhouette SVG overlay */
+    .mountain-bg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.04' d='M0,256L120,213.3C240,171,480,85,720,96C960,107,1200,213,1320,266.7L1440,320L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z'%3E%3C/path%3E%3Cpath fill='%23ffffff' fill-opacity='0.03' d='M0,288L180,224C360,160,720,32,1080,64C1260,80,1350,176,1395,224L1440,272L1440,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: bottom center;
+      background-size: cover;
+    }
+
+    /* Modal Spring Animation */
+    @keyframes modalOpen {
+      0% { opacity: 0; transform: scale(0.86) translateY(24px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: modalOpen 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle Jiggle option for fun */
+    @keyframes jiggle {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+    .jiggle-mode .app-item {
+      animation: jiggle 0.28s infinite ease-in-out;
+    }
+
+    /* Tibetan text generous line height */
+    .bo-label {
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col bg-paper text-ink antialiased selection:bg-maroon selection:text-white">
+<body class="min-h-screen flex items-center justify-center sm:p-4 md:p-6 bg-slate-950">
 
-    <!-- =====================================================================
-         TOP UTILITY BAR (Glossy Deep Navy: Language + Monlam Fonts + Font Size)
-         ===================================================================== -->
-    <header class="glossy-navy-bar sticky top-0 z-40 text-white px-3 sm:px-5 py-2">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+  <!-- iPhone Frame Container (Full screen on mobile, realistic iPhone bezel on desktop/tablet) -->
+  <div id="iphone-shell" class="relative w-full h-[100dvh] sm:w-[402px] sm:h-[852px] sm:rounded-[52px] sm:border-[10px] sm:border-slate-800/95 sm:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col justify-between wallpaper-himalaya transition-all duration-500">
+    
+    <!-- Subtle Himalayan Mountain Layer -->
+    <div class="absolute inset-0 mountain-bg pointer-events-none"></div>
 
-            <!-- Left: Language Switcher -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Trilingual Switcher with Flag Icons -->
-                <div class="inline-flex items-center bg-white/10 backdrop-blur-xs rounded-lg p-0.5 border border-white/15" role="group" aria-label="Language Switcher">
-                    <button type="button" onclick="setLanguage('bo')" id="lang-bo"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 shadow-xs transition">
-                        <svg class="w-4 h-3 rounded-[2px] shrink-0 shadow-2xs border border-black/15" viewBox="0 0 36 24" aria-hidden="true">
-                            <rect width="36" height="24" fill="#1E3A8A"/>
-                            <polygon points="18,12 0,0 12,0" fill="#B91C1C"/>
-                            <polygon points="18,12 24,0 36,0" fill="#B91C1C"/>
-                            <polygon points="18,12 36,6 36,18" fill="#B91C1C"/>
-                            <polygon points="18,12 0,6 0,18" fill="#B91C1C"/>
-                            <polygon points="18,12 6,24 30,24" fill="#FFFFFF"/>
-                            <circle cx="18" cy="11" r="3.2" fill="#FBBF24"/>
-                        </svg>
-                        <span>བོད་ཡིག</span>
-                    </button>
-                    <button type="button" onclick="setLanguage('de')" id="lang-de"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white hover:bg-white/10 transition font-sans">
-                        <svg class="w-4 h-3 rounded-[2px] shrink-0 shadow-2xs border border-black/15" viewBox="0 0 36 24" aria-hidden="true">
-                            <rect width="36" height="8" y="0" fill="#111111"/>
-                            <rect width="36" height="8" y="8" fill="#DD0000"/>
-                            <rect width="36" height="8" y="16" fill="#FFCE00"/>
-                        </svg>
-                        <span>Deutsch</span>
-                    </button>
-                    <button type="button" onclick="setLanguage('en')" id="lang-en"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white hover:bg-white/10 transition font-sans">
-                        <svg class="w-4 h-3 rounded-[2px] shrink-0 shadow-2xs border border-black/15" viewBox="0 0 36 24" aria-hidden="true">
-                            <rect width="36" height="24" fill="#012169"/>
-                            <path d="M0,0 L36,24 M36,0 L0,24" stroke="#FFFFFF" stroke-width="4.5"/>
-                            <path d="M0,0 L36,24 M36,0 L0,24" stroke="#C8102E" stroke-width="2.2"/>
-                            <path d="M18,0 V24 M0,12 H36" stroke="#FFFFFF" stroke-width="7"/>
-                            <path d="M18,0 V24 M0,12 H36" stroke="#C8102E" stroke-width="4"/>
-                        </svg>
-                        <span>English</span>
-                    </button>
-                </div>
+    <!-- Top iOS Status Bar & Dynamic Island -->
+    <header id="status-bar" class="relative z-30 pt-2.5 px-6 pb-1.5 flex items-center justify-between text-white text-xs font-semibold select-none">
+      <!-- Left Time -->
+      <div class="w-20 flex items-center gap-1">
+        <span id="ios-clock" class="font-inter tracking-tight text-[14px] font-semibold">13:35</span>
+      </div>
 
-                <!-- Mobile Active View Badge -->
-                <span id="mobile-view-badge" class="lg:hidden px-2 py-0.5 rounded-full bg-white/10 text-amber-200 text-[11px] font-semibold border border-white/15">
-                    གཙོ་ངོས།
-                </span>
-            </div>
+      <!-- Center Dynamic Island -->
+      <button onclick="toggleDynamicIsland()" id="dynamic-island" class="group relative h-[30px] w-[112px] hover:w-[196px] bg-black rounded-full flex items-center justify-between px-3 transition-all duration-300 shadow-md border border-white/10 overflow-hidden cursor-pointer" title="Bodyig.one Status">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span class="text-[11px] font-tibetan text-slate-200 truncate px-1.5">བོད་ཡིག་དྲ་ཚིགས།</span>
+        <span class="w-3 h-3 rounded-full bg-slate-800 border border-slate-700 shrink-0"></span>
+      </button>
 
-            <!-- Right: Monlam Font Selector + Font Size Controls -->
-            <div class="flex items-center gap-2 ml-auto">
-                <!-- Font Selector -->
-                <div class="flex items-center gap-1.5">
-                    <label for="font-selector" class="hidden sm:inline text-xs text-blue-200 font-medium" data-i18n="toolbar.fontLabel">ཡིག་གཟུགས:</label>
-                    <select id="font-selector" onchange="setFont(this.value)"
-                        class="bg-slate-900/90 text-white text-xs rounded-lg px-2.5 py-1.5 border border-blue-300/30 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer max-w-[165px] sm:max-w-none">
-                        <option value="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" selected>Ouchen 2 (དབུ་ཅན་ ༢)</option>
-                        <option value="'Monlam Uni OuChan1', 'Noto Sans Tibetan', sans-serif">Ouchen 1 (དབུ་ཅན་ ༡)</option>
-                        <option value="'Monlam Uni OuChan3', 'Noto Sans Tibetan', sans-serif">Ouchen 3 (དབུ་ཅན་ ༣)</option>
-                        <option value="'Monlam Uni OuChan4', 'Noto Sans Tibetan', sans-serif">Ouchen 4 (དབུ་ཅན་ ༤)</option>
-                        <option value="'Monlam Uni OuChan5', 'Noto Sans Tibetan', sans-serif">Ouchen 5 (དབུ་ཅན་ ༥)</option>
-                        <option value="'Monlam Lakdi Ouchen', 'Noto Sans Tibetan', sans-serif">Ouchen Lakdi (ལག་བྲིས)</option>
-                        <option value="'Monlam Uni Tikrang', 'Noto Sans Tibetan', sans-serif">Tsikrang (ཚུགས་རིང་)</option>
-                        <option value="'Monlam Uni TikTong', 'Noto Sans Tibetan', sans-serif">Tsiktong (ཚུགས་ཐུང་)</option>
-                        <option value="'Monlam Tsikmachok', 'Noto Sans Tibetan', sans-serif">Tsikmachok (ཚུགས་མ་འཁྱུག)</option>
-                        <option value="'Monlam Uni Chouk', 'Noto Sans Tibetan', sans-serif">Chouk (འཁྱུག་ཡིག)</option>
-                        <option value="'Monlam Uni ChoukMatik', 'Noto Sans Tibetan', sans-serif">ChoukMatik (འཁྱུག་མ་ཏིག)</option>
-                        <option value="'Monlam Uni Dutsa1', 'Noto Sans Tibetan', sans-serif">Dutsa 1 (འབྲུ་ཚ་ ༡)</option>
-                        <option value="'Monlam Uni Dutsa2', 'Noto Sans Tibetan', sans-serif">Dutsa 2 (འབྲུ་ཚ་ ༢)</option>
-                        <option value="'Monlam Uni PayTsik', 'Noto Sans Tibetan', sans-serif">Paytsik (དཔེ་ཚུགས)</option>
-                        <option value="'Monlam Uni Sans Serif', 'Noto Sans Tibetan', sans-serif">Sans Serif (སྨོན་ལམ)</option>
-                        <option value="'Jomolhari', 'Noto Serif Tibetan', serif">Jomolhari (ཇོ་མོ་ལྷ་རི)</option>
-                        <option value="'Noto Sans Tibetan', 'Inter', sans-serif">Noto Sans Tibetan</option>
-                    </select>
-                </div>
-
-                <!-- Font Size Switcher -->
-                <div class="inline-flex items-center bg-white/10 rounded-lg p-0.5 border border-white/15" role="group" aria-label="Font Size">
-                    <button type="button" onclick="setSize('sm')" id="size-sm"
-                        class="px-2 py-1 rounded-md text-[11px] font-medium text-blue-100 hover:text-white transition" data-i18n="toolbar.sizeSm">
-                        ཆུང་།
-                    </button>
-                    <button type="button" onclick="setSize('md')" id="size-md"
-                        class="px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-2xs transition" data-i18n="toolbar.sizeMd">
-                        འབྲིང་།
-                    </button>
-                    <button type="button" onclick="setSize('lg')" id="size-lg"
-                        class="px-2 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white transition" data-i18n="toolbar.sizeLg">
-                        ཆེ།
-                    </button>
-                </div>
-            </div>
+      <!-- Right Status Icons (Signal, Wi-Fi, Battery) -->
+      <div class="w-20 flex items-center justify-end gap-1.5">
+        <!-- Cellular Signal -->
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="2" y="15" width="3" height="6" rx="1"/>
+          <rect x="7" y="11" width="3" height="10" rx="1"/>
+          <rect x="12" y="7" width="3" height="14" rx="1"/>
+          <rect x="17" y="3" width="3" height="18" rx="1"/>
+        </svg>
+        <!-- Wi-Fi -->
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9zM1.5 10.1l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.5l1.4-1.4C19.7 7.5 16 6 12 6S4.3 7.5 1.5 10.1z"/>
+        </svg>
+        <!-- Battery -->
+        <div class="flex items-center">
+          <div class="w-[22px] h-[11px] rounded-[3.5px] border border-current p-[1.5px] flex items-center">
+            <div class="w-full h-full bg-current rounded-[1.5px]"></div>
+          </div>
+          <div class="w-[1.5px] h-[4px] bg-current rounded-r-sm ml-[1px]"></div>
         </div>
+      </div>
     </header>
 
-    <!-- =====================================================================
-         APP WORKSPACE SHELL (Desktop Left Sidebar + Main App Workspace)
-         ===================================================================== -->
-    <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col lg:flex-row gap-4 px-3 sm:px-5 py-4 pb-24 lg:pb-6">
-
-        <!-- LEFT APP SIDEBAR (Brand + Navigation + Tibetan Calendar Widget) -->
-        <aside class="w-full lg:w-72 shrink-0 flex flex-col gap-3">
-
-            <!-- Brand Identity Card -->
-            <div class="bg-surface rounded-2xl border border-borderwarm p-3.5 shadow-2xs flex items-center gap-3">
-                <div class="w-16 h-16 shrink-0 rounded-full bg-white p-0.5 border border-borderwarm shadow-xs flex items-center justify-center overflow-hidden">
-                    <!-- Custom Vector SVG Matching User's White-Ring Black-Outline Emblem (picsvg.svg) -->
-                    <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="bodyig.one བོད་ཡིག་དྲ་བ།">
-                        <defs>
-                            <path id="logoTopTextPath" d="M 33,150 A 117,117 0 1,1 267,150" />
-                            <path id="logoBottomTextPath" d="M 271,150 A 121,121 0 1,1 29,150" />
-                        </defs>
-                        <!-- Outer & Inner White Rings with Crisp Black Borders -->
-                        <circle cx="150" cy="150" r="146" fill="#FFFFFF" stroke="#111111" stroke-width="3.5" />
-                        <circle cx="150" cy="150" r="98" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-
-                        <!-- Top Arc: ༄༅།། ཀ་ཁ་ག་ང་། ཅ་ཆ་ཇ་ཉ། ཏ་ཐ་ད་ན། པ་ཕ་བ་མ། -->
-                        <text font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF" stroke="#111111" stroke-width="1.25" paint-order="stroke fill" letter-spacing="1.1">
-                            <textPath href="#logoTopTextPath" startOffset="50%" text-anchor="middle">
-                                ༄༅།། ཀ་ཁ་ག་ང་། ཅ་ཆ་ཇ་ཉ། ཏ་ཐ་ད་ན། པ་ཕ་བ་མ།
-                            </textPath>
-                        </text>
-
-                        <!-- Bottom Arc: ཙ་ཚ་ཛ་ཝ། ཞ་ཟ་འ་ཡ། ར་ལ་ཤ་ས། ཧ་ཨ། ཨི་ཨུ་ཨེ་ཨོ།། -->
-                        <text font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF" stroke="#111111" stroke-width="1.25" paint-order="stroke fill" letter-spacing="1.1">
-                            <textPath href="#logoBottomTextPath" startOffset="50%" text-anchor="middle">
-                                ཙ་ཚ་ཛ་ཝ། ཞ་ཟ་འ་ཡ། ར་ལ་ཤ་ས། ཧ་ཨ། ཨི་ཨུ་ཨེ་ཨོ།།
-                            </textPath>
-                        </text>
-
-                        <!-- Snow Mountain Outline -->
-                        <path d="M 55,193 L 86,144 L 103,124 L 116,96 L 125,103 L 146,66 L 165,98 L 174,89 L 194,126 L 210,144 L 245,193 Z"
-                              fill="#FFFFFF" stroke="#111111" stroke-width="4.5" stroke-linejoin="round" />
-
-                        <!-- Center Text: བོད་ / སྐད་ཡིག / www.bodyig.one -->
-                        <text x="150" y="128" text-anchor="middle" font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" paint-order="stroke fill">བོད་</text>
-                        <text x="150" y="160" text-anchor="middle" font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" paint-order="stroke fill">སྐད་ཡིག</text>
-                        <text x="150" y="183" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111111">www.bodyig.one</text>
-                    </svg>
-                </div>
-                <div class="min-w-0">
-                    <h1 class="text-lg font-bold text-maroon leading-snug truncate" data-i18n="brand.title">བོད་ཡིག་དྲ་བ།</h1>
-                    <p class="text-xs font-sans font-semibold text-saffron tracking-wide">bodyig.one</p>
-                    <p class="text-[11px] text-muted leading-tight mt-0.5" data-i18n="brand.subtitle">བོད་ཀྱི་སྐད་ཡིག་དང་མཉེན་ཆས་སྟེགས་བུ།</p>
-                </div>
+    <!-- Main Scrollable/Swipeable Home Screen Area -->
+    <main id="home-main" class="relative z-10 flex-1 flex flex-col justify-between px-5 pt-2 pb-1 overflow-y-auto no-scrollbar">
+      
+      <!-- Top Section: Tibetan Date & Zodiac Widget + Search Bar -->
+      <div class="space-y-3">
+        <!-- iOS Dual-Style Tibetan Calendar & Weather Widget -->
+        <div id="tibetan-widget" onclick="openAppById('tibetan-calendar')" class="ios-glass-dark rounded-widget p-3.5 text-white shadow-lg cursor-pointer transition-transform active:scale-[0.98]">
+          <div class="flex items-center justify-between gap-2">
+            <!-- Left: Tibetan Lunar Date & Element -->
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 text-[11px] text-sky-300 font-medium">
+                <span>🏔️</span>
+                <span class="truncate">བོད་རྒྱལ་ལོ་ ༢༡༥༣ • མེ་རྟ་ལོ།</span>
+              </div>
+              <h2 class="text-[17px] font-bold bo-label mt-0.5 truncate">
+                བོད་ཟླ་ ༡༠ པའི་ཚེས་ ༢༣
+              </h2>
+              <p id="gregorian-date-display" class="text-[11px] text-slate-300 font-inter mt-0.5">
+                Wed, Dec 2 • ཕུག་ལུགས་སྨན་རྩིས་ཁང་།
+              </p>
             </div>
 
-            <!-- Desktop Navigation Menu -->
-            <nav class="hidden lg:flex flex-col bg-surface rounded-2xl border border-borderwarm p-2 shadow-2xs gap-1" aria-label="Main Navigation">
-                <button type="button" onclick="switchView('home')" id="nav-btn-home"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-bold bg-maroon text-white shadow-xs transition">
-                    <span class="flex items-center gap-2.5"><span>🏠</span><span data-i18n="nav.home">གཙོ་ངོས།</span></span>
-                </button>
-                <button type="button" onclick="switchView('software')" id="nav-btn-software"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
-                    <span class="flex items-center gap-2.5"><span>💻</span><span data-i18n="nav.software">མཉེན་ཆས།</span></span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">6</span>
-                </button>
-                <button type="button" onclick="switchView('games')" id="nav-btn-games"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
-                    <span class="flex items-center gap-2.5"><span>🎮</span><span data-i18n="nav.games">རྩེད་རིགས།</span></span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">5</span>
-                </button>
-                <button type="button" onclick="switchView('links')" id="nav-btn-links"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
-                    <span class="flex items-center gap-2.5"><span>🔗</span><span data-i18n="nav.links">འབྲེལ་ཡོད་དྲ་ཐག</span></span>
-                </button>
-                <button type="button" onclick="switchView('contact')" id="nav-btn-contact"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
-                    <span class="flex items-center gap-2.5"><span>✉️</span><span data-i18n="nav.contact">འབྲེལ་ལམ།</span></span>
-                </button>
-            </nav>
-
-            <!-- TIBETAN CALENDAR WIDGET (Desktop Sidebar Placement) -->
-            <div class="hidden lg:flex bg-surface rounded-2xl border border-borderwarm p-3 shadow-2xs flex-col gap-2">
-                <!-- Header: Title & Month Navigation -->
-                <div class="flex items-center justify-between border-b border-borderwarm pb-2">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-5 h-5 rounded-full bg-maroon/10 text-maroon flex items-center justify-center text-xs shadow-2xs">☸</span>
-                        <span class="font-bold text-ink text-xs tracking-wide" data-i18n="calendar.title">བོད་ཀྱི་ལོ་ཐོ།</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="changeTibMonth(-1)" title="ཟླ་སྔོན་མ།"
-                            class="w-5 h-5 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
-                            ◀
-                        </button>
-                        <button type="button" onclick="resetTibMonth()" title="དེ་རིང་།"
-                            class="px-1.5 h-5 rounded-md bg-paper border border-borderwarm text-[10px] font-semibold text-maroon hover:bg-maroon hover:text-white transition shadow-2xs" data-i18n="calendar.todayBtn">
-                            དེ་རིང་།
-                        </button>
-                        <button type="button" onclick="changeTibMonth(1)" title="ཟླ་རྗེས་མ།"
-                            class="w-5 h-5 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
-                            ▶
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tradition Switcher: Men-Tsee-Khang (སྨན་རྩིས་ཁང་།) vs Phugpa Astronomical Table (ཕུག་ལུགས་རེའུ་མིག) -->
-                <div class="grid grid-cols-2 gap-1 bg-gradient-to-b from-paper to-amber-50/70 p-1 rounded-xl border border-borderwarm shadow-inner" role="group" aria-label="Tibetan Calendar Tradition">
-                    <button type="button" onclick="setCalSystem('mtk')" id="cal-sys-mtk"
-                        class="py-1.5 px-1.5 rounded-lg text-[10px] font-bold bg-gradient-to-b from-maroon to-maroon-dark text-white shadow-sm ring-1 ring-saffron/40 transition-all truncate flex items-center justify-center gap-1" data-i18n="calendar.sysMtk">
-                        <span>🏛️</span><span>སྨན་རྩིས་ཁང་།</span>
-                    </button>
-                    <button type="button" onclick="setCalSystem('phugpa')" id="cal-sys-phugpa"
-                        class="py-1.5 px-1.5 rounded-lg text-[10px] font-medium text-muted hover:text-ink hover:bg-white/70 transition-all truncate flex items-center justify-center gap-1" data-i18n="calendar.sysPhugpa">
-                        <span>📜</span><span>ཕུག་ལུགས་རེའུ་མིག</span>
-                    </button>
-                </div>
-
-                <!-- Tibetan Year & Month Summary Banner -->
-                <div class="rounded-xl bg-gradient-to-br from-maroon via-maroon-dark to-slate-900 text-white p-2.5 shadow-sm border border-saffron/30 relative overflow-hidden">
-                    <div class="flex items-center justify-between gap-1 text-[10px] text-amber-200 font-medium">
-                        <span id="tib-cal-year">རབ་བྱུང་ ༡༧ མེ་རྟ་ལོ།</span>
-                        <span id="tib-cal-sys-pill" class="px-1.5 py-0.5 rounded-full bg-white/15 text-amber-100 text-[9px] font-semibold">སྨན་རྩིས་ཁང་།</span>
-                    </div>
-                    <div class="mt-1 flex items-baseline justify-between gap-1">
-                        <span id="tib-cal-month-day" class="text-xs font-bold text-white tracking-wide">བོད་ཟླ་ ༡༠ ཚེས་ ༡༩</span>
-                    </div>
-                    <div id="tib-cal-weekday" class="text-[10px] text-amber-100/90 mt-0.5">གཟའ་ཉི་མ།</div>
-                </div>
-
-                <!-- Weekday Headers (Starts Monday: ཟླ། དམར། ལྷག ཕུར། སངས། སྤེན། ཉི།) -->
-                <div class="grid grid-cols-7 gap-0.5 text-center text-[10px] font-bold text-maroon bg-saffron-light/40 rounded-lg py-1 border border-borderwarm/70">
-                    <span>ཟླ།</span>
-                    <span>དམར།</span>
-                    <span>ལྷག</span>
-                    <span>ཕུར།</span>
-                    <span>སངས།</span>
-                    <span>སྤེན།</span>
-                    <span class="text-rose-700">ཉི།</span>
-                </div>
-
-                <!-- Tibetan Numerals Day Grid (༡ - ༣༠) + Gregorian Date (1 - 31) -->
-                <div id="tib-cal-grid" class="grid grid-cols-7 gap-1 text-center">
-                    <!-- Populated dynamically with Tibetan digits ༡..༣༠ and English digits 1..31 -->
-                </div>
-
-                <!-- Legend for Skipped / Doubled Days & System Note -->
-                <div id="tib-cal-legend" class="pt-1.5 border-t border-borderwarm flex flex-wrap items-center justify-between gap-1 text-[9.5px] text-muted">
-                    <span class="inline-flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-xs bg-saffron-light border border-saffron/60 inline-block"></span>
-                        <span data-i18n="calendar.legendAusp">ཚེས་བཟང་།</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1">
-                        <span class="px-1 rounded-xs bg-sky-100 text-sky-800 font-bold text-[8.5px]">ལྷག</span>
-                        <span data-i18n="calendar.legendDouble">ཚེས་ལྷག</span>
-                    </span>
-                    <span id="tib-cal-skipped-note" class="text-[9px] text-rose-700 font-semibold"></span>
-                </div>
+            <!-- Right: Auspicious Sign / Weather Pill -->
+            <div class="flex flex-col items-end justify-between shrink-0 bg-white/10 rounded-2xl px-3 py-2 border border-white/10">
+              <div class="flex items-center gap-1.5">
+                <span class="text-lg">☀️</span>
+                <span class="font-inter font-bold text-base">8°C</span>
+              </div>
+              <span class="text-[11px] text-amber-300 font-medium mt-0.5">གཟའ་ལྷག་པ།</span>
             </div>
-        </aside>
+          </div>
 
-        <!-- =================================================================
-             MAIN WORKSPACE VIEWS
-             ================================================================= -->
-        <main class="flex-1 min-w-0 flex flex-col gap-4">
-
-            <!-- VIEW 1: HOME (གཙོ་ངོས།) -->
-            <section id="view-home" class="flex flex-col gap-4">
-                <!-- Hero Banner -->
-                <div class="bg-gradient-to-r from-maroon via-maroon-dark to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm border border-saffron/30 relative overflow-hidden">
-                    <div class="max-w-2xl">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-semibold mb-2" data-i18n="hero.badge">
-                            བོད་ཀྱི་སྐད་ཡིག་དང་དེང་རབས་འཕྲུལ་རིག
-                        </span>
-                        <h2 class="text-xl sm:text-2xl font-bold leading-snug text-white" data-i18n="hero.title">
-                            བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།
-                        </h2>
-                        <p class="text-sm text-amber-100/90 mt-2 leading-relaxed" data-i18n="hero.desc">
-                            དྲ་ཚིགས་འདིར་བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས་དང་། བོད་ཡིག་སློབ་སྦྱོང་རྩེད་རིགས། བོད་ཀྱི་རིག་གཞུང་དང་འབྲེལ་བའི་དྲ་ཐག་བཅས་རིན་མེད་ངང་བེད་སྤྱོད་གཏོང་ཐུབ།
-                        </p>
-                        <div class="mt-4 flex flex-wrap gap-2.5">
-                            <a href="https://bodyig.one/office.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition">
-                                <span data-i18n="hero.ctaPrimary">བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                            <button type="button" onclick="switchView('games')"
-                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20 transition" data-i18n="hero.ctaSecondary">
-                                རྩེད་རིགས་ཁག་ལ་གཟིགས།
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Featured Software Quick Grid on Home -->
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base sm:text-lg font-bold text-maroon flex items-center gap-2">
-                        <span>💻</span>
-                        <span data-i18n="home.featuredTitle">གཙོ་གནད་མཉེན་ཆས་ཁག</span>
-                    </h3>
-                    <button type="button" onclick="switchView('software')" class="text-xs font-bold text-maroon hover:underline" data-i18n="home.viewAll">
-                        ཚང་མར་གཟིགས། →
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <!-- Software 1: Tibetan Office Suite with W Icon -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-start justify-between gap-2 mb-2">
-                                <div class="flex items-center gap-2.5">
-                                    <!-- W Office Document Icon -->
-                                    <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 shadow-2xs">
-                                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                            <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#2563EB"/>
-                                            <path d="M14 2v5h5" fill="#93C5FD"/>
-                                            <text x="11.5" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="9.5">W</text>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft1.badge">
-                                            པར་གཞི་ ༣ · རིན་མེད།
-                                        </span>
-                                        <h4 class="text-base font-bold text-ink mt-0.5" data-i18n="soft1.title">བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས།</h4>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft1.desc">
-                                དྲ་ཐོག་ནས་ཐད་ཀར་བོད་ཡིག་ཡིག་ཆ་འབྲི་བ་དང་། སྨོན་ལམ་ཡིག་གཟུགས་སྣ་ཚོགས་སྒྲིག་པ། PDF དང་ Word ཡིག་ཆར་ཕྱིར་འདོན་བྱེད་ཐུབ་པའི་གཞུང་ལས་མཉེན་ཆས་ཆ་ཚང་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft1.footerNote">བོད་ཡིག་ཡིག་ཆ་གསར་བཟོ་དང་སྒྲིག་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/office.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Software 2: Manjushri Mo Divination -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🔮</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft2.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h4 class="text-base font-bold text-ink mt-0.5" data-i18n="soft2.title">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་འདེབས་མཉེན་ཆས།</h4>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft2.desc">
-                                འཇམ་མགོན་མི་ཕམ་རིན་པོ་ཆེས་མཛད་པའི་འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་ཡིག་གཞིར་བཟུང་སྟེ་དྲ་ཐོག་ནས་བརྟག་པ་ཞུ་བདེ་བའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft2.footerNote">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་བརྟག་ཞུ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/manjushimo.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.viewDetails">ཞིབ་ཕྲ་གཟིགས།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Software 3: Photo Editor -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-lg shrink-0">🎨</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft3.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h4 class="text-base font-bold text-ink mt-0.5" data-i18n="soft3.title">པར་བཟོ་མཉེན་ཆས།</h4>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft3.desc">
-                                དྲ་ཐོག་ནས་འདྲ་པར་བཟོ་བཅོས་དང་། པར་སྟེང་དུ་བོད་ཡིག་ཡིག་གཟུགས་མཛེས་པོ་འགོད་པ། ཚོན་མདོག་སྒྲིག་པ་བཅས་བྱེད་ཐུབ་པའི་ལག་ཆ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft3.footerNote">འདྲ་པར་བཟོ་བཅོས་དང་བོད་ཡིག་འགོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/photoshop.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.viewDetails">ཞིབ་ཕྲ་གཟིགས།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Software 4: Tibetan Birth Year & Astrology Calculator -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-lg shrink-0">☸️</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft4.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h4 class="text-base font-bold text-ink mt-0.5" data-i18n="soft4.title">རང་གི་སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཚུལ།</h4>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft4.desc">
-                                རང་ཉིད་ཀྱི་སྐྱེས་ལོ་ཟླ་ཚེས་བཅུག་པ་བརྒྱུད་བོད་ཀྱི་ལོ་རྟགས་དང་། འབྱུང་བ། སྤར་ཁ། སྨེ་བ་བཅས་རང་འགུལ་གྱིས་བརྩི་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft4.footerNote">རང་གི་ལོ་རྟགས་དང་སྤར་སྨེ་བརྟག་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/astrology.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- VIEW 2: SOFTWARE (མཉེན་ཆས།) -->
-            <section id="view-software" class="hidden flex-col gap-4">
-                <div class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs">
-                    <h2 class="text-lg sm:text-xl font-bold text-maroon flex items-center gap-2">
-                        <span>💻</span>
-                        <span data-i18n="nav.software">མཉེན་ཆས།</span>
-                    </h2>
-                    <p class="text-xs sm:text-sm text-muted mt-1" data-i18n="software.subtitle">
-                        བོད་ཡིག་དང་བོད་ཀྱི་རིག་གཞུང་ཆེད་དུ་བཟོས་པའི་དྲ་ཐོག་མཉེན་ཆས་ཁག
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <!-- Software 1 -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 shadow-2xs">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#2563EB"/>
-                                        <path d="M14 2v5h5" fill="#93C5FD"/>
-                                        <text x="11.5" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="9.5">W</text>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft1.badge">
-                                        པར་གཞི་ ༣ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft1.title">བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft1.desc">
-                                དྲ་ཐོག་ནས་ཐད་ཀར་བོད་ཡིག་ཡིག་ཆ་འབྲི་བ་དང་། སྨོན་ལམ་ཡིག་གཟུགས་སྣ་ཚོགས་སྒྲིག་པ། PDF དང་ Word ཡིག་ཆར་ཕྱིར་འདོན་བྱེད་ཐུབ་པའི་གཞུང་ལས་མཉེན་ཆས་ཆ་ཚང་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft1.footerNote">བོད་ཡིག་ཡིག་ཆ་གསར་བཟོ་དང་སྒྲིག་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/office.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Software 2 -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🔮</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft2.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft2.title">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་འདེབས་མཉེན་ཆས།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft2.desc">
-                                འཇམ་མགོན་མི་ཕམ་རིན་པོ་ཆེས་མཛད་པའི་འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་ཡིག་གཞིར་བཟུང་སྟེ་དྲ་ཐོག་ནས་བརྟག་པ་ཞུ་བདེ་བའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft2.footerNote">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་བརྟག་ཞུ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/manjushimo.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.viewDetails">ཞིབ་ཕྲ་གཟིགས།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Software 3 -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-lg shrink-0">🎨</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft3.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft3.title">པར་བཟོ་མཉེན་ཆས།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft3.desc">
-                                དྲ་ཐོག་ནས་འདྲ་པར་བཟོ་བཅོས་དང་། པར་སྟེང་དུ་བོད་ཡིག་ཡིག་གཟུགས་མཛེས་པོ་འགོད་པ། ཚོན་མདོག་སྒྲིག་པ་བཅས་བྱེད་ཐུབ་པའི་ལག་ཆ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft3.footerNote">འདྲ་པར་བཟོ་བཅོས་དང་བོད་ཡིག་འགོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/photoshop.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.viewDetails">ཞིབ་ཕྲ་གཟིགས།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Software 4 -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-lg shrink-0">☸️</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft4.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft4.title">རང་གི་སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཚུལ།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft4.desc">
-                                རང་ཉིད་ཀྱི་སྐྱེས་ལོ་ཟླ་ཚེས་བཅུག་པ་བརྒྱུད་བོད་ཀྱི་ལོ་རྟགས་དང་། འབྱུང་བ། སྤར་ཁ། སྨེ་བ་བཅས་རང་འགུལ་གྱིས་བརྩི་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft4.footerNote">རང་གི་ལོ་རྟགས་དང་སྤར་སྨེ་བརྟག་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/astrology.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Software 5: Sushi Mania / How to Make Sushi -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-lg shrink-0">🍱</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft5.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n-html="soft5.title"><span class="text-ink">སུ་ཤི་</span><span class="text-maroon">མ་ནི་ཡ།</span> སུ་ཤི་བཟོ་ཐབས།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft5.desc">
-                                མཉེན་ཆས་འདི་ནི་སུ་ཤི་གསར་པ་ཁ་ཤས་ཤིག་ད་ནས་བཟོ་འགོ་འཛུགས་དགོས་པའི་དེ་སྟབས་བདེ་ཡོང་ཆེད་བཟོས་པ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft5.footerNote">སུ་ཤི་བཟོ་ཐབས་ཀྱི་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/nori_roll.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Software 6: Scheduler (དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས།) -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-lg shrink-0">📅</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft6.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft6.title">དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft6.desc">
-                                ཉིན་རེའི་ལས་རིམ་དང་ཚོགས་འདུ། དུས་བཅད་བཅས་གོ་རིམ་ལྡན་པར་བཀོད་སྒྲིག་དང་དྲན་སྐུལ་བྱེད་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft6.footerNote">དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/scheduler.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- VIEW 4: RELATED LINKS (འབྲེལ་ཡོད་དྲ་ཐག) -->
-            <section id="view-links" class="hidden flex-col gap-4">
-                <div class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs">
-                    <h2 class="text-lg sm:text-xl font-bold text-maroon flex items-center gap-2">
-                        <span>🔗</span>
-                        <span data-i18n="nav.links">འབྲེལ་ཡོད་དྲ་ཐག</span>
-                    </h2>
-                    <p class="text-xs sm:text-sm text-muted mt-1" data-i18n="links.subtitle">
-                        བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་། ཚིག་མཛོད་བཅས་ཀྱི་འབྲེལ་ཡོད་དྲ་ཚིགས་ཁག
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <!-- 1. His Holiness the Dalai Lama (Tibetan) -->
-                    <a href="https://gyalwarinpoche.com" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item1Title">གོང་ས་མཆོག་གི་བོད་ཡིག་དྲ་ཚིགས།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item1Desc">༸གོང་ས་༸སྐྱབས་མགོན་ཆེན་པོ་མཆོག་གི་གཞུང་འབྲེལ་བོད་ཡིག་དྲ་ཚིགས།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">gyalwarinpoche.com</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 2. Men-Tsee-Khang -->
-                    <a href="http://www.mentsee.org" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item2Title">བོད་གཞུང་སྨན་རྩིས་ཁང་།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item2Desc">བོད་ཀྱི་གསོ་བ་རིག་པ་དང་སྐར་རྩིས་ལོ་ཐོའི་གཞུང་འབྲེལ་དྲ་ཚིགས།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">mentsee.org</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 3. Monlam Tibetan IT Research Center -->
-                    <a href="https://monlam.ai" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item3Title">སྨོན་ལམ་བོད་ཀྱི་བརྡ་འཕྲིན་ཞིབ་འཇུག་ཁང་།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item3Desc">སྨོན་ལམ་ཚིག་མཛོད་ཆེན་མོ་དང་ཡིག་གཟུགས། AI མཉེན་ཆས་ཁག</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">monlam.ai</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 4. Central Tibetan Administration (Bod.asia) -->
-                    <a href="https://bod.asia" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item4Title">བོད་མིའི་སྒྲིག་འཛུགས་ཀྱི་བོད་ཡིག་དྲ་ཚིགས།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item4Desc">དབུས་བོད་མིའི་སྒྲིག་འཛུགས་ཀྱི་གཞུང་འབྲེལ་གསར་འགྱུར་དང་གནས་ཚུལ།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">bod.asia</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 5. Department of Education (Sherig) -->
-                    <a href="https://sherig.org/bo" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item5Title">ཤེས་རིག་ལས་ཁུངས།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item5Desc">བོད་ཡིག་སློབ་དེབ་དང་ཤེས་ཡོན་རིག་གཞུང་གི་དྲ་ཚིགས།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">sherig.org/bo</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 6. Library of Tibetan Works and Archives (LTWA) -->
-                    <a href="https://tibetanlibrary.org" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item6Title">བོད་ཀྱི་དཔེ་མཛོད་ཁང་།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item6Desc">བོད་ཀྱི་ལོ་རྒྱུས་དང་དཔེ་ཆ་རྩ་ཆེན། ཉམས་ཞིབ་དཔེ་མཛོད་ཁང་།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">tibetanlibrary.org</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 7. Tibetan Community in Switzerland & Liechtenstein -->
-                    <a href="https://swisstibet.ch" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item7Title">སུད་སི་བོད་རིགས་མི་མང་།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item7Desc">སུད་སི་དང་ལིཀ་ཏེན་སིཊཡན་བོད་རིགས་མི་མང་ཚོགས་པའི་གཞུང་འབྲེལ་དྲ་ཚིགས།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">swisstibet.ch</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 8. Esukhia -->
-                    <a href="https://esukhia.org" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item8Title">ཨེ་སུ་ཁྱ། (Esukhia)</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item8Desc">བོད་ཀྱི་སྐད་ཡིག་སློབ་ཁྲིད་དང་བརྡ་འཕྲིན་མཉེན་ཆས་ཞིབ་འཇུག་ཚོགས་པ།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">esukhia.org</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 9. OpenPecha -->
-                    <a href="https://openpecha.org" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item9Title">OpenPecha དཔེ་ཆ་གློག་རྡུལ་མཛོད།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item9Desc">བོད་ཡིག་དཔེ་ཆ་རྣམས་གློག་རྡུལ་ཡིག་ཆར་བསྒྱུར་བ་དང་ཞུ་དག་གཏོང་ས།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">openpecha.org</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 10. 84000: Translating the Words of the Buddha -->
-                    <a href="https://read.84000.co" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item10Title">བཀའ་བསྟན་སྒྱུར་འཕྲིན་ལས་ཁང་། (84000)</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item10Desc">བོད་ཀྱི་བཀའ་འགྱུར་དང་བསྟན་འགྱུར་གྱི་གཞུང་ཚིག་དང་དབྱིན་འགྱུར་མཛོད།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">read.84000.co</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 11. Lotsawa House -->
-                    <a href="https://www.lotsawahouse.org/bo/" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item11Title">ལོ་ཙཱ་བའི་ཁང་པ། (Lotsawa House)</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item11Desc">བོད་ཀྱི་མཁས་གྲུབ་རྣམས་ཀྱི་གསུང་རྩོམ་དང་སྨོན་ལམ་ཁག་གི་བོད་ཡིག་དཔེ་མཛོད།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">lotsawahouse.org/bo</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 12. Christian Steinert Tibetan-English Dictionary -->
-                    <a href="https://dictionary.christian-steinert.de" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item12Title">བོད་དབྱིན་ཚིག་མཛོད་ཕྱོགས་བསྡུས།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item12Desc">ཚིག་མཛོད་ཆེན་མོ་དུ་མ་མཉམ་དུ་འཚོལ་ཐུབ་པའི་དྲ་ཐོག་ཚིག་མཛོད།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">dictionary.christian-steinert.de</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 13. THL Tibetan & Himalayan Library -->
-                    <a href="https://www.thlib.org" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item13Title">བོད་དང་ཧི་མ་ལ་ཡའི་དཔེ་མཛོད། (THL)</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item13Desc">བོད་ཀྱི་སྐད་ཡིག་དང་ས་ཁམས། རིག་གཞུང་ཞིབ་འཇུག་དང་ཚིག་མཛོད་ཁང་།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">thlib.org</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 14. Tibetan Wikipedia -->
-                    <a href="https://bo.wikipedia.org" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item14Title">བོད་ཡིག་ཝེ་ཁེ་རིག་མཛོད།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item14Desc">རང་དབང་ཅན་གྱི་བོད་ཡིག་ཤེས་བྱ་ཀུན་འདུས་རིག་མཛོད།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">bo.wikipedia.org</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 15. Tibet Times -->
-                    <a href="https://tibettimes.net" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item15Title">བོད་ཀྱི་དུས་བབ།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item15Desc">བོད་ཕྱི་ནང་གི་གསར་འགྱུར་དང་དཔྱད་རྩོམ་སྤེལ་སའི་བོད་ཡིག་གསར་ཁང་།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">tibettimes.net</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 16. Tibet Express (Bangchen) -->
-                    <a href="https://bangchen.tibetexpress.net" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item16Title">བོད་ཀྱི་བང་ཆེན།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item16Desc">བོད་ཡིག་གསར་འགྱུར་དང་རིག་གཞུང་རྩོམ་ཡིག་སྤེལ་སའི་དྲ་ཚིགས།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">bangchen.tibetexpress.net</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 17. Voice of Tibet (VOT) -->
-                    <a href="https://vot.org" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item17Title">ནོར་ཝེ་བོད་ཀྱི་རླུང་འཕྲིན་ཁང་། (VOT)</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item17Desc">བོད་ཡིག་གསར་འགྱུར་དང་སྒྲ་ལྡན་རླུང་འཕྲིན་གྱི་དྲ་ཚིགས།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">vot.org</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 18. RFA Tibetan -->
-                    <a href="https://www.rfa.org/tibetan" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item18Title">ཨེ་ཤེ་ཡ་རང་དབང་རླུང་འཕྲིན་ཁང་། (བོད་སྐད)</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item18Desc">བོད་དང་རྒྱལ་སྤྱིའི་གསར་འགྱུར་དང་བརྙན་འཕྲིན་ལས་རིམ།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">rfa.org/tibetan</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 19. VOA Tibetan -->
-                    <a href="https://www.voatibetan.com" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item19Title">ཨ་རིའི་རླུང་འཕྲིན་ཁང་། (བོད་སྐད)</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item19Desc">ཨ་རིའི་རླུང་འཕྲིན་ཁང་གི་བོད་ཡིག་གསར་འགྱུར་དང་བརྙན་འཕྲིན་དྲ་ཚིགས།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">voatibetan.com</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-
-                    <!-- 20. Tibet Post International -->
-                    <a href="https://shambalapost.com" target="_blank" rel="noopener noreferrer"
-                       class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base font-bold text-ink" data-i18n="links.item20Title">བོད་ཀྱི་ཤམ་བྷ་ལའི་ཕོ་ཉ།</h3>
-                            <p class="text-xs text-muted mt-0.5" data-i18n="links.item20Desc">བོད་ཡིག་གསར་འགྱུར་དང་རིག་གནས་རྩོམ་རིག་སྤེལ་སའི་དྲ་ཚིགས།</p>
-                            <span class="text-[11px] font-sans text-maroon font-semibold mt-1 inline-block">shambalapost.com</span>
-                        </div>
-                        <span class="text-lg text-maroon shrink-0">↗</span>
-                    </a>
-                </div>
-            </section>
-
-            <!-- VIEW 5: CONTACT (འབྲེལ་ལམ།) -->
-            <section id="view-contact" class="hidden flex-col gap-4">
-                <div class="bg-surface rounded-2xl border border-borderwarm p-4 sm:p-5 shadow-2xs">
-                    <h2 class="text-lg sm:text-xl font-bold text-maroon flex items-center gap-2">
-                        <span>✉️</span>
-                        <span data-i18n="nav.contact">འབྲེལ་ལམ།</span>
-                    </h2>
-                    <p class="text-xs sm:text-sm text-muted mt-1" data-i18n="contact.subtitle">
-                        བསམ་འཆར་དང་དྲི་བ། མཉེན་ཆས་སྐོར་གྱི་འབྲེལ་བ་གནང་ས།
-                    </p>
-
-                    <form onsubmit="handleContactSubmit(event)" class="mt-4 flex flex-col gap-3 max-w-xl">
-                        <div>
-                            <label class="block text-xs font-bold text-ink mb-1" data-i18n="contact.nameLabel">མཚན།</label>
-                            <input type="text" required placeholder="ཁྱེད་ཀྱི་མཚན་འབྲི་རོགས།"
-                                class="w-full rounded-xl border border-borderwarm bg-paper px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-maroon">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-ink mb-1" data-i18n="contact.emailLabel">གློག་འཕྲིན་ཁ་བྱང་།</label>
-                            <input type="email" required placeholder="name@example.com"
-                                class="w-full rounded-xl border border-borderwarm bg-paper px-3 py-2 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-maroon">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-ink mb-1" data-i18n="contact.msgLabel">འཕྲིན་ཡིག</label>
-                            <textarea rows="4" required placeholder="འདིར་འཕྲིན་ཡིག་འབྲི་རོགས།"
-                                class="w-full rounded-xl border border-borderwarm bg-paper px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-maroon"></textarea>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <button type="submit"
-                                class="px-4 py-2 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-bold shadow-xs transition" data-i18n="contact.sendBtn">
-                                འཕྲིན་ཡིག་གཏོང་བ།
-                            </button>
-                            <span id="contact-feedback" class="text-xs font-bold text-emerald-700 hidden" data-i18n="contact.sentFeedback">
-                                ✓ འཕྲིན་ཡིག་འབྱོར་ཟིན། ཐུགས་རྗེ་ཆེ།
-                            </span>
-                        </div>
-                    </form>
-                </div>
-            </section>
-
-            <!-- TIBETAN CALENDAR WIDGET (Mobile Bottom Placement) -->
-            <div class="flex lg:hidden bg-surface rounded-2xl border border-borderwarm p-3.5 shadow-2xs flex-col gap-2 mt-1">
-                <!-- Header: Title & Month Navigation -->
-                <div class="flex items-center justify-between border-b border-borderwarm pb-2">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-5 h-5 rounded-full bg-maroon/10 text-maroon flex items-center justify-center text-xs shadow-2xs">☸</span>
-                        <span class="font-bold text-ink text-xs tracking-wide" data-i18n="calendar.title">བོད་ཀྱི་ལོ་ཐོ།</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="changeTibMonth(-1)" title="ཟླ་སྔོན་མ།"
-                            class="w-6 h-6 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
-                            ◀
-                        </button>
-                        <button type="button" onclick="resetTibMonth()" title="དེ་རིང་།"
-                            class="px-2 h-6 rounded-md bg-paper border border-borderwarm text-[10px] font-semibold text-maroon hover:bg-maroon hover:text-white transition shadow-2xs" data-i18n="calendar.todayBtn">
-                            དེ་རིང་།
-                        </button>
-                        <button type="button" onclick="changeTibMonth(1)" title="ཟླ་རྗེས་མ།"
-                            class="w-6 h-6 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
-                            ▶
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tradition Switcher: Men-Tsee-Khang vs Phugpa -->
-                <div class="grid grid-cols-2 gap-1 bg-gradient-to-b from-paper to-amber-50/70 p-1 rounded-xl border border-borderwarm shadow-inner" role="group" aria-label="Tibetan Calendar Tradition">
-                    <button type="button" onclick="setCalSystem('mtk')" id="mob-cal-sys-mtk"
-                        class="py-1.5 px-1.5 rounded-lg text-[11px] font-bold bg-gradient-to-b from-maroon to-maroon-dark text-white shadow-sm ring-1 ring-saffron/40 transition-all truncate flex items-center justify-center gap-1" data-i18n="calendar.sysMtk">
-                        <span>🏛️</span><span>སྨན་རྩིས་ཁང་།</span>
-                    </button>
-                    <button type="button" onclick="setCalSystem('phugpa')" id="mob-cal-sys-phugpa"
-                        class="py-1.5 px-1.5 rounded-lg text-[11px] font-medium text-muted hover:text-ink hover:bg-white/70 transition-all truncate flex items-center justify-center gap-1" data-i18n="calendar.sysPhugpa">
-                        <span>📜</span><span>ཕུག་ལུགས་རེའུ་མིག</span>
-                    </button>
-                </div>
-
-                <!-- Tibetan Year & Month Summary Banner -->
-                <div class="rounded-xl bg-gradient-to-br from-maroon via-maroon-dark to-slate-900 text-white p-2.5 shadow-sm border border-saffron/30 relative overflow-hidden">
-                    <div class="flex items-center justify-between gap-1 text-[10px] text-amber-200 font-medium">
-                        <span id="mob-tib-cal-year">རབ་བྱུང་ ༡༧ མེ་རྟ་ལོ།</span>
-                        <span id="mob-tib-cal-sys-pill" class="px-1.5 py-0.5 rounded-full bg-white/15 text-amber-100 text-[9px] font-semibold">སྨན་རྩིས་ཁང་།</span>
-                    </div>
-                    <div class="mt-1 flex items-baseline justify-between gap-1">
-                        <span id="mob-tib-cal-month-day" class="text-xs font-bold text-white tracking-wide">བོད་ཟླ་ ༡༠ ཚེས་ ༡༩</span>
-                    </div>
-                    <div id="mob-tib-cal-weekday" class="text-[10px] text-amber-100/90 mt-0.5">གཟའ་ཉི་མ།</div>
-                </div>
-
-                <!-- Weekday Headers -->
-                <div class="grid grid-cols-7 gap-0.5 text-center text-[10px] font-bold text-maroon bg-saffron-light/40 rounded-lg py-1 border border-borderwarm/70">
-                    <span>ཟླ།</span>
-                    <span>དམར།</span>
-                    <span>ལྷག</span>
-                    <span>ཕུར།</span>
-                    <span>སངས།</span>
-                    <span>སྤེན།</span>
-                    <span class="text-rose-700">ཉི།</span>
-                </div>
-
-                <!-- Tibetan Numerals Day Grid -->
-                <div id="mob-tib-cal-grid" class="grid grid-cols-7 gap-1 text-center"></div>
-
-                <!-- Legend -->
-                <div class="pt-1.5 border-t border-borderwarm flex flex-wrap items-center justify-between gap-1 text-[9.5px] text-muted">
-                    <span class="inline-flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-xs bg-saffron-light border border-saffron/60 inline-block"></span>
-                        <span data-i18n="calendar.legendAusp">ཚེས་བཟང་།</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1">
-                        <span class="px-1 rounded-xs bg-sky-100 text-sky-800 font-bold text-[8.5px]">ལྷག</span>
-                        <span data-i18n="calendar.legendDouble">ཚེས་ལྷག</span>
-                    </span>
-                    <span id="mob-tib-cal-skipped-note" class="text-[9px] text-rose-700 font-semibold"></span>
-                </div>
-            </div>
-
-        </main>
-    </div>
-
-    <!-- =====================================================================
-         FOOTER (Desktop)
-         ===================================================================== -->
-    <footer class="hidden lg:block bg-surface border-t border-borderwarm py-3 px-5 text-xs text-muted">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <svg viewBox="0 0 300 300" class="w-8 h-8 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="150" cy="150" r="146" fill="#FFFFFF" stroke="#111111" stroke-width="6" />
-                    <circle cx="150" cy="150" r="98" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
-                    <path d="M 55,193 L 86,144 L 103,124 L 116,96 L 125,103 L 146,66 L 165,98 L 174,89 L 194,126 L 210,144 L 245,193 Z"
-                          fill="#FFFFFF" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
-                </svg>
-                <span>© 2026 <strong class="font-sans text-maroon">bodyig.one</strong> — <span data-i18n="footer.rights">བོད་ཡིག་དྲ་བ། བདག་དབང་ཡོངས་རྫོགས་སྲུང་བརྩི་ཡོད།</span></span>
-            </div>
-            <span class="font-sans text-[11px]">Ouchen 2 · Trilingual Tibetan Web App</span>
+          <!-- Quick Portal Banner inside Widget -->
+          <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+            <span class="text-slate-300 truncate">བེ་རི་བ་ནོར་བུའི་དྲ་ཚིགས། • Bodyig.one</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-200 font-inter font-medium shrink-0">tibetplus.ch</span>
+          </div>
         </div>
+
+        <!-- Live Search & Filter Bar -->
+        <div class="relative flex items-center gap-2">
+          <div id="search-box" class="flex-1 ios-glass-dark rounded-full px-3.5 py-2 flex items-center gap-2 text-white shadow-sm">
+            <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input 
+              id="app-search-input" 
+              type="text" 
+              placeholder="འཚོལ་བཤེར། / Search apps..." 
+              class="w-full bg-transparent text-[13px] placeholder-slate-300/80 focus:outline-none bo-label"
+              oninput="handleSearch(this.value)"
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden text-xs bg-white/20 hover:bg-white/30 rounded-full w-5 h-5 flex items-center justify-center">✕</button>
+          </div>
+
+          <!-- Quick Bilingual Subtitle Toggle Pill -->
+          <button onclick="toggleBilingual()" id="lang-toggle-btn" class="ios-glass-dark px-3 py-2 rounded-full text-[11px] font-semibold text-white shrink-0 active:scale-95 transition" title="Toggle English Subtitles">
+            བོད/EN
+          </button>
+        </div>
+      </div>
+
+      <!-- Middle Section: Swipeable / Paginated App Icon Grid -->
+      <div id="grid-container" class="my-auto py-2">
+        <!-- Category Filter Badge (shown when Dock category is active) -->
+        <div id="category-banner" class="hidden mb-2.5 flex items-center justify-between px-3 py-1.5 rounded-full ios-glass-dark text-white text-xs">
+          <span id="category-banner-text" class="font-medium">སྡེ་ཚན།</span>
+          <button onclick="resetCategoryFilter()" class="text-sky-300 font-semibold hover:underline">ཚང་མ་སྟོན། (All)</button>
+        </div>
+
+        <!-- Apps Grid -->
+        <div id="apps-grid" class="grid grid-cols-4 gap-x-3 gap-y-4 transition-all duration-300">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-search" class="hidden py-10 text-center text-white/80">
+          <div class="text-3xl mb-2">🔍</div>
+          <p class="text-sm font-medium">མཉེན་ཆས་དེ་རྙེད་མ་སོང་།</p>
+          <p class="text-xs text-slate-400 font-inter mt-0.5">No matching apps found</p>
+        </div>
+      </div>
+
+      <!-- Pagination Dots & Swipe Controls -->
+      <div id="pagination-controls" class="flex items-center justify-center gap-3 py-1.5">
+        <button onclick="setPage(0)" class="p-1 text-white/60 hover:text-white text-xs" aria-label="Previous Page">‹</button>
+        <div id="page-dots" class="ios-glass-dark px-3 py-1.5 rounded-full flex items-center gap-2">
+          <button onclick="setPage(0)" id="dot-0" class="w-2 h-2 rounded-full bg-white transition-all"></button>
+          <button onclick="setPage(1)" id="dot-1" class="w-2 h-2 rounded-full bg-white/35 transition-all"></button>
+        </div>
+        <button onclick="setPage(1)" class="p-1 text-white/60 hover:text-white text-xs" aria-label="Next Page">›</button>
+      </div>
+
+    </main>
+
+    <!-- Bottom Frosted-Glass iOS Dock -->
+    <footer class="relative z-20 px-4 pb-2 pt-1">
+      <div id="ios-dock" class="ios-glass-dark rounded-dock px-4 py-3 flex items-center justify-around shadow-2xl">
+        <!-- Dock 1: All / Home Portal -->
+        <button onclick="filterByDock('all')" data-dock="all" class="dock-btn group flex flex-col items-center gap-1 focus:outline-none">
+          <div class="ios-squircle w-[54px] h-[54px] bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex items-center justify-center text-white text-2xl relative">
+            <span>🏔️</span>
+            <span class="dock-dot absolute -bottom-2 w-1.5 h-1.5 rounded-full bg-white"></span>
+          </div>
+          <span class="text-[10px] text-white/90 font-medium bo-label">གཙོ་ངོས།</span>
+        </button>
+
+        <!-- Dock 2: Games (རྩེད་མོ།) -->
+        <button onclick="filterByDock('game')" data-dock="game" class="dock-btn group flex flex-col items-center gap-1 focus:outline-none">
+          <div class="ios-squircle w-[54px] h-[54px] bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 flex items-center justify-center text-white text-2xl relative">
+            <span>🎮</span>
+            <span class="dock-dot hidden absolute -bottom-2 w-1.5 h-1.5 rounded-full bg-white"></span>
+          </div>
+          <span class="text-[10px] text-white/90 font-medium bo-label">རྩེད་མོ།</span>
+        </button>
+
+        <!-- Dock 3: Tools & Culture (ལག་ཆ།) -->
+        <button onclick="filterByDock('tool')" data-dock="tool" class="dock-btn group flex flex-col items-center gap-1 focus:outline-none">
+          <div class="ios-squircle w-[54px] h-[54px] bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 flex items-center justify-center text-white text-2xl relative">
+            <span>🧰</span>
+            <span class="dock-dot hidden absolute -bottom-2 w-1.5 h-1.5 rounded-full bg-white"></span>
+          </div>
+          <span class="text-[10px] text-white/90 font-medium bo-label">ལག་ཆ།</span>
+        </button>
+
+        <!-- Dock 4: Info / About (ངོ་སྤྲོད།) -->
+        <button onclick="openAboutModal()" data-dock="about" class="dock-btn group flex flex-col items-center gap-1 focus:outline-none">
+          <div class="ios-squircle w-[54px] h-[54px] bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-600 flex items-center justify-center text-white text-2xl relative">
+            <span>☸️</span>
+          </div>
+          <span class="text-[10px] text-white/90 font-medium bo-label">ངོ་སྤྲོད།</span>
+        </button>
+      </div>
+
+      <!-- iOS Home Indicator Bar -->
+      <div class="mt-2 flex justify-center">
+        <button onclick="resetToHome()" aria-label="Home Indicator" class="w-32 h-1.5 rounded-full bg-white/80 hover:bg-white transition cursor-pointer"></button>
+      </div>
     </footer>
 
-    <!-- =====================================================================
-         MOBILE BOTTOM APP TAB BAR
-         ===================================================================== -->
-    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-borderwarm px-1 py-2 shadow-lg" aria-label="Mobile Navigation">
-        <div class="grid grid-cols-5 gap-1 text-center">
-            <button type="button" onclick="switchView('home')" id="mob-nav-home"
-                class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-maroon text-white font-bold text-xs sm:text-sm">
-                <span class="text-base">🏠</span>
-                <span class="mt-0.5 truncate w-full px-0.5 leading-tight" data-i18n="nav.home">གཙོ་ངོས།</span>
-            </button>
-            <button type="button" onclick="switchView('software')" id="mob-nav-software"
-                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-ink font-medium text-xs sm:text-sm">
-                <span class="text-base">💻</span>
-                <span class="mt-0.5 truncate w-full px-0.5 leading-tight" data-i18n="nav.software">མཉེན་ཆས།</span>
-            </button>
-            <button type="button" onclick="switchView('games')" id="mob-nav-games"
-                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-ink font-medium text-xs sm:text-sm">
-                <span class="text-base">🎮</span>
-                <span class="mt-0.5 truncate w-full px-0.5 leading-tight" data-i18n="nav.games">རྩེད་རིགས།</span>
-            </button>
-            <button type="button" onclick="switchView('links')" id="mob-nav-links"
-                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-ink font-medium text-xs sm:text-sm">
-                <span class="text-base">🔗</span>
-                <span class="mt-0.5 truncate w-full px-0.5 leading-tight" data-i18n="nav.links">དྲ་ཐག</span>
-            </button>
-            <button type="button" onclick="switchView('contact')" id="mob-nav-contact"
-                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-ink font-medium text-xs sm:text-sm">
-                <span class="text-base">✉️</span>
-                <span class="mt-0.5 truncate w-full px-0.5 leading-tight" data-i18n="nav.contact">འབྲེལ་ལམ།</span>
-            </button>
+    <!-- ========================================================= -->
+    <!-- APP LAUNCH MODAL / SHEET (Opens when tapping any App Icon) -->
+    <!-- ========================================================= -->
+    <div id="app-modal" class="hidden absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-xl flex flex-col justify-between p-5 text-white animate-modal">
+      <!-- Top Bar inside App View -->
+      <div class="pt-7 flex items-center justify-between">
+        <button onclick="closeModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-medium transition">
+          <span>‹</span>
+          <span>ཕྱིར་ལོག (Home)</span>
+        </button>
+        <span id="modal-category-pill" class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-medium">
+          མཉེན་ཆས།
+        </span>
+      </div>
+
+      <!-- Main App Card Content -->
+      <div id="modal-body" class="my-auto space-y-5 overflow-y-auto no-scrollbar py-3">
+        <!-- App Icon & Title Header -->
+        <div class="flex flex-col items-center text-center">
+          <div id="modal-icon-box" class="ios-squircle w-24 h-24 flex items-center justify-center text-5xl shadow-2xl mb-4">
+            🎲
+          </div>
+          <h2 id="modal-title-bo" class="text-2xl font-bold bo-label">མཉེན་ཆས་མིང་།</h2>
+          <p id="modal-title-en" class="text-sm text-sky-300 font-inter font-medium mt-0.5">App English Name</p>
         </div>
-    </nav>
 
-    <!-- =====================================================================
-         JAVASCRIPT ENGINE (Navigation, Fonts, Sizing, Trilingual i18n, Calendar)
-         ===================================================================== -->
-    <script>
-        let currentView = 'home';
-        let currentLang = 'bo';
+        <!-- Description Box -->
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 space-y-2.5">
+          <p id="modal-desc-bo" class="text-sm text-slate-100 leading-relaxed bo-label">
+            འགྲེལ་བཤད།
+          </p>
+          <p id="modal-desc-en" class="text-xs text-slate-300 font-inter leading-relaxed border-t border-white/10 pt-2">
+            English description.
+          </p>
+        </div>
 
-        // 1. View Switcher (App Tabs)
-        function switchView(viewName) {
-            currentView = viewName;
-            const views = ['home', 'software', 'games', 'links', 'contact'];
-            views.forEach(v => {
-                const el = document.getElementById('view-' + v);
-                if (el) {
-                    if (v === viewName) {
-                        el.classList.remove('hidden');
-                        el.classList.add('flex');
-                    } else {
-                        el.classList.add('hidden');
-                        el.classList.remove('flex');
-                    }
-                }
+        <!-- Interactive Mini-Preview / Settings Area -->
+        <div id="modal-interactive-area" class="bg-slate-900/70 border border-white/10 rounded-2xl p-4">
+          <!-- Dynamically injected mini-demo or settings controls -->
+        </div>
 
-                // Desktop Sidebar Button State
-                const dBtn = document.getElementById('nav-btn-' + v);
-                if (dBtn) {
-                    if (v === viewName) {
-                        dBtn.className = 'w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-bold bg-maroon text-white shadow-xs transition';
-                    } else {
-                        dBtn.className = 'w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition';
-                    }
-                }
+        <!-- Direct Launch Link Button -->
+        <div class="pt-1 space-y-2">
+          <a id="modal-launch-link" href="https://bodyig.one" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-center flex items-center justify-center gap-2 shadow-lg shadow-sky-500/25 active:scale-[0.98] transition">
+            <span>ཁ་ཕྱེ། (Open App)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+          <p id="modal-url-label" class="text-center text-[11px] text-slate-400 font-inter">
+            bodyig.one
+          </p>
+        </div>
+      </div>
 
-                // Mobile Bottom Bar State
-                const mBtn = document.getElementById('mob-nav-' + v);
-                if (mBtn) {
-                    if (v === viewName) {
-                        mBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl bg-maroon text-white font-bold text-xs sm:text-sm';
-                    } else {
-                        mBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-ink font-medium text-xs sm:text-sm';
-                    }
-                }
-            });
+      <!-- Bottom iOS Home Bar inside Modal -->
+      <div class="pb-1 flex flex-col items-center gap-1">
+        <span class="text-[10px] text-slate-400">འོག་གི་ཐིག་ལ་མནན་ན་གཙོ་ངོས་སུ་ལོག</span>
+        <button onclick="closeModal()" class="w-36 h-1.5 rounded-full bg-white/85 hover:bg-white transition cursor-pointer"></button>
+      </div>
+    </div>
 
-            // Sync Mobile Header Badge
-            const dict = translations[currentLang] || translations.bo;
-            const badge = document.getElementById('mobile-view-badge');
-            if (badge) badge.textContent = dict['nav.' + viewName] || '';
+    <!-- Custom Toast Notification (Replaces alert()) -->
+    <div id="ios-toast" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/95 text-white text-xs font-medium border border-white/15 shadow-xl whitespace-nowrap">
+      བརྡ་ཐོ།
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. BODYIG.ONE APPS & GAMES DATA REPOSITORY
+    // =========================================================
+    const APPS_DATA = [
+      {
+        id: 'norbu-game',
+        titleBo: 'གསལ་བྱེད་ནོར་བུ།',
+        fullTitleBo: 'གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག',
+        titleEn: 'Consonant Match',
+        category: 'game',
+        categoryBo: 'བོད་ཡིག་རྩེད་མོ།',
+        icon: '💎',
+        gradient: 'from-amber-400 via-orange-500 to-red-500',
+        url: 'https://bodyig.one/norbugame.html',
+        descBo: 'བོད་ཡིག་གསལ་བྱེད་སུམ་ཅུ་མཉམ་སྒྲིག་བྱས་ཏེ་སྤྲོ་སྣང་ལྡན་པའི་ངང་བོད་ཡིག་སྦྱོང་བའི་རྩེད་མོ།',
+        descEn: 'Match Tibetan thirty consonants in a colorful gem-matching puzzle game designed for joyful learning.',
+        previewType: 'consonant'
+      },
+      {
+        id: 'tibetan-learning',
+        titleBo: 'བོད་ཡིག་སློབ་སྦྱོང་།',
+        fullTitleBo: 'བོད་ཡིག་སློབ་སྦྱོང་རྩེད་ཆས།',
+        titleEn: 'Tibetan Learning',
+        category: 'game',
+        categoryBo: 'ཤེས་ཡོན་རྩེད་ཆས།',
+        icon: '📚',
+        gradient: 'from-sky-400 via-blue-500 to-indigo-600',
+        url: 'https://bodyig.one',
+        descBo: 'དབྱངས་གསལ་སྦྱོར་ཀློག་དང་ཐ་སྙད་གསར་པ་རྩེད་མོའི་ལམ་ནས་སྦྱོང་བའི་མཉེན་ཆས།',
+        descEn: 'Interactive Tibetan alphabet, vowel signs, and vocabulary builder for children and beginners.',
+        previewType: 'flashcard'
+      },
+      {
+        id: 'momo-game',
+        titleBo: 'མོག་མོག་བཟོ་བ།',
+        fullTitleBo: 'མོག་མོག་བཟོ་བའི་རྩེད་མོ།',
+        titleEn: 'Momo Maker',
+        category: 'game',
+        categoryBo: 'ཟས་རིགས་རྩེད་མོ།',
+        icon: '🥟',
+        gradient: 'from-yellow-400 via-amber-500 to-orange-600',
+        url: 'https://bodyig.one',
+        descBo: 'བོད་ཀྱི་སྲོལ་རྒྱུན་ཞལ་ཟས་མོག་མོག་ཞིམ་པོ་བཟོ་སྟངས་དང་མགྲོན་པོར་སྣེ་ལེན་ཞུ་བའི་རྩེད་མོ།',
+        descEn: 'Fold, steam, and serve delicious traditional Tibetan momos in a fun time-management kitchen game.',
+        previewType: 'momo'
+      },
+      {
+        id: 'sushi-master',
+        titleBo: 'སུ་ཤི་མ་བྱན།',
+        fullTitleBo: 'སུ་ཤི་མ་བྱན།',
+        titleEn: 'Sushi Master',
+        category: 'game',
+        categoryBo: 'རྩེད་མོ།',
+        icon: '🍣',
+        gradient: 'from-rose-400 via-pink-500 to-red-600',
+        url: 'https://bodyig.one',
+        descBo: 'མགྱོགས་ཚད་དང་རིག་པ་བསྒྲིམས་ནས་སུ་ཤི་ཞིམ་པོ་སྒྲིག་སྦྱོར་བྱེད་པའི་མ་བྱན་རྩེད་མོ།',
+        descEn: 'Prepare fresh sushi rolls with precision and speed to satisfy hungry customers.',
+        previewType: 'standard'
+      },
+      {
+        id: 'two-faced',
+        titleBo: 'ཁ་གཉིས་མ།',
+        fullTitleBo: 'ཁ་གཉིས་མ།',
+        titleEn: 'Two-Faced Memory',
+        category: 'game',
+        categoryBo: 'བློ་རིག་རྩེད་མོ།',
+        icon: '🎭',
+        gradient: 'from-purple-500 via-violet-600 to-indigo-700',
+        url: 'https://bodyig.one',
+        descBo: 'ཤོག་བྱང་ཁ་ཕྱེ་ནས་ཆ་འགྲིག་འཚོལ་བའི་དྲན་ཤེས་དང་བློ་རིག་འགྲན་བསྡུར་རྩེད་མོ།',
+        descEn: 'Flip matching card pairs and sharpen your visual recognition and recall speed.',
+        previewType: 'standard'
+      },
+      {
+        id: 'king-damaru',
+        titleBo: 'རྒྱལ་པོ་ཌ་མ་རུ།',
+        fullTitleBo: 'རྒྱལ་པོ་ཌ་མ་རུ།',
+        titleEn: 'King Damaru',
+        category: 'game',
+        categoryBo: 'རོལ་དབྱངས་རྩེད་མོ།',
+        icon: '🥁',
+        gradient: 'from-red-500 via-rose-600 to-amber-600',
+        url: 'https://bodyig.one',
+        descBo: 'བོད་ཀྱི་རོལ་ཆས་ཌ་མ་རུའི་སྒྲ་དབྱངས་དང་མཉམ་དུ་རྩེ་བའི་དམིགས་བསལ་རྩེད་མོ།',
+        descEn: 'Tap to the rhythmic beat of the traditional Tibetan Damaru drum in an arcade adventure.',
+        previewType: 'damaru'
+      },
+      {
+        id: 'tibetan-calendar',
+        titleBo: 'བོད་ཀྱི་ལོ་ཐོ།',
+        fullTitleBo: 'བོད་ཀྱི་ལོ་ཐོ། (སྨན་རྩིས་ཁང་ / ཕུག་ལུགས)',
+        titleEn: 'Tibetan Calendar',
+        category: 'tool',
+        categoryBo: 'རྩིས་རིག་ལག་ཆ།',
+        icon: '🗓️',
+        gradient: 'from-teal-400 via-emerald-500 to-green-600',
+        url: 'https://bodyig.one',
+        descBo: 'ཕུག་ལུགས་སྨན་རྩིས་ཁང་གི་ལུགས་ལྟར་བོད་ཚེས་དང་། ལོ་རྟགས། འབྱུང་ཁམས་བཅས་རྩིས་སའི་ལོ་ཐོ།',
+        descEn: 'Convert Gregorian dates to Tibetan lunar dates, check zodiac signs, and view auspicious days.',
+        previewType: 'zodiac'
+      },
+      {
+        id: 'tibetan-office',
+        titleBo: 'བོད་ཡིག་ཡིག་ཚགས།',
+        fullTitleBo: 'བོད་ཡིག་ཡིག་ཚགས།',
+        titleEn: 'Tibetan Office',
+        category: 'tool',
+        categoryBo: 'ཡིག་ཆའི་ལག་ཆ།',
+        icon: '📝',
+        gradient: 'from-blue-500 via-indigo-500 to-violet-600',
+        url: 'https://bodyig.one',
+        descBo: 'དྲ་ཐོག་ཏུ་བོད་ཡིག་ཡིག་ཆ་འབྲི་བ་དང་། ཚེག་ཤད་སྒྲིག་པ། ཡིག་གཟུགས་བཟོ་བཀོད་བྱེད་ས།',
+        descEn: 'Clean online Tibetan word processor with smart tsheg/shad formatting and instant export.',
+        previewType: 'scratchpad'
+      },
+      {
+        id: 'image-editor',
+        titleBo: 'པར་རིས་བཟོ་བཅོས།',
+        fullTitleBo: 'པར་རིས་བཟོ་བཅོས།',
+        titleEn: 'Image Editor',
+        category: 'tool',
+        categoryBo: 'སྒྱུ་རྩལ་ལག་ཆ།',
+        icon: '🎨',
+        gradient: 'from-fuchsia-500 via-pink-500 to-rose-500',
+        url: 'https://bodyig.one',
+        descBo: 'པར་རིས་སྟེང་དུ་བོད་ཡིག་མཛེས་པོ་འབྲི་བ་དང་། ཚོན་མདངས་བཟོ་བཅོས་བྱེད་པའི་ལག་ཆ།',
+        descEn: 'Add crisp Tibetan typography, frames, and filters onto photos directly in your browser.',
+        previewType: 'standard'
+      },
+      {
+        id: 'memory-training',
+        titleBo: 'དྲན་ཤེས་སྦྱོང་བརྡར།',
+        fullTitleBo: 'དྲན་ཤེས་སྦྱོང་བརྡར།',
+        titleEn: 'Memory Training',
+        category: 'tool',
+        categoryBo: 'བློ་སྦྱོང་ལག་ཆ།',
+        icon: '🧠',
+        gradient: 'from-cyan-400 via-sky-500 to-blue-600',
+        url: 'https://bodyig.one',
+        descBo: 'ཉིན་རེའི་དྲན་ཤེས་དང་གཅིག་སྡུད་ནུས་པ་གོང་མཐོར་གཏོང་བའི་བློ་སྦྱོང་རྩེད་ཆས།',
+        descEn: 'Daily cognitive and pattern-recall exercises designed to boost focus and working memory.',
+        previewType: 'standard'
+      },
+      {
+        id: 'gajang-home',
+        titleBo: 'དགའ་བྱང་མགྲོན་ཁང་།',
+        fullTitleBo: 'དགའ་བྱང་མགྲོན་ཁང་། (Gajang Holiday Home)',
+        titleEn: 'Gajang Holiday Home',
+        category: 'tool',
+        categoryBo: 'མགྲོན་ཁང་དང་ཡུལ་སྐོར།',
+        icon: '🏡',
+        gradient: 'from-emerald-500 via-teal-600 to-cyan-700',
+        url: 'https://tibetplus.ch',
+        descBo: 'སུད་སིའི་ཡུལ་ལྗོངས་མཛེས་སྡུག་ལྡན་པའི་དགའ་བྱང་མགྲོན་ཁང་གི་གནས་ཚུལ་དང་ཁང་པ་མངགས་ཉོ།',
+        descEn: 'Scenic Alpine holiday retreat & booking portal in Switzerland via TibetPlus.ch.',
+        previewType: 'standard'
+      },
+      {
+        id: 'settings',
+        titleBo: 'སྒྲིག་འགོད།',
+        fullTitleBo: 'སྒྲིག་འགོད། (Settings)',
+        titleEn: 'Settings',
+        category: 'tool',
+        categoryBo: 'མ་ལག་སྒྲིག་འགོད།',
+        icon: '⚙️',
+        gradient: 'from-slate-500 via-slate-600 to-zinc-700',
+        url: 'https://bodyig.one',
+        descBo: 'རྒྱབ་ལྗོངས་པར་རིས་དང་། མཚན་མོ་དང་ཉིན་མོའི་རྣམ་པ། སྐད་ཡིག་སྟོན་སྟངས་བཅས་བཟོ་བཅོས་བྱེད་ས།',
+        descEn: 'Customize home screen wallpapers, dark/light glass theme, and bilingual labels.',
+        previewType: 'settings'
+      }
+    ];
+
+    // =========================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================
+    let state = {
+      currentPage: 0,
+      appsPerPage: 8, // 2 rows x 4 columns per page for clean spacing with widget
+      searchQuery: '',
+      categoryFilter: 'all', // 'all' | 'game' | 'tool'
+      showBilingual: true,
+      wallpaper: 'wallpaper-himalaya',
+      isLightTheme: false,
+      activeApp: null
+    };
+
+    // Touch swipe tracking
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    // =========================================================
+    // 3. INITIALIZATION & CLOCK
+    // =========================================================
+    function init() {
+      updateClock();
+      setInterval(updateClock, 15000);
+      renderApps();
+      setupSwipeGestures();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const clockEl = document.getElementById('ios-clock');
+      if (clockEl) clockEl.textContent = `${hours}:${minutes}`;
+
+      const options = { weekday: 'short', month: 'short', day: 'numeric' };
+      const dateStr = now.toLocaleDateString('en-US', options);
+      const dateEl = document.getElementById('gregorian-date-display');
+      if (dateEl) dateEl.textContent = `${dateStr} • ཕུག་ལུགས་སྨན་རྩིས་ཁང་།`;
+    }
+
+    // =========================================================
+    // 4. RENDER APPS GRID & PAGINATION
+    // =========================================================
+    function getFilteredApps() {
+      return APPS_DATA.filter(app => {
+        const matchesCat = state.categoryFilter === 'all' || app.category === state.categoryFilter;
+        const q = state.searchQuery.trim().toLowerCase();
+        if (!q) return matchesCat;
+        return matchesCat && (
+          app.titleBo.toLowerCase().includes(q) ||
+          app.fullTitleBo.toLowerCase().includes(q) ||
+          app.titleEn.toLowerCase().includes(q) ||
+          app.descBo.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderApps() {
+      const grid = document.getElementById('apps-grid');
+      const emptyEl = document.getElementById('empty-search');
+      const paginationEl = document.getElementById('pagination-controls');
+      const filtered = getFilteredApps();
+
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        paginationEl.classList.add('hidden');
+        return;
+      } else {
+        emptyEl.classList.add('hidden');
+      }
+
+      // If searching or filtering by category, show all matching on one view
+      const isFiltered = state.searchQuery.trim() !== '' || state.categoryFilter !== 'all';
+      const totalPages = isFiltered ? 1 : Math.ceil(filtered.length / state.appsPerPage);
+      
+      if (state.currentPage >= totalPages) {
+        state.currentPage = Math.max(0, totalPages - 1);
+      }
+
+      const startIdx = isFiltered ? 0 : state.currentPage * state.appsPerPage;
+      const visibleApps = isFiltered ? filtered : filtered.slice(startIdx, startIdx + state.appsPerPage);
+
+      const labelColor = state.isLightTheme ? 'text-slate-900 font-semibold' : 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]';
+      const subLabelColor = state.isLightTheme ? 'text-slate-600' : 'text-slate-300/90';
+
+      visibleApps.forEach(app => {
+        const btn = document.createElement('button');
+        btn.className = 'app-item flex flex-col items-center gap-1.5 group focus:outline-none cursor-pointer';
+        btn.onclick = () => openAppModal(app);
+
+        btn.innerHTML = `
+          <div class="ios-squircle w-[62px] h-[62px] bg-gradient-to-br ${app.gradient} flex items-center justify-center text-[30px] relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-white/25 pointer-events-none"></div>
+            <span class="relative z-10 transform group-hover:scale-110 transition-transform duration-200">${app.icon}</span>
+          </div>
+          <div class="w-full text-center px-0.5">
+            <div class="text-[11px] leading-[1.35] font-medium ${labelColor} truncate bo-label">
+              ${app.titleBo}
+            </div>
+            ${state.showBilingual ? `<div class="text-[9.5px] font-inter ${subLabelColor} truncate leading-tight mt-0.5">${app.titleEn}</div>` : ''}
+          </div>
+        `;
+        grid.appendChild(btn);
+      });
+
+      // Update Pagination Dots
+      if (totalPages > 1) {
+        paginationEl.classList.remove('hidden');
+        const dotsContainer = document.getElementById('page-dots');
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < totalPages; i++) {
+          const dot = document.createElement('button');
+          dot.onclick = () => setPage(i);
+          dot.className = `h-2 rounded-full transition-all duration-300 ${i === state.currentPage ? 'w-4 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'}`;
+          dotsContainer.appendChild(dot);
         }
+      } else {
+        paginationEl.classList.add('hidden');
+      }
+    }
 
-        // 2. Monlam Font Switcher (Default: Ouchen 2)
-        function setFont(fontStack) {
-            document.documentElement.style.setProperty('--active-tibetan-font', fontStack);
-            document.body.style.fontFamily = fontStack;
+    function setPage(pageIndex) {
+      state.currentPage = pageIndex;
+      renderApps();
+    }
+
+    // =========================================================
+    // 5. SEARCH, DOCK FILTERING & BILINGUAL TOGGLE
+    // =========================================================
+    function handleSearch(val) {
+      state.searchQuery = val;
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderApps();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('app-search-input');
+      input.value = '';
+      state.searchQuery = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderApps();
+    }
+
+    function filterByDock(category) {
+      state.categoryFilter = category;
+      state.currentPage = 0;
+
+      // Update dock active dots
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        const dot = btn.querySelector('.dock-dot');
+        if (dot) {
+          if (btn.dataset.dock === category) {
+            dot.classList.remove('hidden');
+          } else {
+            dot.classList.add('hidden');
+          }
         }
+      });
 
-        // 3. Font Size Switcher
-        function setSize(sizeKey) {
-            const sizeMap = { sm: '14.5px', md: '16px', lg: '18px' };
-            document.documentElement.style.setProperty('--base-font-size', sizeMap[sizeKey] || '16px');
+      const banner = document.getElementById('category-banner');
+      const bannerText = document.getElementById('category-banner-text');
 
-            ['sm', 'md', 'lg'].forEach(k => {
-                const btn = document.getElementById('size-' + k);
-                if (!btn) return;
-                if (k === sizeKey) {
-                    btn.className = 'px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-2xs transition';
-                } else {
-                    btn.className = 'px-2 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white transition';
-                }
-            });
-        }
+      if (category === 'all') {
+        banner.classList.add('hidden');
+      } else {
+        banner.classList.remove('hidden');
+        bannerText.textContent = category === 'game' ? '🎮 བོད་ཡིག་རྩེད་མོ་ཁག (Games)' : '🧰 ལག་ཆ་དང་རིག་གཞུང་། (Tools & Culture)';
+      }
 
-        // 4. Trilingual Translations (བོད་ཡིག / Deutsch / English)
-        const translations = {
-            bo: {
-                "toolbar.fontLabel": "ཡིག་གཟུགས:",
-                "toolbar.sizeSm": "ཆུང་།",
-                "toolbar.sizeMd": "འབྲིང་།",
-                "toolbar.sizeLg": "ཆེ།",
-                "brand.title": "བོད་ཡིག་དྲ་བ།",
-                "brand.subtitle": "བོད་ཀྱི་སྐད་ཡིག་དང་མཉེན་ཆས་སྟེགས་བུ།",
-                "nav.home": "གཙོ་ངོས།",
-                "nav.software": "མཉེན་ཆས།",
-                "nav.games": "རྩེད་རིགས།",
-                "nav.links": "འབྲེལ་ཡོད་དྲ་ཐག",
-                "nav.contact": "འབྲེལ་ལམ།",
-                "hero.badge": "བོད་ཀྱི་སྐད་ཡིག་དང་དེང་རབས་འཕྲུལ་རིག",
-                "hero.title": "བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།",
-                "hero.desc": "དྲ་ཚིགས་འདིར་བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས་དང་། བོད་ཡིག་སློབ་སྦྱོང་རྩེད་རིགས། བོད་ཀྱི་རིག་གཞུང་དང་འབྲེལ་བའི་དྲ་ཐག་བཅས་རིན་མེད་ངང་བེད་སྤྱོད་གཏོང་ཐུབ།",
-                "hero.ctaPrimary": "བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས་སྤྱོད་པ།",
-                "hero.ctaSecondary": "རྩེད་རིགས་ཁག་ལ་གཟིགས།",
-                "home.featuredTitle": "གཙོ་གནད་མཉེན་ཆས་ཁག",
-                "home.viewAll": "ཚང་མར་གཟིགས། →",
-                "software.subtitle": "བོད་ཡིག་དང་བོད་ཀྱི་རིག་གཞུང་ཆེད་དུ་བཟོས་པའི་དྲ་ཐོག་མཉེན་ཆས་ཁག",
-                "soft1.badge": "པར་གཞི་ ༣ · རིན་མེད།",
-                "soft1.title": "བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས།",
-                "soft1.desc": "དྲ་ཐོག་ནས་ཐད་ཀར་བོད་ཡིག་ཡིག་ཆ་འབྲི་བ་དང་། སྨོན་ལམ་ཡིག་གཟུགས་སྣ་ཚོགས་སྒྲིག་པ། PDF དང་ Word ཡིག་ཆར་ཕྱིར་འདོན་བྱེད་ཐུབ་པའི་གཞུང་ལས་མཉེན་ཆས་ཆ་ཚང་ཞིག་ཡིན།",
-                "soft1.footerNote": "བོད་ཡིག་ཡིག་ཆ་གསར་བཟོ་དང་སྒྲིག་འདོད་ན་འདིར་གནོན།",
-                "soft2.badge": "པར་གཞི་ ༢ · རིན་མེད།",
-                "soft2.title": "འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་འདེབས་མཉེན་ཆས།",
-                "soft2.desc": "འཇམ་མགོན་མི་ཕམ་རིན་པོ་ཆེས་མཛད་པའི་འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་ཡིག་གཞིར་བཟུང་སྟེ་དྲ་ཐོག་ནས་བརྟག་པ་ཞུ་བདེ་བའི་མཉེན་ཆས་ཤིག་ཡིན།",
-                "soft2.footerNote": "འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་བརྟག་ཞུ་འདོད་ན་འདིར་གནོན།",
-                "soft3.badge": "པར་གཞི་ ༢ · རིན་མེད།",
-                "soft3.title": "པར་བཟོ་མཉེན་ཆས།",
-                "soft3.desc": "དྲ་ཐོག་ནས་འདྲ་པར་བཟོ་བཅོས་དང་། པར་སྟེང་དུ་བོད་ཡིག་ཡིག་གཟུགས་མཛེས་པོ་འགོད་པ། ཚོན་མདོག་སྒྲིག་པ་བཅས་བྱེད་ཐུབ་པའི་ལག་ཆ་ཞིག་ཡིན།",
-                "soft3.footerNote": "འདྲ་པར་བཟོ་བཅོས་དང་བོད་ཡིག་འགོད་འདོད་ན་འདིར་གནོན།",
-                "soft4.badge": "པར་གཞི་ ༡ · རིན་མེད།",
-                "soft4.title": "རང་གི་སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཚུལ།",
-                "soft4.desc": "རང་ཉིད་ཀྱི་སྐྱེས་ལོ་ཟླ་ཚེས་བཅུག་པ་བརྒྱུད་བོད་ཀྱི་ལོ་རྟགས་དང་། འབྱུང་བ། སྤར་ཁ། སྨེ་བ་བཅས་རང་འགུལ་གྱིས་བརྩི་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།",
-                "soft4.footerNote": "རང་གི་ལོ་རྟགས་དང་སྤར་སྨེ་བརྟག་འདོད་ན་འདིར་གནོན།",
-                "soft5.badge": "པར་གཞི་ ༡ · རིན་མེད།",
-                "soft5.title": "<span class=\"text-ink\">སུ་ཤི་</span><span class=\"text-maroon\">མ་ནི་ཡ།</span> སུ་ཤི་བཟོ་ཐབས།",
-                "soft5.desc": "མཉེན་ཆས་འདི་ནི་སུ་ཤི་གསར་པ་ཁ་ཤས་ཤིག་ད་ནས་བཟོ་འགོ་འཛུགས་དགོས་པའི་དེ་སྟབས་བདེ་ཡོང་ཆེད་བཟོས་པ་ཞིག་ཡིན།",
-                "soft5.footerNote": "སུ་ཤི་བཟོ་ཐབས་ཀྱི་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།",
-                "soft6.badge": "པར་གཞི་ ༡ · རིན་མེད།",
-                "soft6.title": "དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས།",
-                "soft6.desc": "ཉིན་རེའི་ལས་རིམ་དང་ཚོགས་འདུ། དུས་བཅད་བཅས་གོ་རིམ་ལྡན་པར་བཀོད་སྒྲིག་དང་དྲན་སྐུལ་བྱེད་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།",
-                "soft6.footerNote": "དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།",
-                "games.subtitle": "རྩེད་ཞོར་དུ་བོད་ཡིག་སྦྱོང་བ་དང་བློ་རིག་གོང་འཕེལ་གཏོང་བའི་རྩེད་རིགས་ཁག",
-                "game1.badge": "པར་གཞི་ ༡ · རིན་མེད།",
-                "game1.title": "གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག",
-                "game1.desc": "བོད་ཡིག་གསལ་བྱེད་སུམ་ཅུའི་ནོར་བུ་རྣམས་ཕན་ཚུན་མཉམ་སྒྲིག་བྱས་ནས་བོད་ཡིག་གི་གསལ་བྱེད་ངོས་འཛིན་དང་རྩེད་མོར་རོལ་ཐུབ།",
-                "game1.ctaNote": "གསལ་བྱེད་སུམ་ཅུའི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།",
-                "game2.badge": "པར་གཞི་ ༡ · རིན་མེད། (རིང་མིན་ཐོན།)",
-                "game2.title": "བོད་ཡིག་སློབ་སྦྱོང་རྩེད་ཆས།",
-                "game2.desc": "རྩེད་མོ་འདི་རྒན་གཞོན་བར་གསུམ་སོ་སོར་རན་པའི་བོད་ཡིག་སྦྱོར་ཀློག་དང་ཐ་སྙད་སློབ་སྦྱོང་བྱེད་སའི་རྩེད་ཆས་ཤིག་ཡིན།",
-                "game2.ctaNote": "བོད་ཡིག་སྦྱོར་ཀློག་རྩེད་ཆས་འདི་མགྱོགས་པོར་སྤྱོད་ཐུབ་པ་འགྱུར།",
-                "gameMomo.badge": "པར་གཞི་ ༡ · རིན་མེད།",
-                "gameMomo.title": "མོག་མོག་བཟོ་བ།",
-                "gameMomo.desc": "རྩེད་མོ་འདི་ཟ་ཁང་དུ་སྐུ་མགྲོན་གྱིས་གང་མངགས་པའི་མོག་མོག་བཟོས་ནས་སྐུ་མགྲོན་ལ་མ་ནོར་བར་སྤྲོད་དགོས་པའི་རྩེད་མོ་ཞིག་ཡིན།",
-                "gameMomo.ctaNote": "མོག་མོག་བཟོ་བའི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།",
-                "gameSushi.badge": "པར་གཞི་ ༡ · རིན་མེད།",
-                "gameSushi.title": "སུ་ཤི་མ་བྱན།",
-                "gameSushi.desc": "རྩེད་མོ་འདི་ཟ་ཁང་དུ་སྐུ་མགྲོན་གྱིས་མངགས་པའི་སུ་ཤི་ཞལ་ཟས་རིགས་སྣ་ཚོགས་མགྱོགས་མྱུར་དང་མ་ནོར་བར་བཟོས་ནས་སྤྲོད་དགོས་པའི་རྩེད་མོ་ཞིག་ཡིན།",
-                "gameSushi.ctaNote": "སུ་ཤི་མ་བྱན་གྱི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།",
-                "game3.badge": "པར་གཞི་ ༡ · རིན་མེད། (རིང་མིན་ཐོན།)",
-                "game3.title": "དྲན་པ་བརྟན་པོ་བཟོ་བའི་མཉེན་ཆས།",
-                "game3.desc": "དྲན་ཤེས་དང་རིག་པ་རྣོ་རུ་གཏོང་བའི་བློ་རིག་སྦྱོང་བརྡར་གྱི་རྩེད་མོ་ཞིག་ཡིན།",
-                "game3.ctaNote": "དྲན་པ་སྦྱོང་བརྡར་གྱི་རྩེད་མོ་འདི་མགྱོགས་པོར་སྤྱོད་ཐུབ་པ་འགྱུར།",
-                "links.subtitle": "བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་། ཚིག་མཛོད་བཅས་ཀྱི་འབྲེལ་ཡོད་དྲ་ཚིགས་ཁག",
-                "links.item1Title": "གོང་ས་མཆོག་གི་བོད་ཡིག་དྲ་ཚིགས།",
-                "links.item1Desc": "༸གོང་ས་༸སྐྱབས་མགོན་ཆེན་པོ་མཆོག་གི་གཞུང་འབྲེལ་བོད་ཡིག་དྲ་ཚིགས།",
-                "links.item2Title": "བོད་གཞུང་སྨན་རྩིས་ཁང་།",
-                "links.item2Desc": "བོད་ཀྱི་གསོ་བ་རིག་པ་དང་སྐར་རྩིས་ལོ་ཐོའི་གཞུང་འབྲེལ་དྲ་ཚིགས།",
-                "links.item3Title": "སྨོན་ལམ་བོད་ཀྱི་བརྡ་འཕྲིན་ཞིབ་འཇུག་ཁང་།",
-                "links.item3Desc": "སྨོན་ལམ་ཚིག་མཛོད་ཆེན་མོ་དང་ཡིག་གཟུགས། AI མཉེན་ཆས་ཁག",
-                "links.item4Title": "བོད་མིའི་སྒྲིག་འཛུགས་ཀྱི་བོད་ཡིག་དྲ་ཚིགས།",
-                "links.item4Desc": "དབུས་བོད་མིའི་སྒྲིག་འཛུགས་ཀྱི་གཞུང་འབྲེལ་གསར་འགྱུར་དང་གནས་ཚུལ།",
-                "links.item5Title": "ཤེས་རིག་ལས་ཁུངས།",
-                "links.item5Desc": "བོད་ཡིག་སློབ་དེབ་དང་ཤེས་ཡོན་རིག་གཞུང་གི་དྲ་ཚིགས།",
-                "links.item6Title": "བོད་ཀྱི་དཔེ་མཛོད་ཁང་།",
-                "links.item6Desc": "བོད་ཀྱི་ལོ་རྒྱུས་དང་དཔེ་ཆ་རྩ་ཆེན། ཉམས་ཞིབ་དཔེ་མཛོད་ཁང་།",
-                "links.item7Title": "སུད་སི་བོད་རིགས་མི་མང་།",
-                "links.item7Desc": "སུད་སི་དང་ལིཀ་ཏེན་སིཊཡན་བོད་རིགས་མི་མང་ཚོགས་པའི་གཞུང་འབྲེལ་དྲ་ཚིགས།",
-                "links.item8Title": "ཨེ་སུ་ཁྱ། (Esukhia)",
-                "links.item8Desc": "བོད་ཀྱི་སྐད་ཡིག་སློབ་ཁྲིད་དང་བརྡ་འཕྲིན་མཉེན་ཆས་ཞིབ་འཇུག་ཚོགས་པ།",
-                "links.item9Title": "OpenPecha དཔེ་ཆ་གློག་རྡུལ་མཛོད།",
-                "links.item9Desc": "བོད་ཡིག་དཔེ་ཆ་རྣམས་གློག་རྡུལ་ཡིག་ཆར་བསྒྱུར་བ་དང་ཞུ་དག་གཏོང་ས།",
-                "links.item10Title": "བཀའ་བསྟན་སྒྱུར་འཕྲིན་ལས་ཁང་། (84000)",
-                "links.item10Desc": "བོད་ཀྱི་བཀའ་འགྱུར་དང་བསྟན་འགྱུར་གྱི་གཞུང་ཚིག་དང་དབྱིན་འགྱུར་མཛོད།",
-                "links.item11Title": "ལོ་ཙཱ་བའི་ཁང་པ། (Lotsawa House)",
-                "links.item11Desc": "བོད་ཀྱི་མཁས་གྲུབ་རྣམས་ཀྱི་གསུང་རྩོམ་དང་སྨོན་ལམ་ཁག་གི་བོད་ཡིག་དཔེ་མཛོད།",
-                "links.item12Title": "བོད་དབྱིན་ཚིག་མཛོད་ཕྱོགས་བསྡུས།",
-                "links.item12Desc": "ཚིག་མཛོད་ཆེན་མོ་དུ་མ་མཉམ་དུ་འཚོལ་ཐུབ་པའི་དྲ་ཐོག་ཚིག་མཛོད།",
-                "links.item13Title": "བོད་དང་ཧི་མ་ལ་ཡའི་དཔེ་མཛོད། (THL)",
-                "links.item13Desc": "བོད་ཀྱི་སྐད་ཡིག་དང་ས་ཁམས། རིག་གཞུང་ཞིབ་འཇུག་དང་ཚིག་མཛོད་ཁང་།",
-                "links.item14Title": "བོད་ཡིག་ཝེ་ཁེ་རིག་མཛོད།",
-                "links.item14Desc": "རང་དབང་ཅན་གྱི་བོད་ཡིག་ཤེས་བྱ་ཀུན་འདུས་རིག་མཛོད།",
-                "links.item15Title": "བོད་ཀྱི་དུས་བབ།",
-                "links.item15Desc": "བོད་ཕྱི་ནང་གི་གསར་འགྱུར་དང་དཔྱད་རྩོམ་སྤེལ་སའི་བོད་ཡིག་གསར་ཁང་།",
-                "links.item16Title": "བོད་ཀྱི་བང་ཆེན།",
-                "links.item16Desc": "བོད་ཡིག་གསར་འགྱུར་དང་རིག་གཞུང་རྩོམ་ཡིག་སྤེལ་སའི་དྲ་ཚིགས།",
-                "links.item17Title": "ནོར་ཝེ་བོད་ཀྱི་རླུང་འཕྲིན་ཁང་། (VOT)",
-                "links.item17Desc": "བོད་ཡིག་གསར་འགྱུར་དང་སྒྲ་ལྡན་རླུང་འཕྲིན་གྱི་དྲ་ཚིགས།",
-                "links.item18Title": "ཨེ་ཤེ་ཡ་རང་དབང་རླུང་འཕྲིན་ཁང་། (བོད་སྐད)",
-                "links.item18Desc": "བོད་དང་རྒྱལ་སྤྱིའི་གསར་འགྱུར་དང་བརྙན་འཕྲིན་ལས་རིམ།",
-                "links.item19Title": "ཨ་རིའི་རླུང་འཕྲིན་ཁང་། (བོད་སྐད)",
-                "links.item19Desc": "ཨ་རིའི་རླུང་འཕྲིན་ཁང་གི་བོད་ཡིག་གསར་འགྱུར་དང་བརྙན་འཕྲིན་དྲ་ཚིགས།",
-                "links.item20Title": "བོད་ཀྱི་ཤམ་བྷ་ལའི་ཕོ་ཉ།",
-                "links.item20Desc": "བོད་ཡིག་གསར་འགྱུར་དང་རིག་གནས་རྩོམ་རིག་སྤེལ་སའི་དྲ་ཚིགས།",
-                "common.openApp": "མཉེན་ཆས་སྤྱོད་པ།",
-                "common.viewDetails": "ཞིབ་ཕྲ་གཟིགས།",
-                "common.playNow": "རྩེད་མོ་རྩེ་བ།",
-                "common.comingSoonNote": "བཟོ་སྐྲུན་བྱེད་བཞིན་པ།",
-                "contact.subtitle": "བསམ་འཆར་དང་དྲི་བ། མཉེན་ཆས་སྐོར་གྱི་འབྲེལ་བ་གནང་ས།",
-                "contact.nameLabel": "མཚན།",
-                "contact.emailLabel": "གློག་འཕྲིན་ཁ་བྱང་།",
-                "contact.msgLabel": "འཕྲིན་ཡིག",
-                "contact.sendBtn": "འཕྲིན་ཡིག་གཏོང་བ།",
-                "contact.sentFeedback": "✓ འཕྲིན་ཡིག་འབྱོར་ཟིན། ཐུགས་རྗེ་ཆེ།",
-                "footer.rights": "བོད་ཡིག་དྲ་བ། བདག་དབང་ཡོངས་རྫོགས་སྲུང་བརྩི་ཡོད།",
-                "calendar.title": "བོད་ཀྱི་ལོ་ཐོ།",
-                "calendar.todayBtn": "དེ་རིང་།",
-                "calendar.sysMtk": "སྨན་རྩིས་ཁང་།",
-                "calendar.sysPhugpa": "ཕུག་ལུགས་རེའུ་མིག",
-                "calendar.legendAusp": "ཚེས་བཟང་།",
-                "calendar.legendDouble": "ཚེས་ལྷག"
-            },
-            de: {
-                "toolbar.fontLabel": "Schriftart:",
-                "toolbar.sizeSm": "Klein",
-                "toolbar.sizeMd": "Mittel",
-                "toolbar.sizeLg": "Groß",
-                "brand.title": "Tibetisches Web-Portal",
-                "brand.subtitle": "Tibetische Sprache & Software-Plattform",
-                "nav.home": "Startseite",
-                "nav.software": "Software",
-                "nav.games": "Spiele",
-                "nav.links": "Links",
-                "nav.contact": "Kontakt",
-                "hero.badge": "Tibetische Sprache & Moderne Technologie",
-                "hero.title": "Willkommen bei bodyig.one",
-                "hero.desc": "Kostenlose Online-Office-Suite, Lernspiele und digitale Werkzeuge für die tibetische Sprache und Kultur.",
-                "hero.ctaPrimary": "Tibetisches Office öffnen",
-                "hero.ctaSecondary": "Lernspiele entdecken",
-                "home.featuredTitle": "Ausgewählte Software",
-                "home.viewAll": "Alle ansehen →",
-                "software.subtitle": "Web-Anwendungen für tibetische Schrift, Kultur und Alltag",
-                "soft1.badge": "Version 3 · Kostenlos",
-                "soft1.title": "Tibetische Office-Suite",
-                "soft1.desc": "Tibetische Dokumente online verfassen, mit Monlam-Schriftarten gestalten und als Word oder PDF exportieren.",
-                "soft1.footerNote": "Klicken Sie hier, um tibetische Dokumente zu erstellen:",
-                "soft2.badge": "Version 2 · Kostenlos",
-                "soft2.title": "Manjushri Mo-Orakel Software",
-                "soft2.desc": "Digitales Mo-Divinationswerkzeug basierend auf den traditionellen Texten von Jamgön Mipham Rinpoche.",
-                "soft2.footerNote": "Klicken Sie hier für eine digitale Mo-Befragung:",
-                "soft3.badge": "Version 2 · Kostenlos",
-                "soft3.title": "Foto-Editor Software",
-                "soft3.desc": "Bilder online bearbeiten und mit traditioneller tibetischer Kalligrafie gestalten.",
-                "soft3.footerNote": "Klicken Sie hier, um Fotos zu bearbeiten und tibetische Schrift einzufügen:",
-                "soft4.badge": "Version 1 · Kostenlos",
-                "soft4.title": "Tibetischer Geburtsjahr- & Astrologie-Rechner",
-                "soft4.desc": "Berechnet Tierkreiszeichen, Element, Parkha und Mewa anhand Ihres Geburtsdatums.",
-                "soft4.footerNote": "Klicken Sie hier, um Ihr Tierkreiszeichen zu berechnen:",
-                "soft5.badge": "Version 1 · Kostenlos",
-                "soft5.title": "<span class=\"text-ink\">Sushi</span> <span class=\"text-maroon\">Mania</span> – Sushi-Zubereitung",
-                "soft5.desc": "Diese Anwendung wurde entwickelt, um Anfängern den einfachen Einstieg in die Zubereitung neuer Sushi-Rollen zu erleichtern.",
-                "soft5.footerNote": "Klicken Sie hier, um die Sushi-Anleitung zu öffnen:",
-                "soft6.badge": "Version 1 · Kostenlos",
-                "soft6.title": "Terminplaner (Scheduler)",
-                "soft6.desc": "Organisieren Sie tägliche Aufgaben, Termine und Zeitpläne übersichtlich und zuverlässig.",
-                "soft6.footerNote": "Klicken Sie hier, um den Terminplaner zu öffnen:",
-                "games.subtitle": "Lernspiele zur Förderung der tibetischen Schrift und Konzentration",
-                "game1.badge": "Version 1 · Kostenlos",
-                "game1.title": "Konsonanten-Juwelen zuordnen",
-                "game1.desc": "Verbinden Sie die dreißig tibetischen Konsonanten-Juwelen spielerisch und festigen Sie Ihre Lesekenntnisse.",
-                "game1.ctaNote": "Klicken Sie hier, um das Konsonanten-Spiel zu spielen:",
-                "game2.badge": "Version 1 · Kostenlos (Bald verfügbar)",
-                "game2.title": "Tibetisches Lernspiel",
-                "game2.desc": "Altersgerechtes Lesetraining und Wortschatzspiel für Jung und Alt.",
-                "game2.ctaNote": "Dieses tibetische Lernspiel wird in Kürze verfügbar sein.",
-                "gameMomo.badge": "Version 1 · Kostenlos",
-                "gameMomo.title": "Momo zubereiten",
-                "gameMomo.desc": "In diesem Restaurant-Spiel bereiten Sie genau die von den Gästen bestellten Momos zu und servieren sie fehlerfrei.",
-                "gameMomo.ctaNote": "Klicken Sie hier, um das Momo-Spiel zu spielen:",
-                "gameSushi.badge": "Version 1 · Kostenlos",
-                "gameSushi.title": "Sushi-Meisterkoch",
-                "gameSushi.desc": "Bereiten Sie im Restaurant die von den Gästen bestellten Sushi-Gerichte schnell und fehlerfrei zu.",
-                "gameSushi.ctaNote": "Klicken Sie hier, um das Sushi-Spiel zu spielen:",
-                "game3.badge": "Version 1 · Kostenlos (Bald verfügbar)",
-                "game3.title": "Gedächtnistraining-App",
-                "game3.desc": "Eine interaktive Anwendung zur Stärkung des Gedächtnisses und der Konzentration.",
-                "game3.ctaNote": "Diese Gedächtnistraining-App wird in Kürze verfügbar sein.",
-                "links.subtitle": "Nützliche Ressourcen für tibetische Sprache, Wörterbücher und Kultur",
-                "links.item1Title": "Offizielle tibetische Website S.H. des Dalai Lama",
-                "links.item1Desc": "Offizielle tibetischsprachige Website Seiner Heiligkeit des Dalai Lama.",
-                "links.item2Title": "Men-Tsee-Khang (Tibetisches Medizin- & Astrologie-Institut)",
-                "links.item2Desc": "Traditionelle tibetische Medizin und astronomischer Kalender.",
-                "links.item3Title": "Monlam Tibetan IT Research Center",
-                "links.item3Desc": "Großes Monlam-Wörterbuch, Schriftarten und KI-Werkzeuge.",
-                "links.item4Title": "Zentrale Tibetische Verwaltung (bod.asia)",
-                "links.item4Desc": "Offizielle tibetischsprachige Nachrichten und Informationen der CTA.",
-                "links.item5Title": "Bildungsministerium (Sherig)",
-                "links.item5Desc": "Tibetische Schulbücher, Lernmaterialien und Bildungsprogramme.",
-                "links.item6Title": "Library of Tibetan Works and Archives (LTWA)",
-                "links.item6Desc": "Tibetische Handschriften, Geschichte und Kulturarchiv in Dharamsala.",
-                "links.item7Title": "Tibetische Gemeinschaft in der Schweiz & Liechtenstein",
-                "links.item7Desc": "Offizielle Website der Tibetischen Gemeinschaft in der Schweiz und Liechtenstein.",
-                "links.item8Title": "Esukhia – Tibetische Sprachforschung",
-                "links.item8Desc": "Sprachunterricht, Korpora und digitale Werkzeuge für Tibetisch.",
-                "links.item9Title": "OpenPecha Digitale Textplattform",
-                "links.item9Desc": "Offene digitale Aufbereitung und Bearbeitung tibetischer Texte.",
-                "links.item10Title": "84000 – Übersetzung der Worte Buddhas",
-                "links.item10Desc": "Kanjur- und Tanjur-Quellentexte auf Tibetisch und in Übersetzung.",
-                "links.item11Title": "Lotsawa House (Tibetische Texte)",
-                "links.item11Desc": "Sammlung klassischer tibetischer Gebete und Meisterwerke.",
-                "links.item12Title": "Tibetisch-Englisches Online-Wörterbuch",
-                "links.item12Desc": "Umfassende Suchmaschine über zahlreiche tibetische Wörterbücher.",
-                "links.item13Title": "Tibetan & Himalayan Library (THL)",
-                "links.item13Desc": "Forschungsportal, Wörterbücher und Kulturdatenbank.",
-                "links.item14Title": "Tibetische Wikipedia",
-                "links.item14Desc": "Freie Enzyklopädie in tibetischer Sprache.",
-                "links.item15Title": "Tibet Times (བོད་ཀྱི་དུས་བབ།)",
-                "links.item15Desc": "Unabhängige tibetischsprachige Nachrichten und Analysen.",
-                "links.item16Title": "Tibet Express (བོད་ཀྱི་བང་ཆེན།)",
-                "links.item16Desc": "Tibetische Nachrichten, Kulturbeiträge und Literatur.",
-                "links.item17Title": "Voice of Tibet (VOT)",
-                "links.item17Desc": "Tibetischsprachiger Rundfunk und Nachrichtenportal.",
-                "links.item18Title": "Radio Free Asia – Tibetischer Dienst",
-                "links.item18Desc": "Nachrichten und Berichte aus Tibet und der Welt auf Tibetisch.",
-                "links.item19Title": "Voice of America – Tibetischer Dienst",
-                "links.item19Desc": "Tibetischsprachige Nachrichten, Videos und Reportagen.",
-                "links.item20Title": "Shambala Post (བོད་ཀྱི་ཤམ་བྷ་ལའི་ཕོ་ཉ།)",
-                "links.item20Desc": "Tibetische Nachrichten, Meinungsbeiträge und Literatur.",
-                "common.openApp": "App öffnen",
-                "common.viewDetails": "Details ansehen",
-                "common.playNow": "Jetzt spielen",
-                "common.comingSoonNote": "In Entwicklung",
-                "contact.subtitle": "Fragen, Anregungen oder Rückmeldungen zur Software",
-                "contact.nameLabel": "Name",
-                "contact.emailLabel": "E-Mail-Adresse",
-                "contact.msgLabel": "Nachricht",
-                "contact.sendBtn": "Nachricht senden",
-                "contact.sentFeedback": "✓ Nachricht gesendet. Vielen Dank!",
-                "footer.rights": "Tibetisches Web-Portal. Alle Rechte vorbehalten.",
-                "calendar.title": "Tibetischer Kalender",
-                "calendar.todayBtn": "Heute",
-                "calendar.sysMtk": "Men-Tsee-Khang",
-                "calendar.sysPhugpa": "Phugpa-Tabelle",
-                "calendar.legendAusp": "Feiertag",
-                "calendar.legendDouble": "Doppeltag"
-            },
-            en: {
-                "toolbar.fontLabel": "Font:",
-                "toolbar.sizeSm": "Small",
-                "toolbar.sizeMd": "Medium",
-                "toolbar.sizeLg": "Large",
-                "brand.title": "Tibetan Web Portal",
-                "brand.subtitle": "Tibetan Language & Software Workspace",
-                "nav.home": "Home",
-                "nav.software": "Software",
-                "nav.games": "Games",
-                "nav.links": "Related Links",
-                "nav.contact": "Contact",
-                "hero.badge": "Tibetan Language & Modern Technology",
-                "hero.title": "Welcome to bodyig.one",
-                "hero.desc": "Free web-based Tibetan office tools, educational games, and cultural resources accessible on any device.",
-                "hero.ctaPrimary": "Launch Tibetan Office",
-                "hero.ctaSecondary": "Explore Games",
-                "home.featuredTitle": "Featured Software",
-                "home.viewAll": "View all →",
-                "software.subtitle": "Web applications crafted for Tibetan writing, culture, and daily work",
-                "soft1.badge": "Version 3 · Free",
-                "soft1.title": "Tibetan Office Suite",
-                "soft1.desc": "Write and format Tibetan documents directly online with Monlam fonts and export cleanly to Word or PDF.",
-                "soft1.footerNote": "Click here to write and format Tibetan documents:",
-                "soft2.badge": "Version 2 · Free",
-                "soft2.title": "Manjushri Mo Divination Software",
-                "soft2.desc": "Online Manjushri Mo divination tool based on the traditional text composed by Jamgön Mipham Rinpoche.",
-                "soft2.footerNote": "Click here to consult the online Mo divination:",
-                "soft3.badge": "Version 2 · Free",
-                "soft3.title": "Photo Editor Software",
-                "soft3.desc": "Edit photos online and overlay crisp Tibetan calligraphy and typography.",
-                "soft3.footerNote": "Click here to edit photos and add Tibetan calligraphy:",
-                "soft4.badge": "Version 1 · Free",
-                "soft4.title": "Tibetan Birth Year & Astrology Calculator",
-                "soft4.desc": "Calculate your Tibetan animal sign, element, Parkha, and Mewa from your birth date.",
-                "soft4.footerNote": "Click here to calculate your Tibetan birth sign:",
-                "soft5.badge": "Version 1 · Free",
-                "soft5.title": "<span class=\"text-ink\">Sushi</span> <span class=\"text-maroon\">Mania</span>: How to Make Sushi",
-                "soft5.desc": "This app is designed to make it easy and convenient for beginners to start making several new types of sushi right away.",
-                "soft5.footerNote": "Click here to open the sushi making app:",
-                "soft6.badge": "Version 1 · Free",
-                "soft6.title": "Schedule Planner (Scheduler)",
-                "soft6.desc": "Organize your daily tasks, meetings, and schedules clearly and efficiently.",
-                "soft6.footerNote": "Click here to open the scheduler app:",
-                "games.subtitle": "Interactive games designed to practice Tibetan letters and sharpen memory",
-                "game1.badge": "Version 1 · Free",
-                "game1.title": "Consonant Jewels Match",
-                "game1.desc": "Match the thirty Tibetan consonant jewels while reinforcing letter recognition and reading speed.",
-                "game1.ctaNote": "Click here to play the Consonant Jewels game:",
-                "game2.badge": "Version 1 · Free (Releasing Soon)",
-                "game2.title": "Tibetan Learning Game",
-                "game2.desc": "Tailored Tibetan reading and vocabulary game suitable for children, youth, and adults.",
-                "game2.ctaNote": "This Tibetan reading game will be available soon.",
-                "gameMomo.badge": "Version 1 · Free",
-                "gameMomo.title": "Making Momos",
-                "gameMomo.desc": "A restaurant game where you prepare the exact momos ordered by guests and serve them accurately without mistakes.",
-                "gameMomo.ctaNote": "Click here to play the Momo making game:",
-                "gameSushi.badge": "Version 1 · Free",
-                "gameSushi.title": "Sushi Master Chef",
-                "gameSushi.desc": "Prepare the exact sushi dishes ordered by restaurant guests quickly and accurately without mistakes.",
-                "gameSushi.ctaNote": "Click here to play the Sushi Master game:",
-                "game3.badge": "Version 1 · Free (Coming Soon)",
-                "game3.title": "Memory Strengthening App",
-                "game3.desc": "An interactive memory and focus training game currently in final preparation.",
-                "game3.ctaNote": "This memory training game will be available soon.",
-                "links.subtitle": "Useful resources for Tibetan language, dictionaries, and heritage",
-                "links.item1Title": "Official Tibetan Website of H.H. the Dalai Lama",
-                "links.item1Desc": "Official Tibetan-language website of His Holiness the Dalai Lama.",
-                "links.item2Title": "Men-Tsee-Khang (Tibetan Medical & Astro. Institute)",
-                "links.item2Desc": "Traditional Tibetan medicine and lunar almanac resources.",
-                "links.item3Title": "Monlam Tibetan IT Research Center",
-                "links.item3Desc": "Grand Monlam Dictionary, Tibetan fonts, and AI tools.",
-                "links.item4Title": "Central Tibetan Administration (bod.asia)",
-                "links.item4Desc": "Official Tibetan-language news and announcements from the CTA.",
-                "links.item5Title": "Department of Education (Sherig)",
-                "links.item5Desc": "Tibetan textbooks, educational resources, and language programs.",
-                "links.item6Title": "Library of Tibetan Works and Archives (LTWA)",
-                "links.item6Desc": "Preservation of Tibetan manuscripts, history, and cultural heritage.",
-                "links.item7Title": "Tibetan Community in Switzerland & Liechtenstein",
-                "links.item7Desc": "Official website of the Tibetan Community in Switzerland & Liechtenstein.",
-                "links.item8Title": "Esukhia – Tibetan Language & NLP",
-                "links.item8Desc": "Tibetan language education, corpora, and open-source tools.",
-                "links.item9Title": "OpenPecha Digital Text Platform",
-                "links.item9Desc": "Collaborative open-source platform for digital Tibetan texts.",
-                "links.item10Title": "84000: Translating the Words of the Buddha",
-                "links.item10Desc": "Bilingual Tibetan Kangyur and Tengyur digital reading room.",
-                "links.item11Title": "Lotsawa House (Tibetan Section)",
-                "links.item11Desc": "Classical Tibetan prayers, commentaries, and texts in Tibetan script.",
-                "links.item12Title": "Christian Steinert Tibetan Dictionary",
-                "links.item12Desc": "Multi-dictionary online search for Tibetan terms and definitions.",
-                "links.item13Title": "Tibetan & Himalayan Library (THL)",
-                "links.item13Desc": "Academic dictionaries, geography, and Tibetan cultural archives.",
-                "links.item14Title": "Tibetan Wikipedia",
-                "links.item14Desc": "Free community-edited encyclopedia written in Tibetan.",
-                "links.item15Title": "Tibet Times (བོད་ཀྱི་དུས་བབ།)",
-                "links.item15Desc": "Independent Tibetan-language news, commentary, and culture.",
-                "links.item16Title": "Tibet Express (བོད་ཀྱི་བང་ཆེན།)",
-                "links.item16Desc": "Tibetan newspaper featuring news, literature, and essays.",
-                "links.item17Title": "Voice of Tibet (VOT)",
-                "links.item17Desc": "Independent Tibetan radio broadcasts and news articles.",
-                "links.item18Title": "Radio Free Asia – Tibetan Service",
-                "links.item18Desc": "Tibetan-language news coverage, features, and broadcasts.",
-                "links.item19Title": "Voice of America – Tibetan Service",
-                "links.item19Desc": "Tibetan news, multimedia reports, and current affairs.",
-                "links.item20Title": "Shambala Post (བོད་ཀྱི་ཤམ་བྷ་ལའི་ཕོ་ཉ།)",
-                "links.item20Desc": "Tibetan news portal and literary platform.",
-                "common.openApp": "Open App",
-                "common.viewDetails": "View Details",
-                "common.playNow": "Play Now",
-                "common.comingSoonNote": "In development",
-                "contact.subtitle": "Send feedback, questions, or software inquiries",
-                "contact.nameLabel": "Name",
-                "contact.emailLabel": "Email Address",
-                "contact.msgLabel": "Message",
-                "contact.sendBtn": "Send Message",
-                "contact.sentFeedback": "✓ Message received. Thank you!",
-                "footer.rights": "Tibetan Web Portal. All rights reserved.",
-                "calendar.title": "Tibetan Calendar",
-                "calendar.todayBtn": "Today",
-                "calendar.sysMtk": "Men-Tsee-Khang",
-                "calendar.sysPhugpa": "Phugpa Table",
-                "calendar.legendAusp": "Auspicious",
-                "calendar.legendDouble": "Doubled"
-            }
-        };
+      renderApps();
+    }
 
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
+    function resetCategoryFilter() {
+      filterByDock('all');
+    }
 
-            ['bo', 'de', 'en'].forEach(code => {
-                const btn = document.getElementById('lang-' + code);
-                if (!btn) return;
-                if (code === lang) {
-                    btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 shadow-xs transition' + (code !== 'bo' ? ' font-sans' : '');
-                } else {
-                    btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white hover:bg-white/10 transition' + (code !== 'bo' ? ' font-sans' : '');
-                }
-            });
+    function resetToHome() {
+      closeModal();
+      clearSearch();
+      filterByDock('all');
+      setPage(0);
+    }
 
-            const dict = translations[lang] || translations.bo;
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) el.textContent = dict[key];
-            });
-            document.querySelectorAll('[data-i18n-html]').forEach(el => {
-                const key = el.getAttribute('data-i18n-html');
-                if (dict[key]) el.innerHTML = dict[key];
-            });
+    function toggleBilingual() {
+      state.showBilingual = !state.showBilingual;
+      renderApps();
+      showToast(state.showBilingual ? 'བོད་ཨིན་གཉིས་ཀ་བསྟན་ཡོད། (Bilingual ON)' : 'བོད་ཡིག་གཅིག་པུ་བསྟན་ཡོད། (Tibetan Only)');
+    }
 
-            const badge = document.getElementById('mobile-view-badge');
-            if (badge) badge.textContent = dict['nav.' + currentView] || '';
+    // =========================================================
+    // 6. SWIPE GESTURES FOR PAGES
+    // =========================================================
+    function setupSwipeGestures() {
+      const gridContainer = document.getElementById('grid-container');
+      gridContainer.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
 
-            renderTibetanCalendar();
-        }
+      gridContainer.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, { passive: true });
+    }
 
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            const fb = document.getElementById('contact-feedback');
-            if (fb) fb.classList.remove('hidden');
-            e.target.reset();
-        }
+    function handleSwipe() {
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) < 45) return; // Minimum swipe distance
+      const isFiltered = state.searchQuery.trim() !== '' || state.categoryFilter !== 'all';
+      if (isFiltered) return;
 
-        // =====================================================================
-        // TIBETAN CALENDAR WIDGET ENGINE (བོད་ཀྱི་ལོ་ཐོ། སྨན་རྩིས་ཁང་དང་ཕུག་ལུགས།)
-        // =====================================================================
-        const tibDigits = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
-        function toTibNum(num) {
-            return String(num).split('').map(ch => tibDigits[parseInt(ch, 10)] || ch).join('');
-        }
+      const totalPages = Math.ceil(APPS_DATA.length / state.appsPerPage);
+      if (diff > 0 && state.currentPage < totalPages - 1) {
+        setPage(state.currentPage + 1);
+      } else if (diff < 0 && state.currentPage > 0) {
+        setPage(state.currentPage - 1);
+      }
+    }
 
-        const tibWeekdays = [
-            'གཟའ་ཉི་མ།',
-            'གཟའ་ཟླ་བ།',
-            'གཟའ་མིག་དམར།',
-            'གཟའ་ལྷག་པ།',
-            'གཟའ་ཕུར་བུ།',
-            'གཟའ་པ་སངས།',
-            'གཟའ་སྤེན་པ།'
-        ];
+    // =========================================================
+    // 7. APP LAUNCH MODAL & INTERACTIVE MINI-PREVIEWS
+    // =========================================================
+    function openAppById(id) {
+      const app = APPS_DATA.find(a => a.id === id);
+      if (app) openAppModal(app);
+    }
 
-        function getTibetanYearLabel(gregYear) {
-            const diff = gregYear - 1987;
-            const rabjung = 17 + Math.floor(diff / 60);
-            const cycleIdx = ((diff % 60) + 60) % 60;
-            const elemMap = ['མེ་', 'མེ་', 'ས་', 'ས་', 'ལྕགས་', 'ལྕགས་', 'ཆུ་', 'ཆུ་', 'ཤིང་', 'ཤིང་'];
-            const animMap = ['ཡོས་', 'འབྲུག་', 'སྦྲུལ་', 'རྟ་', 'ལུག་', 'སྤྲེལ་', 'བྱ་', 'ཁྱི་', 'ཕག་', 'བྱི་བ་', 'གླང་', 'སྟག་'];
-            const elem = elemMap[cycleIdx % 10];
-            const anim = animMap[cycleIdx % 12];
-            return `རབ་བྱུང་ ${toTibNum(rabjung)} ${elem}${anim}ལོ།`;
-        }
+    function openAppModal(app) {
+      state.activeApp = app;
+      const modal = document.getElementById('app-modal');
+      const iconBox = document.getElementById('modal-icon-box');
 
-        let currentCalSystem = 'mtk';
-        let calOffsetMonths = 0;
+      iconBox.className = `ios-squircle w-24 h-24 bg-gradient-to-br ${app.gradient} flex items-center justify-center text-5xl shadow-2xl mb-4`;
+      iconBox.textContent = app.icon;
 
-        // Men-Tsee-Khang (བོད་གཞུང་སྨན་རྩིས་ཁང་གི་ལོ་ཐོ།) Monthly Skipped (ཆད།) & Doubled (ལྷག) Rules
-        const mtkMonthAdjustments = {
-            1:  { skipped: [14], doubled: [4] },
-            2:  { skipped: [22], doubled: [] },
-            3:  { skipped: [7],  doubled: [19] },
-            4:  { skipped: [26], doubled: [] },
-            5:  { skipped: [11], doubled: [24] },
-            6:  { skipped: [3],  doubled: [] },
-            7:  { skipped: [17], doubled: [9] },
-            8:  { skipped: [28], doubled: [] },
-            9:  { skipped: [12], doubled: [21] },
-            10: { skipped: [6],  doubled: [23] },
-            11: { skipped: [18], doubled: [] },
-            12: { skipped: [9],  doubled: [27] }
-        };
+      document.getElementById('modal-category-pill').textContent = app.categoryBo;
+      document.getElementById('modal-title-bo').textContent = app.fullTitleBo;
+      document.getElementById('modal-title-en').textContent = app.titleEn;
+      document.getElementById('modal-desc-bo').textContent = app.descBo;
+      document.getElementById('modal-desc-en').textContent = app.descEn;
 
-        // Phugpa Astronomical Table (ཕུག་ལུགས་རྩིས་གཞི་རེའུ་མིག) Mean Lunar Tithi Calculation
-        function buildLunarMonthSequence(tibYear, tibMonth, system) {
-            if (system === 'mtk') {
-                const rule = mtkMonthAdjustments[tibMonth] || { skipped: [], doubled: [] };
-                const skippedSet = new Set(rule.skipped);
-                const doubledSet = new Set(rule.doubled);
-                const seq = [];
-                for (let d = 1; d <= 30; d++) {
-                    if (skippedSet.has(d)) continue;
-                    seq.push({ tibDay: d, isDoubled: false });
-                    if (doubledSet.has(d)) {
-                        seq.push({ tibDay: d, isDoubled: true });
-                    }
-                }
-                return { seq, skipped: rule.skipped, doubled: rule.doubled };
-            } else {
-                const monthSeed = (tibYear * 12 + tibMonth) * 1.0158957;
-                let prevTithi = 0;
-                const seenCount = {};
-                const seq = [];
+      const launchLink = document.getElementById('modal-launch-link');
+      launchLink.href = app.url;
+      launchLink.classList.remove('hidden');
+      document.getElementById('modal-url-label').textContent = app.url.replace('https://', '');
 
-                for (let solarOffset = 0; solarOffset < 30; solarOffset++) {
-                    const exactTithi = (solarOffset + 1) * (30 / 29.530588) + (monthSeed % 0.45);
-                    let tithiNum = Math.min(30, Math.max(1, Math.floor(exactTithi)));
-                    if (tithiNum < prevTithi) tithiNum = prevTithi;
-                    prevTithi = tithiNum;
+      renderInteractivePreview(app);
+      modal.classList.remove('hidden');
+    }
 
-                    seenCount[tithiNum] = (seenCount[tithiNum] || 0) + 1;
-                    seq.push({
-                        tibDay: tithiNum,
-                        isDoubled: seenCount[tithiNum] > 1
-                    });
-                    if (tithiNum === 30 && seq.length >= 29) break;
-                }
+    function openAboutModal() {
+      const aboutApp = {
+        id: 'about-bodyig',
+        fullTitleBo: 'བེ་རི་བ་ནོར་བུའི་དྲ་ཚིགས།',
+        titleEn: 'Bodyig.one • TibetPlus.ch',
+        categoryBo: 'དྲ་ཚིགས་ངོ་སྤྲོད།',
+        icon: '☸️',
+        gradient: 'from-violet-500 via-purple-600 to-fuchsia-600',
+        url: 'https://bodyig.one',
+        descBo: 'དྲ་ཚིགས་འདི་ནི་བེ་རི་བ་ནོར་བུ་ལགས་ཀྱིས་བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་དར་སྤེལ་ཆེད་གསར་བཟོ་གནང་བའི་བོད་ཡིག་རྩེད་མོ་དང་། ལོ་ཐོ། དྲ་ཐོག་ལག་ཆ་བཅས་ཀྱི་བསྟི་གནས་ཤིག་ཡིན།',
+        descEn: 'Created by Beriwa Norbu (བེ་རི་བ་ནོར་བུ།), Bodyig.one & TibetPlus.ch bring Tibetan language learning games, lunar calendar tools, and digital culture to modern mobile devices.',
+        previewType: 'about'
+      };
+      openAppModal(aboutApp);
+    }
 
-                const present = new Set(seq.map(item => item.tibDay));
-                const skipped = [];
-                for (let d = 1; d <= 30; d++) {
-                    if (!present.has(d)) skipped.push(d);
-                }
-                const doubled = [...new Set(seq.filter(item => item.isDoubled).map(item => item.tibDay))];
-                return { seq, skipped, doubled };
-            }
-        }
+    function closeModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+      state.activeApp = null;
+    }
 
-        function getMonthStartGregorian(offsetMonths) {
-            const refStart = new Date(2026, 10, 9, 12, 0, 0); // Nov 9, 2026 = Tibetan Month 10, Day 1
-            const start = new Date(refStart);
-            start.setDate(refStart.getDate() + Math.round(offsetMonths * 29.530588));
-            const tibMonth = ((10 - 1 + offsetMonths) % 12 + 12) % 12 + 1;
-            let tibYear = 2026 + Math.floor((9 + offsetMonths) / 12);
-            return { startDate: start, tibMonth, tibYear };
-        }
+    function renderInteractivePreview(app) {
+      const container = document.getElementById('modal-interactive-area');
 
-        function setCalSystem(sys) {
-            currentCalSystem = sys;
-            const activeCls = 'py-1.5 px-1.5 rounded-lg text-[10px] font-bold bg-gradient-to-b from-maroon to-maroon-dark text-white shadow-sm ring-1 ring-saffron/40 transition-all truncate flex items-center justify-center gap-1';
-            const inactiveCls = 'py-1.5 px-1.5 rounded-lg text-[10px] font-medium text-muted hover:text-ink hover:bg-white/70 transition-all truncate flex items-center justify-center gap-1';
+      if (app.previewType === 'settings') {
+        document.getElementById('modal-launch-link').classList.add('hidden');
+        container.innerHTML = `
+          <div class="space-y-3.5 text-xs">
+            <div class="font-semibold text-sky-300">རྒྱབ་ལྗོངས་འདེམས་སྒྲིག (Wallpaper & Theme)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="changeWallpaper('wallpaper-himalaya', false)" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-left flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-sky-400 to-indigo-900"></span>
+                <span>ཧི་མ་ལ་ཡ། (Deep Blue)</span>
+              </button>
+              <button onclick="changeWallpaper('wallpaper-potala', false)" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-left flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-rose-500 to-amber-500"></span>
+                <span>ཕོ་བྲང་པོ་ཏ་ལ། (Crimson)</span>
+              </button>
+              <button onclick="changeWallpaper('wallpaper-kailash', false)" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-left flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-teal-400 to-cyan-900"></span>
+                <span>གངས་ཏི་སེ། (Teal)</span>
+              </button>
+              <button onclick="changeWallpaper('wallpaper-light', true)" class="p-2.5 rounded-xl bg-slate-100 text-slate-900 hover:bg-white border border-white/30 text-left flex items-center gap-2 font-medium">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-sky-200 to-blue-400"></span>
+                <span>ཉིན་མོའི་རྣམ་པ། (Light)</span>
+              </button>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+              <span>ཨིན་ཡིག་མིང་བྱང་སྟོན་པ། (English Labels)</span>
+              <button onclick="toggleBilingual()" class="px-3 py-1 rounded-full bg-sky-500 text-white font-semibold">བརྗེ་བ། (Toggle)</button>
+            </div>
+          </div>
+        `;
+      } else if (app.previewType === 'zodiac') {
+        container.innerHTML = `
+          <div class="space-y-2.5 text-xs">
+            <div class="font-semibold text-emerald-300">སྐྱེས་ལོ་བརྟག་པ། (Quick Zodiac Calculator)</div>
+            <div class="flex gap-2">
+              <input id="birth-year-input" type="number" placeholder="སྐྱེས་ལོ་འབྲི། (e.g. 1995)" min="1920" max="2030" class="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-white placeholder-slate-400 focus:outline-none font-inter">
+              <button onclick="calculateTibetanZodiac()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">རྩིས།</button>
+            </div>
+            <div id="zodiac-result" class="text-slate-200 bg-white/5 rounded-xl p-2.5 bo-label">
+              སྐྱེས་ལོ་བཅུག་ན་བོད་ཀྱི་ལོ་རྟགས་དང་འབྱུང་ཁམས་འཆར་ཡོང་།
+            </div>
+          </div>
+        `;
+      } else if (app.previewType === 'consonant') {
+        container.innerHTML = `
+          <div class="space-y-2 text-xs text-center">
+            <div class="text-amber-300 font-semibold">གསལ་བྱེད་མཉམ་སྒྲིག་ཚོད་ལྟ། (Quick Consonant Tap)</div>
+            <div class="grid grid-cols-4 gap-2 pt-1">
+              <button onclick="showToast('ཀ — Ka (ཀ་བ། Pillar)')" class="py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/30 text-xl font-bold hover:bg-amber-500/35">ཀ</button>
+              <button onclick="showToast('ཁ — Kha (ཁ་བ། Snow)')" class="py-2.5 rounded-xl bg-orange-500/20 border border-orange-400/30 text-xl font-bold hover:bg-orange-500/35">ཁ</button>
+              <button onclick="showToast('ག — Ga (གངས་རི། Snow Mountain)')" class="py-2.5 rounded-xl bg-rose-500/20 border border-rose-400/30 text-xl font-bold hover:bg-rose-500/35">ག</button>
+              <button onclick="showToast('ང — Nga (ང་རང་། Self)')" class="py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/30 text-xl font-bold hover:bg-sky-500/35">ང</button>
+            </div>
+          </div>
+        `;
+      } else if (app.previewType === 'momo') {
+        container.innerHTML = `
+          <div class="flex items-center justify-between text-xs">
+            <div>
+              <div class="font-semibold text-amber-300">མོག་མོག་ཚོད་ལྟ། (Mini Momo Tap)</div>
+              <div id="momo-count-text" class="text-slate-300 mt-0.5">མོག་མོག་བཟོས་གྲངས།: 0 🥟</div>
+            </div>
+            <button onclick="incrementMomo()" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold active:scale-90 transition">
+              + མོག་མོག་བཟོས།
+            </button>
+          </div>
+        `;
+        window.momoCount = 0;
+      } else if (app.previewType === 'scratchpad') {
+        container.innerHTML = `
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between items-center text-sky-300 font-semibold">
+              <span>བོད་ཡིག་འབྲི་དེབ་ཆུང་ཆུང་། (Quick Tibetan Note)</span>
+              <button onclick="insertTsheg()" class="px-2 py-0.5 rounded bg-white/15 text-white">+ ་ (ཚེག)</button>
+            </div>
+            <textarea id="quick-tibetan-pad" rows="2" placeholder="འདིར་བོད་ཡིག་འབྲི་ཆོག..." class="w-full bg-white/10 border border-white/15 rounded-xl p-2.5 text-white text-sm focus:outline-none bo-label">བཀྲ་ཤིས་བདེ་ལེགས།</textarea>
+          </div>
+        `;
+      } else if (app.previewType === 'about') {
+        container.innerHTML = `
+          <div class="space-y-2 text-xs text-slate-200">
+            <div class="flex justify-between py-1 border-b border-white/10">
+              <span class="text-slate-400">རྩོམ་སྒྲིག་པ། (Creator)</span>
+              <span class="font-semibold">བེ་རི་བ་ནོར་བུ། (Beriwa Norbu)</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-white/10">
+              <span class="text-slate-400">དྲ་ཚིགས། (Portals)</span>
+              <span class="font-inter text-sky-300">bodyig.one • tibetplus.ch</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-slate-400">མཉེན་ཆས་གྲངས།</span>
+              <span>༡༢ མཉེན་ཆས་དང་རྩེད་མོ།</span>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span>དྲ་ཐོག་ཏུ་ཐད་ཀར་རྩེ་ཆོག (Instant Web App)</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-medium">Ready ✓</span>
+          </div>
+        `;
+      }
+    }
 
-            ['', 'mob-'].forEach(prefix => {
-                const mtkBtn = document.getElementById(prefix + 'cal-sys-mtk');
-                const phugpaBtn = document.getElementById(prefix + 'cal-sys-phugpa');
-                if (mtkBtn && phugpaBtn) {
-                    if (sys === 'mtk') {
-                        mtkBtn.className = activeCls;
-                        phugpaBtn.className = inactiveCls;
-                    } else {
-                        phugpaBtn.className = activeCls;
-                        mtkBtn.className = inactiveCls;
-                    }
-                }
-            });
-            renderTibetanCalendar();
-        }
+    // Mini-preview helper functions
+    function incrementMomo() {
+      window.momoCount = (window.momoCount || 0) + 1;
+      const el = document.getElementById('momo-count-text');
+      if (el) el.textContent = `མོག་མོག་བཟོས་གྲངས།: ${window.momoCount} 🥟`;
+    }
 
-        function renderTibetanCalendar() {
-            const today = new Date();
-            const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12, 0, 0);
+    function insertTsheg() {
+      const pad = document.getElementById('quick-tibetan-pad');
+      if (pad) {
+        pad.value += '་';
+        pad.focus();
+      }
+    }
 
-            const { startDate, tibMonth, tibYear } = getMonthStartGregorian(calOffsetMonths);
-            const { seq, skipped } = buildLunarMonthSequence(tibYear, tibMonth, currentCalSystem);
+    function calculateTibetanZodiac() {
+      const year = parseInt(document.getElementById('birth-year-input').value, 10);
+      const resEl = document.getElementById('zodiac-result');
+      if (!year || year < 1900 || year > 2100) {
+        resEl.textContent = 'སྐྱེས་ལོ་ཡང་དག་ཅིག་འབྲི་རོགས། (1900–2100)';
+        return;
+      }
+      const animals = ['བྱི་བ། (Mouse)', 'གླང་། (Ox)', 'སྟག (Tiger)', 'ཡོས། (Rabbit)', 'འབྲུག (Dragon)', 'སྦྲུལ། (Snake)', 'རྟ། (Horse)', 'ལུག (Sheep)', 'སྤྲེལ། (Monkey)', 'བྱ། (Bird)', 'ཁྱི། (Dog)', 'ཕག (Pig)'];
+      const elements = ['ལྕགས། (Iron)', 'ལྕགས། (Iron)', 'ཆུ། (Water)', 'ཆུ། (Water)', 'ཤིང་། (Wood)', 'ཤིང་། (Wood)', 'མེ། (Fire)', 'མེ། (Fire)', 'ས། (Earth)', 'ས། (Earth)'];
+      const animalIdx = ((year - 1900) % 12 + 12) % 12;
+      const elemIdx = ((year - 1900) % 10 + 10) % 10;
+      resEl.innerHTML = `<span class="text-amber-300 font-bold">${year}</span> ལོའི་རྟགས་ནི་ <span class="text-emerald-300 font-bold">${elements[elemIdx]} ${animals[animalIdx]}</span> ཡིན།`;
+    }
 
-            const gregMonthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            const endDate = new Date(startDate);
-            endDate.setDate(startDate.getDate() + seq.length - 1);
+    // =========================================================
+    // 8. WALLPAPER & THEME SWITCHING
+    // =========================================================
+    function changeWallpaper(wallpaperClass, isLight) {
+      const shell = document.getElementById('iphone-shell');
+      shell.classList.remove('wallpaper-himalaya', 'wallpaper-potala', 'wallpaper-kailash', 'wallpaper-light');
+      shell.classList.add(wallpaperClass);
+      state.wallpaper = wallpaperClass;
+      state.isLightTheme = isLight;
 
-            const firstGregMonth = gregMonthNames[startDate.getMonth()];
-            const lastGregMonth  = gregMonthNames[endDate.getMonth()];
-            const gregRangeStr   = firstGregMonth === lastGregMonth
-                ? `${firstGregMonth} ${startDate.getFullYear()}`
-                : `${firstGregMonth}–${lastGregMonth} ${endDate.getFullYear()}`;
+      // Adapt glass surfaces & status bar text for light vs dark mode
+      const statusBar = document.getElementById('status-bar');
+      const glassIds = ['tibetan-widget', 'search-box', 'lang-toggle-btn', 'ios-dock', 'page-dots', 'category-banner'];
 
-            const sysTag = currentCalSystem === 'mtk'
-                ? (translations[currentLang]?.['calendar.sysMtk'] || 'སྨན་རྩིས་ཁང་།')
-                : (translations[currentLang]?.['calendar.sysPhugpa'] || 'ཕུག་ལུགས་རེའུ་མིག');
+      if (isLight) {
+        statusBar.classList.remove('text-white');
+        statusBar.classList.add('text-slate-900');
+        glassIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.remove('ios-glass-dark', 'text-white');
+            el.classList.add('ios-glass-light', 'text-slate-900');
+          }
+        });
+      } else {
+        statusBar.classList.remove('text-slate-900');
+        statusBar.classList.add('text-white');
+        glassIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.remove('ios-glass-light', 'text-slate-900');
+            el.classList.add('ios-glass-dark', 'text-white');
+          }
+        });
+      }
 
-            let matchedTodayEntry = null;
-            seq.forEach((item, idx) => {
-                const dObj = new Date(startDate);
-                dObj.setDate(startDate.getDate() + idx);
-                if (
-                    dObj.getFullYear() === todayMid.getFullYear() &&
-                    dObj.getMonth() === todayMid.getMonth() &&
-                    dObj.getDate() === todayMid.getDate()
-                ) {
-                    matchedTodayEntry = item;
-                }
-            });
+      renderApps();
+      showToast('རྒྱབ་ལྗོངས་བརྗེས་ཟིན། (Wallpaper Updated)');
+    }
 
-            // Starts Monday: Monday = 0, ..., Sunday = 6
-            const startWeekday = (startDate.getDay() + 6) % 7;
-            const auspiciousDays = new Set([8, 10, 15, 25, 30]);
+    function toggleDynamicIsland() {
+      showToast('བེ་རི་བ་ནོར་བུའི་དྲ་ཚིགས། • Bodyig.one');
+    }
 
-            let cellsHtml = '';
-            for (let empty = 0; empty < startWeekday; empty++) {
-                cellsHtml += `<span class="py-1"></span>`;
-            }
+    function showToast(msg) {
+      const toast = document.getElementById('ios-toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
 
-            seq.forEach((item, idx) => {
-                const cellGregDate = new Date(startDate);
-                cellGregDate.setDate(startDate.getDate() + idx);
-                const gregDayNum = cellGregDate.getDate();
-                const gregFullLabel = `${gregDayNum} ${gregMonthNames[cellGregDate.getMonth()]} ${cellGregDate.getFullYear()}`;
-
-                const isToday =
-                    cellGregDate.getFullYear() === todayMid.getFullYear() &&
-                    cellGregDate.getMonth() === todayMid.getMonth() &&
-                    cellGregDate.getDate() === todayMid.getDate();
-
-                const isAuspicious = auspiciousDays.has(item.tibDay);
-                let cellClass = 'py-1.5 px-0.5 rounded-lg flex flex-col items-center justify-center leading-tight select-none transition relative ';
-                let gregSubClass = 'font-sans text-[10px] sm:text-[11px] leading-none mt-1 ';
-
-                if (isToday) {
-                    cellClass += 'bg-maroon text-white font-bold shadow-2xs ring-1 ring-saffron';
-                    gregSubClass += 'text-amber-200 font-semibold';
-                } else if (item.isDoubled) {
-                    cellClass += 'bg-sky-100/90 text-sky-950 font-bold ring-1 ring-sky-300/70';
-                    gregSubClass += 'text-sky-700 font-medium';
-                } else if (isAuspicious) {
-                    cellClass += 'bg-saffron-light/85 text-maroon font-bold';
-                    gregSubClass += 'text-maroon/80 font-medium';
-                } else {
-                    cellClass += 'text-ink hover:bg-paper';
-                    gregSubClass += 'text-muted font-medium';
-                }
-
-                const dblBadge = item.isDoubled ? `<span class="text-[8px] leading-none opacity-85">ལྷག</span>` : '';
-
-                cellsHtml += `<span class="${cellClass}" title="བོད་ཚེས་ ${toTibNum(item.tibDay)}${item.isDoubled ? ' (ལྷག)' : ''} · ${gregFullLabel}">
-                    <span class="text-sm sm:text-[15px] font-bold leading-none flex items-center gap-0.5">${toTibNum(item.tibDay)}${dblBadge}</span>
-                    <span class="${gregSubClass}">${gregDayNum}</span>
-                </span>`;
-            });
-
-            // Sync both Desktop Sidebar Calendar and Mobile Bottom Calendar
-            ['', 'mob-'].forEach(prefix => {
-                const gridEl        = document.getElementById(prefix + 'tib-cal-grid');
-                const yearEl        = document.getElementById(prefix + 'tib-cal-year');
-                const sysPillEl     = document.getElementById(prefix + 'tib-cal-sys-pill');
-                const monthDayEl    = document.getElementById(prefix + 'tib-cal-month-day');
-                const weekdayEl     = document.getElementById(prefix + 'tib-cal-weekday');
-                const skippedNoteEl = document.getElementById(prefix + 'tib-cal-skipped-note');
-                if (!gridEl || !yearEl || !monthDayEl || !weekdayEl) return;
-
-                yearEl.textContent = getTibetanYearLabel(tibYear);
-                if (sysPillEl) sysPillEl.textContent = sysTag;
-
-                if (matchedTodayEntry) {
-                    const gregTodayStr = `${today.getDate()} ${gregMonthNames[today.getMonth()]} ${today.getFullYear()}`;
-                    const dblLabel = matchedTodayEntry.isDoubled ? ' (ལྷག)' : '';
-                    monthDayEl.innerHTML = `བོད་ཟླ་ ${toTibNum(tibMonth)} ཚེས་ ${toTibNum(matchedTodayEntry.tibDay)}${dblLabel} <span class="font-sans font-normal text-amber-200 text-[11px]">(${gregTodayStr})</span>`;
-                    weekdayEl.innerHTML  = `${tibWeekdays[today.getDay()]} · <span class="font-sans">${gregRangeStr}</span>`;
-                } else {
-                    monthDayEl.textContent = `བོད་ཟླ་ ${toTibNum(tibMonth)} པ།`;
-                    weekdayEl.innerHTML  = `<span class="font-sans">${gregRangeStr}</span>`;
-                }
-
-                if (skippedNoteEl) {
-                    if (skipped.length > 0) {
-                        skippedNoteEl.textContent = `ཚེས་ཆད: ${skipped.map(toTibNum).join('་')}`;
-                    } else {
-                        skippedNoteEl.textContent = 'ཚེས་ཆད་མེད།';
-                    }
-                }
-
-                gridEl.innerHTML = cellsHtml;
-            });
-        }
-
-        function changeTibMonth(delta) {
-            calOffsetMonths += delta;
-            renderTibetanCalendar();
-        }
-
-        function resetTibMonth() {
-            calOffsetMonths = 0;
-            renderTibetanCalendar();
-        }
-
-        // Initialize on load
-        renderTibetanCalendar();
-    </script>
+    // Start app
+    window.onload = init;
+  </script>
 </body>
 </html>
