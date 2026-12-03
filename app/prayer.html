@@ -1470,6 +1470,35 @@
     // ---------------------------------------------------------------------------
     // 6. TEMPLE CANVAS RENDERING (Background, Mandala, Je Tsongkhapa, Butter Lamps)
     // ---------------------------------------------------------------------------
+    function drawSilkKhata(time) {
+      const cx = width * 0.5;
+      const archY = width < 520 ? 52 : 56;
+      const span = Math.min(width * 0.78, 520);
+      const sway = Math.sin(time * 1.4) * 4;
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 250, 240, 0.72)";
+      ctx.lineWidth = 4;
+      ctx.shadowColor = "rgba(255, 245, 215, 0.55)";
+      ctx.shadowBlur = 10;
+
+      // Ceremonial white silk Khata draped across the upper altar
+      ctx.beginPath();
+      ctx.moveTo(cx - span * 0.5, archY);
+      ctx.quadraticCurveTo(cx, archY + 26 + sway, cx + span * 0.5, archY);
+      ctx.stroke();
+
+      // Hanging Khata ends on left & right
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx - span * 0.5, archY);
+      ctx.quadraticCurveTo(cx - span * 0.52 + sway, archY + 38, cx - span * 0.49, archY + 72);
+      ctx.moveTo(cx + span * 0.5, archY);
+      ctx.quadraticCurveTo(cx + span * 0.52 + sway, archY + 38, cx + span * 0.49, archY + 72);
+      ctx.stroke();
+      ctx.restore();
+    }
+
     function drawTempleBackground(time) {
       // Rich crimson-maroon & warm golden radiance gradient (རྒྱབ་ལྗོངས་དམར་སེར་གསེར་མདངས་དང་ལྡན་པ།)
       const bgGrad = ctx.createRadialGradient(
@@ -2100,22 +2129,34 @@
         }
 
         ctx.save();
-        // Glowing lantern orb behind the wish text
-        const orbGrad = ctx.createRadialGradient(w.x, w.y, 2, w.x, w.y, 65);
-        orbGrad.addColorStop(0, `rgba(255, 200, 95, ${0.26 * w.alpha})`);
-        orbGrad.addColorStop(1, "rgba(255, 140, 20, 0)");
-        ctx.fillStyle = orbGrad;
+        const fontSize = width < 520 ? 14 : 17;
+        ctx.font = `700 ${fontSize}px 'Noto Serif Tibetan', 'Jomolhari', sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        const label = `✦ ${w.text} ✦`;
+        const metrics = ctx.measureText(label);
+        const pillW = Math.min(width - 24, metrics.width + 28);
+        const pillH = fontSize + 14;
+
+        // Luminous warm temple scroll pill behind the prayer text so it is always legible online
+        ctx.fillStyle = `rgba(38, 10, 14, ${0.78 * w.alpha})`;
+        ctx.strokeStyle = `rgba(255, 205, 95, ${0.65 * w.alpha})`;
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.arc(w.x, w.y, 65, 0, Math.PI * 2);
+        if (ctx.roundRect) {
+          ctx.roundRect(w.x - pillW * 0.5, w.y - pillH * 0.5, pillW, pillH, 999);
+        } else {
+          ctx.rect(w.x - pillW * 0.5, w.y - pillH * 0.5, pillW, pillH);
+        }
         ctx.fill();
+        ctx.stroke();
 
         // Golden calligraphic prayer text
-        ctx.font = "600 15px 'Noto Serif Tibetan', 'Cinzel', serif";
-        ctx.textAlign = "center";
-        ctx.fillStyle = `rgba(255, 232, 168, ${0.95 * w.alpha})`;
-        ctx.shadowColor = "rgba(255, 150, 30, 0.8)";
+        ctx.fillStyle = `rgba(255, 240, 185, ${0.98 * w.alpha})`;
+        ctx.shadowColor = "rgba(255, 150, 30, 0.85)";
         ctx.shadowBlur = 10;
-        ctx.fillText(`✦ ${w.text} ✦`, w.x, w.y);
+        ctx.fillText(label, w.x, w.y, width - 36);
         ctx.restore();
       }
     }
@@ -2641,9 +2682,10 @@
     });
 
     // Window Resize & Startup
-    window.addEventListener("resize", resizeCanvas);
+    function initSanctuary() {
+      if (state.initialized) return;
+      state.initialized = true;
 
-    window.onload = function () {
       updateCountButtons();
       updateChantStyleButtons();
       applyLanguage(state.lang);
@@ -2659,8 +2701,15 @@
         updateHUD();
       }
 
+      lastFrameTime = performance.now();
       requestAnimationFrame(animate);
-    };
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("load", initSanctuary);
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      setTimeout(initSanctuary, 0);
+    }
   </script>
 </body>
 </html>
