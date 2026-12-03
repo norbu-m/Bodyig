@@ -1108,14 +1108,9 @@
       } else if (count === 21) {
         rows = width < 520 ? [6, 8, 7] : [7, 7, 7];
       } else {
-        // 108 Sacred Mala arranged in tiered temple rows
-        if (width < 520) {
-          rows = [10, 12, 12, 14, 14, 14, 12, 10, 10]; // sums to 108
-        } else if (width < 900) {
-          rows = [16, 18, 20, 20, 18, 16]; // sums to 108
-        } else {
-          rows = [20, 22, 24, 22, 20]; // sums to 108
-        }
+        // 108 Sacred Mala arranged in a Stupa (མཆོད་རྟེན་གྱི་དབྱིབས་དང་བང་རིམ།)
+        // Spire (ཆོས་འཁོར།) -> Vase (བུམ་པ།) -> 4 Stepped Throne Tiers (བང་རིམ།) = 108 lamps
+        rows = [1, 3, 5, 7, 9, 11, 13, 17, 20, 22]; // sums to 108
       }
 
       const panelBottom = getMigtsemaBottomY();
@@ -1123,17 +1118,17 @@
       const bottomSafe = width < 520 ? 275 : 245;
       const usableHeight = Math.max(130, height - topSafe - bottomSafe);
       const maxCols = Math.max(...rows);
-      const horizontalMargin = Math.max(24, width * 0.06);
+      const horizontalMargin = Math.max(16, width * 0.045);
       const usableWidth = width - horizontalMargin * 2;
 
       const spacingX = usableWidth / maxCols;
       const spacingY = usableHeight / (rows.length + 0.35);
 
-      // Scale lamp radius gracefully so 108 lamps remain crisp and never overlap
+      // Scale lamp radius gracefully so 108 Stupa lamps remain crisp and never overlap
       const baseRadius = Math.min(
-        spacingX * 0.38,
-        spacingY * 0.34,
-        count === 7 ? 32 : count === 21 ? 22 : 14
+        spacingX * 0.39,
+        spacingY * 0.36,
+        count === 7 ? 32 : count === 21 ? 22 : 12
       );
 
       let index = 0;
