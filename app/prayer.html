@@ -38,8 +38,21 @@
     }
 
     .font-tibetan {
-      font-family: 'Noto Serif Tibetan', serif;
-      line-height: 1.65;
+      font-family: 'Noto Serif Tibetan', 'Jomolhari', 'Monlam Uni OuChan1', serif;
+      line-height: 1.85;
+    }
+
+    .prayer-line {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 0.5rem;
+      padding: 0.15rem 0.5rem;
+    }
+
+    .prayer-line-active {
+      color: #fff6d6;
+      background: linear-gradient(90deg, rgba(245, 180, 60, 0.06), rgba(245, 195, 95, 0.28), rgba(245, 180, 60, 0.06));
+      text-shadow: 0 0 14px rgba(255, 190, 70, 0.95), 0 0 28px rgba(255, 140, 25, 0.65);
+      transform: scale(1.02);
     }
 
     canvas {
@@ -171,24 +184,45 @@
   </header>
 
   <!-- Subtle Center Toast Notification -->
-  <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-20 pointer-events-none opacity-0 transition-all duration-500 transform -translate-y-2">
+  <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-30 pointer-events-none opacity-0 transition-all duration-500 transform -translate-y-2">
     <div class="temple-panel rounded-full px-4 py-1.5 text-xs sm:text-sm text-amber-200 font-medium shadow-lg border border-amber-400/40 whitespace-nowrap">
       <span id="toastText">May all beings be illuminated with peace</span>
     </div>
   </div>
 
-  <!-- Bottom Minimalist Action Bar: Wish Input & Light All -->
-  <footer class="fixed bottom-0 left-0 right-0 z-20 p-3 sm:p-4 flex flex-col items-center pointer-events-none">
-    <div class="w-full max-w-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pointer-events-auto">
+  <!-- Bottom Minimalist Action Bar: Five Sensory Offerings, Wish Input & Light All -->
+  <footer class="fixed bottom-0 left-0 right-0 z-20 p-3 sm:p-4 flex flex-col items-center pointer-events-none gap-2">
+    
+    <!-- Interactive Offerings Bar (Flowers, Incense, Torma/Food, Cymbals/Music) -->
+    <div id="offeringsActionBar" class="temple-panel rounded-2xl px-2.5 py-1.5 flex items-center justify-center gap-1.5 sm:gap-2.5 pointer-events-auto shadow-xl border border-amber-400/35">
+      <button type="button" data-offer="flower" class="offer-item-btn px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-300/30 text-amber-100 text-xs font-tibetan flex items-center gap-1.5 transition-all active:scale-95">
+        <span>🪷</span>
+        <span id="uiOfferFlower">མེ་ཏོག</span>
+      </button>
+      <button type="button" data-offer="incense" class="offer-item-btn px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-300/30 text-amber-100 text-xs font-tibetan flex items-center gap-1.5 transition-all active:scale-95">
+        <span>🪔</span>
+        <span id="uiOfferIncense">བདུག་སྤོས</span>
+      </button>
+      <button type="button" data-offer="food" class="offer-item-btn px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/30 border border-orange-300/30 text-amber-100 text-xs font-tibetan flex items-center gap-1.5 transition-all active:scale-95">
+        <span>🍎</span>
+        <span id="uiOfferFood">ཞལ་ཟས</span>
+      </button>
+      <button type="button" data-offer="music" class="offer-item-btn px-2.5 py-1.5 rounded-xl bg-yellow-500/15 hover:bg-yellow-500/30 border border-yellow-300/30 text-amber-100 text-xs font-tibetan flex items-center gap-1.5 transition-all active:scale-95">
+        <span>🔔</span>
+        <span id="uiOfferMusic">རོལ་མོ</span>
+      </button>
+    </div>
+
+    <div class="w-full max-w-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pointer-events-auto">
       
       <!-- Dedication / Prayer Wish Input -->
       <form id="wishForm" class="temple-panel rounded-2xl p-1.5 flex items-center flex-1 gap-1.5">
         <input
           id="wishInput"
           type="text"
-          maxlength="48"
+          maxlength="64"
           placeholder="Dedicate a prayer or wish..."
-          class="bg-transparent text-xs sm:text-sm text-amber-100 placeholder-amber-200/45 px-3 py-2 flex-1 focus:outline-none"
+          class="bg-transparent text-xs sm:text-sm text-amber-100 placeholder-amber-200/45 px-3 py-2 flex-1 focus:outline-none font-tibetan"
         />
         <button
           type="submit"
@@ -210,7 +244,7 @@
     </div>
 
     <!-- Subtle Hint -->
-    <p id="uiHintText" class="text-[11px] text-amber-200/50 mt-2 text-center">
+    <p id="uiHintText" class="text-[11px] text-amber-200/50 text-center">
       Tap or drag across the lamps to kindle light
     </p>
   </footer>
@@ -284,25 +318,141 @@
         </div>
       </div>
 
+      <!-- Expanded Temple Settings (Chant Melody, Flame Radiance, Reset) -->
+      <div class="rounded-2xl p-3.5 bg-black/30 border border-amber-400/20 space-y-3.5">
+        <div id="uiAdvancedSettingsTitle" class="text-xs font-semibold uppercase tracking-wider text-amber-300/80">
+          སྒྲིག་འགོད་ཁ་སྣོན། (Settings)
+        </div>
+
+        <!-- Migtsema Chant Melody Style -->
+        <div>
+          <div class="flex justify-between text-xs text-amber-200 mb-1.5">
+            <span id="uiChantStyleLabel">དམིགས་བརྩེ་མའི་རྟ་དབྱངས།</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-chant="monastic" class="chant-style-btn rounded-xl py-2 px-2.5 text-xs font-tibetan border border-amber-400/50 bg-amber-500/25 text-amber-100 transition-all">
+              <span id="uiChantMonastic">དགོན་པའི་རྟ་དབྱངས།</span>
+            </button>
+            <button type="button" data-chant="serene" class="chant-style-btn rounded-xl py-2 px-2.5 text-xs font-tibetan border border-amber-400/20 bg-black/25 text-amber-200/75 hover:border-amber-400/40 transition-all">
+              <span id="uiChantSerene">ཞི་བའི་དབྱངས་རྟ།</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chant Tempo Slider -->
+        <div>
+          <div class="flex justify-between text-xs text-amber-200/90 mb-1">
+            <span id="uiChantTempoLabel">རྟ་དབྱངས་འདོན་ཚད།</span>
+            <span id="chantTempoValue" class="text-amber-300 font-semibold">1.0x</span>
+          </div>
+          <input id="chantTempoSlider" type="range" min="0.7" max="1.4" step="0.1" value="1.0" class="w-full accent-amber-400 cursor-pointer h-1.5 bg-stone-800 rounded-lg">
+        </div>
+
+        <!-- Flame Radiance Slider -->
+        <div>
+          <div class="flex justify-between text-xs text-amber-200/90 mb-1">
+            <span id="uiRadianceLabel">མར་མེའི་འོད་ཤུགས།</span>
+            <span id="radianceValue" class="text-amber-300 font-semibold">100%</span>
+          </div>
+          <input id="radianceSlider" type="range" min="0.6" max="1.6" step="0.1" value="1.0" class="w-full accent-amber-400 cursor-pointer h-1.5 bg-stone-800 rounded-lg">
+        </div>
+
+        <!-- Clear / Reset Altar Offering Button -->
+        <div class="pt-1 border-t border-amber-400/15 flex justify-end">
+          <button type="button" id="clearAltarOfferingsBtn" class="px-3 py-1.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 border border-rose-400/30 text-rose-200 text-xs font-tibetan transition-all">
+            <span id="uiClearOfferingsBtn">མཆོད་པ་གཙང་བཤམས།</span>
+          </button>
+        </div>
+      </div>
+
     </div>
   </aside>
 
   <script>
-    /**
-     * ============================================================================
-     * CANDLE LIGHT OFFERING (མར་མེ་འབུལ་བ།) — COMPLETE INTERACTIVE ENGINE
-     * ============================================================================
-     */
+    // ---------------------------------------------------------------------------
+    // 1. MULTILINGUAL DICTIONARY & SACRED TIBETAN PRAYER VERSES (ཤོ་ལོ་ཀ་ཁག)
+    // ---------------------------------------------------------------------------
+    const SACRED_PRAYER_VERSES = [
+      // ༡། བྱང་ཆུབ་སེམས་མཆོག་རིན་པོ་ཆེ། (Bodhicitta Prayer)
+      [
+        "བྱང་ཆུབ་སེམས་མཆོག་རིན་པོ་ཆེ།།",
+        "མ་སྐྱེས་པ་རྣམས་སྐྱེས་གྱུར་ཅིག།",
+        "སྐྱེས་པ་ཉམས་པ་མེད་པ་ཡང་།།",
+        "གོང་ནས་གོང་དུ་འཕེལ་བར་ཤོག།"
+      ],
+      // ༢། དམིགས་བརྩེ་མ། (Migtsema Prayer)
+      [
+        "དམིགས་མེད་བརྩེ་བའི་གཏེར་ཆེན་སྤྱན་རས་གཟིགས།།",
+        "དྲི་མེད་མཁྱེན་པའི་དབང་པོ་འཇམ་དཔལ་དབྱངས།།",
+        "བདུད་དཔུང་མ་ལུས་འཇོམས་མཛད་གསང་བའི་བདག།",
+        "གངས་ཅན་མཁས་པའི་གཙུག་རྒྱན་ཙོང་ཁ་པ།།",
+        "བློ་བཟང་གྲགས་པའི་ཞབས་ལ་གསོལ་བ་འདེབས།"
+      ],
+      // ༣། ཚད་མེད་བཞིའི་སྨོན་ལམ། (Four Immeasurables)
+      [
+        "སེམས་ཅན་ཐམས་ཅད་བདེ་བ་དང་བདེ་བའི་རྒྱུ་དང་ལྡན་པར་གྱུར་ཅིག།",
+        "སེམས་ཅན་ཐམས་ཅད་སྡུག་བསྔལ་དང་སྡུག་བསྔལ་གྱི་རྒྱུ་དང་བྲལ་བར་གྱུར་ཅིག།",
+        "སེམས་ཅན་ཐམས་ཅད་སྡུག་བསྔལ་མེད་པའི་བདེ་བ་དང་མི་འབྲལ་བར་གྱུར་ཅིག།",
+        "སེམས་ཅན་ཐམས་ཅད་ཉེ་རིང་ཆགས་སྡང་གཉིས་དང་བྲལ་བའི་བཏང་སྙོམས་ལ་གནས་པར་གྱུར་ཅིག།"
+      ],
+      // ༤། མར་མེའི་སྨོན་ལམ། (Butter Lamp Offering Prayer)
+      [
+        "སྣང་གསལ་མར་མེ་འདི་ཕུལ་བསོད་ནམས་ཀྱིས།།",
+        "མ་རིག་མུན་པ་ཐམས་ཅད་རབ་བསལ་ནས།།",
+        "འགྲོ་ཀུན་ཤེས་རབ་སྣང་བ་རྒྱས་གྱུར་ཏེ།།",
+        "རྫོགས་པའི་བྱང་ཆུབ་མྱུར་དུ་ཐོབ་པར་ཤོག།"
+      ],
+      // ༥། བསྔོ་བའི་སྨོན་ལམ། (Dedication of Merit)
+      [
+        "བསོད་ནམས་འདི་ཡིས་ཐམས་ཅད་གཟིགས་པ་ཉིད།།",
+        "ཐོབ་ནས་ཉེས་པའི་དགྲ་རྣམས་ཕམ་བྱས་ཏེ།།",
+        "སྐྱེ་རྒ་ན་འཆིའི་རྦ་རླབས་འཁྲུགས་པ་ཡི།།",
+        "སྲིད་པའི་མཚོ་ལས་འགྲོ་བ་སྒྲོལ་བར་ཤོག།"
+      ]
+    ];
 
-    // ---------------------------------------------------------------------------
-    // 1. MULTILINGUAL DICTIONARY (English, Tibetan བོད་ཡིག, German)
-    // ---------------------------------------------------------------------------
+    const MIGTSEMA_LINES = SACRED_PRAYER_VERSES[1];
+    let currentPrayerCycleIndex = 0;
+
+    // 9-syllable phonetic & vowel-formant map for authentic Migtsema (དམིགས་བརྩེ་མ།) chanting
+    const MIGTSEMA_SYLLABLES = [
+      [
+        { t: "མིག", v: "i", p: 0 }, { t: "མེད", v: "e", p: 0 }, { t: "བརྩེ", v: "e", p: 1 },
+        { t: "བའི", v: "e", p: 1 }, { t: "གཏེར", v: "e", p: 2 }, { t: "ཆེན", v: "e", p: 2 },
+        { t: "སྤྱན", v: "e", p: 1 }, { t: "རས", v: "e", p: 0 }, { t: "གཟིགས", v: "i", p: -1 }
+      ],
+      [
+        { t: "དྲི", v: "i", p: 0 }, { t: "མེད", v: "e", p: 1 }, { t: "མཁྱེན", v: "e", p: 2 },
+        { t: "པའི", v: "e", p: 2 }, { t: "དབང", v: "a", p: 3 }, { t: "པོ", v: "o", p: 2 },
+        { t: "འཇམ", v: "a", p: 1 }, { t: "དཔལ", v: "e", p: 0 }, { t: "དབྱངས", v: "a", p: 0 }
+      ],
+      [
+        { t: "བདུད", v: "u", p: 1 }, { t: "དཔུང", v: "u", p: 2 }, { t: "མ", v: "a", p: 3 },
+        { t: "ལུས", v: "u", p: 4 }, { t: "འཇོམས", v: "o", p: 3 }, { t: "མཛད", v: "e", p: 2 },
+        { t: "གསང", v: "a", p: 1 }, { t: "བའི", v: "e", p: 0 }, { t: "བདག", v: "a", p: 0 }
+      ],
+      [
+        { t: "གངས", v: "a", p: 0 }, { t: "ཅན", v: "e", p: 1 }, { t: "མཁས", v: "e", p: 2 },
+        { t: "པའི", v: "e", p: 2 }, { t: "གཙུག", v: "u", p: 1 }, { t: "རྒྱན", v: "e", p: 0 },
+        { t: "ཙོང", v: "o", p: 0 }, { t: "ཁ", v: "a", p: -1 }, { t: "པ", v: "a", p: -1 }
+      ],
+      [
+        { t: "བློ", v: "o", p: -1 }, { t: "བཟང", v: "a", p: 0 }, { t: "གྲགས", v: "a", p: 0 },
+        { t: "པའི", v: "e", p: -1 }, { t: "ཞབས", v: "a", p: -1 }, { t: "ལ", v: "a", p: -2 },
+        { t: "གསོལ", v: "o", p: -2 }, { t: "བ", v: "a", p: -3 }, { t: "འདེབས", v: "e", p: -3 }
+      ]
+    ];
+
     const I18N = {
       en: {
         title: "Butter Lamp Offering",
         merit: "Merit",
         lit: "Lit",
         altar: "Altar",
+        migtsemaTitle: "Migtsema Prayer · དམིགས་བརྩེ་མ།",
+        reciteBtn: "Chant & Offer",
+        recitingBtn: "Chanting...",
+        migtsemaToast: "Migtsema chanted in sacred melody (+15 Merit)",
         wishPlaceholder: "Dedicate a prayer or wish...",
         release: "Release",
         lightAll: "Light All",
@@ -319,13 +469,31 @@
         flowSuffix: "Flow",
         unlocked: "Active",
         cost: "Merit",
+        offerFlower: "Flowers",
+        offerIncense: "Incense",
+        offerFood: "Fruit Offering",
+        offerMusic: "Cymbals / Music",
+        offerToasts: {
+          flower: "Celestial lotus blossoms offered (+4 Merit)",
+          incense: "Fragrant sandalwood incense offered (+4 Merit)",
+          food: "Abundant fresh fruits offered as Zhal-ze (+4 Merit)",
+          music: "Auspicious bells & cymbals sounded (+4 Merit)"
+        },
+        advSettingsTitle: "Additional Settings",
+        chantStyleLabel: "Migtsema Chant Melody",
+        chantMonastic: "Monastic Chant",
+        chantSerene: "Serene Bowl",
+        chantTempoLabel: "Chant Pace",
+        radianceLabel: "Flame Radiance",
+        clearOfferingsBtn: "Clear Altar Offerings",
+        clearedToast: "Altar offerings refreshed",
         allLitToast: "All lamps illuminated — may light dispel all darkness",
         wishToast: "Your prayer rises into the golden light",
         upgradeToast: "Offering unlocked for your altar",
         defaultWishes: [
+          "བློ་བཟང་གྲགས་པའི་ཞབས་ལ་གསོལ་བ་འདེབས།",
           "May all beings have peace",
-          "Compassion & wisdom for the world",
-          "Health and harmony for loved ones"
+          "Compassion & wisdom for the world"
         ],
         upgrades: {
           brassLamps: {
@@ -351,11 +519,15 @@
         merit: "བསོད་ནམས",
         lit: "སྒྲོན་མེ",
         altar: "མཆོད་ཁང་",
+        migtsemaTitle: "དམིགས་བརྩེ་མའི་གསོལ་འདེབས།",
+        reciteBtn: "རྟ་དབྱངས་འདོན་པ།",
+        recitingBtn: "གྱེར་བཞིན་པ...",
+        migtsemaToast: "དམིགས་བརྩེ་མའི་རྟ་དབྱངས་གསོལ་འདེབས་ཕུལ་ཟིན། (+༡༥ བསོད་ནམས)",
         wishPlaceholder: "སྨོན་ལམ་འདེབས་པ།...",
         release: "འབུལ་བ།",
         lightAll: "ཀུན་སྒྲོན།",
         hint: "མར་མེའི་སྟེང་དུ་རེག་ནས་འོད་སྣང་སྒྲོན་པར་མཛོད།",
-        drawerTitle: "མཆོད་པ་དང་བསོད་ནམས།",
+        drawerTitle: "མཆོད་པ་དང་སྒྲིག་འགོད།",
         drawerSubtitle: "བསོད་ནམས་ཀྱིས་མཆོད་ཁང་རྒྱ་བསྐྱེད་པ།",
         formationLabel: "མར་མེའི་གྲངས་ཚད།",
         count7: "མཆོད་མེ་བདུན།",
@@ -367,12 +539,30 @@
         flowSuffix: "རྒྱུན",
         unlocked: "ཕུལ་ཟིན",
         cost: "བསོད་ནམས",
+        offerFlower: "མེ་ཏོག",
+        offerIncense: "བདུག་སྤོས",
+        offerFood: "ཞལ་ཟས",
+        offerMusic: "རོལ་མོ",
+        offerToasts: {
+          flower: "མཛེས་པའི་མེ་ཏོག་སྣ་ཚོགས་མཆོད་པར་ཕུལ། (+༤ བསོད་ནམས)",
+          incense: "དྲི་ཞིམ་བདུག་སྤོས་མཆོད་པར་ཕུལ། (+༤ བསོད་ནམས)",
+          food: "ཞལ་ཟས་སུ་ཤིང་ཏོག་སྣ་ཚོགས་མཆོད་པར་ཕུལ། (+༤ བསོད་ནམས)",
+          music: "སྙན་པའི་རོལ་མོ་དབྱངས་སུ་བསྒྲགས། (+༤ བསོད་ནམས)"
+        },
+        advSettingsTitle: "སྒྲིག་འགོད་ཁ་སྣོན།",
+        chantStyleLabel: "དམིགས་བརྩེ་མའི་རྟ་དབྱངས།",
+        chantMonastic: "དགོན་པའི་རྟ་དབྱངས།",
+        chantSerene: "ཞི་བའི་དབྱངས་རྟ།",
+        chantTempoLabel: "རྟ་དབྱངས་འདོན་ཚད།",
+        radianceLabel: "མར་མེའི་འོད་ཤུགས།",
+        clearOfferingsBtn: "མཆོད་པ་གཙང་བཤམས།",
+        clearedToast: "མཆོད་སྟེགས་གཙང་བཤམས་བྱས་ཟིན།",
         allLitToast: "མར་མེ་ཡོངས་སུ་སྦར་ཟིན། འགྲོ་ཀུན་བདེ་བར་ཤོག",
         wishToast: "སྨོན་ལམ་འོད་སྣང་དང་ལྷན་དུ་མཁའ་ལ་འཕགས།",
         upgradeToast: "མཆོད་རྫས་གསར་པ་མཆོད་ཁང་དུ་བཤམས་ཟིན།",
         defaultWishes: [
+          "བློ་བཟང་གྲགས་པའི་ཞབས་ལ་གསོལ་བ་འདེབས།",
           "སེམས་ཅན་ཐམས་ཅད་བདེ་བ་དང་ལྡན་པར་གྱུར་ཅིག",
-          "འཛམ་གླིང་ཞི་བདེ་ཡོང་བར་ཤོག",
           "བྱམས་དང་སྙིང་རྗེ་འཕེལ་བར་ཤོག"
         ],
         upgrades: {
@@ -399,11 +589,15 @@
         merit: "Verdienst",
         lit: "Entzündet",
         altar: "Altar",
+        migtsemaTitle: "Migtsema-Gebet · དམིགས་བརྩེ་མ།",
+        reciteBtn: "Gesang & Opfer",
+        recitingBtn: "Gesang läuft...",
+        migtsemaToast: "Migtsema-Gesang ins goldene Licht gesandt (+15 Verdienst)",
         wishPlaceholder: "Einen Wunsch oder Segen widmen...",
         release: "Senden",
         lightAll: "Alle entzünden",
         hint: "Tippe oder streiche über die Lampen, um Licht zu schenken",
-        drawerTitle: "Heiligtum & Opfergaben",
+        drawerTitle: "Heiligtum & Einstellungen",
         drawerSubtitle: "Erweitere deinen Altar mit gesammeltem Verdienst",
         formationLabel: "Lampen-Anordnung",
         count7: "Sieben Schalen",
@@ -415,13 +609,31 @@
         flowSuffix: "Fluss",
         unlocked: "Aktiv",
         cost: "Verdienst",
+        offerFlower: "Blumen",
+        offerIncense: "Weihrauch",
+        offerFood: "Früchte-Gabe",
+        offerMusic: "Musik",
+        offerToasts: {
+          flower: "Himmlische Lotusblumen dargebracht (+4 Verdienst)",
+          incense: "Duftender Sandelholz-Weihrauch geopfert (+4 Verdienst)",
+          food: "Köstliche Früchte als Zhal-ze dargebracht (+4 Verdienst)",
+          music: "Segensreiche Zimbeln & Glocken erklungen (+4 Verdienst)"
+        },
+        advSettingsTitle: "Erweiterte Einstellungen",
+        chantStyleLabel: "Migtsema-Gesangsmelodie",
+        chantMonastic: "Klostergesang",
+        chantSerene: "Klangschalen",
+        chantTempoLabel: "Gesangstempo",
+        radianceLabel: "Flammen-Leuchtkraft",
+        clearOfferingsBtn: "Altar-Gaben erneuern",
+        clearedToast: "Altar-Opfergaben wurden erneuert",
         allLitToast: "Alle Lampen leuchten — möge Licht alle Dunkelheit erhellen",
         wishToast: "Dein Wunsch steigt im goldenen Licht empor",
         upgradeToast: "Neue Opfergabe auf dem Altar platziert",
         defaultWishes: [
+          "བློ་བཟང་གྲགས་པའི་ཞབས་ལ་གསོལ་བ་འདེབས།",
           "Mögen alle Wesen Frieden finden",
-          "Mitgefühl und Weisheit für die Welt",
-          "Gesundheit und Harmonie für alle"
+          "Mitgefühl und Weisheit für die Welt"
         ],
         upgrades: {
           brassLamps: {
@@ -539,6 +751,186 @@
         });
       }
 
+      /**
+       * Synthesizes shimmering Tibetan Tingsha cymbals (ཏིང་ཤགས། / རོལ་མོ།)
+       * using dual high-frequency inharmonic bell partials with gentle beat shimmer.
+       */
+      playCymbals() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const partials = [2340, 2348, 3510, 4695, 5860];
+        partials.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          const peak = (i < 2 ? 0.065 : 0.03 / i);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8 - i * 0.25);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 2.9);
+        });
+      }
+
+      /**
+       * Synthesizes a multi-formant Tibetan Monastic Choir Chant (རྟ་དབྱངས།)
+       * articulating all 9 Tibetan syllables per line with distinct vocal formants
+       * (F1/F2 vowel resonances for A, E, I, O, U), deep Dzo-ke throat sub-harmonics,
+       * natural breath vibrato, and a soft ceremonial temple drum (རྔ་) pulse.
+       */
+      playChantLine(lineIndex, durationSec = 1.6, style = "monastic") {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+
+        if (style === "serene") {
+          this.playChime(lineIndex + 1, 1.2);
+          return;
+        }
+
+        const syllables = MIGTSEMA_SYLLABLES[lineIndex % MIGTSEMA_SYLLABLES.length];
+        const stepDur = durationSec / syllables.length;
+
+        // Formant table [F1, F2] in Hz for deep male Tibetan vocal tract
+        const VOWEL_FORMANTS = {
+          a: [640, 1080],
+          e: [460, 1680],
+          i: [310, 1950],
+          o: [430, 820],
+          u: [330, 740]
+        };
+
+        // Pentatonic monastic pitch scale (Hz)
+        const PITCH_MAP = {
+          "-3": 73.42, // D2
+          "-2": 82.41, // E2
+          "-1": 87.31, // F2
+          "0":  98.00, // G2 (root)
+          "1":  110.00,// A2
+          "2":  123.47,// B2
+          "3":  130.81,// C3
+          "4":  146.83 // D3
+        };
+
+        // Create 3-voice monastic ensemble (Lead deep bass + unison slight detune + octave sub-chant)
+        const voiceMain = this.ctx.createOscillator();
+        const voiceChoir = this.ctx.createOscillator();
+        const voiceSub = this.ctx.createOscillator();
+
+        voiceMain.type = "sawtooth";
+        voiceChoir.type = "sawtooth";
+        voiceSub.type = "triangle";
+
+        // Subtle vocal vibrato LFO
+        const vibrato = this.ctx.createOscillator();
+        const vibratoGain = this.ctx.createGain();
+        vibrato.frequency.setValueAtTime(4.8, now);
+        vibratoGain.gain.setValueAtTime(1.4, now);
+        vibrato.connect(vibratoGain);
+        vibratoGain.connect(voiceMain.frequency);
+        vibratoGain.connect(voiceChoir.frequency);
+
+        // Dual parallel vocal tract formant filters (F1 chest + F2 mouth resonance)
+        const f1Filter = this.ctx.createBiquadFilter();
+        f1Filter.type = "bandpass";
+        f1Filter.Q.setValueAtTime(4.5, now);
+
+        const f2Filter = this.ctx.createBiquadFilter();
+        f2Filter.type = "bandpass";
+        f2Filter.Q.setValueAtTime(5.5, now);
+
+        const f2Gain = this.ctx.createGain();
+        f2Gain.gain.setValueAtTime(0.55, now);
+
+        const subGain = this.ctx.createGain();
+        subGain.gain.setValueAtTime(0.45, now);
+
+        const warmthLowpass = this.ctx.createBiquadFilter();
+        warmthLowpass.type = "lowpass";
+        warmthLowpass.frequency.setValueAtTime(1650, now);
+
+        const envelope = this.ctx.createGain();
+        envelope.gain.setValueAtTime(0.0001, now);
+        envelope.gain.linearRampToValueAtTime(0.22, now + 0.08);
+
+        // Articulate each of the 9 Tibetan syllables with breath dip & vowel shift
+        syllables.forEach((syl, idx) => {
+          const t = now + idx * stepDur;
+          const baseFreq = PITCH_MAP[String(syl.p)] || 98.0;
+          const [f1, f2] = VOWEL_FORMANTS[syl.v] || VOWEL_FORMANTS.a;
+
+          voiceMain.frequency.setTargetAtTime(baseFreq, t, 0.035);
+          voiceChoir.frequency.setTargetAtTime(baseFreq * 1.004, t, 0.035); // Natural choir chorus
+          voiceSub.frequency.setTargetAtTime(baseFreq * 0.5, t, 0.04);    // Deep Dzo-ke sub-harmonic
+
+          f1Filter.frequency.setTargetAtTime(f1, t, 0.03);
+          f2Filter.frequency.setTargetAtTime(f2, t, 0.03);
+
+          // Gentle syllable articulation envelope pulse
+          if (idx > 0) {
+            envelope.gain.setTargetAtTime(0.11, t - 0.02, 0.015);
+            envelope.gain.setTargetAtTime(0.22, t + 0.02, 0.025);
+          }
+        });
+
+        // Graceful breath release at end of line
+        envelope.gain.setTargetAtTime(0.0001, now + durationSec - 0.08, 0.09);
+
+        // Connect vocal graph
+        voiceMain.connect(f1Filter);
+        voiceChoir.connect(f1Filter);
+        voiceMain.connect(f2Filter);
+        voiceChoir.connect(f2Filter);
+        voiceSub.connect(subGain);
+
+        f1Filter.connect(warmthLowpass);
+        f2Filter.connect(f2Gain);
+        f2Gain.connect(warmthLowpass);
+        subGain.connect(warmthLowpass);
+
+        warmthLowpass.connect(envelope);
+        envelope.connect(this.ctx.destination);
+
+        // Soft ceremonial temple drum (Nga) heartbeat on first and fifth syllable
+        [0, stepDur * 4].forEach((offset, dIdx) => {
+          const drumOsc = this.ctx.createOscillator();
+          const drumGain = this.ctx.createGain();
+          drumOsc.type = "sine";
+          drumOsc.frequency.setValueAtTime(dIdx === 0 ? 78 : 68, now + offset);
+          drumOsc.frequency.exponentialRampToValueAtTime(38, now + offset + 0.35);
+
+          drumGain.gain.setValueAtTime(0.0001, now + offset);
+          drumGain.gain.linearRampToValueAtTime(dIdx === 0 ? 0.14 : 0.09, now + offset + 0.015);
+          drumGain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.42);
+
+          drumOsc.connect(drumGain);
+          drumGain.connect(this.ctx.destination);
+          drumOsc.start(now + offset);
+          drumOsc.stop(now + offset + 0.45);
+        });
+
+        vibrato.start(now);
+        voiceMain.start(now);
+        voiceChoir.start(now);
+        voiceSub.start(now);
+
+        const stopAt = now + durationSec + 0.25;
+        vibrato.stop(stopAt);
+        voiceMain.stop(stopAt);
+        voiceChoir.stop(stopAt);
+        voiceSub.stop(stopAt);
+      }
+
       toggleDrone() {
         this.init();
         if (!this.ctx) return this.droneActive;
@@ -617,19 +1009,25 @@
     ];
 
     const state = {
-      lang: "en",
+      lang: "bo",
       merit: 0,
       lampCount: 7,
       wickCycle: true,
+      chantStyle: "monastic",
+      chantTempo: 1.0,
+      flameRadiance: 1.0,
       combo: 0,
       lastLitTimestamp: 0,
+      migtsemaExpanded: true,
+      isReciting: false,
       unlocked: {
-        brassLamps: false,
+        brassLamps: true,
         lotusLanterns: false,
-        sevenBowls: false,
+        sevenBowls: true,
         incenseKhata: false
       },
       lamps: [],
+      altarOfferings: [],
       sparks: [],
       smoke: [],
       floatingWishes: [],
@@ -647,7 +1045,19 @@
         state.merit = Number(saved.merit) || 0;
         state.lampCount = [7, 21, 108].includes(saved.lampCount) ? saved.lampCount : 7;
         state.wickCycle = typeof saved.wickCycle === "boolean" ? saved.wickCycle : true;
-        state.lang = ["en", "bo", "de"].includes(saved.lang) ? saved.lang : "en";
+        state.lang = ["en", "bo", "de"].includes(saved.lang) ? saved.lang : "bo";
+        if (["monastic", "serene"].includes(saved.chantStyle)) {
+          state.chantStyle = saved.chantStyle;
+        }
+        if (typeof saved.chantTempo === "number") {
+          state.chantTempo = Math.min(1.4, Math.max(0.7, saved.chantTempo));
+        }
+        if (typeof saved.flameRadiance === "number") {
+          state.flameRadiance = Math.min(1.6, Math.max(0.6, saved.flameRadiance));
+        }
+        if (typeof saved.migtsemaExpanded === "boolean") {
+          state.migtsemaExpanded = saved.migtsemaExpanded;
+        }
         if (saved.unlocked) {
           state.unlocked = { ...state.unlocked, ...saved.unlocked };
         }
@@ -663,6 +1073,10 @@
           lampCount: state.lampCount,
           wickCycle: state.wickCycle,
           lang: state.lang,
+          chantStyle: state.chantStyle,
+          chantTempo: state.chantTempo,
+          flameRadiance: state.flameRadiance,
+          migtsemaExpanded: state.migtsemaExpanded,
           unlocked: state.unlocked
         }));
       } catch (e) {}
@@ -713,9 +1127,10 @@
         }
       }
 
-      const topSafe = width < 520 ? 145 : 135;
-      const bottomSafe = width < 520 ? 155 : 135;
-      const usableHeight = Math.max(200, height - topSafe - bottomSafe);
+      const panelBottom = getMigtsemaBottomY();
+      const topSafe = panelBottom + (state.unlocked.sevenBowls ? 54 : 26);
+      const bottomSafe = width < 520 ? 235 : 210;
+      const usableHeight = Math.max(140, height - topSafe - bottomSafe);
       const maxCols = Math.max(...rows);
       const horizontalMargin = Math.max(24, width * 0.06);
       const usableWidth = width - horizontalMargin * 2;
@@ -755,6 +1170,10 @@
       });
 
       updateHUD();
+    }
+
+    function getMigtsemaBottomY() {
+      return width < 520 ? 156 : 185;
     }
 
     // ---------------------------------------------------------------------------
@@ -844,19 +1263,46 @@
     function releaseFloatingWish(text) {
       const clean = (text || "").trim();
       const langPack = I18N[state.lang];
-      const finalWish = clean.length > 0
-        ? clean
-        : langPack.defaultWishes[Math.floor(Math.random() * langPack.defaultWishes.length)];
+
+      // སྨོན་ལམ་སྒྲོམ་སྟོང་པ་ཡིན་ན། བྱང་ཆུབ་སེམས་མཆོག་དང་། དམིགས་བརྩེ་མ། ཚད་མེད་བཞི། མར་མེའི་སྨོན་ལམ་སོགས་ཤོ་ལོ་ཀ་རེས་མོས་ཀྱིས་ཚིག་རྐང་རེ་རེ་བཞིན་ཆ་ཚང་འབུལ་བ།
+      if (clean.length === 0) {
+        const chosenVerse = SACRED_PRAYER_VERSES[currentPrayerCycleIndex % SACRED_PRAYER_VERSES.length];
+        currentPrayerCycleIndex++;
+
+        const stepDelay = 1400;
+        chosenVerse.forEach((lineText, idx) => {
+          setTimeout(() => {
+            state.floatingWishes.push({
+              text: lineText,
+              x: width * 0.5,
+              y: height - 155,
+              vx: 0,
+              vy: -36,
+              alpha: 0,
+              life: 0,
+              maxLife: 11.8,
+              swayPhase: idx * 0.55
+            });
+            audio.playChime(idx + 1, 1.05);
+          }, idx * stepDelay);
+        });
+
+        state.merit += 10;
+        showToast(langPack.wishToast);
+        updateHUD();
+        saveProgress();
+        return;
+      }
 
       state.floatingWishes.push({
-        text: finalWish,
-        x: width * (0.28 + Math.random() * 0.44),
-        y: height - 130,
-        vx: (Math.random() - 0.5) * 14,
-        vy: -36 - Math.random() * 14,
+        text: clean,
+        x: width * (0.32 + Math.random() * 0.36),
+        y: height - 145,
+        vx: (Math.random() - 0.5) * 10,
+        vy: -36 - Math.random() * 10,
         alpha: 0,
         life: 0,
-        maxLife: 9.5,
+        maxLife: 10.5,
         swayPhase: Math.random() * Math.PI * 2
       });
 
@@ -864,6 +1310,128 @@
       audio.playChime(4, 1.15);
       showToast(langPack.wishToast);
       updateHUD();
+      saveProgress();
+    }
+
+    /**
+     * Offers Flowers (མེ་ཏོག), Incense (བདུག་སྤོས), Sacred Torma Food (ཞལ་ཟས),
+     * or Auspicious Music/Cymbals (རོལ་མོ) onto the altar with visual & sound effects.
+     */
+    function offerSensoryItem(type) {
+      audio.init();
+      const langPack = I18N[state.lang];
+      const baseY = height - (width < 520 ? 215 : 190);
+      const spreadX = width * 0.5 + (Math.random() - 0.5) * Math.min(width * 0.68, 520);
+
+      if (state.altarOfferings.length >= 28) {
+        state.altarOfferings.shift();
+      }
+
+      state.altarOfferings.push({
+        type,
+        x: spreadX,
+        y: baseY + (Math.random() - 0.5) * 14,
+        scale: 0.1,
+        bobPhase: Math.random() * Math.PI * 2,
+        createdAt: performance.now()
+      });
+
+      if (type === "flower") {
+        audio.playChime(5, 1.0);
+        for (let i = 0; i < 14; i++) {
+          spawnSparks(spreadX + (Math.random() - 0.5) * 36, baseY - 12, 1);
+        }
+      } else if (type === "incense") {
+        audio.playChime(3, 0.95);
+        for (let i = 0; i < 8; i++) {
+          spawnSmoke(spreadX, baseY - 22);
+        }
+      } else if (type === "food") {
+        audio.playChime(2, 1.05);
+        spawnSparks(spreadX, baseY - 14, 10);
+      } else if (type === "music") {
+        audio.playCymbals();
+        for (let i = 0; i < 22; i++) {
+          spawnSparks(width * 0.5 + (Math.random() - 0.5) * 240, height * 0.45, 1);
+        }
+      }
+
+      state.merit += 4;
+      showToast(langPack.offerToasts[type]);
+      updateHUD();
+      saveProgress();
+    }
+
+    /**
+     * Recites/Chants the 5-line Migtsema (དམིགས་བརྩེ་མ།) prayer in Tibetan melody (རྟ་དབྱངས།)
+     * with golden line-by-line illumination, floating script, and Merit offering.
+     */
+    function reciteAndOfferMigtsema() {
+      if (state.isReciting) return;
+      state.isReciting = true;
+      audio.init();
+
+      // Expand scroll automatically if collapsed so user sees the glowing lines
+      if (!state.migtsemaExpanded) {
+        setMigtsemaExpanded(true);
+      }
+
+      const reciteBtnLabel = document.getElementById("uiReciteBtn");
+      const lineEls = document.querySelectorAll("#migtsemaLinesContainer .prayer-line");
+      if (reciteBtnLabel) reciteBtnLabel.textContent = I18N[state.lang].recitingBtn;
+
+      const stepMs = Math.round(1750 / state.chantTempo);
+      const lineDurSec = (stepMs / 1000) * 0.96;
+
+      MIGTSEMA_LINES.forEach((lineText, idx) => {
+        setTimeout(() => {
+          lineEls.forEach((el, i) => {
+            el.classList.toggle("prayer-line-active", i === idx);
+          });
+
+          // Chant the line in Tibetan monastic melody (རྟ་དབྱངས།) or serene bowl mode
+          audio.playChantLine(idx, lineDurSec, state.chantStyle);
+
+          // Send each sacred Tibetan line rising into the warm candlelight
+          state.floatingWishes.push({
+            text: lineText,
+            x: width * 0.5 + (idx - 2) * Math.min(34, width * 0.06),
+            y: height - 165,
+            vx: (idx - 2) * 3,
+            vy: -38,
+            alpha: 0,
+            life: 0,
+            maxLife: 10.5,
+            swayPhase: idx * 0.9
+          });
+
+          // Kindle an unlit lamp gently in harmony with each line
+          const targetLamp = state.lamps.find(l => !l.lit) || state.lamps[idx % state.lamps.length];
+          if (targetLamp) {
+            spawnSparks(targetLamp.x, targetLamp.y - targetLamp.radius * 0.5, 8);
+            if (!targetLamp.lit) {
+              igniteLamp(targetLamp, true);
+            }
+          }
+        }, idx * stepMs);
+      });
+
+      // Conclude chant with auspicious cymbals & Merit blessing
+      setTimeout(() => {
+        lineEls.forEach(el => el.classList.remove("prayer-line-active"));
+        state.isReciting = false;
+        if (reciteBtnLabel) reciteBtnLabel.textContent = I18N[state.lang].reciteBtn;
+        state.merit += 15;
+        audio.playCymbals();
+        showToast(I18N[state.lang].migtsemaToast);
+        updateHUD();
+        saveProgress();
+      }, MIGTSEMA_LINES.length * stepMs + 400);
+    }
+
+    function setMigtsemaExpanded(expanded) {
+      state.migtsemaExpanded = expanded;
+      layoutLamps(true);
       saveProgress();
     }
 
@@ -899,82 +1467,42 @@
       });
     }
 
-    // Pointer / Touch Gesture Detection on Canvas
-    function checkPointerHit(px, py) {
-      const hitPadding = state.lampCount === 108 ? 10 : 16;
-      for (let i = 0; i < state.lamps.length; i++) {
-        const l = state.lamps[i];
-        const dx = px - l.x;
-        const dy = py - l.y;
-        const hitR = l.radius + hitPadding;
-        if (dx * dx + dy * dy <= hitR * hitR) {
-          igniteLamp(l);
-        }
-      }
-    }
-
-    canvas.addEventListener("pointerdown", (e) => {
-      state.pointerDown = true;
-      state.pointerX = e.clientX;
-      state.pointerY = e.clientY;
-      audio.init();
-      checkPointerHit(e.clientX, e.clientY);
-    });
-
-    canvas.addEventListener("pointermove", (e) => {
-      state.pointerX = e.clientX;
-      state.pointerY = e.clientY;
-      if (state.pointerDown) {
-        checkPointerHit(e.clientX, e.clientY);
-      }
-    });
-
-    window.addEventListener("pointerup", () => {
-      state.pointerDown = false;
-    });
-
     // ---------------------------------------------------------------------------
-    // 6. CANVAS RENDERING (Temple Backdrop, Mandala, Altar, Lamps, Flames, FX)
+    // 6. TEMPLE CANVAS RENDERING (Background, Mandala, Je Tsongkhapa, Butter Lamps)
     // ---------------------------------------------------------------------------
     function drawTempleBackground(time) {
-      // Deep warm maroon-crimson gradient
+      // Rich crimson-maroon & warm golden radiance gradient (རྒྱབ་ལྗོངས་དམར་སེར་གསེར་མདངས་དང་ལྡན་པ།)
       const bgGrad = ctx.createRadialGradient(
-        width * 0.5, height * 0.45, 20,
-        width * 0.5, height * 0.5, Math.max(width, height) * 0.85
+        width * 0.5, height * 0.28, 15,
+        width * 0.5, height * 0.45, Math.max(width, height) * 0.9
       );
-      bgGrad.addColorStop(0, "#381116");
-      bgGrad.addColorStop(0.55, "#21090c");
-      bgGrad.addColorStop(1, "#110406");
+      bgGrad.addColorStop(0, "#7a3b0e");
+      bgGrad.addColorStop(0.28, "#5c1b12");
+      bgGrad.addColorStop(0.62, "#380d11");
+      bgGrad.addColorStop(1, "#1c0508");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Ambient collective candlelight warmth behind the altar
-      const litRatio = state.lamps.length
-        ? state.lamps.reduce((acc, l) => acc + (l.lit ? l.fuel : 0), 0) / state.lamps.length
-        : 0;
+      // Luminous golden aura behind the altar & Je Tsongkhapa
+      const auraGrad = ctx.createRadialGradient(
+        width * 0.5, height * 0.24, 10,
+        width * 0.5, height * 0.24, Math.min(width, height) * 0.52
+      );
+      auraGrad.addColorStop(0, "rgba(255, 215, 110, 0.34)");
+      auraGrad.addColorStop(0.5, "rgba(235, 145, 35, 0.14)");
+      auraGrad.addColorStop(1, "rgba(235, 145, 35, 0)");
+      ctx.fillStyle = auraGrad;
+      ctx.fillRect(0, 0, width, height);
 
-      if (litRatio > 0.01) {
-        const warmAura = ctx.createRadialGradient(
-          width * 0.5, height * 0.52, 10,
-          width * 0.5, height * 0.52, Math.max(width, height) * 0.55
-        );
-        warmAura.addColorStop(0, `rgba(255, 168, 52, ${0.18 * litRatio})`);
-        warmAura.addColorStop(0.5, `rgba(217, 95, 24, ${0.08 * litRatio})`);
-        warmAura.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = warmAura;
-        ctx.fillRect(0, 0, width, height);
-      }
-
-      // Subtle Sacred Lotus & Mandala Geometry in Background
+      // Rotating Sacred Lotus Mandala Backdrop
+      const mandalaRadius = Math.min(width, height) * 0.38;
       ctx.save();
-      ctx.translate(width * 0.5, height * 0.48);
+      ctx.translate(width * 0.5, height * 0.42);
       ctx.rotate(state.mandalaAngle);
-      const mandalaRadius = Math.min(width, height) * 0.36;
-      ctx.strokeStyle = `rgba(245, 195, 100, ${0.045 + litRatio * 0.045})`;
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(255, 210, 110, 0.14)";
+      ctx.lineWidth = 1.2;
 
-      // Concentric sacred rings
-      [0.45, 0.72, 1.0].forEach(scale => {
+      [1.0, 0.78, 0.52, 0.28].forEach(scale => {
         ctx.beginPath();
         ctx.arc(0, 0, mandalaRadius * scale, 0, Math.PI * 2);
         ctx.stroke();
@@ -995,6 +1523,9 @@
       }
       ctx.restore();
 
+      // Central Sacred Thangka Portrait of Je Tsongkhapa (རྗེ་ཙོང་ཁ་པའི་སྐུ་པར།)
+      drawJeTsongkhapaThangka(time);
+
       // Optional Upgrade: Ceremonial Silk Khata Drape at Top Altar Arch
       if (state.unlocked.incenseKhata) {
         drawSilkKhata(time);
@@ -1006,141 +1537,442 @@
       }
     }
 
-    function drawSilkKhata(time) {
+    /**
+     * Renders a luminous, detailed traditional Thangka portrait of Je Tsongkhapa (རྗེ་རིན་པོ་ཆེ།)
+     * featuring his signature tall pointed yellow Pandita hat with long lappets (པཎ་ཞྭ་སྣེ་རིང་),
+     * serene slightly smiling Tibetan countenance, monastic robes with golden brocade trim,
+     * Dharmachakra (teaching) mudra at the heart, and lotus-borne Sword of Wisdom & Prajnaparamita sutra.
+     */
+    function drawJeTsongkhapaThangka(time) {
+      const cx = width * 0.5;
+      const topY = width < 520 ? 58 : 62;
+      const thangkaH = width < 520 ? 124 : 154;
+      const scale = thangkaH / 154;
+
       ctx.save();
-      const archY = width < 520 ? 86 : 82;
-      const span = Math.min(width * 0.84, 760);
-      const leftX = width * 0.5 - span * 0.5;
-      const rightX = width * 0.5 + span * 0.5;
-      const sway = Math.sin(time * 1.1) * 4;
+      ctx.translate(cx, topY + thangkaH * 0.52);
+      ctx.scale(scale, scale);
 
-      ctx.strokeStyle = "rgba(255, 250, 240, 0.24)";
-      ctx.lineWidth = 5;
+      const pulse = 1 + Math.sin(time * 2.0) * 0.025;
+
+      // 1. Radiant Thangka Halo & Rainbow Aura (འོད་ཀྱི་དཀྱིལ་འཁོར།)
+      const nimbusGrad = ctx.createRadialGradient(0, -10, 8, 0, -10, 84 * pulse);
+      nimbusGrad.addColorStop(0, "rgba(255, 248, 205, 0.92)");
+      nimbusGrad.addColorStop(0.38, "rgba(255, 195, 70, 0.52)");
+      nimbusGrad.addColorStop(0.68, "rgba(220, 80, 35, 0.24)");
+      nimbusGrad.addColorStop(1, "rgba(220, 80, 35, 0)");
+      ctx.fillStyle = nimbusGrad;
       ctx.beginPath();
-      ctx.moveTo(leftX, archY);
-      ctx.quadraticCurveTo(width * 0.5, archY + 28 + sway, rightX, archY);
+      ctx.arc(0, -10, 84 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Inner emerald-turquoise head nimbus (དབུ་འོད་ལྗང་སེར།) typical of Tibetan Thangkas
+      const headHalo = ctx.createRadialGradient(0, -24, 3, 0, -24, 32);
+      headHalo.addColorStop(0, "rgba(180, 245, 200, 0.55)");
+      headHalo.addColorStop(0.7, "rgba(70, 175, 130, 0.35)");
+      headHalo.addColorStop(1, "rgba(255, 215, 100, 0)");
+      ctx.fillStyle = headHalo;
+      ctx.beginPath();
+      ctx.arc(0, -24, 32, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Golden ornamental Thangka arch frame with jewel finial
+      ctx.strokeStyle = "rgba(255, 218, 120, 0.65)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, -8, 60, Math.PI * 0.86, Math.PI * 2.14);
       ctx.stroke();
 
-      // Gold trim line along Khata
-      ctx.strokeStyle = "rgba(245, 195, 100, 0.32)";
+      // 2. Brocade Throne Backrest & Lotus-Moon Cushion (པདྨ་དང་ཟླ་བའི་གདན།)
+      ctx.fillStyle = "#b8293d";
+      ctx.beginPath();
+      ctx.ellipse(0, 48, 52, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffe082";
       ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(leftX, archY + 3);
-      ctx.quadraticCurveTo(width * 0.5, archY + 31 + sway, rightX, archY + 3);
       ctx.stroke();
+
+      // Detailed upper & lower lotus petals
+      for (let i = -5; i <= 5; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#f8bbd0" : "#f06292";
+        ctx.beginPath();
+        ctx.ellipse(i * 9.2, 48.5, 5.2, 4.2, i * 0.06, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(136, 14, 79, 0.45)";
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+      }
+      // White moon disc seat (ཟླ་གདན།)
+      ctx.fillStyle = "rgba(255, 250, 235, 0.9)";
+      ctx.beginPath();
+      ctx.ellipse(0, 42, 42, 6.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Crossed Legs in Vajra Posture & Crimson Monastic Lower Robe (ཤམ་ཐབས།)
+      const robeGrad = ctx.createLinearGradient(-42, -6, 42, 46);
+      robeGrad.addColorStop(0, "#8e1119");
+      robeGrad.addColorStop(0.5, "#c92a2a");
+      robeGrad.addColorStop(1, "#6b0b12");
+      ctx.fillStyle = robeGrad;
+      ctx.beginPath();
+      ctx.moveTo(-42, 43);
+      ctx.quadraticCurveTo(-38, 12, -16, -3);
+      ctx.lineTo(16, -3);
+      ctx.quadraticCurveTo(38, 12, 42, 43);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#ffd54f";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Golden Saffron Upper Shawl (ཆོས་གོས་ངུར་སྨྲིག་དང་གཟན་སེར་པོ།)
+      const shawlGrad = ctx.createLinearGradient(-24, -4, 24, 38);
+      shawlGrad.addColorStop(0, "#ffca28");
+      shawlGrad.addColorStop(0.5, "#f59f00");
+      shawlGrad.addColorStop(1, "#d97706");
+      ctx.fillStyle = shawlGrad;
+      ctx.beginPath();
+      ctx.moveTo(-22, -2);
+      ctx.quadraticCurveTo(-30, 18, -20, 38);
+      ctx.lineTo(20, 38);
+      ctx.quadraticCurveTo(30, 18, 22, -2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#b71c1c";
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      // Robe drapery folds
+      ctx.strokeStyle = "rgba(135, 25, 15, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-16, 14);
+      ctx.quadraticCurveTo(-6, 26, 8, 36);
+      ctx.moveTo(16, 14);
+      ctx.quadraticCurveTo(6, 26, -8, 36);
+      ctx.stroke();
+
+      // 4. Utpala Lotus Stems Rising to Shoulders (ཨུཏྤལ་སྟེང་གི་རལ་གྲི་དང་པོ་ཏི།)
+      ctx.strokeStyle = "#4caf50";
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.moveTo(-14, 15);
+      ctx.bezierCurveTo(-30, 10, -38, -2, -40, -18);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(14, 15);
+      ctx.bezierCurveTo(30, 10, 38, -2, 40, -18);
+      ctx.stroke();
+
+      // Right Shoulder (Viewer Left): Pink Utpala Lotus & Flaming Sword of Wisdom (ཤེས་རབ་རལ་གྲི)
+      ctx.fillStyle = "#f48fb1";
+      ctx.beginPath();
+      ctx.ellipse(-40, -18, 9, 3.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Sword hilt & golden blade
+      ctx.strokeStyle = "#ffe082";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-40, -18);
+      ctx.lineTo(-40, -40);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-44, -22);
+      ctx.lineTo(-36, -22);
+      ctx.stroke();
+      // Tip flame
+      ctx.fillStyle = "#ff6d00";
+      ctx.beginPath();
+      ctx.arc(-40, -41, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Left Shoulder (Viewer Right): Pink Utpala Lotus & Prajnaparamita Sutra (ཤེར་ཕྱིན་གླེགས་བམ།)
+      ctx.fillStyle = "#f48fb1";
+      ctx.beginPath();
+      ctx.ellipse(40, -18, 9, 3.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffd54f";
+      ctx.fillRect(32, -25, 16, 5.2);
+      ctx.strokeStyle = "#b71c1c";
+      ctx.lineWidth = 0.9;
+      ctx.strokeRect(32, -25, 16, 5.2);
+
+      // 5. Neck & Serene Realistic Tibetan Face of Je Tsongkhapa (ཞལ་རས་མཚན་དཔེ་ལྡན་པ།)
+      ctx.fillStyle = "#f5c982";
+      ctx.fillRect(-4.5, -6, 9, 6);
+
+      const faceGrad = ctx.createRadialGradient(-2, -20, 2, 0, -18, 15);
+      faceGrad.addColorStop(0, "#ffe8b3");
+      faceGrad.addColorStop(0.75, "#f7ca7e");
+      faceGrad.addColorStop(1, "#dfa34e");
+      ctx.fillStyle = faceGrad;
+      ctx.beginPath();
+      ctx.moveTo(-12.5, -24);
+      ctx.bezierCurveTo(-13, -12, -7, -5.5, 0, -5.5);
+      ctx.bezierCurveTo(7, -5.5, 13, -12, 12.5, -24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#b87924";
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      // Elongated Compassionate Ears (སྙན་མཆོག་རིང་བ།)
+      ctx.fillStyle = "#f2c174";
+      ctx.beginPath();
+      ctx.ellipse(-13.2, -17, 2.1, 5.2, 0.1, 0, Math.PI * 2);
+      ctx.ellipse(13.2, -17, 2.1, 5.2, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Arched Eyebrows, Contemplative Half-Closed Eyes, Nose & Gentle Smile
+      ctx.strokeStyle = "#3e1d0b";
+      ctx.lineWidth = 1.05;
+      // Eyebrows
+      ctx.beginPath();
+      ctx.quadraticCurveTo(-5.2, -23.5, -2.0, -21.8);
+      ctx.moveTo(8.2, -21.8);
+      ctx.quadraticCurveTo(5.2, -23.5, 2.0, -21.8);
+      ctx.stroke();
+      // Contemplative Eyes
+      ctx.beginPath();
+      ctx.arc(-5.0, -19.2, 2.4, 0.12 * Math.PI, 0.88 * Math.PI);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(5.0, -19.2, 2.4, 0.12 * Math.PI, 0.88 * Math.PI);
+      ctx.stroke();
+      // Urna dot between brows (མཛོད་སྤུ།)
+      ctx.fillStyle = "#fff8e1";
+      ctx.beginPath();
+      ctx.arc(0, -21.2, 0.9, 0, Math.PI * 2);
+      ctx.fill();
+      // Subtle Nose Bridge & Tip
+      ctx.strokeStyle = "#b07222";
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(0, -20.5);
+      ctx.lineTo(-0.8, -15.2);
+      ctx.lineTo(0.8, -14.8);
+      ctx.stroke();
+      // Warm Compassionate Lips
+      ctx.strokeStyle = "#b71c1c";
+      ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      ctx.arc(0, -12.6, 3.0, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // 6. Signature Tall Pointed Yellow Pandita Hat (པཎ་ཞྭ་སྣེ་རིང་།)
+      const hatGrad = ctx.createLinearGradient(-14, -58, 14, -24);
+      hatGrad.addColorStop(0, "#fff176");
+      hatGrad.addColorStop(0.5, "#ffca28");
+      hatGrad.addColorStop(1, "#e68a00");
+      ctx.fillStyle = hatGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, -58);
+      ctx.bezierCurveTo(-9, -46, -15, -34, -15.5, -24.5);
+      ctx.quadraticCurveTo(0, -26.5, 15.5, -24.5);
+      ctx.bezierCurveTo(15, -34, 9, -46, 0, -58);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#a6630c";
+      ctx.lineWidth = 1.05;
+      ctx.stroke();
+
+      // Central vertical rib seam of the Gelug Pandita Hat
+      ctx.strokeStyle = "rgba(180, 105, 10, 0.55)";
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(0, -56);
+      ctx.lineTo(0, -25.5);
+      ctx.stroke();
+
+      // Long Yellow Lappets (སྣེ་རིང་།) draping down over both shoulders
+      ctx.fillStyle = "#ffca28";
+      ctx.strokeStyle = "#b87314";
+      ctx.lineWidth = 0.85;
+      // Left Lappet
+      ctx.beginPath();
+      ctx.moveTo(-14.5, -24.5);
+      ctx.lineTo(-19.5, -1);
+      ctx.lineTo(-12.5, -1);
+      ctx.lineTo(-10.5, -24.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Right Lappet
+      ctx.beginPath();
+      ctx.moveTo(14.5, -24.5);
+      ctx.lineTo(19.5, -1);
+      ctx.lineTo(12.5, -1);
+      ctx.lineTo(10.5, -24.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 7. Dharmachakra (Teaching) Mudra Hands at Heart (ཆོས་འཆད་ཕྱག་རྒྱ།)
+      ctx.fillStyle = "#ffe0a3";
+      ctx.strokeStyle = "#b87924";
+      ctx.lineWidth = 0.85;
+      // Right hand (teaching gesture) & Left hand (supporting)
+      ctx.beginPath();
+      ctx.arc(-3.6, 12.5, 4.0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(3.6, 13.5, 4.0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sacred Tibetan Inscription below Lotus Throne
+      ctx.font = "700 10.5px 'Noto Serif Tibetan', serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(255, 236, 175, 0.95)";
+      ctx.shadowColor = "rgba(120, 30, 10, 0.9)";
+      ctx.shadowBlur = 4;
+      ctx.fillText("༈ རྗེ་ཙོང་ཁ་པ་ཆེན་པོ།", 0, 66);
+
       ctx.restore();
     }
 
     function drawSevenWaterBowls() {
-      const shelfY = width < 520 ? 114 : 108;
+      const shelfY = getMigtsemaBottomY() + 26;
       const bowlCount = 7;
-      const totalW = Math.min(width * 0.76, 480);
+      const totalW = Math.min(width * 0.78, 500);
       const step = totalW / (bowlCount - 1);
       const startX = width * 0.5 - totalW * 0.5;
 
       // Subtle altar ledge
-      ctx.fillStyle = "rgba(245, 195, 100, 0.14)";
-      ctx.fillRect(startX - 24, shelfY + 7, totalW + 48, 2);
+      ctx.fillStyle = "rgba(245, 195, 100, 0.22)";
+      ctx.fillRect(startX - 28, shelfY + 9, totalW + 56, 2.5);
 
       for (let i = 0; i < bowlCount; i++) {
         const bx = startX + i * step;
         ctx.save();
         // Golden offering bowl
-        const grad = ctx.createLinearGradient(bx - 12, shelfY, bx + 12, shelfY + 8);
+        const grad = ctx.createLinearGradient(bx - 14, shelfY, bx + 14, shelfY + 10);
         grad.addColorStop(0, "#b87a24");
         grad.addColorStop(0.5, "#f7cf78");
         grad.addColorStop(1, "#8f5914");
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(bx, shelfY, 11, 0, Math.PI, false);
+        ctx.arc(bx, shelfY, 13, 0, Math.PI, false);
         ctx.fill();
 
         // Shimmering pure water meniscus
-        ctx.fillStyle = "rgba(180, 230, 255, 0.55)";
+        ctx.fillStyle = "rgba(185, 235, 255, 0.65)";
         ctx.beginPath();
-        ctx.ellipse(bx, shelfY, 9.5, 2.2, 0, 0, Math.PI * 2);
+        ctx.ellipse(bx, shelfY, 11, 2.6, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
     }
 
     function drawSingleLamp(lamp, time) {
-      const { x, y, radius, lit, fuel, flickerPhase, flickerSpeed, igniteAnim } = lamp;
-      const r = radius;
-
+      const { x, y, radius: r, lit, fuel, flickerPhase, flickerSpeed, igniteAnim } = lamp;
       ctx.save();
 
-      // 1. Altar Shelf Shadow under each lamp
-      ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+      // 1. Subtle Altar Coaster / Shadow
+      ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
       ctx.beginPath();
-      ctx.ellipse(x, y + r * 0.62, r * 0.85, r * 0.22, 0, 0, Math.PI * 2);
+      ctx.ellipse(x, y + r * 0.68, r * 0.78, r * 0.22, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Optional Upgrade: Lotus Floating Lantern Petals around base
+      // 2. Optional Upgrade: Floating Lotus Lantern Petals
       if (state.unlocked.lotusLanterns) {
         const petalCount = 8;
         for (let p = 0; p < petalCount; p++) {
-          const angle = (p / petalCount) * Math.PI + Math.PI * 0.05;
-          const px = x + Math.cos(angle) * (r * 0.72);
-          const py = y + r * 0.34 + Math.sin(angle) * (r * 0.18);
+          const a = (p / petalCount) * Math.PI * 2 + time * 0.2;
+          const px = x + Math.cos(a) * r * 0.72;
+          const py = y + r * 0.32 + Math.sin(a) * r * 0.24;
           ctx.fillStyle = lit
-            ? "rgba(255, 165, 185, 0.55)"
-            : "rgba(215, 125, 145, 0.26)";
+            ? "rgba(255, 195, 215, 0.48)"
+            : "rgba(180, 115, 135, 0.22)";
           ctx.beginPath();
-          ctx.ellipse(px, py, r * 0.32, r * 0.15, angle * 0.35, 0, Math.PI * 2);
+          ctx.ellipse(px, py, r * 0.36, r * 0.16, a, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // 3. Traditional Tibetan Butter Lamp Chalice (Stem + Base + Cup)
+      // 3. Traditional Tibetan Butter Lamp Chalice (མཆོད་ཀོང་བོད་པའི་རྣམ་པ།)
       const isBrass = state.unlocked.brassLamps;
-      const cupGrad = ctx.createLinearGradient(x - r * 0.8, y - r * 0.2, x + r * 0.8, y + r * 0.5);
+      const cupGrad = ctx.createLinearGradient(x - r * 0.85, y - r * 0.25, x + r * 0.85, y + r * 0.65);
       if (isBrass) {
-        cupGrad.addColorStop(0, "#9e6318");
-        cupGrad.addColorStop(0.45, "#ffd982");
-        cupGrad.addColorStop(0.8, "#c78326");
-        cupGrad.addColorStop(1, "#70410b");
+        cupGrad.addColorStop(0, "#8f5412");
+        cupGrad.addColorStop(0.32, "#ffd97d");
+        cupGrad.addColorStop(0.68, "#d99228");
+        cupGrad.addColorStop(1, "#663908");
       } else {
-        cupGrad.addColorStop(0, "#7c4918");
-        cupGrad.addColorStop(0.5, "#d89c4a");
-        cupGrad.addColorStop(1, "#59300c");
+        cupGrad.addColorStop(0, "#754214");
+        cupGrad.addColorStop(0.45, "#e0a34c");
+        cupGrad.addColorStop(1, "#522b09");
       }
 
-      // Pedestal foot
+      // ཞབས་རྟེན། (Stepped Lotus Pedestal Foot)
       ctx.fillStyle = cupGrad;
       ctx.beginPath();
-      ctx.ellipse(x, y + r * 0.52, r * 0.52, r * 0.14, 0, 0, Math.PI * 2);
+      ctx.ellipse(x, y + r * 0.62, r * 0.62, r * 0.16, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Stem
-      ctx.fillRect(x - r * 0.12, y + r * 0.22, r * 0.24, r * 0.3);
-
-      // Chalice Bowl
       ctx.beginPath();
-      ctx.moveTo(x - r * 0.78, y - r * 0.05);
-      ctx.quadraticCurveTo(x - r * 0.65, y + r * 0.34, x, y + r * 0.34);
-      ctx.quadraticCurveTo(x + r * 0.65, y + r * 0.34, x + r * 0.78, y - r * 0.05);
+      ctx.ellipse(x, y + r * 0.54, r * 0.48, r * 0.13, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // སྐེད་པ་དང་རིལ་བུ། (Tapered Tibetan Stem & Central Knop Ring)
+      ctx.beginPath();
+      ctx.moveTo(x - r * 0.18, y + r * 0.52);
+      ctx.lineTo(x - r * 0.11, y + r * 0.24);
+      ctx.lineTo(x + r * 0.11, y + r * 0.24);
+      ctx.lineTo(x + r * 0.18, y + r * 0.52);
       ctx.closePath();
       ctx.fill();
 
-      // Rim of the butter lamp
-      ctx.fillStyle = lit ? "#ffe49e" : "#a37036";
+      // Central decorative knop ring on stem
+      ctx.fillStyle = lit ? "#ffe6a3" : "#b87b32";
       ctx.beginPath();
-      ctx.ellipse(x, y - r * 0.05, r * 0.78, r * 0.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(x, y + r * 0.39, r * 0.21, r * 0.075, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // མཆོད་ཀོང་གི་ཕོར་པ། (Wide Flared Tibetan Butter Lamp Bowl)
+      ctx.fillStyle = cupGrad;
+      ctx.beginPath();
+      ctx.moveTo(x - r * 0.88, y - r * 0.08);
+      ctx.bezierCurveTo(
+        x - r * 0.82, y + r * 0.22,
+        x - r * 0.42, y + r * 0.29,
+        x, y + r * 0.29
+      );
+      ctx.bezierCurveTo(
+        x + r * 0.42, y + r * 0.29,
+        x + r * 0.82, y + r * 0.22,
+        x + r * 0.88, y - r * 0.08
+      );
+      ctx.closePath();
+      ctx.fill();
+
+      // Engraved decorative band below rim
+      ctx.strokeStyle = lit ? "rgba(255, 240, 185, 0.65)" : "rgba(92, 48, 12, 0.55)";
+      ctx.lineWidth = Math.max(1, r * 0.05);
+      ctx.beginPath();
+      ctx.arc(x, y - r * 0.02, r * 0.72, 0.18 * Math.PI, 0.82 * Math.PI);
+      ctx.stroke();
+
+      // Flared Lip / Rim of the Tibetan Chökong
+      ctx.fillStyle = lit ? "#ffe8a6" : "#b57c3a";
+      ctx.beginPath();
+      ctx.ellipse(x, y - r * 0.08, r * 0.88, r * 0.22, 0, 0, Math.PI * 2);
       ctx.fill();
 
       // Clarified butter pool inside cup
       ctx.fillStyle = lit ? "#f7b334" : "#6e471b";
       ctx.beginPath();
-      ctx.ellipse(x, y - r * 0.05, r * 0.64, r * 0.14, 0, 0, Math.PI * 2);
+      ctx.ellipse(x, y - r * 0.08, r * 0.73, r * 0.16, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Central wick
+      // Central wick (སྡོང་རས།)
       ctx.strokeStyle = lit ? "#fff5d6" : "#382210";
       ctx.lineWidth = Math.max(1.4, r * 0.08);
       ctx.beginPath();
-      ctx.moveTo(x, y - r * 0.05);
-      ctx.lineTo(x, y - r * 0.22);
+      ctx.moveTo(x, y - r * 0.08);
+      ctx.lineTo(x, y - r * 0.25);
       ctx.stroke();
 
       // 4. Organic Flickering Flame & Radial Halo when Lit
@@ -1153,15 +1985,15 @@
         const flameBaseY = y - r * 0.18;
         const flameHeight = r * 1.15 * scalePulse;
         const flameWidth = r * 0.42 * scalePulse;
-
-        // Soft warm radial aura
-        const glowRadius = r * (2.6 + (isBrass ? 0.5 : 0)) * (0.7 + fuel * 0.3);
+        // Soft warm radial aura scaled by Flame Radiance setting
+        const radBoost = state.flameRadiance;
+        const glowRadius = r * (2.6 + (isBrass ? 0.5 : 0)) * (0.7 + fuel * 0.3) * radBoost;
         const halo = ctx.createRadialGradient(
           x + swayX * 0.5, flameBaseY - flameHeight * 0.45, 1,
           x + swayX * 0.5, flameBaseY - flameHeight * 0.45, glowRadius
         );
-        halo.addColorStop(0, `rgba(255, 210, 110, ${0.48 * fuel})`);
-        halo.addColorStop(0.45, `rgba(255, 130, 28, ${0.2 * fuel})`);
+        halo.addColorStop(0, `rgba(255, 210, 110, ${Math.min(0.85, 0.48 * fuel * radBoost)})`);
+        halo.addColorStop(0.45, `rgba(255, 130, 28, ${Math.min(0.5, 0.2 * fuel * radBoost)})`);
         halo.addColorStop(1, "rgba(255, 90, 0, 0)");
 
         ctx.fillStyle = halo;
@@ -1278,7 +2110,7 @@
         ctx.fill();
 
         // Golden calligraphic prayer text
-        ctx.font = "600 15px 'Cinzel', 'Noto Serif Tibetan', serif";
+        ctx.font = "600 15px 'Noto Serif Tibetan', 'Cinzel', serif";
         ctx.textAlign = "center";
         ctx.fillStyle = `rgba(255, 232, 168, ${0.95 * w.alpha})`;
         ctx.shadowColor = "rgba(255, 150, 30, 0.8)";
@@ -1356,10 +2188,149 @@
         drawSingleLamp(state.lamps[i], timeSec);
       }
 
+      drawAltarOfferings(timeSec, dt);
       drawParticles(dt);
 
       requestAnimationFrame(animate);
     }
+
+    /**
+     * Renders offered Flowers (མེ་ཏོག), Incense (བདུག་སྤོས), Torma Food (ཞལ་ཟས),
+     * and Auspicious Cymbals/Music (རོལ་མོ) arranged along the lower altar table.
+     */
+    function drawAltarOfferings(time, dt) {
+      for (let i = 0; i < state.altarOfferings.length; i++) {
+        const item = state.altarOfferings[i];
+        if (item.scale < 1) {
+          item.scale = Math.min(1, item.scale + dt * 4);
+        }
+        const bob = Math.sin(time * 2 + item.bobPhase) * 2;
+
+        ctx.save();
+        ctx.translate(item.x, item.y + bob);
+        ctx.scale(item.scale, item.scale);
+
+        // Soft golden pedestal plate
+      ctx.fillStyle = "rgba(245, 195, 100, 0.28)";
+      ctx.beginPath();
+      ctx.ellipse(0, 9, 19, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.scale(1.22, 1.22);
+
+      if (item.type === "flower") {
+        // Lotus blossom offering
+        const petals = 8;
+        for (let p = 0; p < petals; p++) {
+          const a = (p / petals) * Math.PI * 2 + time * 0.15;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.fillStyle = p % 2 === 0 ? "rgba(255, 145, 175, 0.92)" : "rgba(255, 200, 215, 0.9)";
+          ctx.beginPath();
+          ctx.ellipse(0, -7, 4.2, 8.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = "#ffd54f";
+        ctx.beginPath();
+        ctx.arc(0, 0, 4, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (item.type === "incense") {
+        // Brass incense burner with 3 glowing sticks
+        ctx.fillStyle = "#d99b38";
+        ctx.beginPath();
+        ctx.arc(0, 2, 9, 0, Math.PI, false);
+        ctx.fill();
+        [-4, 0, 4].forEach((offset, idx) => {
+          ctx.strokeStyle = "#8d4e24";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(offset * 0.5, 2);
+          ctx.lineTo(offset * 1.4, -14 - idx);
+          ctx.stroke();
+
+          ctx.fillStyle = "#ff7043";
+          ctx.beginPath();
+          ctx.arc(offset * 1.4, -14 - idx, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        if (Math.random() < dt * 2.5) {
+          spawnSmoke(item.x, item.y - 16);
+        }
+      } else if (item.type === "food") {
+        // ཞལ་ཟས་སུ་ཤིང་ཏོག་སྣ་ཚོགས། (Assorted Fruit Offering Platter: Banana, Apple, Orange, Grapes)
+        // Golden offering platter rim
+        ctx.fillStyle = "#e6a93b";
+        ctx.beginPath();
+        ctx.ellipse(0, 5, 16, 4.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Banana (ངང་ལག) curved behind
+        ctx.strokeStyle = "#fdd835";
+        ctx.lineWidth = 3.6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(1, -4, 10, -0.85 * Math.PI, -0.15 * Math.PI);
+        ctx.stroke();
+
+        // Purple Grapes cluster (རྒུན་འབྲུམ) on the right
+        ctx.fillStyle = "#8e24aa";
+        [[6, -2], [9, -1], [7.5, 1.5], [10.5, 1.5], [9, 3.5]].forEach(([gx, gy]) => {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Red Apple (ཀུ་ཤུ) on the left
+        ctx.fillStyle = "#e53935";
+        ctx.beginPath();
+        ctx.arc(-5.5, 0, 5.2, 0, Math.PI * 2);
+        ctx.fill();
+        // Apple highlight & leaf
+        ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+        ctx.beginPath();
+        ctx.arc(-7, -1.8, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#43a047";
+        ctx.beginPath();
+        ctx.ellipse(-4.5, -5.5, 2.6, 1.3, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Mandarin Orange (ཚ་ལུ་མ) in front-center
+        ctx.fillStyle = "#fb8c00";
+        ctx.beginPath();
+        ctx.arc(1.5, 1.5, 4.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 243, 224, 0.35)";
+        ctx.beginPath();
+        ctx.arc(0.2, 0, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (item.type === "music") {
+        // Golden Tingsha cymbals with silk cord
+        const shimmer = Math.sin(time * 8 + item.bobPhase) * 1.5;
+        ctx.strokeStyle = "#ef5350";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-6, -3);
+        ctx.quadraticCurveTo(0, -15, 6, -3);
+        ctx.stroke();
+
+        [-6 - shimmer * 0.3, 6 + shimmer * 0.3].forEach(cx => {
+          ctx.fillStyle = "#ffd54f";
+          ctx.beginPath();
+          ctx.ellipse(cx, 0, 6.5, 3.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#b27616";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+      }
+
+      ctx.restore();
+      ctx.restore();
+    }
+  }
 
     // ---------------------------------------------------------------------------
     // 8. UI SYNCHRONIZATION, DRAWER & CONTROLS
@@ -1463,6 +2434,14 @@
       document.getElementById("uiMeritLabel").textContent = t.merit;
       document.getElementById("uiLitLabel").textContent = t.lit;
       document.getElementById("uiAltarBtn").textContent = t.altar;
+      const migtsemaTitleEl = document.getElementById("uiMigtsemaTitle");
+      if (migtsemaTitleEl) migtsemaTitleEl.textContent = t.migtsemaTitle;
+      const reciteBtnEl = document.getElementById("uiReciteBtn");
+      if (reciteBtnEl) reciteBtnEl.textContent = state.isReciting ? t.recitingBtn : t.reciteBtn;
+      document.getElementById("uiOfferFlower").textContent = t.offerFlower;
+      document.getElementById("uiOfferIncense").textContent = t.offerIncense;
+      document.getElementById("uiOfferFood").textContent = t.offerFood;
+      document.getElementById("uiOfferMusic").textContent = t.offerMusic;
       document.getElementById("wishInput").placeholder = t.wishPlaceholder;
       document.getElementById("uiOfferWishBtn").textContent = t.release;
       document.getElementById("uiLightAllBtn").textContent = t.lightAll;
@@ -1476,6 +2455,13 @@
       document.getElementById("uiUpgradesLabel").textContent = t.upgradesLabel;
       document.getElementById("uiFlowModeTitle").textContent = t.flowModeTitle;
       document.getElementById("uiFlowModeDesc").textContent = t.flowModeDesc;
+      document.getElementById("uiAdvancedSettingsTitle").textContent = t.advSettingsTitle;
+      document.getElementById("uiChantStyleLabel").textContent = t.chantStyleLabel;
+      document.getElementById("uiChantMonastic").textContent = t.chantMonastic;
+      document.getElementById("uiChantSerene").textContent = t.chantSerene;
+      document.getElementById("uiChantTempoLabel").textContent = t.chantTempoLabel;
+      document.getElementById("uiRadianceLabel").textContent = t.radianceLabel;
+      document.getElementById("uiClearOfferingsBtn").textContent = t.clearOfferingsBtn;
 
       // Update active language pill styling
       document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -1490,6 +2476,12 @@
     }
 
     // Wire up UI Event Listeners
+    document.querySelectorAll(".offer-item-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        offerSensoryItem(btn.getAttribute("data-offer"));
+      });
+    });
+
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         applyLanguage(btn.getAttribute("data-lang"));
@@ -1570,12 +2562,92 @@
       saveProgress();
     });
 
+    // Chant Melody Style Buttons
+    function updateChantStyleButtons() {
+      document.querySelectorAll(".chant-style-btn").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-chant") === state.chantStyle;
+        btn.className = isCurrent
+          ? "chant-style-btn rounded-xl py-2 px-2.5 text-xs font-tibetan border border-amber-400/50 bg-amber-500/25 text-amber-100 transition-all"
+          : "chant-style-btn rounded-xl py-2 px-2.5 text-xs font-tibetan border border-amber-400/20 bg-black/25 text-amber-200/75 hover:border-amber-400/40 transition-all";
+      });
+    }
+
+    document.querySelectorAll(".chant-style-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.chantStyle = btn.getAttribute("data-chant");
+        updateChantStyleButtons();
+        audio.playChantLine(0, 0.85, state.chantStyle);
+        saveProgress();
+      });
+    });
+
+    // Chant Tempo Slider
+    const tempoSlider = document.getElementById("chantTempoSlider");
+    const tempoValLabel = document.getElementById("chantTempoValue");
+    tempoSlider.value = state.chantTempo;
+    tempoValLabel.textContent = `${state.chantTempo.toFixed(1)}x`;
+    tempoSlider.addEventListener("input", (e) => {
+      state.chantTempo = parseFloat(e.target.value);
+      tempoValLabel.textContent = `${state.chantTempo.toFixed(1)}x`;
+      saveProgress();
+    });
+
+    // Flame Radiance Slider
+    const radianceSlider = document.getElementById("radianceSlider");
+    const radianceValLabel = document.getElementById("radianceValue");
+    radianceSlider.value = state.flameRadiance;
+    radianceValLabel.textContent = `${Math.round(state.flameRadiance * 100)}%`;
+    radianceSlider.addEventListener("input", (e) => {
+      state.flameRadiance = parseFloat(e.target.value);
+      radianceValLabel.textContent = `${Math.round(state.flameRadiance * 100)}%`;
+      saveProgress();
+    });
+
+    // Clear Altar Offerings Button
+    document.getElementById("clearAltarOfferingsBtn").addEventListener("click", () => {
+      state.altarOfferings = [];
+      showToast(I18N[state.lang].clearedToast);
+    });
+
+    // Interactive Pointer & Touch Lamp Lighting on Canvas
+    function checkLampHit(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      for (let i = 0; i < state.lamps.length; i++) {
+        const lamp = state.lamps[i];
+        const hitR = Math.max(lamp.radius * 1.45, 22);
+        const dx = px - lamp.x;
+        const dy = py - lamp.y;
+        if (dx * dx + dy * dy <= hitR * hitR) {
+          igniteLamp(lamp);
+        }
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      state.pointerDown = true;
+      audio.init();
+      checkLampHit(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!state.pointerDown) return;
+      checkLampHit(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("pointerup", () => {
+      state.pointerDown = false;
+    });
+
     // Window Resize & Startup
     window.addEventListener("resize", resizeCanvas);
 
     window.onload = function () {
       updateCountButtons();
+      updateChantStyleButtons();
       applyLanguage(state.lang);
+
       resizeCanvas();
 
       // Pre-light the center lamp softly as an inviting welcome
