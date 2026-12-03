@@ -911,11 +911,29 @@
     // App State
     const STORAGE_KEY = 'bodyig_one_hhdl_quiz_v1';
     const CERT_STORAGE_KEY = 'bodyig_one_hhdl_cert_v1';
-    let userAnswers = {}; // { [age]: { selected: number, isCorrect: boolean } }
+    let userAnswers = {}; // { [age]: { selected: number, isCorrect: boolean, order?: number[] } }
+    let questionOptionOrders = {}; // { [age]: number[] } maps displayed index (0..3) -> original option index (0..3)
     let certProfile = { name: '', bio: '', date: '', font: 'jomolhari' };
     let currentRange = { start: 1, end: 90, label: 'དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་ཆ་ཚང་།' };
     let currentAge = 1;
     let gridFilter = 'all';
+
+    // Generate or retrieve randomized option order [0,1,2,3] for a question
+    function getOptionOrderForAge(age) {
+      if (userAnswers[age] && Array.isArray(userAnswers[age].order) && userAnswers[age].order.length === 4) {
+        questionOptionOrders[age] = userAnswers[age].order;
+        return userAnswers[age].order;
+      }
+      if (!questionOptionOrders[age]) {
+        const order = [0, 1, 2, 3];
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        questionOptionOrders[age] = order;
+      }
+      return questionOptionOrders[age];
+    }
 
     // Initialize Theme
     function initTheme() {
@@ -1142,12 +1160,15 @@
         retryBtn.classList.add('hidden');
       }
 
-      // Render 4 Tibetan Options (ཀ་ ཁ་ ག་ ང་)
+      // Render 4 Tibetan Options (ཀ་ ཁ་ ག་ ང་) in randomized order
       const tibPrefixes = ['ཀ', 'ཁ', 'ག', 'ང'];
       const optionsContainer = document.getElementById('q-options');
       optionsContainer.innerHTML = '';
 
-      qObj.options.forEach((optText, idx) => {
+      const optionOrder = getOptionOrderForAge(age);
+
+      optionOrder.forEach((origIdx, displayIdx) => {
+        const optText = qObj.options[origIdx];
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.disabled = Boolean(recorded);
@@ -1158,10 +1179,10 @@
         if (!recorded) {
           btnClass += 'border-[#E6DAC3] dark:border-[#3A322C] bg-[#FAF6EE]/70 dark:bg-[#1C1816] hover:border-[#7A1C1C] dark:hover:border-amber-400 hover:bg-amber-50/70 dark:hover:bg-[#2B241F]';
           badgeClass += 'bg-[#7A1C1C] text-amber-200';
-        } else if (idx === qObj.answer) {
+        } else if (origIdx === qObj.answer) {
           btnClass += 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100';
           badgeClass += 'bg-emerald-600 text-white';
-        } else if (idx === recorded.selected && !recorded.isCorrect) {
+        } else if (origIdx === recorded.selected && !recorded.isCorrect) {
           btnClass += 'border-rose-600 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100';
           badgeClass += 'bg-rose-600 text-white';
         } else {
@@ -1170,9 +1191,9 @@
         }
 
         btn.className = btnClass;
-        btn.onclick = () => submitAnswer(age, idx);
+        btn.onclick = () => submitAnswer(age, origIdx);
         btn.innerHTML = `
-          <span class="${badgeClass}">${tibPrefixes[idx]}</span>
+          <span class="${badgeClass}">${tibPrefixes[displayIdx]}</span>
           <span class="flex-1">${optText}</span>
         `;
         optionsContainer.appendChild(btn);
@@ -1208,12 +1229,14 @@
     }
 
     // Submit Answer
-    function submitAnswer(age, selectedIdx) {
+    function submitAnswer(age, selectedOrigIdx) {
       const qObj = QUIZ_DATA.find(item => item.age === age);
       if (!qObj) return;
+      const order = getOptionOrderForAge(age);
       userAnswers[age] = {
-        selected: selectedIdx,
-        isCorrect: selectedIdx === qObj.answer
+        selected: selectedOrigIdx,
+        isCorrect: selectedOrigIdx === qObj.answer,
+        order
       };
       saveState();
       updateGlobalStats();
@@ -1223,6 +1246,7 @@
     // Retry Incorrect Question
     function retryCurrentQuestion() {
       delete userAnswers[currentAge];
+      delete questionOptionOrders[currentAge];
       saveState();
       updateGlobalStats();
       renderQuestion(currentAge);
@@ -1914,6 +1938,7 @@
 
     function confirmResetAll() {
       userAnswers = {};
+      questionOptionOrders = {};
       certProfile = { name: '', bio: '', date: '', font: 'jomolhari' };
       saveState();
       saveCertProfile();
