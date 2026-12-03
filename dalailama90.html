@@ -484,18 +484,8 @@
 
                 <!-- Bottom-Center Official Seal Emblem (www.bodyig.one) -->
                 <div class="flex justify-center">
-                  <div class="w-28 h-28 rounded-full bg-black p-1.5 border-2 border-[#7A1C1C] shadow-md flex items-center justify-center overflow-hidden" title="བོད་ཡིག་དྲ་བའི་ལས་ཐམ། • www.bodyig.one">
-                    <svg class="w-full h-full" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="120" cy="120" r="112" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="4 3" />
-                      <path id="sampleSealRingPath" d="M 120, 120 m -84, 0 a 84,84 0 1,1 168,0 a 84,84 0 1,1 -168,0" fill="none" />
-                      <text fill="#E0F2FE" font-size="14" font-weight="700" letter-spacing="2">
-                        <textPath href="#sampleSealRingPath" startOffset="2%">ཀ་ཁ་ག་ང་། ཅ་ཆ་ཇ་ཉ། ཏ་ཐ་ད་ན། པ་ཕ་བ་མ། ཙ་ཚ་ཛ་ཝ། ཞ་ཟ་འ་ཡ། ར་ལ་ཤ་ས། ཧ་ཨ།</textPath>
-                      </text>
-                      <polygon points="120,58 178,168 62,168" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" />
-                      <text x="120" y="114" text-anchor="middle" fill="#111827" font-size="24" font-weight="800">བོད།</text>
-                      <text x="120" y="140" text-anchor="middle" fill="#111827" font-size="20" font-weight="800">སྐད་ཡིག</text>
-                      <text x="120" y="160" text-anchor="middle" fill="#111827" font-size="14" font-weight="800" font-family="sans-serif">www.bodyig.one</text>
-                    </svg>
+                  <div class="w-28 h-28 rounded-full bg-transparent flex items-center justify-center overflow-hidden" title="བོད་ཡིག་དྲ་བའི་ལས་ཐམ། • www.bodyig.one">
+                    <img src="https://ai.tibet-corner.ch/BodyigOneLogo2.png" alt="བོད་ཡིག་དྲ་བའི་ལས་ཐམ། • www.bodyig.one" class="w-full h-full object-contain" />
                   </div>
                 </div>
 
@@ -597,9 +587,9 @@
               </button>
             </div>
           </div>
-
-          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <button type="submit" class="px-8 py-3.5 rounded-2xl bg-[#7A1C1C] hover:bg-[#561111] text-white font-bold text-base shadow-lg transition flex items-center gap-2">
+          <div class="pt-2 flex flex-col items-center justify-center gap-3">
+            <div id="cert-form-feedback" class="hidden w-full max-w-xl rounded-2xl px-4 py-3 text-center text-xs sm:text-sm font-bold"></div>
+            <button id="btn-generate-cert" type="button" onclick="handleGenerateCertificate(event)" class="px-8 py-3.5 rounded-2xl bg-[#7A1C1C] hover:bg-[#561111] text-white font-bold text-base shadow-lg transition flex items-center gap-2 cursor-pointer">
               <span>གཟེངས་བསྟོད་ལག་ཁྱེར་བཟོ་བ།</span>
               <span>✦</span>
             </button>
@@ -671,6 +661,19 @@
               <div id="cert-view-name" class="text-2xl sm:text-4xl font-bold text-[#1F1A17] border-b-2 border-[#D97706] inline-block px-8 pb-1">
                 བསྟན་འཛིན་རྣམ་རྒྱལ།
               </div>
+
+              <div class="max-w-2xl mx-auto rounded-2xl bg-white/85 border border-[#DFC394] px-5 py-3.5">
+                <div class="text-xs font-bold text-[#7A1C1C] mb-1">ལོ་རྒྱུས་མདོ་བསྡུས།</div>
+                <p id="cert-view-bio" class="text-sm sm:text-base text-[#2D2926]">
+                  བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་ལ་དོ་སྣང་ཆེ་བའི་སློབ་གཉེར་བ་ཞིག་ཡིན།
+                </p>
+              </div>
+
+              <p id="cert-view-citation" class="max-w-3xl mx-auto text-sm sm:text-base text-[#231F20] leading-loose pt-1">
+                གོང་གསལ་བསྟན་འཛིན་རྣམ་རྒྱལ་མཆོག་ནས་བོད་ཡིག་དྲ་བ་ (bodyig.one) ཡིས་གོ་སྒྲིག་ཞུས་པའི་ «༧གོང་ས་སྐྱབས་མགོན་ཆེན་པོ་མཆོག་དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་གྱི་མཛད་འཕྲིན་དྲི་བ་དྲིས་ལན» གྱི་དྲི་བ་ལ་ལན་འགྲིག་པ་བྱུང་བར་གཟེངས་བསྟོད་ལག་ཁྱེར་འདི་བསྩལ་བ་ཡིན།
+              </p>
+            </div>
+
             <!-- Footer: Award Date, Official Indigo Stamp Seal, Issuer -->
             <div class="mt-9 pt-6 border-t border-[#DFC394] grid grid-cols-1 sm:grid-cols-3 items-center gap-6 text-center">
               <!-- Date -->
@@ -680,12 +683,10 @@
                 <div id="cert-view-date-iso" class="text-xs font-semibold text-[#7A1C1C]">2025-07-06</div>
               </div>
 
-              <!-- Authentic Deep Indigo Tibetan Stamp Seal (No Black Center) -->
+              <!-- Authentic Circular Stamp Seal (www.bodyig.one) -->
               <div class="flex justify-center">
-                <div id="cert-view-seal" class="w-40 py-2.5 px-3 rounded-2xl border-[3px] border-dashed border-[#0F294A] bg-transparent text-[#0F294A] ring-2 ring-[#0F294A]/45 ring-offset-2 ring-offset-transparent transform -rotate-3 shadow-xs">
-                  <div class="text-base font-bold leading-tight">བོད་ཡིག་དྲ་བ།</div>
-                  <div class="text-xs font-extrabold tracking-wider font-sans">bodyig.one</div>
-                  <div class="text-[11px] font-semibold mt-0.5">གཟེངས་བསྟོད་ཐམ་ཀ།</div>
+                <div id="cert-view-seal" class="w-28 h-28 rounded-full bg-transparent flex items-center justify-center overflow-hidden" title="བོད་ཡིག་དྲ་བའི་ལས་ཐམ། • www.bodyig.one">
+                  <img src="https://ai.tibet-corner.ch/BodyigOneLogo2.png" alt="བོད་ཡིག་དྲ་བའི་ལས་ཐམ། • www.bodyig.one" class="w-full h-full object-contain" />
                 </div>
               </div>
 
@@ -699,7 +700,7 @@
           </div>
         </div>
 
-        <!-- Sample Certificate Preview (དཔེར་མཚོན་ལག་ཁྱེར།) with Matching Indigo Seal -->
+        <!-- Sample Certificate Preview (དཔེར་མཚོན་ལག་ཁྱེར།) with Matching Seal -->
         <div class="rounded-3xl bg-white dark:bg-[#221E1B] p-5 sm:p-7 border border-[#DFC394] dark:border-[#3E352E] shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -739,12 +740,10 @@
                   <div class="font-bold text-[#1F1A17] mt-0.5">ཕྱི་ལོ་ ༢༠༢༥ ཟླ་ ༧ ཚེས་ ༦</div>
                 </div>
 
-                <!-- Sample Seal in Deep Indigo Stamp Ink (Transparent Center, No Black) -->
+                <!-- Sample Seal -->
                 <div class="flex justify-center">
-                  <div id="sample-cert-seal" class="w-36 py-2 px-2.5 rounded-xl border-2 border-dashed border-[#0F294A] bg-transparent text-[#0F294A] ring-2 ring-[#0F294A]/40 ring-offset-1 ring-offset-transparent transform -rotate-3">
-                    <div class="text-sm font-bold leading-tight">བོད་ཡིག་དྲ་བ།</div>
-                    <div class="text-[11px] font-extrabold tracking-wider font-sans">bodyig.one</div>
-                    <div class="text-[10px] font-semibold mt-0.5">དཔེར་མཚོན་ལས་རྟགས།</div>
+                  <div id="sample-cert-seal" class="w-28 h-28 rounded-full bg-transparent flex items-center justify-center overflow-hidden" title="བོད་ཡིག་དྲ་བའི་ལས་ཐམ། • www.bodyig.one">
+                    <img src="https://ai.tibet-corner.ch/BodyigOneLogo2.png" alt="བོད་ཡིག་དྲ་བའི་ལས་ཐམ། • www.bodyig.one" class="w-full h-full object-contain" />
                   </div>
                 </div>
 
@@ -1388,48 +1387,82 @@
       const monlamBtn = document.getElementById('font-opt-monlam');
       const jomoRadio = document.getElementById('font-radio-jomolhari');
       const monlamRadio = document.getElementById('font-radio-monlam');
-      if (!jomoBtn || !monlamBtn) return;
 
-      if (isJomo) {
-        jomoBtn.className = 'text-left p-4 rounded-2xl border-2 border-[#7A1C1C] bg-[#F6E6C9]/70 dark:bg-[#3A2E25] transition flex items-start gap-3 shadow-2xs';
-        jomoRadio.className = 'mt-1 w-5 h-5 rounded-full border-2 border-[#7A1C1C] bg-[#7A1C1C] flex items-center justify-center shrink-0';
-        jomoRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-white"></span>';
+      if (jomoBtn && monlamBtn) {
+        if (isJomo) {
+          jomoBtn.className = 'text-left p-4 rounded-2xl border-2 border-[#7A1C1C] bg-[#F6E6C9]/70 dark:bg-[#3A2E25] transition flex items-start gap-3 shadow-2xs';
+          monlamBtn.className = 'text-left p-4 rounded-2xl border-2 border-[#DFC394] dark:border-[#4A3F38] bg-white dark:bg-[#1C1816] hover:border-[#7A1C1C] transition flex items-start gap-3 shadow-2xs';
+        } else {
+          monlamBtn.className = 'text-left p-4 rounded-2xl border-2 border-[#7A1C1C] bg-[#F6E6C9]/70 dark:bg-[#3A2E25] transition flex items-start gap-3 shadow-2xs';
+          jomoBtn.className = 'text-left p-4 rounded-2xl border-2 border-[#DFC394] dark:border-[#4A3F38] bg-white dark:bg-[#1C1816] hover:border-[#7A1C1C] transition flex items-start gap-3 shadow-2xs';
+        }
+      }
 
-        monlamBtn.className = 'text-left p-4 rounded-2xl border-2 border-[#DFC394] dark:border-[#4A3F38] bg-white dark:bg-[#1C1816] hover:border-[#7A1C1C] transition flex items-start gap-3 shadow-2xs';
-        monlamRadio.className = 'mt-1 w-5 h-5 rounded-full border-2 border-[#9A8E82] flex items-center justify-center shrink-0';
-        monlamRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-transparent"></span>';
-      } else {
-        monlamBtn.className = 'text-left p-4 rounded-2xl border-2 border-[#7A1C1C] bg-[#F6E6C9]/70 dark:bg-[#3A2E25] transition flex items-start gap-3 shadow-2xs';
-        monlamRadio.className = 'mt-1 w-5 h-5 rounded-full border-2 border-[#7A1C1C] bg-[#7A1C1C] flex items-center justify-center shrink-0';
-        monlamRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-white"></span>';
+      if (jomoRadio && monlamRadio) {
+        jomoRadio.className = isJomo
+          ? 'mt-1 w-5 h-5 rounded-full border-2 border-[#7A1C1C] bg-[#7A1C1C] flex items-center justify-center shrink-0'
+          : 'mt-1 w-5 h-5 rounded-full border-2 border-[#9A8E82] flex items-center justify-center shrink-0';
+        jomoRadio.innerHTML = `<span class="w-2 h-2 rounded-full ${isJomo ? 'bg-white' : 'bg-transparent'}"></span>`;
 
-        jomoBtn.className = 'text-left p-4 rounded-2xl border-2 border-[#DFC394] dark:border-[#4A3F38] bg-white dark:bg-[#1C1816] hover:border-[#7A1C1C] transition flex items-start gap-3 shadow-2xs';
-        jomoRadio.className = 'mt-1 w-5 h-5 rounded-full border-2 border-[#9A8E82] flex items-center justify-center shrink-0';
-        jomoRadio.innerHTML = '<span class="w-2 h-2 rounded-full bg-transparent"></span>';
+        monlamRadio.className = !isJomo
+          ? 'mt-1 w-5 h-5 rounded-full border-2 border-[#7A1C1C] bg-[#7A1C1C] flex items-center justify-center shrink-0'
+          : 'mt-1 w-5 h-5 rounded-full border-2 border-[#9A8E82] flex items-center justify-center shrink-0';
+        monlamRadio.innerHTML = `<span class="w-2 h-2 rounded-full ${!isJomo ? 'bg-white' : 'bg-transparent'}"></span>`;
       }
     }
 
-    // Helper to build Canvas Font strings matching selected Tibetan typeface
+    // Helper: Build canvas font string matching chosen Tibetan certificate font
     function getCanvasTibetanFont(weight, sizePx) {
       if (certProfile.font === 'monlam') {
-        const stylePrefix = weight === 'bold' ? 'italic bold' : 'italic';
-        return `${stylePrefix} ${sizePx}px "Monlam_Uni_Lakdi_Ouchen", "Monlam Uni Lakdi Ouchen", "Monlam_Uni_Chuyig", "Monlam Uni Chuyig", "Monlam_Uni_OuChan2", "Noto Serif Tibetan", "Kailasa", "Tibetan Machine Uni", serif`;
+        return `italic ${weight} ${sizePx}px "Monlam_Uni_Lakdi_Ouchen", "Monlam Uni Lakdi Ouchen", "Monlam_Uni_Chuyig", "Monlam Uni Chuyig", "Noto Serif Tibetan", "Kailasa", serif`;
       }
       return `${weight} ${sizePx}px "Jomolhari", "Noto Serif Tibetan", "Tibetan Machine Uni", serif`;
     }
 
-    // Handle Form Submission to Generate Certificate
+    // Handle Form Submission / Button Click to Generate Certificate
     function handleGenerateCertificate(event) {
-      event.preventDefault();
+      if (event && typeof event.preventDefault === 'function') {
+        event.preventDefault();
+      }
+
+      const feedbackEl = document.getElementById('cert-form-feedback');
+      const showFormFeedback = (msg, isError = true) => {
+        if (!feedbackEl) return;
+        feedbackEl.classList.remove('hidden');
+        feedbackEl.className = isError
+          ? 'w-full max-w-xl rounded-2xl px-4 py-3 text-center text-xs sm:text-sm font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800'
+          : 'w-full max-w-xl rounded-2xl px-4 py-3 text-center text-xs sm:text-sm font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800';
+        feedbackEl.textContent = msg;
+      };
+
       const correctCount = Object.keys(userAnswers).filter(k => userAnswers[k].isCorrect).length;
       const award = getAwardTier(correctCount);
-      if (!award) return;
+      if (!award) {
+        showFormFeedback(`གཟེངས་བསྟོད་ལག་ཁྱེར་བཟོ་བར་དྲི་བ་ ༧༢ (༨༠%) ཡན་ལ་ལན་འགྲིག་དགོས། ད་ལྟ་ཁྱེད་ལ་ལན་འགྲིག་པ་ ${toTibetanNum(correctCount)} ཡོད།`);
+        return;
+      }
 
-      const nameVal = document.getElementById('cert-input-name').value.trim();
-      const bioVal = document.getElementById('cert-input-bio').value.trim();
-      const dateVal = document.getElementById('cert-input-date').value;
+      const nameInput = document.getElementById('cert-input-name');
+      const bioInput = document.getElementById('cert-input-bio');
+      const dateInput = document.getElementById('cert-input-date');
 
-      if (!nameVal || !bioVal || !dateVal) return;
+      const nameVal = nameInput ? nameInput.value.trim() : '';
+      const bioVal = bioInput ? bioInput.value.trim() : '';
+      const dateVal = (dateInput && dateInput.value) ? dateInput.value : new Date().toISOString().split('T')[0];
+
+      if (!nameVal) {
+        showFormFeedback('ཁྱེད་ཀྱི་མིང་ཆ་ཚང་འབྲི་རོགས།');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (!bioVal) {
+        showFormFeedback('རང་ཉིད་ཀྱི་ལོ་རྒྱུས་མདོ་བསྡུས་འབྲི་རོགས།');
+        if (bioInput) bioInput.focus();
+        return;
+      }
+      if (dateInput && !dateInput.value) {
+        dateInput.value = dateVal;
+      }
 
       certProfile = {
         name: nameVal,
@@ -1440,24 +1473,123 @@
       saveCertProfile();
 
       renderCertificatePreview(award);
+      showFormFeedback(`བཀྲ་ཤིས་བདེ་ལེགས། ${nameVal} མཆོག་གི་${award.title}བཟོས་ཟིན།`, false);
+
       const displaySec = document.getElementById('certificate-display-section');
-      displaySec.classList.remove('hidden');
-      displaySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (displaySec) {
+        displaySec.classList.remove('hidden');
+        displaySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Helper: Wrap long Tibetan or mixed text onto clean lines on HTML5 Canvas
+    function wrapCanvasText(ctx, text, maxWidth) {
+      if (!text) return [''];
+      const words = String(text).split(/\s+/);
+      const lines = [];
+      let currentLine = '';
+
+      for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+        const testLine = currentLine ? `${currentLine} ${word}` : word;
+        if (ctx.measureText(testLine).width <= maxWidth) {
+          currentLine = testLine;
+        } else {
+          if (currentLine) lines.push(currentLine);
+          // If a single long Tibetan phrase without spaces exceeds maxWidth, break character-by-character
+          if (ctx.measureText(word).width > maxWidth) {
+            let chunk = '';
+            for (const ch of Array.from(word)) {
+              const testChunk = chunk + ch;
+              if (ctx.measureText(testChunk).width <= maxWidth) {
+                chunk = testChunk;
+              } else {
+                if (chunk) lines.push(chunk);
+                chunk = ch;
+              }
+            }
+            currentLine = chunk;
+          } else {
+            currentLine = word;
+          }
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+      return lines.length ? lines : [''];
     }
 
     // Populate Visual Certificate DOM
-    // Helper: Draw Bodyig.one Circular Snow-Mountain & Tibetan Alphabet Emblem on HTML5 Canvas
-    function drawBodyigOneSealOnCanvas(ctx, cx, cy, radius) {
+    function renderCertificatePreview(award) {
+      const certArea = document.getElementById('certificate-printable-area');
+      if (!certArea || !award) return;
+
+      const activeFontClass = certProfile.font === 'monlam' ? 'cert-font-monlam-handwriting' : 'cert-font-jomolhari';
+      certArea.className = `certificate-frame ${award.tierClass} ${activeFontClass} rounded-3xl p-5 sm:p-10 text-[#231F20] overflow-hidden`;
+
+      const rankBadge = document.getElementById('cert-view-rank-badge');
+      if (rankBadge) {
+        rankBadge.textContent = `${award.title} (${toTibetanNum(award.percent)}%)`;
+        if (award.tier === 1) {
+          rankBadge.className = 'inline-block px-6 py-1.5 rounded-full bg-amber-100 border-2 border-amber-600 text-amber-950 font-bold text-base sm:text-xl shadow-2xs';
+        } else if (award.tier === 2) {
+          rankBadge.className = 'inline-block px-6 py-1.5 rounded-full bg-slate-100 border-2 border-slate-500 text-slate-900 font-bold text-base sm:text-xl shadow-2xs';
+        } else {
+          rankBadge.className = 'inline-block px-6 py-1.5 rounded-full bg-orange-100 border-2 border-orange-700 text-orange-950 font-bold text-base sm:text-xl shadow-2xs';
+        }
+      }
+
+      const displayName = certProfile.name || 'བསྟན་འཛིན་རྣམ་རྒྱལ།';
+      const displayBio = certProfile.bio || 'བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་ལ་དོ་སྣང་ཆེ་བའི་སློབ་གཉེར་བ་ཞིག་ཡིན།';
+      const isoDate = certProfile.date || new Date().toISOString().split('T')[0];
+
+      const nameEl = document.getElementById('cert-view-name');
+      if (nameEl) nameEl.textContent = displayName;
+
+      const bioEl = document.getElementById('cert-view-bio');
+      if (bioEl) bioEl.textContent = displayBio;
+
+      const citationEl = document.getElementById('cert-view-citation');
+      if (citationEl) {
+        citationEl.textContent = `གོང་གསལ་${displayName}མཆོག་ནས་བོད་ཡིག་དྲ་བ་ (bodyig.one) ཡིས་གོ་སྒྲིག་ཞུས་པའི་ «༧གོང་ས་སྐྱབས་མགོན་ཆེན་པོ་མཆོག་དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་གྱི་མཛད་འཕྲིན་དྲི་བ་དྲིས་ལན» གྱི་དྲི་བ་གྲངས་ ༩༠ ནས་ ${toTibetanNum(award.correctCount)} (${toTibetanNum(award.percent)}%) ལ་ལན་འགྲིག་པ་བྱུང་བར་${award.title}འདི་བསྩལ་བ་ཡིན།`;
+      }
+
+      const dateTibEl = document.getElementById('cert-view-date-tib');
+      if (dateTibEl) dateTibEl.textContent = formatTibetanDate(isoDate);
+
+      const dateIsoEl = document.getElementById('cert-view-date-iso');
+      if (dateIsoEl) dateIsoEl.textContent = isoDate;
+    }
+
+    // Helper: Preload official Bodyig.one logo image for HTML5 Canvas PNG export
+    function loadSealLogoImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    // Helper: Fallback vector seal if remote image is blocked by CORS during canvas export
+    function drawBodyigOneSealOnCanvas(ctx, cx, cy, radius, inkColor = '#0F294A') {
       ctx.save();
       ctx.translate(cx, cy);
 
-      // Black circular emblem background with subtle gold ring
+      const s = radius / 100;
+
+      // Outer circular border ring (transparent center, no black fill)
       ctx.beginPath();
-      ctx.arc(0, 0, radius, 0, Math.PI * 2);
-      ctx.fillStyle = '#0B0B0D';
-      ctx.fill();
-      ctx.lineWidth = Math.max(2, radius * 0.035);
-      ctx.strokeStyle = '#D97706';
+      ctx.arc(0, 0, 96 * s, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(2, 3.6 * s);
+      ctx.strokeStyle = inkColor;
+      ctx.stroke();
+
+      // Inner circular ring separating Tibetan alphabet from mountain
+      ctx.beginPath();
+      ctx.arc(0, 0, 66 * s, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(1.5, 2.8 * s);
+      ctx.strokeStyle = inkColor;
       ctx.stroke();
 
       // Circular Tibetan 30 consonants around the perimeter
@@ -1471,15 +1603,15 @@
         'ར་', 'ལ་', 'ཤ་', 'ས།',
         'ཧ་', 'ཨ།།'
       ];
-      const textR = radius * 0.79;
-      const fontSize = Math.max(8, Math.round(radius * 0.135));
-      ctx.font = `bold ${fontSize}px "Jomolhari", "Noto Sans Tibetan", sans-serif`;
-      ctx.fillStyle = '#DCEBFF';
+      const textR = 80 * s;
+      const fontSize = Math.max(8, Math.round(11.8 * s));
+      ctx.font = `bold ${fontSize}px "Jomolhari", "Noto Serif Tibetan", sans-serif`;
+      ctx.fillStyle = inkColor;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      const startAngle = Math.PI * 0.88; // starts at bottom-left like the logo
-      const totalArc = Math.PI * 1.92;
+      const startAngle = -Math.PI * 0.62;
+      const totalArc = Math.PI * 1.94;
       ringChars.forEach((ch, idx) => {
         const theta = startAngle + (idx / ringChars.length) * totalArc;
         ctx.save();
@@ -1489,32 +1621,33 @@
         ctx.restore();
       });
 
-      // White three-peaked snow mountain silhouette in center
-      const s = radius / 100;
+      // Three-peaked snow mountain outline (transparent interior)
       ctx.beginPath();
-      ctx.moveTo(0 * s, -64 * s);
-      ctx.lineTo(-21 * s, -24 * s);
-      ctx.lineTo(-32 * s, -31 * s);
-      ctx.lineTo(-60 * s, 36 * s);
-      ctx.lineTo(60 * s, 36 * s);
-      ctx.lineTo(32 * s, -26 * s);
-      ctx.lineTo(21 * s, -19 * s);
+      ctx.moveTo(-54 * s, 34 * s);
+      ctx.lineTo(-18 * s, -36 * s);
+      ctx.lineTo(-10 * s, -28 * s);
+      ctx.lineTo(0 * s, -50 * s);
+      ctx.lineTo(10 * s, -28 * s);
+      ctx.lineTo(18 * s, -36 * s);
+      ctx.lineTo(54 * s, 34 * s);
       ctx.closePath();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
+      ctx.lineWidth = Math.max(1.5, 3.2 * s);
+      ctx.strokeStyle = inkColor;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
 
       // Inside mountain text: བོད་ / སྐད་ཡིག / www.bodyig.one
-      ctx.fillStyle = '#111111';
+      ctx.fillStyle = inkColor;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
-      ctx.font = `bold ${Math.round(22 * s)}px "Jomolhari", "Noto Serif Tibetan", serif`;
-      ctx.fillText('བོད་', 0, -4 * s);
+      ctx.font = `bold ${Math.round(20 * s)}px "Jomolhari", "Noto Serif Tibetan", serif`;
+      ctx.fillText('བོད་', 0, -5 * s);
 
-      ctx.font = `bold ${Math.round(18.5 * s)}px "Jomolhari", "Noto Serif Tibetan", serif`;
-      ctx.fillText('སྐད་ཡིག', 0, 17 * s);
+      ctx.font = `bold ${Math.round(17 * s)}px "Jomolhari", "Noto Serif Tibetan", serif`;
+      ctx.fillText('སྐད་ཡིག', 0, 15 * s);
 
-      ctx.font = `bold ${Math.round(10.2 * s)}px sans-serif`;
-      ctx.fillText('www.bodyig.one', 0, 31 * s);
+      ctx.font = `bold ${Math.round(10 * s)}px sans-serif`;
+      ctx.fillText('www.bodyig.one', 0, 29 * s);
 
       ctx.restore();
     }
@@ -1554,28 +1687,53 @@
           bgGrad.addColorStop(1, '#E2E8F0');
         } else {
           bgGrad.addColorStop(0, '#FFFDFB');
-          bgGrad.addColorStop(0.5, '#FDF3EA');
+          bgGrad.addColorStop(0.5, '#FDF4EC');
           bgGrad.addColorStop(1, '#F5DEC9');
         }
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // 2. Triple Traditional Tibetan Border
+        // 2. Triple Traditional Ornamental Frame
         ctx.strokeStyle = award.accentHex;
         ctx.lineWidth = 14;
-        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.strokeRect(46, 46, W - 92, H - 92);
 
         ctx.strokeStyle = '#7A1C1C';
         ctx.lineWidth = 4;
-        ctx.strokeRect(72, 72, W - 144, H - 144);
+        ctx.strokeRect(68, 68, W - 136, H - 136);
 
         ctx.strokeStyle = '#D97706';
         ctx.lineWidth = 2;
         ctx.strokeRect(86, 86, W - 172, H - 172);
 
-        // 3. Top Bodyig.one Snow-Mountain & Alphabet Emblem
+        // 3. Top Dharma Wheel Emblem
         const centerX = W / 2;
-        drawBodyigOneSealOnCanvas(ctx, centerX, 178, 62);
+        ctx.save();
+        ctx.translate(centerX, 178);
+        ctx.beginPath();
+        ctx.arc(0, 0, 52, 0, Math.PI * 2);
+        ctx.fillStyle = award.accentHex;
+        ctx.fill();
+        ctx.strokeStyle = '#FDE68A';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 32, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 10, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ang) * 10, Math.sin(ang) * 10);
+          ctx.lineTo(Math.cos(ang) * 32, Math.sin(ang) * 32);
+          ctx.stroke();
+        }
+        ctx.restore();
 
         // 4. Issuer Header & Main Title
         ctx.textAlign = 'center';
@@ -1588,15 +1746,86 @@
         ctx.fillText('གཟེངས་བསྟོད་ལག་ཁྱེར།', centerX, 378);
 
         // 5. Prize Rank Pill
-        // 9. Bottom Divider & Footer Columns (Date, Official bodyig.one Seal, Issuer)
-        ctx.strokeStyle = '#DFC394';
-        ctx.lineWidth = 3;
+        const pillText = `${award.title} (${toTibetanNum(award.percent)}%)`;
+        ctx.font = getCanvasTibetanFont('bold', 34);
+        const pillWidth = Math.max(520, ctx.measureText(pillText).width + 90);
+        const pillHeight = 68;
+        const pillX = centerX - pillWidth / 2;
+        const pillY = 415;
+
+        ctx.fillStyle = award.badgeBg;
         ctx.beginPath();
-        ctx.moveTo(200, 1130);
-        ctx.lineTo(W - 200, 1130);
+        ctx.roundRect(pillX, pillY, pillWidth, pillHeight, 34);
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = award.accentHex;
         ctx.stroke();
 
-        // Left: Date
+        ctx.fillStyle = award.pillTextHex;
+        ctx.fillText(pillText, centerX, pillY + 46);
+
+        // 6. Recipient Label & Name
+        ctx.fillStyle = '#561111';
+        ctx.font = getCanvasTibetanFont('bold', 26);
+        ctx.fillText('གཟེངས་བསྟོད་འཐོབ་མཁན་གྱི་མཚན།', centerX, 548);
+
+        ctx.fillStyle = '#1F1A17';
+        ctx.font = getCanvasTibetanFont('bold', 58);
+        ctx.fillText(certProfile.name, centerX, 622);
+
+        const nameWidth = Math.min(900, Math.max(420, ctx.measureText(certProfile.name).width + 80));
+        ctx.strokeStyle = '#D97706';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(centerX - nameWidth / 2, 644);
+        ctx.lineTo(centerX + nameWidth / 2, 644);
+        ctx.stroke();
+
+        // 7. Short Biography Box
+        ctx.font = getCanvasTibetanFont('500', 28);
+        const bioLines = wrapCanvasText(ctx, certProfile.bio, 1260);
+        const bioBoxHeight = Math.max(115, bioLines.length * 46 + 68);
+        const bioBoxY = 678;
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.beginPath();
+        ctx.roundRect(centerX - 680, bioBoxY, 1360, bioBoxHeight, 24);
+        ctx.fill();
+        ctx.strokeStyle = '#DFC394';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#7A1C1C';
+        ctx.font = getCanvasTibetanFont('bold', 22);
+        ctx.fillText('ལོ་རྒྱུས་མདོ་བསྡུས།', centerX, bioBoxY + 34);
+
+        ctx.fillStyle = '#2D2926';
+        ctx.font = getCanvasTibetanFont('500', 28);
+        bioLines.forEach((line, idx) => {
+          ctx.fillText(line, centerX, bioBoxY + 74 + idx * 46);
+        });
+
+        // 8. Official Citation Paragraph
+        const citationText = `གོང་གསལ་${certProfile.name}མཆོག་ནས་བོད་ཡིག་དྲ་བ་ (bodyig.one) ཡིས་གོ་སྒྲིག་ཞུས་པའི་ «༧གོང་ས་སྐྱབས་མགོན་ཆེན་པོ་མཆོག་དགུང་གྲངས་ ༡ ནས་ ༩༠ བར་གྱི་མཛད་འཕྲིན་དྲི་བ་དྲིས་ལན» གྱི་དྲི་བ་གྲངས་ ༩༠ ནས་ ${toTibetanNum(award.correctCount)} (${toTibetanNum(award.percent)}%) ལ་ལན་འགྲིག་པ་བྱུང་བར་${award.title}འདི་བསྩལ་བ་ཡིན།`;
+        ctx.font = getCanvasTibetanFont('500', 28);
+        const citationLines = wrapCanvasText(ctx, citationText, 1460);
+        const citationStartY = bioBoxY + bioBoxHeight + 52;
+
+        ctx.fillStyle = '#231F20';
+        citationLines.forEach((line, idx) => {
+          ctx.fillText(line, centerX, citationStartY + idx * 48);
+        });
+
+        // 9. Footer Divider & Signatures / Date / Seal
+        const footerLineY = 1125;
+        ctx.strokeStyle = '#DFC394';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(210, footerLineY);
+        ctx.lineTo(W - 210, footerLineY);
+        ctx.stroke();
+
+        // Left: Date of Award
         ctx.textAlign = 'left';
         ctx.fillStyle = '#6E6760';
         ctx.font = getCanvasTibetanFont('500', 24);
@@ -1610,29 +1839,16 @@
         ctx.font = 'bold 24px sans-serif';
         ctx.fillText(certProfile.date, 210, 1270);
 
-        // Center: Deep Indigo Tibetan Stamp Seal (Transparent Interior, No Black)
+        // Center: Official Stamp Seal Image (https://ai.tibet-corner.ch/BodyigOneLogo2.png) at balanced size
+        const sealImg = await loadSealLogoImage('https://ai.tibet-corner.ch/BodyigOneLogo2.png');
+        const sealRadius = 78;
         ctx.save();
-        ctx.translate(centerX, 1225);
-        ctx.rotate(-0.06);
-        ctx.strokeStyle = '#0F294A';
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.roundRect(-148, -64, 296, 128, 18);
-        ctx.stroke();
-
-        ctx.setLineDash([12, 8]);
-        ctx.lineWidth = 3;
-        ctx.strokeRect(-136, -52, 272, 104);
-        ctx.setLineDash([]);
-
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#0F294A';
-        ctx.font = getCanvasTibetanFont('bold', 30);
-        ctx.fillText('བོད་ཡིག་དྲ་བ།', 0, -10);
-        ctx.font = 'bold 24px sans-serif';
-        ctx.fillText('bodyig.one', 0, 22);
-        ctx.font = getCanvasTibetanFont('600', 18);
-        ctx.fillText('གཟེངས་བསྟོད་ཐམ་ཀ།', 0, 45);
+        ctx.translate(centerX, 1228);
+        if (sealImg) {
+          ctx.drawImage(sealImg, -sealRadius, -sealRadius, sealRadius * 2, sealRadius * 2);
+        } else {
+          drawBodyigOneSealOnCanvas(ctx, 0, 0, sealRadius, '#0F294A');
+        }
         ctx.restore();
 
         // Right: Issuer Organization
