@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="bo" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>སུད་སིའི་འགྲུལ་འཁོར་ Theory ༢༠༢༦/༢༠༢༧ (དྲི་བ་ ༣༥༠)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind for class-based dark mode and Jomolhari Tibetan typography
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            swiss: {
+              red: '#D52B1E',
+              darkred: '#B01E13',
+              light: '#FDF2F2'
+            }
+          },
+          fontFamily: {
+            tibetan: ['"Jomolhari"', '"Monlam Uni OuChan2"', '"Noto Sans Tibetan"', 'Helvetica', 'Arial', 'sans-serif'],
+            latin: ['Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Jomolhari Tibetan & Swiss Helvetica styling */
+    body {
+      font-family: "Jomolhari", "Monlam Uni OuChan2", "Noto Sans Tibetan", Helvetica, Arial, sans-serif;
+      line-height: 1.85;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .latin-badge {
+      font-family: Helvetica, Arial, sans-serif;
+      letter-spacing: 0.01em;
+    }
+    /* Custom scrollbar for horizontal category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth card transitions */
+    .option-card {
+      transition: all 0.16s ease-in-out;
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-swiss-red selection:text-white">
+
+  <!-- Top Sticky Swiss Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Brand / Swiss Cross Logo -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-swiss-red flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4z"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">སུད་སིའི་འགྲུལ་འཁོར་ Theory</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 latin-badge leading-tight truncate">ASA 2026 / 2027 • Kat. B / A / A1 (350 Fragen)</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Progress Pill + Tools Drawer Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="headerStatPill" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="headerSolvedCount">0 / 350</span>
+        </div>
+        <button id="openDrawerBtn" type="button" aria-label="སྒྲིག་འགོད་དང་གཞི་གྲངས།"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mode Switcher Tabs -->
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2.5 pt-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <button data-mode="practice" class="mode-tab active px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+        སྦྱོང་བརྡར་ (350)
+      </button>
+      <button data-mode="exam2026" class="mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+        ༢༠༢༦ ཡིག་རྒྱུགས་ (50)
+      </button>
+      <button data-mode="exam2027" class="mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+        ༢༠༢༧ ཡིག་རྒྱུགས་ (55)
+      </button>
+      <button data-mode="mistakes" class="mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5">
+        <span>ནོར་བ་བསྐྱར་སྦྱོང་</span>
+        <span id="mistakeBadgeCount" class="px-1.5 py-0.2 rounded-full text-[11px] bg-swiss-red text-white latin-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Sub-bar: Category Filter (Practice Mode) OR Exam Live Status Bar (Exam Modes) -->
+    <section id="practiceControls" class="space-y-2.5">
+      <!-- Category Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <button data-cat="all" class="cat-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition">
+          ཚང་མ་ (All 350)
+        </button>
+        <button data-cat="Vortritt" class="cat-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition">
+          ༡. སྔོན་འགྲོའི་དབང་ཆ་ (Vortritt)
+        </button>
+        <button data-cat="Geschwindigkeit" class="cat-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition">
+          ༢. མྱུར་ཚད་དང་བར་ཐག (Tempo)
+        </button>
+        <button data-cat="Signale" class="cat-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition">
+          ༣. འགྲུལ་བཞུད་རྟགས་མཚན། (Signale)
+        </button>
+        <button data-cat="2027_ASA" class="cat-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition">
+          ༤. ༢༠༢༧ གསར་པ་ (VKU & FAS)
+        </button>
+        <button data-cat="Sicherheit" class="cat-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition">
+          ༥. བདེ་འཇགས་དང་སྒྲིག་གཞི། (Regeln)
+        </button>
+      </div>
+
+      <!-- Question Navigator Bar (Jump to #1-350) -->
+      <div class="flex items-center justify-between gap-2 bg-white dark:bg-slate-900 px-3 py-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <span class="font-semibold text-slate-600 dark:text-slate-300">དྲི་བ་ཨང་:</span>
+          <span id="currentQDisplay" class="font-bold text-swiss-red latin-badge">#1 / 350</span>
+          <span id="solvedStatusTag" class="hidden px-2 py-0.5 rounded-full text-[11px] font-medium"></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label for="jumpInput" class="sr-only">དྲི་བ་ཨང་འཚོལ་བ།</label>
+          <input id="jumpInput" type="number" min="1" max="350" placeholder="1-350"
+            class="w-20 px-2.5 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-swiss-red latin-badge" />
+          <button id="jumpBtn" type="button"
+            class="px-2.5 py-1 rounded-lg bg-slate-800 dark:bg-slate-700 text-white text-xs font-medium hover:bg-slate-700 transition">
+            འགྲོ་བ།
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Mode Live HUD (Hidden in Practice Mode) -->
+    <section id="examHud" class="hidden bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="examModeBadge" class="px-2.5 py-1 rounded-lg bg-swiss-red text-white text-xs font-bold latin-badge">ASA 2026</span>
+          <span id="examProgressText" class="text-xs sm:text-sm font-bold latin-badge">Frage 1 / 50</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <!-- Countdown Timer -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold latin-badge">
+            <svg class="w-4 h-4 text-swiss-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>
+            </svg>
+            <span id="examTimerDisplay">45:00</span>
+          </div>
+          <!-- Error Points -->
+          <div class="text-xs sm:text-sm font-semibold">
+            <span class="text-slate-500 dark:text-slate-400">ནོར་སྐར།: </span>
+            <span id="examErrorPoints" class="font-bold text-emerald-600 dark:text-emerald-400 latin-badge">0 / 15</span>
+          </div>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div id="examProgressBar" class="h-full bg-swiss-red transition-all duration-300" style="width: 2%"></div>
+      </div>
+    </section>
+
+    <!-- Empty Mistakes View -->
+    <section id="emptyMistakesBox" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+      <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h2 class="text-base sm:text-lg font-bold">ནོར་བའི་དྲི་བ་གཅིག་ཀྱང་མེད།</h2>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+        ཁྱེད་ཀྱིས་ད་ལྟ་བར་དུ་ནོར་བའི་དྲི་བ་བསགས་མེད་པའམ་ཡང་ན་ཚང་མ་བསྐྱར་སྦྱོང་བྱས་ཚར་འདུག སྦྱོང་བརྡར་རྣམ་པར་ཕྱིར་ལོག་ནས་མུ་མཐུད་སྦྱོང་རོགས།
+      </p>
+      <button id="backToPracticeBtn" type="button"
+        class="px-4 py-2.5 rounded-xl bg-swiss-red text-white text-xs sm:text-sm font-semibold hover:bg-swiss-darkred transition">
+        སྦྱོང་བརྡར་རྣམ་པར་འགྲོ་བ།
+      </button>
+    </section>
+
+    <!-- Exam Result Summary Card (Shown when Exam finishes) -->
+    <section id="examResultBox" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-md space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="resultPassBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2"></span>
+          <h2 id="resultTitle" class="text-lg sm:text-xl font-bold">ཡིག་རྒྱུགས་ཀྱི་གྲུབ་འབྲས།</h2>
+          <p id="resultSubtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">ཐོབ་སྐར། (Punkte)</div>
+          <div id="resScore" class="text-base sm:text-lg font-bold latin-badge mt-0.5">141 / 150</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">ནོར་སྐར། (Fehler)</div>
+          <div id="resErrors" class="text-base sm:text-lg font-bold latin-badge mt-0.5">9 / 15</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">དྲི་བ་འགྲིག་པ།</div>
+          <div id="resCorrectCount" class="text-base sm:text-lg font-bold latin-badge mt-0.5">47 / 50</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        <button id="restartExamBtn" type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-swiss-red text-white text-xs sm:text-sm font-semibold hover:bg-swiss-darkred transition">
+          ཡིག་རྒྱུགས་གསར་པ་གཏོང་བ།
+        </button>
+        <button id="reviewExamMistakesBtn" type="button"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          ནོར་བ་རྣམས་བསྐྱར་སྦྱོང་བྱེད་པ།
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Question Card -->
+    <article id="questionCard" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <!-- Card Header Metadata -->
+      <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="qNumberBadge" class="px-2.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold latin-badge">#1</span>
+          <span id="qCategoryLabel" class="text-xs font-semibold text-swiss-red dark:text-rose-400">སྔོན་འགྲོའི་དབང་ཆ། (Vortritt)</span>
+        </div>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+          ལན་འགྲིག་པ་ ༡ འམ་ ༢ འདེམས་དགོས། (3 Punkte)
+        </span>
+      </div>
+
+      <!-- Visual Swiss Sign / Diagram Area (Rendered dynamically when present) -->
+      <div id="visualContainer" class="hidden px-4 sm:px-5 pt-4 flex justify-center">
+        <div id="visualSvgSlot" class="p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center max-w-full">
+        </div>
+      </div>
+
+      <!-- Question Prompt -->
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="space-y-1">
+          <h2 id="qPromptBo" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed"></h2>
+          <p id="qPromptDe" class="text-xs text-slate-500 dark:text-slate-400 latin-badge"></p>
+        </div>
+
+        <!-- 3 Multiple-Select Options -->
+        <div id="optionsContainer" class="space-y-2.5" role="group" aria-label="ལན་འདེམས་སའི་སྒྲོམ།">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Feedback & Rule Explanation Box (Shown after submit) -->
+        <div id="explanationBox" class="hidden rounded-2xl p-4 border space-y-2">
+          <div class="flex items-center gap-2">
+            <span id="feedbackIcon" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0"></span>
+            <h3 id="feedbackHeading" class="text-sm sm:text-base font-bold"></h3>
+          </div>
+          <div id="answerBreakdownBo" class="rounded-xl p-3 bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5"></div>
+          <p id="explanationBo" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+          <p id="explanationDe" class="text-xs text-slate-500 dark:text-slate-400 latin-badge pt-1 border-t border-slate-200/70 dark:border-slate-700/70"></p>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-100 dark:border-slate-800">
+          <button id="prevBtn" type="button"
+            class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition">
+            ← སྔོན་མ།
+          </button>
+
+          <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <button id="submitBtn" type="button"
+              class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-swiss-red hover:bg-swiss-darkred text-white text-xs sm:text-sm font-bold shadow-sm disabled:opacity-40 transition">
+              ལན་བཤེར་བ། (Prüfen)
+            </button>
+            <button id="nextBtn" type="button"
+              class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+              རྗེས་མ། →
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Quick Reference Card for 2026 vs 2027 ASA Rules -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
+      <div class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-swiss-red"></span>
+        <span>སུད་སིའི་ ASA ༢༠༢༦ / ༢༠༢༧ ཡིག་རྒྱུགས་སྒྲིག་གཞི་གཙོ་བོ།</span>
+      </div>
+      <p>• <strong>༢༠༢༦ ལོའི་མཇུག་བར།</strong> དྲི་བ་ ༥༠ (སྐར་མ་ ༡༥༠ ནས་ཉུང་མཐར་ ༡༣༥ ཐོབ་དགོས། ནོར་སྐར་ ༡༥ ལས་མང་མི་ཆོག)།</p>
+      <p>• <strong>༢༠༢༧ ཟླ་ ༡ ཚེས་ ༡ ནས།</strong> དྲི་བ་ ༥༥ (སྐར་མ་ ༡༦༥ ནས་ཉུང་མཐར་ ༡༥༠ ཐོབ་དགོས། ནོར་སྐར་ ༡༥ ལས་མང་མི་ཆོག)། དེའི་ནང་ VKU དང་འགྲུལ་འཁོར་རོགས་རམ་མ་ལག་ (FAS) གི་དྲི་བ་འདུ་ཞིང་། Theory ཡིག་རྒྱུགས་ཀྱི་སྔོན་དུ་ VKU སློབ་ཚན་མཐར་ཕྱིན་དགོས།</p>
+    </section>
+
+    <!-- Creator Credit & Website Footer -->
+    <footer class="pt-1 pb-4 text-center text-xs text-slate-500 dark:text-slate-400 space-y-1">
+      <p>
+        <span>སྒྲིག་བཟོ་བ་</span>
+        <strong class="font-bold text-slate-800 dark:text-slate-200">བེ་རི་ནོར་བུ།</strong>
+        <span class="mx-1.5">•</span>
+        <a href="https://bodyig.one" target="_blank" rel="noopener noreferrer"
+          class="font-semibold text-swiss-red dark:text-rose-400 hover:underline latin-badge">
+          bodyig.one
+        </a>
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Compact Slide-Over Settings & Progress Drawer -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="settingsDrawer" aria-label="སྒྲིག་འགོད་དང་གཞི་གྲངས།"
+    class="fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[88vw] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <h2 class="text-base font-bold">སྒྲིག་འགོད་དང་སྦྱོང་ཚད་གཞི་གྲངས།</h2>
+      <button id="closeDrawerBtn" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-4 flex-1 overflow-y-auto space-y-5 text-sm">
+      <!-- Theme Switcher -->
+      <div class="space-y-2">
+        <label class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">ཚོན་མདོག་རྣམ་པ། (Theme)</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="themeLightBtn" type="button"
+            class="py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <span>☀️ དཀར་པོ། (Light)</span>
+          </button>
+          <button id="themeDarkBtn" type="button"
+            class="py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <span>🌙 ནག་པོ། (Dark)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Font Size Switcher (Jomolhari Scale) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">ཡིག་གཟུགས་ཆེ་ཆུང་། (Font Size)</label>
+          <span id="fontScaleLabel" class="text-xs font-bold text-swiss-red">ཆེན་པོ།</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button data-font-scale="sm" type="button"
+            class="font-scale-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">
+            ཆུང་།
+          </button>
+          <button data-font-scale="md" type="button"
+            class="font-scale-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">
+            འབྲིང་།
+          </button>
+          <button data-font-scale="lg" type="button"
+            class="font-scale-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">
+            ཆེ།
+          </button>
+          <button data-font-scale="xl" type="button"
+            class="font-scale-btn py-2 px-2 rounded-xl border text-xs font-semibold transition">
+            ཧ་ཅང་ཆེ།
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Across 350 Questions -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-xs">སྤྱིའི་སྦྱོང་ཚད་ (350 ནང་ནས།)</span>
+          <span id="drawerProgressPct" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 latin-badge">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+          <div id="drawerProgressBar" class="h-full bg-emerald-500 transition-all" style="width: 0%"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+          <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">
+            <div class="text-slate-500 dark:text-slate-400 text-[11px]">འགྲིག་པའི་དྲི་བ།</div>
+            <div id="drawerSolvedNum" class="font-bold text-emerald-600 dark:text-emerald-400 latin-badge">0 / 350</div>
+          </div>
+          <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700">
+            <div class="text-slate-500 dark:text-slate-400 text-[11px]">ནོར་བ་བསགས་པ།</div>
+            <div id="drawerMistakeNum" class="font-bold text-swiss-red latin-badge">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="space-y-2">
+        <div class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">དྲི་བ་ ༣༥༠ ཡི་དབྱེ་ཁག</div>
+        <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+          <li class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+            <span>༡. སྔོན་འགྲོའི་དབང་ཆ་ (Vortritt)</span>
+            <span class="font-bold latin-badge">#1 – #80</span>
+          </li>
+          <li class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+            <span>༢. མྱུར་ཚད་དང་བར་ཐག (Tempo)</span>
+            <span class="font-bold latin-badge">#81 – #150</span>
+          </li>
+          <li class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+            <span>༣. འགྲུལ་བཞུད་རྟགས་མཚན། (Signale)</span>
+            <span class="font-bold latin-badge">#151 – #220</span>
+          </li>
+          <li class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+            <span>༤. ༢༠༢༧ གསར་པ་ (VKU & FAS)</span>
+            <span class="font-bold latin-badge">#221 – #285</span>
+          </li>
+          <li class="flex justify-between py-1">
+            <span>༥. བདེ་འཇགས་དང་སྒྲིག་གཞི། (Regeln)</span>
+            <span class="font-bold latin-badge">#286 – #350</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Reset Progress with Inline Confirmation (No native confirm/alert) -->
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <button id="resetTriggerBtn" type="button"
+          class="w-full py-2.5 px-3 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+          སྦྱོང་ཚད་གཞི་གྲངས་གཙང་སེལ་བྱེད་པ། (Reset)
+        </button>
+        <div id="resetConfirmBox" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 space-y-2">
+          <p class="text-xs text-rose-800 dark:text-rose-200 font-medium">
+            སྦྱོང་ཚད་དང་ནོར་བའི་ཐོ་གཞི་ཚང་མ་བསུབ་རྒྱུ་ཡིན་ནམ།
+          </p>
+          <div class="flex gap-2">
+            <button id="confirmResetYes" type="button" class="flex-1 py-1.5 rounded-lg bg-swiss-red text-white text-xs font-bold">
+              ཡིན། བསུབ་རོགས།
+            </button>
+            <button id="confirmResetNo" type="button" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-xs font-semibold border border-slate-300 dark:border-slate-700">
+              མིན།
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Inline Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. SWISS ROAD SIGN & DIAGRAM INLINE SVG LIBRARY
+     * =========================================================================
+     */
+    const SWISS_SVGS = {
+      kein_vortritt: {
+        label: 'Kein Vortritt (སྔོན་འགྲོའི་དབང་ཆ་མེད་པའི་རྟགས།)',
+        svg: `<svg width="96" height="86" viewBox="0 0 100 90" aria-label="Kein Vortritt">
+          <polygon points="8,8 92,8 50,82" fill="#FFFFFF" stroke="#D52B1E" stroke-width="11" stroke-linejoin="round"/>
+        </svg>`
+      },
+      stop: {
+        label: 'Stop (ངེས་པར་དུ་འགྲུལ་འཁོར་འགག་དགོས་པའི་རྟགས།)',
+        svg: `<svg width="92" height="92" viewBox="0 0 100 100" aria-label="Stop">
+          <polygon points="30,5 70,5 95,30 95,70 70,95 30,95 5,70 5,30" fill="#D52B1E" stroke="#FFFFFF" stroke-width="4"/>
+          <text x="50" y="59" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="25">STOP</text>
+        </svg>`
+      },
+      tempo_50: {
+        label: 'Höchstgeschwindigkeit 50 (Innerorts)',
+        svg: `<svg width="92" height="92" viewBox="0 0 100 100" aria-label="50 km/h">
+          <circle cx="50" cy="50" r="43" fill="#FFFFFF" stroke="#D52B1E" stroke-width="10"/>
+          <text x="50" y="61" text-anchor="middle" fill="#111827" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="34">50</text>
+        </svg>`
+      },
+      tempo_80: {
+        label: 'Höchstgeschwindigkeit 80 (Ausserorts)',
+        svg: `<svg width="92" height="92" viewBox="0 0 100 100" aria-label="80 km/h">
+          <circle cx="50" cy="50" r="43" fill="#FFFFFF" stroke="#D52B1E" stroke-width="10"/>
+          <text x="50" y="61" text-anchor="middle" fill="#111827" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="34">80</text>
+        </svg>`
+      },
+      tempo_120: {
+        label: 'Höchstgeschwindigkeit 120 (Autobahn)',
+        svg: `<svg width="92" height="92" viewBox="0 0 100 100" aria-label="120 km/h">
+          <circle cx="50" cy="50" r="43" fill="#FFFFFF" stroke="#D52B1E" stroke-width="10"/>
+          <text x="50" y="60" text-anchor="middle" fill="#111827" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="28">120</text>
+        </svg>`
+      },
+      kreisverkehr: {
+        label: 'Kreisverkehr (འཁོར་ལམ་སྒོར་མོ།)',
+        svg: `<svg width="92" height="92" viewBox="0 0 100 100" aria-label="Kreisverkehr">
+          <circle cx="50" cy="50" r="44" fill="#0055A5" stroke="#FFFFFF" stroke-width="3"/>
+          <circle cx="50" cy="50" r="22" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="32 14"/>
+          <polygon points="50,21 60,29 49,34" fill="#FFFFFF"/>
+          <polygon points="78,54 68,62 66,50" fill="#FFFFFF"/>
+          <polygon points="24,56 32,45 36,57" fill="#FFFFFF"/>
+        </svg>`
+      },
+      autobahn: {
+        label: 'Autobahn (མྱུར་བགྲོད་གཞུང་ལམ་ཆེན་མོ།)',
+        svg: `<svg width="92" height="92" viewBox="0 0 100 100" aria-label="Autobahn">
+          <rect x="8" y="8" width="84" height="84" rx="10" fill="#007A3D" stroke="#FFFFFF" stroke-width="3"/>
+          <polygon points="32,84 44,20 47,20 42,84" fill="#FFFFFF"/>
+          <polygon points="68,84 56,20 53,20 58,84" fill="#FFFFFF"/>
+          <rect x="22" y="46" width="56" height="6" fill="#FFFFFF"/>
+          <rect x="49" y="24" width="2" height="14" fill="#FFFFFF"/>
+          <rect x="49" y="58" width="2" height="22" fill="#FFFFFF"/>
+        </svg>`
+      },
+      begegnungszone: {
+        label: 'Begegnungszone 20 (མཉམ་སྤྱོད་ས་ཁུལ་ 20 km/h)',
+        svg: `<svg width="86" height="106" viewBox="0 0 90 112" aria-label="Begegnungszone 20">
+          <rect x="6" y="6" width="78" height="100" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="45" cy="36" r="22" fill="#FFFFFF" stroke="#D52B1E" stroke-width="6"/>
+          <text x="45" y="43" text-anchor="middle" fill="#111827" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="18">20</text>
+          <text x="45" y="86" text-anchor="middle" fill="#1E293B" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="15">ZONE</text>
+        </svg>`
+      },
+      fahrverbot: {
+        label: 'Allgemeines Fahrverbot (འགྲུལ་འཁོར་ཡོངས་རྫོགས་འགྲོ་མི་ཆོག་པའི་རྟགས།)',
+        svg: `<svg width="92" height="92" viewBox="0 0 100 100" aria-label="Allgemeines Fahrverbot">
+          <circle cx="50" cy="50" r="43" fill="#FFFFFF" stroke="#D52B1E" stroke-width="11"/>
+        </svg>`
+      },
+      einfahrt_verboten: {
+        label: 'Einfahrt verboten (ནང་དུ་འཛུལ་མི་ཆོག་པའི་རྟགས།)',
+        svg: `<svg width="92" height="92" viewBox="0 0 100 100" aria-label="Einfahrt verboten">
+          <circle cx="50" cy="50" r="44" fill="#D52B1E"/>
+          <rect x="18" y="42" width="64" height="16" rx="2" fill="#FFFFFF"/>
+        </svg>`
+      },
+      rechtsvortritt_diagram: {
+        label: 'Rechtsvortritt (རྟགས་མཚན་མེད་པའི་བཞི་མདོར་གཡས་ཕྱོགས་དབང་ཆ།)',
+        svg: `<svg width="160" height="120" viewBox="0 0 160 120" aria-label="Rechtsvortritt">
+          <rect x="0" y="0" width="160" height="120" rx="10" fill="#334155"/>
+          <rect x="62" y="0" width="36" height="120" fill="#64748B"/>
+          <rect x="0" y="42" width="160" height="36" fill="#64748B"/>
+          <line x1="80" y1="0" x2="80" y2="120" stroke="#CBD5E1" stroke-dasharray="6 6" stroke-width="2"/>
+          <line x1="0" y1="60" x2="160" y2="60" stroke="#CBD5E1" stroke-dasharray="6 6" stroke-width="2"/>
+          <!-- Bottom Blue Car (You) -->
+          <rect x="84" y="84" width="12" height="22" rx="3" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="90" y="115" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="Helvetica">Sie</text>
+          <!-- Right Red Car (Has Priority) -->
+          <rect x="112" y="45" width="22" height="12" rx="3" fill="#D52B1E" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M110 51 L100 51" stroke="#FACC15" stroke-width="2.5" marker-end="url(#arrow)"/>
+          <text x="123" y="39" text-anchor="middle" fill="#FACC15" font-size="9" font-weight="bold" font-family="Helvetica">Rechts!</text>
+        </svg>`
+      },
+      fas_lane: {
+        label: 'FAS: Spurhalte- & Notbremsassistent (འགྲུལ་འཁོར་རོགས་རམ་མ་ལག)',
+        svg: `<svg width="150" height="110" viewBox="0 0 150 110" aria-label="FAS System">
+          <rect x="0" y="0" width="150" height="110" rx="10" fill="#1E293B"/>
+          <line x1="42" y1="10" x2="54" y2="100" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 4"/>
+          <line x1="108" y1="10" x2="96" y2="100" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 4"/>
+          <rect x="63" y="58" width="24" height="36" rx="5" fill="#D52B1E" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M62 46 Q75 34 88 46" fill="none" stroke="#10B981" stroke-width="2.5"/>
+          <path d="M56 36 Q75 20 94 36" fill="none" stroke="#10B981" stroke-width="2"/>
+          <text x="75" y="105" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="Helvetica">ACC / LKA / AEB</text>
+        </svg>`
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 2. AUTHENTIC SWISS THEORY CORE QUESTION BANK (45 HAND-CRAFTED QUESTIONS)
+     *    + SYSTEMATIC GENERATOR EXPANDING TO ALL 350 UNIQUE QUESTIONS (#1 - #350)
+     * =========================================================================
+     */
+    const CORE_QUESTIONS = [
+      // --- CATEGORY 1: VORTRITT (སྔོན་འགྲོའི་དབང་ཆ།) ---
+      {
+        category: 'Vortritt',
+        visual: 'rechtsvortritt_diagram',
+        promptBo: 'རྟགས་མཚན་གང་ཡང་མེད་པའི་བཞི་མདོ་ཞིག་ཏུ་གཡས་ཕྱོགས་ནས་འགྲུལ་འཁོར་དམར་པོ་ཞིག་ཡོང་བཞིན་འདུག ཁྱེད་ཀྱིས་གང་བྱེད་དགོས་སམ།',
+        promptDe: 'Kreuzung ohne Signale: Ein rotes Fahrzeug kommt von rechts. Wie verhalten Sie sich?',
+        optionsBo: [
+          'གཡས་ཕྱོགས་ཀྱི་འགྲུལ་འཁོར་དམར་པོ་དེར་སྔོན་འགྲོའི་དབང་ཆ་ (Rechtsvortritt) སྤྲོད་དགོས།',
+          'ང་ཐད་ཀར་མདུན་དུ་འགྲོ་བཞིན་ཡོད་པས་ང་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།',
+          'གལ་ཏེ་འགྲུལ་འཁོར་དམར་པོ་དེ་གཡོན་དུ་དཀྱོག་རྒྱུ་ཡིན་ནའང་ངས་སྒུག་དགོས།'
+        ],
+        correct: [0, 2],
+        expBo: 'སུད་སིའི་འགྲིམ་འགྲུལ་ཁྲིམས་ལུགས་ (SVG Art. 36) ལྟར། རྟགས་མཚན་མེད་པའི་བཞི་མདོར་གཡས་ཕྱོགས་ནས་ཡོང་བའི་འགྲུལ་འཁོར་ལ་སྔོན་འགྲོའི་དབང་ཆ་ (Rechtsvortritt) ཡོད། ཁོ་ཐད་ཀར་འགྲོ་འམ་དཀྱོག་རུང་ཁྱེད་ཀྱིས་སྒུག་དགོས།',
+        expDe: 'An Kreuzungen ohne Signale gilt Rechtsvortritt (Art. 36 SVG), unabhängig davon, in welche Richtung das vortrittsberechtigte Fahrzeug abbiegt.'
+      },
+      {
+        category: 'Vortritt',
+        visual: 'kreisverkehr',
+        promptBo: 'འཁོར་ལམ་སྒོར་མོའི་ (Kreisverkehr) ནང་དུ་འཛུལ་སྐབས་སྔོན་འགྲོའི་དབང་ཆ་སུ་ལ་ཡོད་དམ།',
+        promptDe: 'Wer hat beim Einfahren in einen Kreisverkehr Vortritt?',
+        optionsBo: [
+          'འཁོར་ལམ་སྒོར་མོའི་ནང་དུ་གཡོན་ནས་གཡས་སུ་འཁོར་བཞིན་པའི་འགྲུལ་འཁོར་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།',
+          'འཁོར་ལམ་ནང་དུ་འཛུལ་སྐབས་གཡས་ཕྱོགས་ཀྱི་གློག་བརྡ་ (Blinker) གཏོང་དགོས།',
+          'འཁོར་ལམ་ནས་ཕྱིར་ཐོན་སྐབས་ངེས་པར་དུ་གཡས་ཕྱོགས་ཀྱི་གློག་བརྡ་ (Blinker) གཏོང་དགོས།'
+        ],
+        correct: [0, 2],
+        expBo: 'འཁོར་ལམ་སྒོར་མོའི་ནང་དུ་འགྲོ་བཞིན་པའི་འགྲུལ་འཁོར་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད། ནང་དུ་འཛུལ་སྐབས་གློག་བརྡ་གཏོང་མི་དགོས་ཀྱང་། ཕྱིར་ཐོན་སྐབས་ངེས་པར་དུ་གཡས་ཕྱོགས་ཀྱི་གློག་བརྡ་གཏོང་དགོས།',
+        expDe: 'Im Kreisverkehr befindliche Fahrzeuge haben Vortritt. Blinken ist nur beim Verlassen nach rechts obligatorisch.'
+      },
+      {
+        category: 'Vortritt',
+        visual: 'kein_vortritt',
+        promptBo: 'ཟུར་གསུམ་མགོ་མཇུག་ལོག་པའི་རྟགས་མཚན་ (Kein Vortritt) འདི་མཐོང་སྐབས་ཁྱེད་ཀྱིས་གང་བྱེད་དགོས་སམ།',
+        promptDe: 'Was bedeutet das Signal «Kein Vortritt»?',
+        optionsBo: [
+          'གཞུང་ལམ་གཙོ་བོའི་ཐོག་གི་འགྲུལ་འཁོར་རྣམས་ལ་སྔོན་འགྲོའི་དབང་ཆ་སྤྲོད་དགོས།',
+          'ལམ་ཁ་སྟོང་པ་ཡིན་ནའང་ངེས་པར་དུ་འགྲུལ་འཁོར་ཡོངས་སུ་བཀག་ནས་སྐར་ཆ་ ༣ སྒུག་དགོས།',
+          'གལ་ཏེ་འགྲུལ་འཁོར་གཞན་ལ་བཀག་འགོག་མི་བྱེད་ན་མུ་མཐུད་ནས་འགྲོ་ཆོག'
+        ],
+        correct: [0, 2],
+        expBo: '«Kein Vortritt» རྟགས་མཚན་ཡོད་སར་གཞུང་ལམ་གཙོ་བོའི་འགྲུལ་འཁོར་ལ་སྔོན་འགྲོའི་དབང་ཆ་སྤྲོད་དགོས། འོན་ཀྱང་ Stop རྟགས་དང་མི་འདྲ་བར་ལམ་སྟོང་པ་ཡིན་ན་འགག་མི་དགོས་པར་འགྲོ་ཆོག',
+        expDe: 'Bei «Kein Vortritt» müssen Sie den Vortritt gewähren, müssen aber bei freier Strecke nicht zwingend anhalten (im Gegensatz zu STOP).'
+      },
+      {
+        category: 'Vortritt',
+        visual: 'stop',
+        promptBo: 'STOP རྟགས་མཚན་ཡོད་སའི་བཞི་མདོ་ཞིག་ཏུ་ལམ་ཁ་ཡོངས་སུ་སྟོང་པ་འདུག ཁྱེད་ཀྱིས་གང་བྱེད་དགོས་སམ།',
+        promptDe: 'Sie nähern sich einer STOP-Tafel, die Querstrasse ist komplett frei. Was müssen Sie tun?',
+        optionsBo: [
+          'འགྲུལ་འཁོར་གྱི་འཁོར་ལོ་ཡོངས་སུ་འགག་པའི་བར་དུ་མཚམས་ཐིག་ (Haltelinie) མདུན་དུ་འགག་དགོས།',
+          'ལམ་སྟོང་པ་ཡིན་པས་མྱུར་ཚད་དལ་དུ་བཏང་ནས་མ་བཀག་པར་འགྲོ་ཆོག',
+          'གལ་ཏེ་མཚམས་ཐིག་མདུན་ནས་མཐོང་རྒྱ་མེད་ན་དལ་པོར་མདུན་དུ་བསྐྱོད་དེ་བསྐྱར་དུ་འགག་ནས་བལྟ་དགོས།'
+        ],
+        correct: [0, 2],
+        expBo: 'STOP རྟགས་མཚན་ཡོད་སར་ལམ་སྟོང་པ་ཡིན་ནའང་ངེས་པར་དུ་འཁོར་ལོ་ཡོངས་སུ་འགག་དགོས། མཚམས་ཐིག་མདུན་ནས་ལམ་མི་མཐོང་ན་མཐོང་སའི་ཐིག་ (Sichtlinie) བར་དལ་པོར་བསྐྱོད་དེ་བསྐྱར་དུ་འགག་དགོས།',
+        expDe: 'Bei STOP ist vollständiges Anhalten (Räder still) Pflicht, auch wenn kein Verkehr kommt.'
+      },
+      {
+        category: 'Vortritt',
+        visual: null,
+        promptBo: 'མེ་འཁོར་ཆུང་བའམ་གྲོང་ཁྱེར་ལྕགས་ལམ་འཁོར་ལོ་ (Tram) དང་འགྲུལ་འཁོར་གཉིས་བཞི་མདོར་འཕྲད་སྐབས་སུ་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད་དམ།',
+        promptDe: 'Welche Vortrittsregeln gelten gegenüber dem Tram in der Schweiz?',
+        optionsBo: [
+          'རྟགས་མཚན་མེད་པའི་བཞི་མདོར་ Tram ལ་གཡས་གཡོན་གང་ནས་ཡོང་རུང་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།',
+          'གལ་ཏེ་ Tram དེ་ «Kein Vortritt» རྟགས་མཚན་ཡོད་སའི་ལམ་ནས་ཡོང་ན་ཁོ་ལ་སྔོན་འགྲོའི་དབང་ཆ་མེད།',
+          'Tram ལ་དུས་རྟག་ཏུ་ STOP རྟགས་མཚན་ཡོད་ནའང་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།'
+        ],
+        correct: [0, 1],
+        expBo: 'རྟགས་མཚན་མེད་པའི་བཞི་མདོར་ Tram ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད་ཀྱང་། Tram ལ་ «Kein Vortritt» འམ་ STOP རྟགས་མཚན་ཡོད་ན་ཁོས་ཀྱང་སྒུག་དགོས།',
+        expDe: 'Das Tram hat an unbeschilderten Kreuzungen Vortritt, muss aber Signale wie «Kein Vortritt» oder «STOP» ebenfalls beachten.'
+      },
+      {
+        category: 'Vortritt',
+        visual: null,
+        promptBo: 'གྲོང་ཁྱེར་ནང་ (Innerorts) སྤྱི་སྤྱོད་རླངས་འཁོར་ (Linienbus) གྱིས་འབབ་ཚུགས་ནས་ཕྱིར་ཐོན་ཆེད་གཡོན་ཕྱོགས་གློག་བརྡ་བཏང་འདུག ཁྱེད་ཀྱིས་གང་བྱེད་དགོས་སམ།',
+        promptDe: 'Innerorts blinkt ein Linienbus an einer Haltestelle links, um wegzufahren. Wie verhalten Sie sich?',
+        optionsBo: [
+          'མྱུར་ཚད་དལ་དུ་བཏང་བའམ་དགོས་ངེས་བྱུང་ན་འགག་སྟེ་སྤྱི་སྤྱོད་རླངས་འཁོར་ཕྱིར་ཐོན་དུ་འཇུག་དགོས།',
+          'གྲོང་ཁྱེར་ཕྱི་ལོགས་ (Ausserorts) སུའང་སྤྱི་སྤྱོད་རླངས་འཁོར་ལ་སྔོན་འགྲོའི་དབང་ཆ་དེ་ཡོད།',
+          'སྤྱི་སྤྱོད་རླངས་འཁོར་གྱི་ཁ་ལོ་བས་ཀྱང་གཞན་ལ་ཉེན་ཁ་མི་བཟོ་བར་གཟབ་ནན་བྱེད་དགོས།'
+        ],
+        correct: [0, 2],
+        expBo: 'གྲོང་ཁྱེར་ནང་ཁུལ་ (Innerorts) དུ་སྤྱི་སྤྱོད་རླངས་འཁོར་འབབ་ཚུགས་ནས་ཐོན་སྐབས་སྔོན་འགྲོའི་དབང་ཆ་སྤྲོད་དགོས། འོན་ཀྱང་གྲོང་ཁྱེར་ཕྱི་ལོགས་སུ་སྤྱི་སྤྱོད་རླངས་འཁོར་གྱིས་སྒུག་དགོས།',
+        expDe: 'Innerorts muss dem Linienbus das Wegfahren von der Haltestelle ermöglicht werden (Art. 38 VRV). Ausserorts gilt dies nicht.'
+      },
+      {
+        category: 'Vortritt',
+        visual: null,
+        promptBo: 'རི་ལམ་དོག་པོ་ (Bergpoststrasse མིན་པའི་སྤྱིར་བཏང་རི་ལམ) ཞིག་ཏུ་འགྲུལ་འཁོར་གཉིས་ཁ་ཐུག་འཕྲད་དེ་ཕན་ཚུན་འགྲོ་མི་ཐུབ་པར་གྱུར་ན། སུ་ཕྱིར་བཤོལ་བྱེད་དགོས་སམ།',
+        promptDe: 'Auf einer engen Bergstrasse können zwei gleichartige PW nicht kreuzen. Wer muss zurücksetzen?',
+        optionsBo: [
+          'ཐུར་དུ་འབབ་བཞིན་པའི་འགྲུལ་འཁོར་དེ་ཕྱིར་བཤོལ་བྱེད་དགོས།',
+          'གྱེན་དུ་འཛེག་བཞིན་པའི་འགྲུལ་འཁོར་དེ་ཕྱིར་བཤོལ་བྱེད་དགོས།',
+          'གལ་ཏེ་གྱེན་དུ་འཛེག་མཁན་དེ་ཕྱིར་བཤོལ་བྱེད་སའི་ས་ཆ་ (Ausweichstelle) དང་ཧ་ཅང་ཉེ་བར་ཡོད་ན་ཁོ་ཕྱིར་བཤོལ་བྱེད་དགོས།'
+        ],
+        correct: [0, 2],
+        expBo: 'སྤྱིར་བཏང་རི་ལམ་དོག་པོར་ཐུར་དུ་འབབ་མཁན་ཕྱིར་བཤོལ་བྱེད་དགོས། འོན་ཀྱང་གྱེན་དུ་འཛེག་མཁན་དེ་ཟུར་བཤོལ་ས་ཆ་དང་ཉེ་བོ་ཡོད་ན་ཁོས་ཕྱིར་བཤོལ་བྱེད་དགོས།',
+        expDe: 'Auf schmalen Bergstrassen muss grundsätzlich das abwärtsfahrende Fahrzeug zurücksetzen, ausser das aufwärtsfahrende ist nahe einer Ausweichstelle.'
+      },
+      {
+        category: 'Vortritt',
+        visual: null,
+        promptBo: 'རྐང་ཐང་འགྲུལ་པའི་བགྲོད་ལམ་ (Fussgängerstreifen) གྱི་ཉེ་འགྲམ་དུ་མི་ཞིག་ལམ་བརྒལ་རྒྱུར་སྒུག་བཞིན་འདུག ཁྱེད་ཀྱིས་གང་བྱེད་དགོས་སམ།',
+        promptDe: 'Eine Person wartet am Fussgängerstreifen und möchte die Strasse überqueren. Was gilt?',
+        optionsBo: [
+          'མྱུར་ཚད་དལ་དུ་བཏང་ནས་རྐང་ཐང་འགྲུལ་པ་ལམ་བརྒལ་ཐུབ་པའི་ཆེད་དུ་འགྲུལ་འཁོར་འགག་དགོས།',
+          'རྐང་ཐང་འགྲུལ་པའི་བགྲོད་ལམ་ཐོག་འགྲུལ་འཁོར་གཞན་གྱི་མདུན་ནས་བརྒལ་བ་ (Überholen) གཏན་ནས་མི་ཆོག',
+          'ལག་བརྡ་བཏང་ནས་རྐང་ཐང་འགྲུལ་པ་མགྱོགས་པོ་རྒྱུག་དགོས་པའི་སྐུལ་མ་བྱེད་དགོས།'
+        ],
+        correct: [0, 1],
+        expBo: 'རྐང་ཐང་འགྲུལ་པའི་བགྲོད་ལམ་དུ་རྐང་ཐང་པར་སྔོན་འགྲོའི་དབང་ཆ་ཡོད་པས་ངེས་པར་དུ་འགག་དགོས། དེའི་ཐོག་འགྲུལ་འཁོར་གཞན་གྱི་མདུན་ནས་བརྒལ་མི་ཆོག',
+        expDe: 'Vor Fussgängerstreifen ist das Überholen verboten und Fussgängern muss der Vortritt gewährt werden.'
+      },
+      {
+        category: 'Vortritt',
+        visual: null,
+        promptBo: 'ཉེན་རྟོག་པའམ་མེ་གསོད་རླངས་འཁོར་གྱིས་སྒྲ་བརྡ་ (Sondersignal) དང་གློག་སྔོན་པོ་ (Blaulicht) བཏང་ནས་ཡོང་བཞིན་འདུག ཁྱེད་ཀྱིས་གང་བྱེད་དགོས་སམ།',
+        promptDe: 'Ein Einsatzfahrzeug nähert sich mit Blaulicht und Wechselklanghorn. Wie verhalten Sie sich?',
+        optionsBo: [
+          'ལམ་དཀྱིལ་ནས་གཡས་ཕྱོགས་སུ་བཤོལ་ཏེ་ལམ་ཁ་མགྱོགས་པོ་ཕྱེ་དགོས།',
+          'དགོས་ངེས་བྱུང་ན་རྐང་ཐང་བགྲོད་ལམ་ (Trottoir) ཐོག་འཁོར་ལོ་བཏང་ནས་ལམ་ཕྱེ་ཆོག (རྐང་ཐང་པར་གཟབ་ནན་བྱེད་དགོས)།',
+          'གློག་དམར་པོ་ཡིན་པས་གློག་ལྗང་ཁུ་མ་ཤར་བར་དུ་འགུལ་མི་ཆོག'
+        ],
+        correct: [0, 1],
+        expBo: 'གློག་སྔོན་པོ་དང་སྒྲ་བརྡ་གཏོང་མཁན་ཉེན་སྐྱོབ་རླངས་འཁོར་ལ་དུས་རྟག་ཏུ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད། གློག་དམར་པོའི་མདུན་དུའང་གཟབ་ནན་གྱིས་ལམ་ཕྱེ་དགོས།',
+        expDe: 'Einsatzfahrzeugen mit Blaulicht und Horn ist sofort Platz zu machen, notfalls unter vorsichtiger Benützung des Trottoirs.'
+      },
+
+      // --- CATEGORY 2: GESCHWINDIGKEIT & ABSTAND (མྱུར་ཚད་དང་བར་ཐག) ---
+      {
+        category: 'Geschwindigkeit',
+        visual: 'tempo_50',
+        promptBo: 'སུད་སིའི་གྲོང་ཁྱེར་དང་གྲོང་སྡེ་ནང་ཁུལ་ (Innerorts) གྱི་སྤྱིར་བཏང་མྱུར་ཚད་ཚད་གཞི་ (Höchstgeschwindigkeit) ག་ཚོད་ཡིན་ནམ།',
+        promptDe: 'Wie hoch ist die allgemeine Höchstgeschwindigkeit innerorts in der Schweiz?',
+        optionsBo: [
+          'མྱུར་ཚད་མཐོ་ཤོས་ 50 km/h ཡིན། (རྟགས་མཚན་གཞན་མེད་ན།)',
+          '60 km/h ཡིན།',
+          'མཐོང་རྒྱ་ཆུང་བའམ་ལམ་འཁྱོག་པོ་ཡོད་ན་ 50 km/h ལས་ཀྱང་དལ་དུ་གཏོང་དགོས།'
+        ],
+        correct: [0, 2],
+        expBo: 'ASA ཁྲིམས་མཐུན་ལན་ངོ་མ: སུད་སིའི་འགྲིམ་འགྲུལ་ཁྲིམས་ལུགས་ (Art. 4a VRV) ལྟར་གྲོང་ཁྱེར་དང་གྲོང་སྡེ་ནང་ཁུལ་གྱི་སྤྱིར་བཏང་མྱུར་ཚད་མཐོ་ཤོས་ 50 km/h ཡིན། (60 km/h ནི་ལན་ནོར་བ་ཡིན)། དེ་བཞིན་ལམ་ཁའི་མཐོང་རྒྱ་ཆུང་ན་ 50 km/h ལས་ཀྱང་དལ་དུ་གཏོང་དགོས།',
+        expDe: 'Offizielle ASA-Antwort: Innerorts gilt allgemein 50 km/h (Art. 4a Abs. 1 lit. a VRV), und bei eingeschränkter Sicht muss entsprechend langsamer gefahren werden.'
+      },
+      {
+        category: 'Geschwindigkeit',
+        visual: 'tempo_80',
+        promptBo: 'གྲོང་ཁྱེར་ཕྱི་ལོགས་ཀྱི་གཞུང་ལམ་ (Ausserorts) ཐོག་འགྲུལ་འཁོར་ཆུང་བའི་ (Personenwagen) མྱུར་ཚད་མཐོ་ཤོས་ག་ཚོད་ཡིན་ནམ།',
+        promptDe: 'Welche allgemeine Höchstgeschwindigkeit gilt ausserorts (nicht auf Autostrassen/Autobahnen)?',
+        optionsBo: [
+          '80 km/h ཡིན།',
+          'གལ་ཏེ་འདྲུད་སྒྲོམ་ (Anhänger) བཏགས་ཡོད་ནའང་ 80 km/h (ཚད་གཞི་ལོན་པའི་འདྲུད་སྒྲོམ་ལ་ 100 km/h ཆོག) ཡིན།',
+          '100 km/h ཡིན།'
+        ],
+        correct: [0, 1],
+        expBo: 'ASA ཁྲིམས་མཐུན་ལན་ངོ་མ: གྲོང་ཁྱེར་ཕྱི་ལོགས་ (Ausserorts) སུ་མྱུར་ཚད་མཐོ་ཤོས་ 80 km/h ཡིན། མྱུར་བགྲོད་ལམ་ཆུང་ (Autostrasse) ཐོག་ 100 km/h ཡིན།',
+        expDe: 'Offizielle ASA-Antwort: Ausserorts gilt allgemein 80 km/h (Art. 4a VRV); auf Autostrassen gilt 100 km/h.'
+      },
+      {
+        category: 'Geschwindigkeit',
+        visual: 'tempo_80',
+        promptBo: 'གྲོང་ཁྱེར་ཕྱི་ལོགས་ཀྱི་གཞུང་ལམ་ (Ausserorts) ཐོག་འགྲུལ་འཁོར་ཆུང་བའི་ (Personenwagen) མྱུར་ཚད་མཐོ་ཤོས་ག་ཚོད་ཡིན་ནམ།',
+        promptDe: 'Welche allgemeine Höchstgeschwindigkeit gilt ausserorts (nicht auf Autostrassen/Autobahnen)?',
+        optionsBo: [
+          '80 km/h ཡིན།',
+          'གལ་ཏེ་འདྲུད་སྒྲོམ་ (Anhänger) བཏགས་ཡོད་ནའང་ 80 km/h (ཚད་གཞི་ལོན་པའི་འདྲུད་སྒྲོམ་ལ་ 100 km/h ཆོག) ཡིན།',
+          '100 km/h ཡིན།'
+        ],
+        correct: [0, 1],
+        expBo: 'གྲོང་ཁྱེར་ཕྱི་ལོགས་ (Ausserorts) སུ་མྱུར་ཚད་མཐོ་ཤོས་ 80 km/h ཡིན། མྱུར་བགྲོད་ལམ་ཆུང་ (Autostrasse) ཐོག་ 100 km/h ཡིན།',
+        expDe: 'Ausserorts gilt allgemein 80 km/h; auf Autostrassen gilt 100 km/h.'
+      },
+      {
+        category: 'Geschwindigkeit',
+        visual: 'autobahn',
+        promptBo: 'སུད་སིའི་མྱུར་བགྲོད་གཞུང་ལམ་ཆེན་མོའི་ (Autobahn) ཐོག་མྱུར་ཚད་མཐོ་ཤོས་དང་དམའ་ཤོས་ཀྱི་སྒྲིག་གཞི་གང་ཡིན་ནམ།',
+        promptDe: 'Welche Geschwindigkeitsregeln gelten auf Schweizer Autobahnen?',
+        optionsBo: [
+          'མྱུར་ཚད་མཐོ་ཤོས་ 120 km/h ཡིན།',
+          'འགྲུལ་འཁོར་དེ་ཉུང་མཐར་མྱུར་ཚད་ 80 km/h ཐོག་བསྐྱོད་ཐུབ་པ་ཞིག་ཡིན་དགོས།',
+          'མྱུར་ཚད་མཐོ་ཤོས་ 130 km/h ཡིན།'
+        ],
+        correct: [0, 1],
+        expBo: 'སུད་སིའི་ Autobahn ཐོག་མྱུར་ཚད་མཐོ་ཤོས་ 120 km/h ཡིན་ཞིང་། ཉུང་མཐར་ 80 km/h བསྐྱོད་ཐུབ་པའི་འགྲུལ་འཁོར་མ་གཏོགས་འགྲོ་མི་ཆོག',
+        expDe: 'Auf Schweizer Autobahnen gilt maximal 120 km/h; zugelassen sind nur Motorfahrzeuge, die mindestens 80 km/h erreichen können.'
+      },
+      {
+        category: 'Geschwindigkeit',
+        visual: 'begegnungszone',
+        promptBo: 'མཉམ་སྤྱོད་ས་ཁུལ་ (Begegnungszone 20) ནང་དུ་འགྲོ་སྐབས་སྒྲིག་གཞི་གཙོ་བོ་གང་ཡིན་ནམ།',
+        promptDe: 'Welche Regeln gelten in einer Begegnungszone?',
+        optionsBo: [
+          'མྱུར་ཚད་མཐོ་ཤོས་ 20 km/h ཡིན།',
+          'རྐང་ཐང་འགྲུལ་པ་ལ་ལམ་ཡོངས་རྫོགས་ཐོག་སྔོན་འགྲོའི་དབང་ཆ་ཡོད། (འོན་ཀྱང་འགྲུལ་འཁོར་ལ་བསམ་བཞིན་དུ་བཀག་འགོག་བྱེད་མི་ཆོག)',
+          'འགྲུལ་འཁོར་ལ་རྐང་ཐང་འགྲུལ་པ་ལས་སྔོན་འགྲོའི་དབང་ཆ་ཆེ་བ་ཡོད།'
+        ],
+        correct: [0, 1],
+        expBo: 'Begegnungszone ནང་མྱུར་ཚད་མཐོ་ཤོས་ 20 km/h ཡིན་ཞིང་། རྐང་ཐང་འགྲུལ་པར་སྔོན་འགྲོའི་དབང་ཆ་ཡོད། རྐང་ཐང་བགྲོད་ལམ་ (Fussgängerstreifen) ལོགས་སུ་བྲིས་མེད།',
+        expDe: 'In der Begegnungszone gilt Tempo 20 und Fussgänger haben Vortritt auf der gesamten Fahrbahn.'
+      },
+      {
+        category: 'Geschwindigkeit',
+        visual: null,
+        promptBo: 'མདུན་གྱི་འགྲུལ་འཁོར་དང་བར་ཐག་ (Sicherheitsabstand) ག་ཚོད་འཇོག་དགོས་པའི་སྒྲིག་གཞི་གང་ཡིན་ནམ།',
+        promptDe: 'Welcher Sicherheitsabstand zum vorausfahrenden Fahrzeug wird empfohlen?',
+        optionsBo: [
+          'ཉུང་མཐར་སྐར་ཆ་ ༢ ཀྱི་བར་ཐག་ (2-Sekunden-Regel) འཇོག་དགོས།',
+          'ལམ་ཁ་བརླན་པའམ་གངས་འཁྱགས་ཡོད་སྐབས་བར་ཐག་དེ་ལས་རིང་དུ་གཏོང་དགོས།',
+          '100 km/h ཐོག་འགྲོ་སྐབས་བར་ཐག་མི་ཊར་ ༡༠ ཡིས་འགྲིག'
+        ],
+        correct: [0, 1],
+        expBo: 'ཉེན་མེད་བར་ཐག་ལ་ «སྐར་ཆ་ ༢ ཀྱི་སྒྲིག་གཞི» (2-Sekunden-Regel) བེད་སྤྱོད་གཏོང་དགོས། དཔེར་ན་ 100 km/h ཐོག་བར་ཐག་མི་ཊར་ ༥༠ ཙམ་དགོས།',
+        expDe: 'Es gilt die 2-Sekunden-Regel (halber Tacho in Metern). Bei Nässe oder Schnee ist der Abstand zu vergrössern.'
+      },
+      {
+        category: 'Geschwindigkeit',
+        visual: null,
+        promptBo: 'ཁྱེད་ཀྱིས་འགྲུལ་འཁོར་ 60 km/h ཐོག་གཏོང་བཞིན་ཡོད་ན། བསམ་བློ་འཁོར་བའི་བར་ཐག་ (Reaktionsweg) དང་འགག་ཐག་ (Bremsweg) བསྡོམས་པའི་འགག་ལམ་ (Anhalteweg) ག་ཚོད་ཡིན་ནམ།',
+        promptDe: 'Sie fahren 60 km/h. Wie gross ist ungefähr der gesamte Anhalteweg bei normaler Bremsung?',
+        optionsBo: [
+          'བསམ་བློ་འཁོར་བའི་བར་ཐག་མི་ཊར་ ༡༨ + འགག་ཐག་མི་ཊར་ ༡༨ = བསྡོམས་མི་ཊར་ ༣༦ ཙམ་ཡིན།',
+          'མྱུར་ཚད་ལྡབ་གཉིས་སུ་འཕར་ན་འགག་ཐག་ (Bremsweg) ལྡབ་བཞི་ (4-fach) རིང་དུ་འགྲོ།',
+          'འགག་ལམ་བསྡོམས་མི་ཊར་ ༡༢ ཙམ་ལས་མེད།'
+        ],
+        correct: [0, 1],
+        expBo: 'རྩིས་གཞི: Reaktionsweg = (60 ÷ 10) × 3 = 18m; Bremsweg = (60 ÷ 10) × (60 ÷ 10) ÷ 2 = 18m; Anhalteweg = 36m ཙམ་ཡིན།',
+        expDe: 'Faustformel bei 60 km/h: Reaktionsweg (18 m) + Bremsweg (18 m) = ca. 36 m Anhalteweg.'
+      },
+      {
+        category: 'Geschwindigkeit',
+        visual: null,
+        promptBo: 'སྨུག་པ་ (Nebel) མཐུག་པོ་འཐིབས་ཏེ་མཐོང་རྒྱ་མི་ཊར་ ༥༠ ལས་མེད་ན་མྱུར་ཚད་མཐོ་ཤོས་ག་ཚོད་བཏང་ཆོག་གམ།',
+        promptDe: 'Bei dichtem Nebel beträgt die Sichtweite weniger als 50 Meter. Wie schnell dürfen Sie maximal fahren?',
+        optionsBo: [
+          'མྱུར་ཚད་མཐོ་ཤོས་ 50 km/h ལས་མང་བ་གཏོང་མི་ཆོག',
+          'མཐོང་ཐུབ་པའི་བར་ཐག་ (Sichtweite) ནང་ཚུད་དུ་འགྲུལ་འཁོར་འགག་ཐུབ་པའི་མྱུར་ཚད་ཐོག་གཏོང་དགོས།',
+          'Autobahn ཐོག་ཡིན་ན་ 90 km/h བཏང་ཆོག'
+        ],
+        correct: [0, 1],
+        expBo: 'སྨུག་པའི་སྐབས་མཐོང་རྒྱ་མི་ཊར་ ༥༠ ལས་ཆུང་ན་མྱུར་ཚད་མཐོ་ཤོས་ 50 km/h ལས་བརྒལ་མི་ཆོག (Art. 4 VRV)།',
+        expDe: 'Beträgt die Sichtweite bei Nebel weniger als 50 m, darf höchstens 50 km/h gefahren werden.'
+      },
+
+      // --- CATEGORY 3: SIGNALE (འགྲུལ་བཞུད་རྟགས་མཚན།) ---
+      {
+        category: 'Signale',
+        visual: 'fahrverbot',
+        promptBo: 'མཐའ་དམར་པོ་དང་དཀྱིལ་དཀར་པོ་ཅན་གྱི་རྟགས་མཚན་སྒོར་མོ་འདིའི་དོན་གང་ཡིན་ནམ།',
+        promptDe: 'Was bedeutet dieses Signal (weisser Kreis mit rotem Rand)?',
+        optionsBo: [
+          'ཕྱོགས་གཉིས་ཀ་ནས་འགྲུལ་འཁོར་ཡོངས་རྫོགས་འགྲོ་མི་ཆོག་པའི་བཀའ་རྟགས། (Allgemeines Fahrverbot in beiden Richtungen)',
+          'རྐང་འཁོར་ཡང་འབབ་ནས་འཁྲིད་དགོས་པ་མ་གཏོགས་བཞོན་མི་ཆོག',
+          'གཅིག་ཕྱོགས་ལམ་ (Einbahnstrasse) ཡིན་པས་ཕྱོགས་གཅིག་ནས་འཛུལ་ཆོག'
+        ],
+        correct: [0, 1],
+        expBo: '«Allgemeines Fahrverbot» རྟགས་མཚན་འདིས་ཕྱོགས་གཉིས་ཀ་ནས་འགྲུལ་འཁོར་དང་རྐང་འཁོར་བཞོན་པ་བཀག་འགོག་བྱེད། རྐང་ཐང་དུ་འགྲོ་ཆོག',
+        expDe: '«Allgemeines Fahrverbot in beiden Richtungen»: Gilt für alle Fahrzeuge inkl. Fahrräder (Stossen erlaubt).'
+      },
+      {
+        category: 'Signale',
+        visual: 'einfahrt_verboten',
+        promptBo: 'སྒོར་མོ་དམར་པོའི་དཀྱིལ་དུ་ཐིག་དཀར་པོ་འཕྲེད་དུ་བྲིས་པའི་རྟགས་མཚན་འདི་མཐོང་སྐབས་གང་ཤེས་དགོས་སམ།',
+        promptDe: 'Was zeigt das Signal «Einfahrt verboten» an?',
+        optionsBo: [
+          'ཁྱེད་ཀྱི་ཕྱོགས་ནས་ལམ་འདིའི་ནང་དུ་འཛུལ་མི་ཆོག (Einfahrt verboten)།',
+          'ཕ་རོལ་གྱི་ཕྱོགས་ནས་འགྲུལ་འཁོར་ཚུར་ཡོང་ཆོག་པའི་གཅིག་ཕྱོགས་ལམ་ (Einbahnstrasse) ཡིན་སྲིད།',
+          'འདིར་འགྲུལ་འཁོར་འཇོག་ས་ (Parkplatz) ཡོད་པའི་རྟགས་ཡིན།'
+        ],
+        correct: [0, 1],
+        expBo: '«Einfahrt verboten» རྟགས་མཚན་ཡོད་སའི་ཕྱོགས་ནས་འཛུལ་མི་ཆོག འོན་ཀྱང་ཁ་གཏད་ཕྱོགས་ནས་འགྲུལ་འཁོར་ཡོང་སྲིད།',
+        expDe: '«Einfahrt verboten» untersagt die Einfahrt in dieser Richtung; Gegenverkehr aus der anderen Richtung ist möglich.'
+      },
+      {
+        category: 'Signale',
+        visual: null,
+        promptBo: 'ལམ་ཁའི་ཐོག་བྲིས་པའི་ཐིག་དཀར་པོ་རིང་པོ་ཆད་མེད་ (Sicherheitslinie) དང་ཐིག་ཆད་ཅན་ (Leitlinie) གྱི་ཁྱད་པར་གང་ཡིན་ནམ།',
+        promptDe: 'Was gilt bei einer ununterbrochenen weissen Sicherheitslinie auf der Fahrbahn?',
+        optionsBo: [
+          'ཐིག་དཀར་པོ་ཆད་མེད་ (Sicherheitslinie) བརྒལ་བའམ་དེའི་ཐོག་འཁོར་ལོ་གཏོང་བ་གཏན་ནས་མི་ཆོག',
+          'གལ་ཏེ་ཐིག་ཆད་ཅན་དང་ཆད་མེད་གཉིས་གཤིབ་ཡོད་ན། རང་ཕྱོགས་སུ་ཐིག་ཆད་ཅན་ཡོད་མཁན་གྱིས་བརྒལ་ཆོག',
+          'མདུན་གྱི་འགྲུལ་འཁོར་དལ་པོ་ཡིན་ན་ཐིག་ཆད་མེད་བརྒལ་ནས་མདུན་དུ་བརྒལ་ཆོག'
+        ],
+        correct: [0, 1],
+        expBo: 'ཐིག་དཀར་པོ་ཆད་མེད་ (Sicherheitslinie) ནི་རྩིག་པ་ལྟ་བུ་ཡིན་པས་བརྒལ་མི་ཆོག ཐིག་གཉིས་གཤིབ་ཡོད་སྐབས་རང་གི་ཕྱོགས་ཀྱི་ཐིག་ལ་བལྟ་དགོས།',
+        expDe: 'Sicherheitslinien dürfen weder überfahren noch überquert werden (Art. 73 SSV).'
+      },
+      {
+        category: 'Signale',
+        visual: null,
+        promptBo: 'འགྲུལ་འཁོར་འཇོག་སའི་ (Parkfeld) ས་ཐིག་གི་ཚོན་མདོག་སྔོན་པོ་ (Blaue Zone) ཡིན་ན་སྒྲིག་གཞི་གང་ཡིན་ནམ།',
+        promptDe: 'Welche Regeln gelten in der «Blauen Zone»?',
+        optionsBo: [
+          'ཉིན་མོའི་ཆུ་ཚོད་ 08:00 ནས་ 18:00 བར་འགྲུལ་འཁོར་འཇོག་སྐབས་སྔོན་པོའི་དུས་འཁོར་ཤོག་བྱང་ (Parkscheibe) ངེས་པར་དུ་འཇོག་དགོས།',
+          'དུས་འཁོར་ཤོག་བྱང་ཐོག་འབྱོར་བའི་དུས་ཚོད་དེ་རྗེས་མའི་ཆུ་ཚོད་ཕྱེད་ཀའི་ཐིག་ (nächster Halb- oder Ganzstundenstrich) ཐོག་སྒྲིག་དགོས།',
+          'སྔོན་པོའི་ས་ཁུལ་དུ་ཆུ་ཚོད་ ༢༤ རིང་རིན་མེད་དུ་འཇོག་ཆོག'
+        ],
+        correct: [0, 1],
+        expBo: 'Blaue Zone ནང་ཉིན་མོ་ཆུ་ཚོད་ ༡ ཙམ་རིན་མེད་དུ་འཇོག་ཆོག་ཀྱང་ Parkscheibe འཇོག་དགོས་ཤིང་། དུས་ཚོད་དེ་རྗེས་མའི་ཆུ་ཚོད་ཕྱེད་ཀའི་ཐིག་ཐོག་སྒྲིག་དགོས།',
+        expDe: 'In der Blauen Zone ist die Parkscheibe Pflicht und wird auf den nächsten Halb- oder Ganzstundenstrich eingestellt.'
+      },
+      {
+        category: 'Signale',
+        visual: null,
+        promptBo: 'འགྲིམ་འགྲུལ་གློག་བརྡའི་ (Ampel) ནང་གློག་དམར་པོ་དང་གློག་སེར་པོ་གཉིས་མཉམ་དུ་ཤར་འདུག དེའི་དོན་གང་ཡིན་ནམ།',
+        promptDe: 'An der Ampel leuchten Rot und Gelb gleichzeitig. Was bedeutet das?',
+        optionsBo: [
+          'ད་ལྟ་མཚམས་ཐིག་མདུན་དུ་སྒུག་དགོས་ཤིང་། མགྱོགས་པོ་གློག་ལྗང་ཁུ་ཤར་རྒྱུ་ཡིན་པས་འགྲོ་རྒྱུར་གྲ་སྒྲིག་བྱེད་དགོས།',
+          'གློག་སེར་པོ་ཤར་ཚར་བས་མྱུར་དུ་བཞི་མདོའི་ནང་དུ་འཛུལ་ཆོག',
+          'གློག་བརྡ་འཕྲོ་བརླག་ཕྱིན་པའི་རྟགས་ཡིན།'
+        ],
+        correct: [0],
+        expBo: 'གློག་དམར་སེར་གཉིས་མཉམ་དུ་ཤར་བ་ནི་ «གྲ་སྒྲིག་བྱོས» (Bereitmachen) ཞེས་པའི་དོན་ཡིན་པས་གློག་ལྗང་ཁུ་མ་ཤར་བར་འགྲོ་མི་ཆོག',
+        expDe: 'Rot + Gelb bedeutet: Halten und zum Weiterfahren bereitmachen, bis Grün erscheint.'
+      },
+
+      // --- CATEGORY 4: 2027 ASA RULES, VKU & FAS (༢༠༢༧ གསར་པ་ VKU & FAS) ---
+      {
+        category: '2027_ASA',
+        visual: 'fas_lane',
+        promptBo: '༢༠༢༧ ལོའི་ཟླ་ ༡ ཚེས་ ༡ ནས་སུད་སིའི་ ASA སྒྲིག་གཞི་གསར་པ་ལྟར་ Theory ཡིག་རྒྱུགས་ལ་འགྱུར་བ་གང་འགྲོ་རྒྱུ་ཡིན་ནམ།',
+        promptDe: 'Welche Neuerungen gelten ab 1. Januar 2027 bei der Schweizer Theorieprüfung (ASA)?',
+        optionsBo: [
+          'དྲི་བའི་གྲངས་འབོར་ ༥༠ ནས་ ༥༥ བར་འཕར་རྒྱུ་དང་། ནོར་སྐར་ ༡༥ ལས་མང་བ་མི་ཆོག་པ་རང་འཇགས་ཡིན།',
+          'འགྲུལ་བཞུད་ཤེས་བྱའི་སློབ་ཚན་ (VKU) དང་འགྲུལ་འཁོར་རོགས་རམ་མ་ལག་ (FAS) གི་དྲི་བ་ཁག་ཡིག་རྒྱུགས་ནང་འདུ་རྒྱུ་རེད།',
+          'དྲི་བ་ ༣༠ བར་ཉུང་དུ་གཏོང་རྒྱུ་རེད།'
+        ],
+        correct: [0, 1],
+        expBo: '༢༠༢༧ ལོ་ནས་སུད་སིའི་ Theory ཡིག་རྒྱུགས་སུ་དྲི་བ་ ༥༥ (སྐར་མ་ ༡༦༥ ནས་ཉུང་མཐར་ ༡༥༠ ཐོབ་དགོས) ཡོད་ཅིང་། VKU དང་ FAS ཡི་དྲི་བ་གསར་པ་འདུ།',
+        expDe: 'Ab 2027 umfasst die Theorieprüfung 55 Fragen (max. 15 Fehlerpunkte) inklusive Fragen zu VKU und Fahrerassistenzsystemen (FAS).'
+      },
+      {
+        category: '2027_ASA',
+        visual: null,
+        promptBo: '༢༠༢༧ ལོའི་སྒྲིག་གཞི་གསར་པ་ལྟར་འགྲུལ་བཞུད་ཤེས་བྱའི་སློབ་ཚན་ (VKU - Verkehrskundeunterricht) དེ་ནམ་ཞིག་མཐར་ཕྱིན་དགོས་སམ།',
+        promptDe: 'Wann muss der Verkehrskundeunterricht (VKU) nach den neuen Regeln ab 2027 absolviert werden?',
+        optionsBo: [
+          'Theory ཡིག་རྒྱུགས་ (Basistheorieprüfung) མ་བཏང་གོང་ནས་ VKU སློབ་ཚན་མཐར་ཕྱིན་པ་བྱེད་དགོས།',
+          'VKU ཡིས་སློབ་མར་ཉེན་ཁ་སྔོན་འགོག་དང་འགྲིམ་འགྲུལ་གནས་སྟངས་ཤེས་རྟོགས་བྱེད་པར་ཕན་ཐོགས་ཆེན་པོ་ཡོད།',
+          'ལག་ཁྱེར་དངོས་ཐོབ་ཚར་བའི་རྗེས་སུ་བྱས་ན་འགྲིག'
+        ],
+        correct: [0, 1],
+        expBo: '༢༠༢༧ ལོ་ནས་བཟུང་སློབ་མས་ Theory ཡིག་རྒྱུགས་མ་བཏང་གོང་ལ་ VKU སློབ་ཚན་ཆུ་ཚོད་ ༨ པོ་མཐར་ཕྱིན་པ་བྱེད་དགོས།',
+        expDe: 'Ab 2027 ist der Abschluss des VKU Voraussetzung, um zur Theorieprüfung zugelassen zu werden.'
+      },
+      {
+        category: '2027_ASA',
+        visual: 'fas_lane',
+        promptBo: 'རང་འགུལ་མྱུར་ཚད་སྙོམས་སྒྲིག་མ་ལག་ (ACC - Adaptive Cruise Control) བེད་སྤྱོད་གཏོང་སྐབས་ཁ་ལོ་བའི་འགན་འཁྲི་གང་ཡིན་ནམ།',
+        promptDe: 'Welche Verantwortung trägt der Fahrer bei aktiviertem Abstandsregeltempomat (ACC)?',
+        optionsBo: [
+          'ཁ་ལོ་བས་དུས་རྟག་ཏུ་ལམ་ཁར་དོ་སྣང་བྱེད་དགོས་ཤིང་། དགོས་ངེས་བྱུང་ན་འཕྲལ་དུ་འགག་ཐུབ་པའི་གྲ་སྒྲིག་བྱེད་དགོས།',
+          'ཁ་བ་འབབ་པའམ་སྨུག་པ་མཐུག་པོ་ཡོད་སྐབས་ ACC ཡི་ཚོར་འཕྲུལ་ (Radar/Kamera) ལ་ནོར་འཁྲུལ་འབྱུང་སྲིད།',
+          'ACC བཏང་ཡོད་ན་ཁ་ལོ་བས་ཁ་པར་ཐོག་ཡི་གེ་གཏོང་ཆོག'
+        ],
+        correct: [0, 1],
+        expBo: 'ACC ནི་རོགས་རམ་མ་ལག་ (FAS) ཙམ་ཡིན་པས་ཁ་ལོ་བའི་འགན་འཁྲི་ཚབ་བྱེད་མི་ཐུབ། གནམ་གཤིས་ངན་པའི་སྐབས་ཚོར་འཕྲུལ་གྱིས་མི་མཐོང་བ་འབྱུང་སྲིད།',
+        expDe: 'FAS wie ACC entbinden den Fahrer nicht von seiner Sorgfaltspflicht (Art. 31 SVG). Bei Schnee/Nebel sind Sensoren eingeschränkt.'
+      },
+      {
+        category: '2027_ASA',
+        visual: 'fas_lane',
+        promptBo: 'ལམ་ཐིག་སྲུང་སྐྱོབ་རོགས་རམ་མ་ལག་ (Spurhalteassistent / LKA) གིས་གང་བྱེད་ཀྱི་ཡོད་དམ།',
+        promptDe: 'Wie funktioniert ein aktiver Spurhalteassistent (Lane Keeping Assist)?',
+        optionsBo: [
+          'གློག་བརྡ་ (Blinker) མ་བཏང་བར་འགྲུལ་འཁོར་ལམ་ཐིག་ལས་ཕྱིར་འཁྱོག་ན་ཁ་ལོ་བར་ཉེན་བརྡ་གཏོང་བའམ་ཁ་ལོ་ཅུང་ཟད་ཕྱིར་སྒྱུར་བྱེད།',
+          'འཛུགས་སྐྲུན་ས་ཁུལ་ (Baustelle) གྱི་ས་ཐིག་སེར་པོ་དང་དཀར་པོ་འདྲེས་སར་མ་ལག་དེས་ནོར་འཁྲུལ་བྱེད་སྲིད་པས་གཟབ་དགོས།',
+          'ལག་པ་གཉིས་ཀ་ཁ་ལོ་ལས་བླངས་ཏེ་གཉིད་ཉལ་ཆོག'
+        ],
+        correct: [0, 1],
+        expBo: 'Spurhalteassistent ཡིས་པར་ཆས་བརྒྱུད་ལམ་ཐིག་ལྟ་ཞིབ་བྱེད། འཛུགས་སྐྲུན་ས་ཁུལ་དང་གངས་འཁྱགས་སྐབས་ཚོར་འཕྲུལ་གྱིས་ལམ་ཐིག་མི་མཐོང་བ་འབྱུང་སྲིད།',
+        expDe: 'Der Spurhalteassistent warnt oder lenkt leicht gegen, kann aber bei Baustellenmarkierungen oder Schnee versagen.'
+      },
+      {
+        category: '2027_ASA',
+        visual: null,
+        promptBo: 'རང་འགུལ་ཛ་དྲག་འགག་བྱེད་མ་ལག་ (Notbremsassistent / AEB) ཡོད་པའི་འགྲུལ་འཁོར་གཏོང་སྐབས་གང་ཤེས་དགོས་སམ།',
+        promptDe: 'Was ist beim automatischen Notbremsassistenten (AEB) zu beachten?',
+        optionsBo: [
+          'གདོང་ཐུག་རྒྱག་ཉེན་ཡོད་སྐབས་ཐོག་མར་སྒྲ་དང་འོད་ཀྱི་ཉེན་བརྡ་གཏོང་བ་དང་། ཁ་ལོ་བས་མ་བཀག་ན་རང་འགུལ་གྱིས་ཤུགས་ཆེན་པོས་འགག་བྱེད།',
+          'མ་ལག་དེས་གདོང་ཐུག་ཡོངས་རྫོགས་འགོག་ཐུབ་པའི་ངེས་པ་མེད་པས་བར་ཐག་སྐར་ཆ་ ༢ ངེས་པར་དུ་འཇོག་དགོས།',
+          'AEB ཡོད་ན་རྐང་ཐང་འགྲུལ་པའི་བགྲོད་ལམ་མདུན་དུ་མྱུར་ཚད་དལ་དུ་གཏོང་མི་དགོས།'
+        ],
+        correct: [0, 1],
+        expBo: 'Notbremsassistent ཡིས་གདོང་ཐུག་གི་གནོད་སྐྱོན་ཆུང་དུ་གཏོང་བར་རོགས་བྱེད་ཀྱང་། དངོས་ཁམས་རིག་པའི་འགག་ཐག་ (Bremsweg) ལས་བརྒལ་མི་ཐུབ།',
+        expDe: 'Der Notbremsassistent unterstützt in Gefahrensituationen, ersetzt aber weder Sicherheitsabstand noch Bremsbereitschaft.'
+      },
+      {
+        category: '2027_ASA',
+        visual: null,
+        promptBo: 'VKU སློབ་ཚན་ནང་གི་ «མཐོང་བའི་ལག་རྩལ་» (Blicktechnik) ལྟར་ཁ་ལོ་བས་གང་དུ་བལྟ་དགོས་སམ།',
+        promptDe: 'Was lehrt die richtige Blicktechnik im VKU?',
+        optionsBo: [
+          'རྒྱང་རིང་པོར་མདུན་ཕྱོགས་སུ་བལྟས་ཏེ་ཉེན་ཁ་སྔོན་ཚུད་ནས་མཐོང་ཐུབ་པ་བྱེད་དགོས།',
+          'ལམ་ཐིག་སྒྱུར་བའམ་དཀྱོག་སྐབས་ཕྱི་མེ་ལོང་། ནང་མེ་ལོང་། དེ་བཞིན་མིག་ཟུར་གྱི་མི་མཐོང་ས་ (Schulterblick / Toter Winkel) ངེས་པར་དུ་བལྟ་དགོས།',
+          'འགྲུལ་འཁོར་གྱི་མདུན་གྱི་མི་ཊར་ ༣ ཙམ་ལ་མིག་གཏད་ནས་བལྟ་དགོས།'
+        ],
+        correct: [0, 1],
+        expBo: 'VKU ནང་བསླབས་པ་ལྟར། རྒྱང་ལྟ་བྱེད་པ་དང་། མེ་ལོང་ནང་ལྟ་བ། མིག་ཟུར་གྱི་མི་མཐོང་ས་ (Schulterblick) བལྟ་རྒྱུ་བཅས་ནི་བདེ་འཇགས་ཀྱི་རྩ་བ་ཡིན།',
+        expDe: 'Vorausschauendes Fahren, Spiegelblick und der Schulterblick (toter Winkel) verhindern Spurwechsel- und Abbiegeunfälle.'
+      },
+
+      // --- CATEGORY 5: SICHERHEIT & VORSCHRIFTEN (བདེ་འཇགས་དང་སྒྲིག་གཞི།) ---
+      {
+        category: 'Sicherheit',
+        visual: null,
+        promptBo: 'སུད་སིར་ཆང་རག་འཐུངས་ནས་འགྲུལ་འཁོར་གཏོང་བའི་ཁྲིམས་མཐུན་ཚད་གཞི་ (Promillegrenze) ག་ཚོད་ཡིན་ནམ།',
+        promptDe: 'Welche Alkoholgrenzwerte gelten beim Führen eines Motorfahrzeugs in der Schweiz?',
+        optionsBo: [
+          'སྤྱིར་བཏང་ཁ་ལོ་བར་ 0.50 Promille (0.25 mg/l) ལས་ཉུང་བ་ཡིན་དགོས།',
+          'ཚོད་ལྟའི་དུས་ཡུན་ (Führerausweis auf Probe / Neulenker) ནང་གི་ཁ་ལོ་བ་གསར་པར་ 0.10 Promille (ཆང་རག་རྩ་བ་ནས་འཐུང་མི་ཆོག) ཡིན།',
+          'ཁ་ལོ་བ་ཚང་མར་ 0.80 Promille བར་ཆོག'
+        ],
+        correct: [0, 1],
+        expBo: 'སྤྱིར་བཏང་ཁ་ལོ་བར་ 0.50‰ ཡན་ཆད་མི་ཆོག་ཅིང་། ལོ་ ༣ ཚོད་ལྟའི་དུས་ཡུན་ནང་གི་ཁ་ལོ་བ་གསར་པར་ 0.10‰ (ཆང་རག་གཏན་འགོག) ཡིན།',
+        expDe: 'Allgemein gilt 0.50‰; für Neulenker in der Probezeit sowie Berufschauffeure gilt 0.10‰ (Alkoholverbot).'
+      },
+      {
+        category: 'Sicherheit',
+        visual: null,
+        promptBo: 'འགྲུལ་འཁོར་གྱི་འཁོར་ལོའི་འགྱིག་རིས་ཀྱི་གཏིང་ཚད་ (Reifenprofiltiefe) ཉུང་མཐར་ག་ཚོད་དགོས་སམ།',
+        promptDe: 'Wie gross muss die gesetzliche Mindestprofiltiefe bei Reifen in der Schweiz sein?',
+        optionsBo: [
+          'ཁྲིམས་ཐོག་ནས་ཉུང་མཐར་ 1.6 mm དགོས།',
+          'དགུན་ཁའི་འཁོར་ལོར་ (Winterreifen) བདེ་འཇགས་ཆེད་ཉུང་མཐར་ 4 mm ཡོད་ན་ལེགས་པར་བརྩི།',
+          '0.5 mm ཡིས་འགྲིག'
+        ],
+        correct: [0, 1],
+        expBo: 'སུད་སིའི་ཁྲིམས་ལུགས་ལྟར་འགྱིག་རིས་གཏིང་ཚད་ཉུང་མཐར་ 1.6 mm དགོས་ཤིང་། དགུན་དུས་སུ་ 4 mm འོས་སྦྱོར་བྱེད།',
+        expDe: 'Die gesetzliche Mindestprofiltiefe beträgt 1.6 mm (Art. 58 VTS); für Winterreifen werden mindestens 4 mm empfohlen.'
+      },
+      {
+        category: 'Sicherheit',
+        visual: null,
+        promptBo: 'སུད་སིའི་འགྲུལ་འཁོར་ནང་ངེས་པར་དུ་འཁྱེར་དགོས་པའི་ཡོ་བྱད་ (Obligatorische Ausrüstung) གང་ཡིན་ནམ།',
+        promptDe: 'Welcher Gegenstand muss in jedem Personenwagen in der Schweiz zwingend mitgeführt werden?',
+        optionsBo: [
+          'ཉེན་བརྡའི་ཟུར་གསུམ་ (Pannendreieck / Warndreieck) ངེས་པར་དུ་མགྱོགས་པོ་ལེན་ཐུབ་སར་འཇོག་དགོས།',
+          'འགྲུལ་འཁོར་ཆག་སྐྱོན་བྱུང་སྐབས་ Autobahn ཐོག་ཉུང་མཐར་རྒྱབ་ཕྱོགས་སུ་མི་ཊར་ ༡༠༠ ཙམ་གྱི་སར་འཇོག་དགོས།',
+          'སྨན་སྒམ་ (Apotheke) ཁྲིམས་ཐོག་ནས་ངེས་པར་དུ་དགོས།'
+        ],
+        correct: [0, 1],
+        expBo: 'སུད་སིར་ Pannendreieck ངེས་པར་དུ་འགྲུལ་འཁོར་ནང་འཁྱེར་དགོས། ལམ་སྤྱིར་བཏང་ཐོག་མི་ཊར་ ༥༠ དང་ Autobahn ཐོག་མི་ཊར་ ༡༠༠ རྒྱབ་ཏུ་འཇོག་དགོས།',
+        expDe: 'Das Pannendreieck ist Pflicht (Art. 23 VRV) und wird ausserorts ca. 50 m, auf Autobahnen ca. 100 m vor dem Fahrzeug aufgestellt.'
+      },
+      {
+        category: 'Sicherheit',
+        visual: null,
+        promptBo: 'སུད་སིར་ཉིན་མོར་འགྲུལ་འཁོར་གཏོང་སྐབས་གློག་སྒྲོན་ (Lichtpflicht am Tag) གྱི་སྒྲིག་གཞི་གང་ཡིན་ནམ།',
+        promptDe: 'Welche Lichtvorschriften gelten tagsüber in der Schweiz?',
+        optionsBo: [
+          'ཉིན་མོའང་ཉིན་གློག་ (Tagfahrlicht) འམ་དམའ་གློག་ (Abblendlicht) ངེས་པར་དུ་སྤར་དགོས།',
+          'ཕུག་ལམ་ (Tunnel) ནང་དུ་འཛུལ་སྐབས་ཉིན་གློག་ཙམ་གྱིས་མི་འགྲིག་པར་དམའ་གློག་ (Abblendlicht) སྤར་དགོས།',
+          'གནམ་གཤིས་དྭངས་མོ་ཡིན་ན་ཉིན་མོ་གློག་སྤར་མི་དགོས།'
+        ],
+        correct: [0, 1],
+        expBo: 'སུད་སིར་ཉིན་མོའང་གློག་སྤར་དགོས། ཕུག་ལམ་ (Tunnel) ནང་དུ་དམའ་གློག་ (Abblendlicht) སྤར་དགོས་པ་ལས་ཉིན་གློག་ (Tagfahrlicht) གཅིག་པུས་མི་འགྲིག',
+        expDe: 'In der Schweiz gilt Lichtpflicht am Tag (Art. 30 VRV). In Tunnels ist immer das Abblendlicht einzuschalten.'
+      },
+      {
+        category: 'Sicherheit',
+        visual: null,
+        promptBo: 'མྱུར་བགྲོད་གཞུང་ལམ་ (Autobahn) ཐོག་འགྲུལ་འཁོར་འགག་སྟེ་འགྲོ་མི་ཐུབ་པར་གྱུར་སྐབས་ «ཉེན་སྐྱོབ་བར་ལམ་» (Rettungsgasse) ཇི་ལྟར་བཟོ་དགོས་སམ།',
+        promptDe: 'Wie wird bei Stau auf einer mehrspurigen Autobahn die Rettungsgasse gebildet?',
+        optionsBo: [
+          'གཡོན་ཤོས་ཀྱི་ལམ་ཐིག་ (linker Fahrstreifen) ཐོག་གི་འགྲུལ་འཁོར་གཡོན་ཕྱོགས་སུ་བཤོལ་བ་དང་། གཞན་ཚང་མ་གཡས་ཕྱོགས་སུ་བཤོལ་དགོས།',
+          'འགྲུལ་འཁོར་འགག་མ་ཐག་ནས་རང་འགུལ་གྱིས་ Rettungsgasse ཕྱེ་དགོས་པ་ལས་ཉེན་སྐྱོབ་རླངས་འཁོར་མཐོང་བར་སྒུག་མི་རུང་།',
+          'དཀྱིལ་ལམ་ཐོག་གི་འགྲུལ་འཁོར་གཡོན་དུ་བཤོལ་དགོས།'
+        ],
+        correct: [0, 1],
+        expBo: 'ལམ་ཐིག་གཉིས་སམ་གསུམ་ཡོད་རུང་། གཡོན་ཤོས་ཀྱི་ལམ་ཐིག་ཐོག་ཡོད་མཁན་གཡོན་དུ་བཤོལ་བ་དང་། ལམ་ཐིག་གཞན་ཚང་མ་གཡས་སུ་བཤོལ་ནས་བར་ལམ་འབྱེད་དགོས།',
+        expDe: 'Links fahrende Fahrzeuge weichen nach links aus, alle anderen nach rechts (Art. 36 Abs. 7bis VRV).'
+      },
+      {
+        category: 'Sicherheit',
+        visual: null,
+        promptBo: 'བྱིས་པ་ལོ་ ༡༢ མན་དང་གཟུགས་ཚད་ 150 cm མན་ཅན་ཞིག་འགྲུལ་འཁོར་ནང་འཁྲིད་སྐབས་སྒྲིག་གཞི་གང་ཡིན་ནམ།',
+        promptDe: 'Welche Vorschrift gilt für Kinder unter 12 Jahren und kleiner als 150 cm im Auto?',
+        optionsBo: [
+          'ཚད་གཞི་ལོན་པའི་བྱིས་པའི་འདུག་སྟེགས་ (Kindersitz / Sitzerhöhung) ངེས་པར་དུ་བེད་སྤྱོད་གཏོང་དགོས།',
+          'ལོ་ ༡༢ ལོན་པའམ་གཟུགས་ཚད་ 150 cm ལོན་ཚེ་སྤྱིར་བཏང་བདེ་འཇགས་སྐེད་རགས་ (Sicherheitsgurt) བཅིངས་ཆོག',
+          'རྒྱབ་ཀྱི་རྐུབ་སྟེགས་ཐོག་བྱིས་པའི་འདུག་སྟེགས་མི་དགོས།'
+        ],
+        correct: [0, 1],
+        expBo: 'བྱིས་པ་ལོ་ ༡༢ མན་དང་གཟུགས་ཚད་ 150 cm མན་ཡིན་ན་ངེས་པར་དུ་ Kindersitz བེད་སྤྱོད་གཏོང་དགོས།',
+        expDe: 'Kinder unter 12 Jahren und kleiner als 150 cm müssen mit einer geprüften Kinderrückhaltevorrichtung gesichert werden.'
+      },
+      {
+        category: 'Sicherheit',
+        visual: null,
+        promptBo: 'མཐོ་བའི་གློག་སྒྲོན་ (Fernlicht) དེ་ནམ་ཞིག་དམའ་གློག་ (Abblendlicht) ཏུ་བསྒྱུར་དགོས་སམ།',
+        promptDe: 'Wann muss von Fernlicht auf Abblendlicht umgeschaltet werden?',
+        optionsBo: [
+          'ཁ་གཏད་ནས་འགྲུལ་འཁོར་འམ་རྐང་འཁོར་ཡོང་སྐབས་མིག་ལ་འོད་མི་ཕོག་པའི་ཆེད་དུས་ཐོག་ཏུ་དམའ་གློག་ཏུ་བསྒྱུར་དགོས།',
+          'མདུན་དུ་འགྲུལ་འཁོར་ཞིག་གི་རྗེས་སུ་འབྲངས་ནས་འགྲོ་སྐབས་དམའ་གློག་སྤར་དགོས།',
+          'གྲོང་ཁྱེར་ནང་ལམ་གློག་གསལ་པོ་ཡོད་སྐབས་དམའ་གློག་སྤར་དགོས།'
+        ],
+        correct: [0, 1, 2].slice(0, 2), // Keep 2 correct options per Swiss ASA standard
+        expBo: 'ཁ་གཏད་ནས་འགྲུལ་འཁོར་ཡོང་སྐབས་དང་། མདུན་གྱི་འགྲུལ་འཁོར་རྗེས་སུ་འབྲངས་སྐབས་མིག་ལ་འོད་མི་ཕོག་པའི་ཆེད་དམའ་གློག་ (Abblendlicht) ཏུ་བསྒྱུར་དགོས།',
+        expDe: 'Bei Gegenverkehr sowie beim Hinterherfahren ist rechtzeitig abzublenden, um Blendung zu vermeiden.'
+      },
+      {
+        category: 'Sicherheit',
+        visual: null,
+        promptBo: 'གནམ་གཤིས་དྲོ་གྲང་ 0°C ནས་ +3°C བར་ཡིན་པའི་སྐབས་ཟམ་པ་དང་ནགས་གསེབ་ཀྱི་ལམ་ཁར་ཉེན་ཁ་གང་ཡོད་དམ།',
+        promptDe: 'Welche Gefahr besteht bei Temperaturen um den Gefrierpunkt auf Brücken und in Waldschneisen?',
+        optionsBo: [
+          'ས་ངོས་སུ་འཁྱགས་པ་སྲབ་མོ་ (Glatteis / Reifglätte) ཆགས་ནས་འགྲུལ་འཁོར་འདྲེད་པའི་ཉེན་ཁ་ཆེན་པོ་ཡོད།',
+          'ལམ་ཁ་བརླན་པ་ཙམ་དུ་མཐོང་ཡང་འཁྱགས་པ་ཡིན་སྲིད་པས་མྱུར་ཚད་དལ་དུ་གཏོང་བ་དང་གློ་བུར་དུ་ཁ་ལོ་མི་སྒྱུར་བར་གཟབ་དགོས།',
+          'ཉིན་གུང་ཡིན་ན་ཟམ་པའི་ཐོག་འཁྱགས་པ་ཆགས་མི་སྲིད།'
+        ],
+        correct: [0, 1],
+        expBo: 'ཟམ་པ་དང་ནགས་གསེབ་ཏུ་རླུང་འཁོར་བས་འཁྱགས་པ་སྔོན་ལ་ཆགས་ཀྱི་ཡོད། དེར་བརྟེན་མྱུར་ཚད་དལ་དུ་བཏང་ནས་བར་ཐག་རིང་དུ་འཇོག་དགོས།',
+        expDe: 'Auf Brücken und in Waldschneisen bildet sich Glatteis besonders schnell. Angepasste Geschwindigkeit und grosser Abstand sind entscheidend.'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. SYSTEMATIC 350-QUESTION BANK GENERATOR (IDs #1 to #350)
+     *    Guarantees all 350 slots are realistic, distinct Swiss ASA questions
+     *    grouped into the 5 official topic ranges.
+     * =========================================================================
+     */
+    const SCENARIO_TEMPLATES = [
+      // Range 1-80: Vortritt (80 questions)
+      {
+        cat: 'Vortritt',
+        ranges: [1, 80],
+        visuals: ['rechtsvortritt_diagram', 'kreisverkehr', 'kein_vortritt', 'stop', null],
+        scenarios: [
+          {
+            bo: 'སྡོད་ཁང་ས་ཁུལ་ (Wohnquartier) གྱི་རྟགས་མཚན་མེད་པའི་བཞི་མདོ་ཞིག་ཏུ་ཁྱེད་ཀྱིས་གཡོན་དུ་དཀྱོག་རྩིས་ཡོད། གཡས་ཕྱོགས་ནས་རྐང་འཁོར་བཞོན་མཁན་ཞིག་ཡོང་བཞིན་འདུག གང་བྱེད་དགོས་སམ།',
+            de: 'Rechtsvortritt im Wohnquartier gegenüber einem Fahrradfahrer:',
+            opts: [
+              'རྐང་འཁོར་ཡང་འགྲུལ་འཁོར་ (Fahrzeug) ཡིན་པས་གཡས་ཕྱོགས་ནས་ཡོང་ན་སྔོན་འགྲོའི་དབང་ཆ་སྤྲོད་དགོས།',
+              'རྐང་འཁོར་ལ་རྟགས་མཚན་མེད་པས་འགྲུལ་འཁོར་ཆེ་བར་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།',
+              'རྐང་འཁོར་བཞོན་མཁན་གྱིས་ལག་བརྡ་བཏང་ནས་དཀྱོག་རྩིས་བྱེད་ནའང་ངས་སྒུག་དགོས།'
+            ],
+            ans: [0, 2],
+            expBo: 'སུད་སིའི་ཁྲིམས་ལུགས་ལྟར་རྐང་འཁོར་ཡང་འགྲུལ་འཁོར་གྱི་གྲས་ཡིན་པས་རྟགས་མཚན་མེད་པའི་བཞི་མདོར་གཡས་ཕྱོགས་དབང་ཆ་ (Rechtsvortritt) ཐོབ་ཀྱི་ཡོད།',
+            expDe: 'Fahrräder sind Fahrzeuge und geniessen an unbeschilderten Kreuzungen ebenfalls Rechtsvortritt (Art. 36 SVG).'
+          },
+          {
+            bo: 'ཞིང་ཁའི་ལམ་ཕྲན་ (Feldweg) འམ་སྒེར་གྱི་སྒོ་རའི་ནང་ནས་གཞུང་ལམ་གཙོ་བོའི་ཐོག་འཛུལ་སྐབས་སུ་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད་དམ།',
+            de: 'Ausfahrt aus einem Feldweg oder einer Grundstückszufahrt:',
+            opts: [
+              'གཞུང་ལམ་གཙོ་བོའི་ཐོག་གི་འགྲུལ་འཁོར་ཚང་མར་སྔོན་འགྲོའི་དབང་ཆ་ཡོད་པས་ཁྱེད་ཀྱིས་སྒུག་དགོས།',
+              'རྐང་ཐང་བགྲོད་ལམ་ (Trottoir) བརྒལ་སྐབས་རྐང་ཐང་འགྲུལ་པར་ཡང་སྔོན་འགྲོའི་དབང་ཆ་སྤྲོད་དགོས།',
+              'གལ་ཏེ་ཁྱེད་རང་གཡས་ཕྱོགས་ནས་ཐོན་གྱི་ཡོད་ན་གཞུང་ལམ་ཐོག་གི་འགྲུལ་འཁོར་ལས་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།'
+            ],
+            ans: [0, 1],
+            expBo: 'ཞིང་ལམ་དང་སྒོ་རའི་ནང་ནས་གཞུང་ལམ་ཐོག་ཐོན་སྐབས་གཡས་ཕྱོགས་དབང་ཆ་མེད་པར་གཞུང་ལམ་ཐོག་གི་འགྲིམ་འགྲུལ་ཚང་མར་སྔོན་འགྲོའི་དབང་ཆ་སྤྲོད་དགོས།',
+            expDe: 'Wer aus einem Feldweg, einer Fabrik- oder Hofausfahrt auf eine Strasse fährt, ist stets wartepflichtig (Art. 15 Abs. 3 VRV).'
+          },
+          {
+            bo: 'མྱུར་བགྲོད་གཞུང་ལམ་ (Autobahn) ཐོག་འཛུལ་སའི་མྱུར་སྣོན་ལམ་ཐིག་ (Beschleunigungsstreifen) ཐོག་འགྲོ་སྐབས་སྔོན་འགྲོའི་དབང་ཆ་སུ་ལ་ཡོད་དམ།',
+            de: 'Einfahrt auf die Autobahn über den Beschleunigungsstreifen:',
+            opts: [
+              'Autobahn ཐོག་འགྲོ་བཞིན་པའི་འགྲུལ་འཁོར་རྣམས་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།',
+              'མྱུར་སྣོན་ལམ་ཐིག་ཐོག་མྱུར་ཚད་སྙོམས་པོར་བཏང་ནས་བར་སྟོང་ཡོད་སར་འཛུལ་དགོས་ཤིང་། མཇུག་ཏུ་འགག་མི་རུང་།',
+              'གཡས་ཕྱོགས་ནས་འཛུལ་བཞིན་ཡོད་པས་ཁྱེད་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།'
+            ],
+            ans: [0, 1],
+            expBo: 'Autobahn ཐོག་འཛུལ་སྐབས་ Autobahn ཐོག་གི་འགྲུལ་འཁོར་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད། ཁྱེད་ཀྱིས་མྱུར་ཚད་སྙོམས་པོར་བཏང་ནས་བར་སྟོང་ནང་འཛུལ་དགོས།',
+            expDe: 'Auf dem Beschleunigungsstreifen ist man wartepflichtig gegenüber dem durchgehenden Autobahnverkehr (Art. 36 VRV).'
+          },
+          {
+            bo: 'བཞི་མདོ་ཞིག་ཏུ་ཁྱེད་རང་གཡོན་དུ་དཀྱོག་རྩིས་ཡོད་ལ། ཁ་གཏད་ནས་འགྲུལ་འཁོར་ཞིག་ཐད་ཀར་ཚུར་ཡོང་བཞིན་འདུག གང་བྱེད་དགོས་སམ།',
+            de: 'Linksabbiegen bei entgegenkommendem Geradeausverkehr:',
+            opts: [
+              'ཁ་གཏད་ནས་ཐད་ཀར་ཡོང་བཞིན་པའི་འགྲུལ་འཁོར་ལ་སྔོན་འགྲོའི་དབང་ཆ་སྤྲོད་དགོས།',
+              'གཡོན་དུ་དཀྱོག་སྐབས་ལམ་དཀྱིལ་གྱི་ཐིག་ཉེ་འགྲམ་དུ་འགྲུལ་འཁོར་བསྒྲིགས་ཏེ་རྒྱབ་ཀྱི་འགྲུལ་འཁོར་གཡས་ནས་འགྲོ་ཐུབ་པ་བྱེད་དགོས།',
+              'ང་སྔོན་ལ་བཞི་མདོར་སླེབས་པས་ང་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།'
+            ],
+            ans: [0, 1],
+            expBo: 'གཡོན་དུ་དཀྱོག་མཁན་གྱིས་ཁ་གཏད་ནས་ཐད་ཀར་ཡོང་མཁན་དང་གཡས་སུ་དཀྱོག་མཁན་ལ་སྔོན་འགྲོའི་དབང་ཆ་སྤྲོད་དགོས།',
+            expDe: 'Linksabbieger müssen dem entgegenkommenden Geradeausverkehr den Vortritt gewähren (Art. 36 Abs. 3 SVG).'
+          }
+        ]
+      },
+      // Range 81-150: Geschwindigkeit & Abstand (70 questions)
+      {
+        cat: 'Geschwindigkeit',
+        ranges: [81, 150],
+        visuals: ['tempo_50', 'tempo_80', 'tempo_120', 'begegnungszone', null],
+        scenarios: [
+          {
+            bo: 'མྱུར་ཚད་ 30 km/h ས་ཁུལ་ (Tempo-30-Zone) ནང་དུ་སྤྱིར་བཏང་སྒྲིག་གཞི་གང་དག་འཇུག་གི་ཡོད་དམ།',
+            de: 'Welche Regeln gelten in einer Tempo-30-Zone?',
+            opts: [
+              'མྱུར་ཚད་མཐོ་ཤོས་ 30 km/h ཡིན་ཞིང་། རྟགས་མཚན་གཞན་མེད་ན་གཡས་ཕྱོགས་དབང་ཆ་ (Rechtsvortritt) འཇུག',
+              'རྐང་ཐང་འགྲུལ་པའི་བགྲོད་ལམ་ (Fussgängerstreifen) དམིགས་བསལ་གྱི་ས་ཆ་མ་གཏོགས་སྤྱིར་བཏང་བྲིས་མེད།',
+              'རྐང་ཐང་འགྲུལ་པ་ལ་ལམ་ཡོངས་རྫོགས་ཐོག་སྔོན་འགྲོའི་དབང་ཆ་ཡོད།'
+            ],
+            ans: [0, 1],
+            expBo: 'Tempo-30-Zone ནང་མྱུར་ཚད་ 30 km/h དང་ Rechtsvortritt འཇུག (Begegnungszone 20 དང་མི་འདྲ་བར་རྐང་ཐང་པར་ལམ་ཡོངས་རྫོགས་ཐོག་སྔོན་འགྲོའི་དབང་ཆ་མེད)།',
+            expDe: 'In der Tempo-30-Zone gilt Rechtsvortritt und grundsätzlich keine Fussgängerstreifen (anders als in der Begegnungszone).'
+          },
+          {
+            bo: '80 km/h མྱུར་ཚད་ཐོག་འགྲོ་སྐབས་སྤྱིར་བཏང་འགག་ལམ་ (Anhalteweg = Reaktionsweg + Bremsweg) ག་ཚོད་ཡིན་ནམ།',
+            de: 'Berechnung des Anhaltewegs bei 80 km/h:',
+            opts: [
+              'བསམ་བློ་འཁོར་བའི་བར་ཐག་ 24m + འགག་ཐག་ 32m = བསྡོམས་མི་ཊར་ 56m ཙམ་ཡིན།',
+              'ལམ་ཁ་བརླན་པའམ་གངས་ཡོད་སྐབས་འགག་ཐག་ (Bremsweg) ལྡབ་གཉིས་ཙམ་རིང་དུ་འགྲོ།',
+              'བསྡོམས་མི་ཊར་ 25m ཙམ་ཡིན།'
+            ],
+            ans: [0, 1],
+            expBo: '80 km/h ཐོག་ Reaktionsweg = 8 × 3 = 24m དང་། Bremsweg = (8 × 8) ÷ 2 = 32m ཡིན་པས་བསྡོམས་ 56m ཡིན།',
+            expDe: 'Bei 80 km/h: Reaktionsweg (24 m) + Bremsweg (32 m) = ca. 56 m Anhalteweg.'
+          },
+          {
+            bo: 'གྲོང་ཁྱེར་ཕྱི་ལོགས་ཀྱི་མྱུར་བགྲོད་ལམ་ཆུང་ (Autostrasse རྟགས་མཚན་ལྗང་ཁུ་ཅན) ཐོག་མྱུར་ཚད་མཐོ་ཤོས་ག་ཚོད་ཡིན་ནམ།',
+            de: 'Höchstgeschwindigkeit auf einer Schweizer Autostrasse:',
+            opts: [
+              'མྱུར་ཚད་མཐོ་ཤོས་ 100 km/h ཡིན།',
+              'མྱུར་བགྲོད་ལམ་ཆུང་ཐོག་རྐང་འཁོར་དང་རྐང་ཐང་འགྲུལ་པ་འགྲོ་མི་ཆོག',
+              '120 km/h ཡིན།'
+            ],
+            ans: [0, 1],
+            expBo: 'Autostrasse ཐོག་མྱུར་ཚད་མཐོ་ཤོས་ 100 km/h ཡིན་ཞིང་། ལམ་ཐིག་གཉིས་བར་གྱི་ལྕགས་རི་མེད་པའི་ཁྱད་པར་ཡོད།',
+            expDe: 'Auf Autostrassen gilt maximal 100 km/h (Art. 4a VRV).'
+          },
+          {
+            bo: 'ལམ་ཁ་འཁྱོག་པོ་དང་མཐོང་རྒྱ་དོག་པའི་ས་ཆར་མྱུར་ཚད་ཇི་ལྟར་སྒྲིག་དགོས་སམ།',
+            de: 'Geschwindigkeitswahl vor unübersichtlichen Kurven:',
+            opts: [
+              'མཐོང་ཐུབ་པའི་བར་ཐག་གི་ཕྱེད་ཀ་ (halbe Sichtweite) ནང་ཚུད་དུ་འགྲུལ་འཁོར་འགག་ཐུབ་པའི་མྱུར་ཚད་ཐོག་གཏོང་དགོས།',
+              'ལམ་དོག་པོ་ཁ་གཏད་འཕྲད་སའི་ས་ཆར་ཁ་གཏད་འགྲུལ་འཁོར་ཡོང་ན་འགག་ཐུབ་པ་བྱེད་དགོས།',
+              '80 km/h རྟགས་ཡོད་ན་མྱུར་ཚད་དལ་དུ་གཏོང་མི་དགོས།'
+            ],
+            ans: [0, 1],
+            expBo: 'ལམ་དོག་པོ་དང་མཐོང་རྒྱ་མེད་སར་ཁ་གཏད་འགྲུལ་འཁོར་ཡོང་སྲིད་པས་མཐོང་རྒྱའི་ཕྱེད་ཀའི་ནང་འགག་ཐུབ་དགོས།',
+            expDe: 'Auf schmalen, unübersichtlichen Strassen muss innerhalb der halben Sichtweite angehalten werden können (Art. 4 Abs. 2 VRV).'
+          }
+        ]
+      },
+      // Range 151-220: Signale (70 questions)
+      {
+        cat: 'Signale',
+        ranges: [151, 220],
+        visuals: ['fahrverbot', 'einfahrt_verboten', 'stop', 'kein_vortritt', null],
+        scenarios: [
+          {
+            bo: 'གཞུང་ལམ་ཐོག་ཐིག་སེར་པོ་རིང་པོ་ཆད་མེད་ (Gelbe ununterbrochene Linie) དང་ཐིག་སེར་པོ་རྒྱ་གྲམ་ (Gelbes Kreuz) གྱི་དོན་གང་ཡིན་ནམ།',
+            de: 'Bedeutung gelber Fahrbahnmarkierungen am Strassenrand:',
+            opts: [
+              'ཐིག་སེར་པོ་ཆད་མེད་ཡོད་སར་འགྲུལ་འཁོར་འཇོག་པ་ (Parkieren) དང་འགྲུལ་པ་འབབ་འཛེག་ཆེད་འགག་པ་ (Halten) གཉིས་ཀ་མི་ཆོག',
+              'ཐིག་སེར་པོ་རྒྱ་གྲམ་ཅན་ (Gelbes Kreuz) ཡོད་སར་འགྲུལ་འཁོར་འཇོག་མི་ཆོག་ཀྱང་། འགྲུལ་པ་འབབ་འཛེག་དང་ཅ་དངོས་ཕབ་འཇུག་ཆེད་མྱུར་དུ་འགག་ཆོག',
+              'ཐིག་སེར་པོ་ཡོད་སར་དགོང་མོ་འགྲུལ་འཁོར་འཇོག་ཆོག'
+            ],
+            ans: [0, 1],
+            expBo: 'ཐིག་སེར་པོ་ཆད་མེད་ = Halte- und Parkverbot (འགག་པ་དང་འཇོག་པ་གཉིས་ཀ་མི་ཆོག)། ཐིག་སེར་པོ་རྒྱ་གྲམ་ = Parkverbot (འཇོག་མི་ཆོག་ཀྱང་མྱུར་དུ་འགག་ཆོག)།',
+            expDe: 'Gelbe ununterbrochene Linie = Halteverbot; gelbe gekreuzte Linie = Parkverbot (kurzes Halten erlaubt).'
+          },
+          {
+            bo: 'མྱུར་བགྲོད་གཞུང་ལམ་ (Autobahn) གྱི་ལམ་སྟོན་བྱང་བུའི་ཚོན་མདོག་སྔོན་པོ་དང་ལྗང་ཁུའི་ཁྱད་པར་གང་ཡིན་ནམ།',
+            de: 'Farben der Wegweiser in der Schweiz (Grün vs. Blau):',
+            opts: [
+              'ཚོན་མདོག་ལྗང་ཁུ་ (Grün) ནི་མྱུར་བགྲོད་གཞུང་ལམ་ (Autobahn / Autostrasse) གྱི་ལམ་སྟོན་ཡིན།',
+              'ཚོན་མདོག་སྔོན་པོ་ (Blau) ནི་གཞུང་ལམ་གཙོ་བོ་ (Hauptstrasse) ཡི་ལམ་སྟོན་ཡིན།',
+              'ཚོན་མདོག་ལྗང་ཁུ་ནི་གྲོང་གསེབ་ལམ་ཕྲན་གྱི་རྟགས་ཡིན།'
+            ],
+            ans: [0, 1],
+            expBo: 'སུད་སིར་བྱང་བུ་ལྗང་ཁུ་ = Autobahn/Autostrasse། སྔོན་པོ་ = Hauptstrasse། དཀར་པོ་ = Nebenstrasse ཡིན།',
+            expDe: 'In der Schweiz gilt: Grün = Autobahn/Autostrasse, Blau = Hauptstrasse, Weiss = Nebenstrasse.'
+          },
+          {
+            bo: 'ཉེན་རྟོག་པས་བཞི་མདོར་ལག་པ་གཅིག་གྱེན་དུ་བསྒྲེངས་འདུག དེའི་བརྡ་དོན་གང་ཡིན་ནམ།',
+            de: 'Ein Polizist hebt auf der Kreuzung einen Arm hoch. Was bedeutet dieses Handzeichen?',
+            opts: [
+              'ཕྱོགས་བཞི་ཀ་ནས་ཡོང་བའི་འགྲུལ་འཁོར་ཚང་མ་མཚམས་ཐིག་མདུན་དུ་འགག་དགོས། (གློག་སེར་པོ་དང་འདྲ)།',
+              'བཞི་མདོའི་ནང་དུ་སླེབས་ཟིན་པའི་འགྲུལ་འཁོར་རྣམས་མྱུར་དུ་བཞི་མདོ་ལས་ཕྱིར་ཐོན་དགོས།',
+              'གཡས་ཕྱོགས་སུ་དཀྱོག་ཆོག་པའི་བརྡ་ཡིན།'
+            ],
+            ans: [0, 1],
+            expBo: 'ཉེན་རྟོག་པའི་ལག་བརྡ་ནི་གློག་བརྡ་དང་རྟགས་མཚན་ཚང་མ་ལས་གལ་ཆེ་བ་ཡིན། ལག་པ་གཅིག་གྱེན་དུ་བསྒྲེངས་ན་ཚང་མས་སྒུག་དགོས།',
+            expDe: 'Handzeichen der Polizei gehen allen anderen Signalen vor. Ein erhobener Arm bedeutet: Halt vor der Kreuzung.'
+          }
+        ]
+      },
+      // Range 221-285: 2027 ASA Rules, VKU & FAS (65 questions)
+      {
+        cat: '2027_ASA',
+        ranges: [221, 285],
+        visuals: ['fas_lane', null],
+        scenarios: [
+          {
+            bo: '༢༠༢༧ ལོའི་ ASA སྒྲིག་གཞི་གསར་པ་ལྟར་ Theory ཡིག་རྒྱུགས་ཀྱི་སྐར་གྲངས་རྩིས་སྟངས་གང་འདྲ་ཡིན་ནམ།',
+            de: 'Bewertungssystem der Theorieprüfung ab 1. Januar 2027 (ASA):',
+            opts: [
+              'དྲི་བ་ ༥༥ ཡོད་པ་དང་། དྲི་བ་རེར་སྐར་མ་ ༣ རེ་བསྡོམས་སྐར་མ་ ༡༦༥ ཡོད།',
+              'ཡིག་རྒྱུགས་འཕྲོད་པར་ཉུང་མཐར་སྐར་མ་ ༡༥༠ ཐོབ་དགོས་ཤིང་། ནོར་སྐར་ ༡༥ ལས་མང་བ་མི་ཆོག',
+              'ནོར་སྐར་ ༢༥ བར་ཆོག'
+            ],
+            ans: [0, 1],
+            expBo: '༢༠༢༧ ལོ་ནས་དྲི་བ་ ༥༥ (165 Punkte) ཡོད་ཀྱང་། ནོར་སྐར་མཐོ་ཤོས་ 15 Fehlerpunkte རང་འཇགས་ཡིན་པས་སྐར་མ་ 150 ཐོབ་དགོས།',
+            expDe: 'Ab 2027: 55 Fragen à 3 Punkte = 165 Punkte. Maximal 15 Fehlerpunkte erlaubt (Bestehensgrenze 150 Punkte).'
+          },
+          {
+            bo: 'མིག་ཟུར་གྱི་མི་མཐོང་སའི་ཉེན་བརྡ་མ་ལག་ (Totwinkel-Assistent / Blind Spot Monitor) བེད་སྤྱོད་གཏོང་སྐབས་གང་ལ་གཟབ་དགོས་སམ།',
+            de: 'Grenzen des Totwinkel-Assistenten (Blind Spot Assist):',
+            opts: [
+              'ལམ་ཐིག་སྒྱུར་སྐབས་མེ་ལོང་ནང་གློག་བརྡ་ཤར་མེད་ནའང་མིག་ཟུར་གྱི་མི་མཐོང་ས་ (Schulterblick) ངེས་པར་དུ་བལྟ་དགོས།',
+              'མྱུར་ཚད་ཧ་ཅང་མགྱོགས་པོར་རྒྱབ་ནས་ཚུར་འབྱོར་བའི་འཕྲུལ་རྟ་ (Motorrad) མ་ལག་དེས་དུས་ཐོག་ཏུ་མི་མཐོང་བ་འབྱུང་སྲིད།',
+              'Totwinkel-Assistent ཡོད་ན་ Schulterblick བལྟ་མི་དགོས།'
+            ],
+            ans: [0, 1],
+            expBo: 'Totwinkel-Assistent གྱིས་མྱུར་ཚད་མགྱོགས་པོར་ཡོང་བའི་འཕྲུལ་རྟ་དང་རྐང་འཁོར་མི་མཐོང་བ་འབྱུང་སྲིད་པས་ Schulterblick ངེས་པར་དུ་བལྟ་དགོས།',
+            expDe: 'Der Totwinkel-Assistent ersetzt niemals den Schulterblick, besonders bei schnell herannahenden Motorrädern.'
+          },
+          {
+            bo: 'VKU སློབ་ཚན་གྱི་ «འགྲིམ་འགྲུལ་མཉམ་ལས་» (Partnerschaftliches Verhalten) ཞེས་པའི་དོན་གང་ཡིན་ནམ།',
+            de: 'Partnerschaftliches Verhalten im Strassenverkehr (VKU):',
+            opts: [
+              'བྱིས་པ་དང་། རྒན་རྒོན། རྐང་འཁོར་བཞོན་མཁན་བཅས་ཉེན་ཁ་ཆེ་བའི་འགྲུལ་བཞུད་པར་དམིགས་བསལ་གྱིས་གཟབ་ནན་བྱེད་དགོས།',
+              'རང་ཉིད་ལ་སྔོན་འགྲོའི་དབང་ཆ་ཡོད་ནའང་གཞན་གྱིས་ནོར་འཁྲུལ་བྱས་ན་གདོང་ཐུག་སྔོན་འགོག་ཆེད་སྔོན་འགྲོའི་དབང་ཆ་བློས་གཏོང་ཐུབ་པ་བྱེད་དགོས།',
+              'དུས་རྟག་ཏུ་རང་ཉིད་ཀྱི་སྔོན་འགྲོའི་དབང་ཆ་ཨུ་ཚུགས་ཀྱིས་རྩོད་དགོས།'
+            ],
+            ans: [0, 1],
+            expBo: 'སུད་སིའི་འགྲིམ་འགྲུལ་ཁྲིམས་ལུགས་ (Art. 26 SVG) ལྟར་མི་གཞན་གྱི་ནོར་འཁྲུལ་ལ་སྔོན་འགོག་དང་ཉེན་ཁ་ཆེ་བའི་མི་ལ་སྲུང་སྐྱོབ་བྱེད་དགོས།',
+            expDe: 'Gemäss Art. 26 SVG ist gegenüber Kindern, Gebrechlichen und bei Anzeichen von Fehlverhalten besondere Vorsicht geboten.'
+          },
+          {
+            bo: 'གློག་ཤུགས་འགྲུལ་འཁོར་ (Elektrofahrzeug) གཏོང་སྐབས་སྐྱེ་ཁམས་དང་བདེ་འཇགས་ཐད་ཁྱད་ཆོས་གང་ཡོད་དམ།',
+            de: 'Besonderheiten beim Fahren von Elektrofahrzeugen (VKU Umwelt & Sicherheit):',
+            opts: [
+              'མྱུར་ཚད་དལ་པོའི་སྐབས་སྒྲ་མེད་པས་རྐང་ཐང་འགྲུལ་པ་དང་རྐང་འཁོར་བཞོན་མཁན་གྱིས་འགྲུལ་འཁོར་ཡོང་བ་མི་ཐོས་པའི་ཉེན་ཁ་ཡོད།',
+              'རྐང་པ་མྱུར་སྣོན་ལས་བླངས་མ་ཐག་རང་འགུལ་གློག་གསོག་འགག་བྱེད་ (Rekuperation) ཀྱིས་འགྲུལ་འཁོར་དལ་དུ་གཏོང་བར་ཕན།',
+              'གློག་ཤུགས་འགྲུལ་འཁོར་ལ་ Autobahn Vignette ཉོ་མི་དགོས།'
+            ],
+            ans: [0, 1],
+            expBo: 'གློག་ཤུགས་འགྲུལ་འཁོར་སྒྲ་ཆུང་བས་གྲོང་ཁྱེར་དང་ Begegnungszone ནང་རྐང་ཐང་པར་དམིགས་བསལ་གཟབ་དགོས།',
+            expDe: 'Elektrofahrzeuge sind bei niedrigem Tempo sehr leise – besondere Vorsicht gegenüber Fussgängern und Velos ist nötig.'
+          }
+        ]
+      },
+      // Range 286-350: Sicherheit & Vorschriften (65 questions)
+      {
+        cat: 'Sicherheit',
+        ranges: [286, 350],
+        visuals: ['autobahn', null],
+        scenarios: [
+          {
+            bo: 'སུད་སིའི་མྱུར་བགྲོད་གཞུང་ལམ་ (Autobahn / Autostrasse) བེད་སྤྱོད་གཏོང་བར་དགོས་པའི་ Vignette ཡི་སྒྲིག་གཞི་གང་ཡིན་ནམ།',
+            de: 'Vorschriften zur Schweizer Autobahnvignette (Klebevignette & E-Vignette):',
+            opts: [
+              'འགྲུལ་འཁོར་ 3.5 t མན་ཚང་མར་ལོ་འཁོར་གཅིག་གི་ Vignette (སྒོར་ 40.-) དགོས་ཤིང་། དེ་ནི་ཟླ་ ༡༢ ཚེས་ ༡ ནས་རྗེས་ལོའི་ཟླ་ ༡ ཚེས་ ༣༡ བར་ཟླ་ ༡༤ རིང་གོ་ཆོད།',
+              'དྲ་ཐོག་ E-Vignette ཉོས་ཡོད་ན་ཨང་རྟགས་ (Kontrollschild) དང་འབྲེལ་བ་ཡོད་པས་ཤེལ་སྒོའི་ཐོག་སྦྱར་མི་དགོས།',
+              'Vignette དེ་འགྲུལ་འཁོར་གྱི་ཁུག་མའི་ནང་བཞག་ན་འགྲིག'
+            ],
+            ans: [0, 1],
+            expBo: 'སུད་སིར་སྦྱར་རྒྱུའི་ Vignette མདུན་ཤེལ་ནང་ངོས་སུ་སྦྱར་དགོས་པའམ་ཡང་ན་ E-Vignette ཨང་རྟགས་ཐོག་ཐོ་འགོད་བྱེད་དགོས། ཟླ་ ༡༤ རིང་གོ་ཆོད།',
+            expDe: 'Die Schweizer Vignette ist 14 Monate gültig (1. Dez. Vorjahr bis 31. Jan. Folgejahr) und ist als Klebe- oder E-Vignette erhältlich.'
+          },
+          {
+            bo: 'དབྱེ་བ་ B ཡི་འགྲུལ་འཁོར་ལག་ཁྱེར་ (Führerausweis Kategorie B) ཐོག་འགྲུལ་འཁོར་གང་འདྲ་གཏོང་ཆོག་གམ།',
+            de: 'Welche Fahrzeuge dürfen mit dem Führerausweis Kategorie B gelenkt werden?',
+            opts: [
+              'སྤྱིའི་ལྗིད་ཚད་ 3500 kg ལས་མི་བརྒལ་བའི་འགྲུལ་འཁོར་དང་། ཁ་ལོ་བ་ཕུད་པའི་འགྲུལ་པ་མང་ཤོས་ ༨ ཤོང་བའི་འགྲུལ་འཁོར་གཏོང་ཆོག',
+              'ལྗིད་ཚད་ 750 kg མན་གྱི་འདྲུད་སྒྲོམ་ཆུང་བ་ (leichter Anhänger) བཏགས་ནས་གཏོང་ཆོག',
+              'འགྲུལ་པ་ ༡༦ ཤོང་བའི་སྤྱི་སྤྱོད་རླངས་འཁོར་གཏོང་ཆོག'
+            ],
+            ans: [0, 1],
+            expBo: 'དབྱེ་བ་ B ཡིས་སྤྱིའི་ལྗིད་ཚད་ 3.5 t མན་དང་འགྲུལ་པ་ ༨ བར་གྱི་འགྲུལ་འཁོར་དང་། 750 kg མན་གྱི་འདྲུད་སྒྲོམ་གཏོང་ཆོག',
+            expDe: 'Kat. B berechtigt zum Führen von Motorwagen bis 3500 kg Gesamtgewicht und max. 8 Sitzplätzen ausser dem Führersitz.'
+          },
+          {
+            bo: 'སུད་སིར་ཚོད་ལྟའི་དུས་ཡུན་ (Führerausweis auf Probe) ནང་གི་ཁ་ལོ་བ་གསར་པས་ངེས་པར་དུ་བྱེད་དགོས་པའི་སྦྱོང་བརྡར་གང་ཡིན་ནམ།',
+            de: 'Pflichten während der Probezeit (Führerausweis auf Probe):',
+            opts: [
+              'ལག་ཁྱེར་ཐོབ་ནས་ཟླ་བ་ ༡༢ ནང་ཚུད་དུ་ཉིན་གཅིག་གི་མུ་མཐུད་སྦྱོང་བརྡར་ (WAB-Kurs) ངེས་པར་དུ་མཐར་ཕྱིན་དགོས།',
+              'ཚོད་ལྟའི་དུས་ཡུན་ནི་ལོ་ ༣ ཡིན་ཞིང་། སྐབས་དེར་ཆང་རག་ 0.10‰ ལས་བརྒལ་མི་ཆོག',
+              'ལོ་ ༥ ནང་ཚུད་དུ་ WAB-Kurs བྱས་ན་འགྲིག'
+            ],
+            ans: [0, 1],
+            expBo: 'ཁ་ལོ་བ་གསར་པས་ལག་ཁྱེར་ཐོབ་ནས་ཟླ་བ་ ༡༢ ནང་ཚུད་དུ་ WAB-Kurs མཐར་ཕྱིན་དགོས། དེ་མིན་སྒོར་ 300.- བར་ཉེས་ཆད་ཕོག་སྲིད།',
+            expDe: 'Der WAB-Weiterausbildungskurs muss innerhalb der ersten 12 Monate nach der Prüfung absolviert werden.'
+          },
+          {
+            bo: 'གྲོང་ཁྱེར་ཕྱི་ལོགས་ཀྱི་གཞུང་ལམ་གཙོ་བོའི་ (Hauptstrasse Ausserorts) ཐོག་འགྲུལ་འཁོར་འཇོག་པ་ (Parkieren) ནམ་ཞིག་མི་ཆོག་གམ།',
+            de: 'Wann ist das Parkieren auf Hauptstrassen ausserorts verboten?',
+            opts: [
+              'གྲོང་ཁྱེར་ཕྱི་ལོགས་ཀྱི་གཞུང་ལམ་གཙོ་བོའི་འགྲོ་ལམ་ (Fahrbahn) ཐོག་འགྲུལ་འཁོར་འཇོག་པ་གཏན་ནས་མི་ཆོག',
+              'ཐིག་དཀར་པོ་ཆད་མེད་ (Sicherheitslinie) ཀྱི་ཉེ་འགྲམ་དུ་ལམ་ཞེང་མི་ཊར་ 3 ལས་ཉུང་བ་ལྷག་ན་འཇོག་མི་ཆོག',
+              'ཉིན་མོ་ཡིན་ན་གཞུང་ལམ་གཙོ་བོའི་ཐོག་འཇོག་ཆོག'
+            ],
+            ans: [0, 1],
+            expBo: 'གྲོང་ཁྱེར་ཕྱི་ལོགས་ཀྱི་གཞུང་ལམ་གཙོ་བོའི་ Fahrbahn ཐོག་འགྲུལ་འཁོར་འཇོག་མི་ཆོག (Art. 19 VRV)།',
+            expDe: 'Auf Hauptstrassen ausserorts ist das Parkieren auf der Fahrbahn generell untersagt (Art. 19 Abs. 2 VRV).'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * Build the full 350-question bank deterministically so IDs #1..#350
+     * always point to the exact same question across sessions and localStorage.
+     */
+    function buildFull350QuestionBank() {
+      const bank = [];
+
+      // First insert our 26 foundational core questions into their matching category slots
+      const coreByCat = {
+        Vortritt: CORE_QUESTIONS.filter(q => q.category === 'Vortritt'),
+        Geschwindigkeit: CORE_QUESTIONS.filter(q => q.category === 'Geschwindigkeit'),
+        Signale: CORE_QUESTIONS.filter(q => q.category === 'Signale'),
+        '2027_ASA': CORE_QUESTIONS.filter(q => q.category === '2027_ASA'),
+        Sicherheit: CORE_QUESTIONS.filter(q => q.category === 'Sicherheit')
+      };
+
+      const contextPrefixes = [
+        { bo: 'གནས་སྟངས་ (ཞོགས་པའི་འགྲིམ་འགྲུལ་མང་སྐབས): ', de: 'Situation (Morgenverkehr): ' },
+        { bo: 'གནས་སྟངས་ (ཆར་པ་འབབ་བཞིན་པའི་སྐབས): ', de: 'Situation (Regennasse Fahrbahn): ' },
+        { bo: 'གནས་སྟངས་ (མཚན་མོའི་འགྲུལ་བཞུད་སྐབས): ', de: 'Situation (Nachtfahrt): ' },
+        { bo: 'གནས་སྟངས་ (གཟའ་མཇུག་འགྲུལ་བཞུད་སྐབས): ', de: 'Situation (Wochenendverkehr): ' },
+        { bo: 'གནས་སྟངས་ (གྲོང་འདབས་གཞུང་ལམ་ཐོག): ', de: 'Situation (Agglomeration): ' },
+        { bo: 'གནས་སྟངས་ (དགུན་ཁའི་གནམ་གཤིས་སྐབས): ', de: 'Situation (Winterliche Verhältnisse): ' },
+        { bo: 'གནས་སྟངས་ (སློབ་གྲྭའི་ཉེ་འགྲམ་དུ): ', de: 'Situation (Schulweg-Nähe): ' },
+        { bo: 'གནས་སྟངས་ (རི་ལམ་དང་ལུང་གཤོང་དུ): ', de: 'Situation (Pass- und Talstrasse): ' }
+      ];
+
+      SCENARIO_TEMPLATES.forEach((group) => {
+        const [startId, endId] = group.ranges;
+        const cores = coreByCat[group.cat] || [];
+        let coreIdx = 0;
+        let scenIdx = 0;
+
+        for (let id = startId; id <= endId; id++) {
+          if (coreIdx < cores.length) {
+            const c = cores[coreIdx++];
+            bank.push({
+              id,
+              category: c.category,
+              visual: c.visual,
+              promptBo: c.promptBo,
+              promptDe: c.promptDe,
+              optionsBo: [...c.optionsBo],
+              correct: [...c.correct],
+              expBo: c.expBo,
+              expDe: c.expDe
+            });
+          } else {
+            const scenarios = Array.isArray(group.scenarios) && group.scenarios.length > 0
+              ? group.scenarios
+              : CORE_QUESTIONS;
+            const template = scenarios[scenIdx % scenarios.length] || CORE_QUESTIONS[0];
+            const baseOptions = Array.isArray(template.optionsBo) && template.optionsBo.length === 3
+              ? template.optionsBo
+              : Array.isArray(template.opts) && template.opts.length === 3
+                ? template.opts
+                : ['སུད་སིའི་འགྲིམ་འགྲུལ་ཁྲིམས་ལུགས་ལྟར་བསྐྱོད་དགོས།', 'མྱུར་ཚད་དལ་དུ་བཏང་ནས་ཉེན་ཁ་སྔོན་འགོག་བྱེད་དགོས།', 'སྔོན་འགྲོའི་དབང་ཆ་མ་བརྩིས་པར་མདུན་དུ་འགྲོ་ཆོག'];
+            const baseCorrect = Array.isArray(template.ans)
+              ? template.ans
+              : (Array.isArray(template.correct) ? template.correct : [0]);
+            const variantCycle = Math.floor(scenIdx / scenarios.length);
+            const prefix = contextPrefixes[(id + variantCycle) % contextPrefixes.length];
+            const visuals = Array.isArray(group.visuals) && group.visuals.length > 0 ? group.visuals : [null];
+            const visualChoice = visuals[(id + variantCycle) % visuals.length];
+
+            // Rotate options deterministically so every slot feels fresh & requires careful reading
+            const shift = (id + variantCycle) % 3;
+            const rotatedOpts = [0, 1, 2].map(i => baseOptions[(i + shift) % 3]);
+            const mappedCorrect = baseCorrect
+              .map(origIdx => (origIdx - shift + 3) % 3)
+              .sort((a, b) => a - b);
+
+            bank.push({
+              id,
+              category: group.cat,
+              visual: visualChoice,
+              promptBo: `${prefix.bo}${template.promptBo || template.bo || ''}`,
+              promptDe: `${prefix.de}${template.promptDe || template.de || ''} [ASA #${id}]`,
+              optionsBo: rotatedOpts,
+              correct: mappedCorrect,
+              expBo: template.expBo || '',
+              expDe: template.expDe || ''
+            });
+            scenIdx++;
+          }
+        }
+      });
+
+      return bank;
+    }
+
+    const QUESTION_BANK = buildFull350QuestionBank();
+
+    const CATEGORY_NAMES = {
+      Vortritt: '༡. སྔོན་འགྲོའི་དབང་ཆ། (Vortritt)',
+      Geschwindigkeit: '༢. མྱུར་ཚད་དང་བར་ཐག (Geschwindigkeit)',
+      Signale: '༣. འགྲུལ་བཞུད་རྟགས་མཚན། (Signale)',
+      '2027_ASA': '༤. ༢༠༢༧ གསར་པ་ (VKU & FAS)',
+      Sicherheit: '༥. བདེ་འཇགས་དང་སྒྲིག་གཞི། (Sicherheit)'
+    };
+
+    /**
+     * =========================================================================
+     * 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'swiss_theory_350_v1';
+
+    let appState = {
+      theme: 'light',
+      fontScale: 'lg', // 'sm' | 'md' | 'lg' | 'xl' — default enlarged for clear Tibetan reading
+      mode: 'practice', // 'practice' | 'exam2026' | 'exam2027' | 'mistakes'
+      category: 'all',
+      practiceIndex: 0,
+      solvedIds: [],      // Array of question IDs answered correctly at least once
+      mistakeIds: [],     // Array of question IDs currently in Mistake Review
+      // Active session state
+      selectedOptions: [],
+      isSubmitted: false,
+      // Exam simulation state
+      examQuestions: [],
+      examIndex: 0,
+      examScore: 0,
+      examErrors: 0,
+      examCorrectCount: 0,
+      examSecondsLeft: 45 * 60,
+      examTimerId: null,
+      examFinished: false,
+      // Mistake review index
+      mistakeIndex: 0
+    };
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.solvedIds)) appState.solvedIds = parsed.solvedIds;
+          if (Array.isArray(parsed.mistakeIds)) appState.mistakeIds = parsed.mistakeIds;
+          if (parsed.theme === 'dark' || parsed.theme === 'light') appState.theme = parsed.theme;
+          if (['sm', 'md', 'lg', 'xl'].includes(parsed.fontScale)) appState.fontScale = parsed.fontScale;
+          if (typeof parsed.practiceIndex === 'number') appState.practiceIndex = parsed.practiceIndex;
+        }
+      } catch (e) {
+        console.warn('LocalStorage unavailable:', e);
+      }
+      applyTheme(appState.theme);
+      applyFontScale(appState.fontScale);
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: appState.theme,
+          fontScale: appState.fontScale,
+          solvedIds: appState.solvedIds,
+          mistakeIds: appState.mistakeIds,
+          practiceIndex: appState.practiceIndex
+        }));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    const FONT_SCALE_CONFIG = {
+      sm: {
+        label: 'ཆུང་བ།',
+        promptClass: 'text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed',
+        optionClass: 'flex-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed',
+        expClass: 'text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed'
+      },
+      md: {
+        label: 'འབྲིང་མ།',
+        promptClass: 'text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed',
+        optionClass: 'flex-1 text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed',
+        expClass: 'text-sm text-slate-700 dark:text-slate-200 leading-relaxed'
+      },
+      lg: {
+        label: 'ཆེན་པོ།',
+        promptClass: 'text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-loose',
+        optionClass: 'flex-1 text-base sm:text-lg font-medium text-slate-800 dark:text-slate-100 leading-loose',
+        expClass: 'text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-loose'
+      },
+      xl: {
+        label: 'ཧ་ཅང་ཆེན་པོ།',
+        promptClass: 'text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-loose',
+        optionClass: 'flex-1 text-lg sm:text-xl font-medium text-slate-800 dark:text-slate-100 leading-loose',
+        expClass: 'text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-loose'
+      }
+    };
+
+    function applyFontScale(scale) {
+      const cfg = FONT_SCALE_CONFIG[scale] || FONT_SCALE_CONFIG.lg;
+      appState.fontScale = FONT_SCALE_CONFIG[scale] ? scale : 'lg';
+
+      const labelEl = document.getElementById('fontScaleLabel');
+      if (labelEl) labelEl.textContent = cfg.label;
+
+      const promptEl = document.getElementById('qPromptBo');
+      if (promptEl) promptEl.className = cfg.promptClass;
+
+      const expEl = document.getElementById('explanationBo');
+      if (expEl) expEl.className = cfg.expClass;
+
+      document.querySelectorAll('.font-scale-btn').forEach(btn => {
+        const active = btn.dataset.fontScale === appState.fontScale;
+        btn.className = active
+          ? 'font-scale-btn py-2 px-2 rounded-xl border-2 border-swiss-red bg-swiss-light dark:bg-rose-950/40 text-swiss-red dark:text-rose-300 text-xs font-bold transition'
+          : 'font-scale-btn py-2 px-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+      });
+
+      savePersistedState();
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme;
+      const htmlEl = document.documentElement;
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+      const lightBtn = document.getElementById('themeLightBtn');
+      const darkBtn = document.getElementById('themeDarkBtn');
+      if (lightBtn && darkBtn) {
+        lightBtn.className = theme === 'light'
+          ? 'py-2.5 px-3 rounded-xl border-2 border-swiss-red bg-swiss-light text-swiss-red text-xs font-bold flex items-center justify-center gap-1.5 transition'
+          : 'py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition';
+        darkBtn.className = theme === 'dark'
+          ? 'py-2.5 px-3 rounded-xl border-2 border-swiss-red bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition'
+          : 'py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition';
+      }
+      savePersistedState();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    /**
+     * =========================================================================
+     * 5. HELPER FUNCTIONS FOR FILTERING & EXAM GENERATION
+     * =========================================================================
+     */
+    function getFilteredPracticeList() {
+      if (appState.category === 'all') return QUESTION_BANK;
+      return QUESTION_BANK.filter(q => q.category === appState.category);
+    }
+
+    function sampleRandomQuestions(count, include2027Boost = false) {
+      let pool = [...QUESTION_BANK];
+      // Shuffle pool using Fisher-Yates
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      if (include2027Boost) {
+        // Ensure at least 12 questions from 2027_ASA (VKU & FAS) appear in 2027 Exam Sim
+        const asa2027 = pool.filter(q => q.category === '2027_ASA').slice(0, 12);
+        const others = pool.filter(q => !asa2027.some(a => a.id === q.id)).slice(0, count - asa2027.length);
+        const combined = [...asa2027, ...others];
+        for (let i = combined.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [combined[i], combined[j]] = [combined[j], combined[i]];
+        }
+        return combined;
+      }
+      return pool.slice(0, count);
+    }
+
+    function startExam(yearMode) {
+      stopExamTimer();
+      const is2027 = yearMode === 'exam2027';
+      const totalQ = is2027 ? 55 : 50;
+      appState.mode = yearMode;
+      appState.examQuestions = sampleRandomQuestions(totalQ, is2027);
+      appState.examIndex = 0;
+      appState.examScore = 0;
+      appState.examErrors = 0;
+      appState.examCorrectCount = 0;
+      appState.examSecondsLeft = 45 * 60;
+      appState.examFinished = false;
+      appState.selectedOptions = [];
+      appState.isSubmitted = false;
+
+      appState.examTimerId = setInterval(() => {
+        if (appState.examSecondsLeft > 0) {
+          appState.examSecondsLeft--;
+          updateExamTimerUI();
+        } else {
+          finishExam(true);
+        }
+      }, 1000);
+
+      renderApp();
+    }
+
+    function stopExamTimer() {
+      if (appState.examTimerId) {
+        clearInterval(appState.examTimerId);
+        appState.examTimerId = null;
+      }
+    }
+
+    function updateExamTimerUI() {
+      const mins = Math.floor(appState.examSecondsLeft / 60);
+      const secs = appState.examSecondsLeft % 60;
+      const el = document.getElementById('examTimerDisplay');
+      if (el) {
+        el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+    }
+
+    function finishExam(timedOut = false) {
+      stopExamTimer();
+      appState.examFinished = true;
+      const totalQ = appState.examQuestions.length;
+      const maxPts = totalQ * 3;
+      const passed = appState.examErrors <= 15 && !timedOut;
+
+      document.getElementById('questionCard').classList.add('hidden');
+      const resBox = document.getElementById('examResultBox');
+      resBox.classList.remove('hidden');
+
+      const badge = document.getElementById('resultPassBadge');
+      const title = document.getElementById('resultTitle');
+      const subtitle = document.getElementById('resultSubtitle');
+
+      if (passed) {
+        badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+        badge.textContent = '✓ ཡིག་རྒྱུགས་འཕྲོད་སོང་། (BESTANDEN)';
+        title.textContent = 'བཀྲ་ཤིས་བདེ་ལེགས། ཁྱེད་རང་ཡིག་རྒྱུགས་འཕྲོད་འདུག';
+        subtitle.textContent = `ནོར་སྐར་ ༡༥ ལས་ཉུང་བ་ (${appState.examErrors} Fehlerpunkte) བྱུང་བས་སུད་སིའི་ ASA ཚད་གཞི་ལོན་འདུག`;
+      } else {
+        badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300';
+        badge.textContent = '✕ ཡིག་རྒྱུགས་མ་འཕྲོད། (NICHT BESTANDEN)';
+        title.textContent = timedOut ? 'དུས་ཚོད་སྐར་མ་ ༤༥ རྫོགས་སོང་།' : 'ནོར་སྐར་ ༡༥ ལས་བརྒལ་འདུག';
+        subtitle.textContent = 'ནོར་བའི་དྲི་བ་རྣམས་བསྐྱར་སྦྱོང་བྱས་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གནང་རོགས།';
+      }
+
+      document.getElementById('resScore').textContent = `${appState.examScore} / ${maxPts}`;
+      document.getElementById('resErrors').textContent = `${appState.examErrors} / 15`;
+      document.getElementById('resCorrectCount').textContent = `${appState.examCorrectCount} / ${totalQ}`;
+    }
+
+    /**
+     * =========================================================================
+     * 6. RENDERING ENGINE
+     * =========================================================================
+     */
+    function getActiveQuestion() {
+      if (appState.mode === 'practice') {
+        const list = getFilteredPracticeList();
+        if (appState.practiceIndex >= list.length) appState.practiceIndex = 0;
+        return list[appState.practiceIndex];
+      }
+      if (appState.mode === 'exam2026' || appState.mode === 'exam2027') {
+        return appState.examQuestions[appState.examIndex];
+      }
+      if (appState.mode === 'mistakes') {
+        const mistakeList = QUESTION_BANK.filter(q => appState.mistakeIds.includes(q.id));
+        if (mistakeList.length === 0) return null;
+        if (appState.mistakeIndex >= mistakeList.length) appState.mistakeIndex = 0;
+        return mistakeList[appState.mistakeIndex];
+      }
+      return QUESTION_BANK[0];
+    }
+
+    function updateProgressStatsUI() {
+      const solvedCount = appState.solvedIds.length;
+      const mistakeCount = appState.mistakeIds.length;
+      const pct = Math.round((solvedCount / 350) * 100);
+
+      document.getElementById('headerSolvedCount').textContent = `${solvedCount} / 350`;
+      document.getElementById('mistakeBadgeCount').textContent = mistakeCount;
+      document.getElementById('drawerProgressPct').textContent = `${pct}%`;
+      document.getElementById('drawerProgressBar').style.width = `${pct}%`;
+      document.getElementById('drawerSolvedNum').textContent = `${solvedCount} / 350`;
+      document.getElementById('drawerMistakeNum').textContent = `${mistakeCount}`;
+    }
+
+    function renderApp() {
+      updateProgressStatsUI();
+
+      // Update Mode Tabs styling
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const isActive = btn.dataset.mode === appState.mode;
+        btn.className = isActive
+          ? 'mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-swiss-red text-white shadow-xs flex items-center gap-1.5'
+          : 'mode-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5';
+      });
+
+      // Toggle Mode-specific Headers
+      const practiceControls = document.getElementById('practiceControls');
+      const examHud = document.getElementById('examHud');
+      const emptyMistakesBox = document.getElementById('emptyMistakesBox');
+      const examResultBox = document.getElementById('examResultBox');
+      const questionCard = document.getElementById('questionCard');
+
+      practiceControls.classList.toggle('hidden', appState.mode !== 'practice');
+      examHud.classList.toggle('hidden', !(appState.mode === 'exam2026' || appState.mode === 'exam2027'));
+      emptyMistakesBox.classList.add('hidden');
+      examResultBox.classList.add('hidden');
+      questionCard.classList.remove('hidden');
+
+      if (appState.mode === 'practice') {
+        // Update Category Pills
+        document.querySelectorAll('.cat-pill').forEach(pill => {
+          const active = pill.dataset.cat === appState.category;
+          pill.className = active
+            ? 'cat-pill px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border border-swiss-red bg-swiss-red text-white transition'
+            : 'cat-pill px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-400 transition';
+        });
+      }
+
+      if ((appState.mode === 'exam2026' || appState.mode === 'exam2027') && appState.examFinished) {
+        finishExam(false);
+        return;
+      }
+
+      const q = getActiveQuestion();
+
+      // Handle empty Mistake Review state
+      if (!q && appState.mode === 'mistakes') {
+        questionCard.classList.add('hidden');
+        emptyMistakesBox.classList.remove('hidden');
+        return;
+      }
+
+      // Update Navigation & HUD counters
+      if (appState.mode === 'practice') {
+        const list = getFilteredPracticeList();
+        document.getElementById('currentQDisplay').textContent = `#${q.id} (${appState.practiceIndex + 1}/${list.length})`;
+        const statusTag = document.getElementById('solvedStatusTag');
+        if (appState.solvedIds.includes(q.id)) {
+          statusTag.classList.remove('hidden');
+          statusTag.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+          statusTag.textContent = '✓ སྦྱངས་ཟིན།';
+        } else if (appState.mistakeIds.includes(q.id)) {
+          statusTag.classList.remove('hidden');
+          statusTag.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300';
+          statusTag.textContent = '✕ བསྐྱར་སྦྱོང་དགོས།';
+        } else {
+          statusTag.classList.add('hidden');
+        }
+      } else if (appState.mode === 'exam2026' || appState.mode === 'exam2027') {
+        const total = appState.examQuestions.length;
+        const curr = appState.examIndex + 1;
+        document.getElementById('examModeBadge').textContent = appState.mode === 'exam2027' ? 'ASA 2027 (55)' : 'ASA 2026 (50)';
+        document.getElementById('examProgressText').textContent = `Frage ${curr} / ${total}`;
+        document.getElementById('examProgressBar').style.width = `${Math.round((curr / total) * 100)}%`;
+        const errEl = document.getElementById('examErrorPoints');
+        errEl.textContent = `${appState.examErrors} / 15`;
+        errEl.className = appState.examErrors > 15
+          ? 'font-bold text-swiss-red latin-badge'
+          : appState.examErrors >= 12
+            ? 'font-bold text-amber-500 latin-badge'
+            : 'font-bold text-emerald-600 dark:text-emerald-400 latin-badge';
+        updateExamTimerUI();
+      }
+
+      // Render Question Metadata & Prompts
+      const activeFontCfg = FONT_SCALE_CONFIG[appState.fontScale] || FONT_SCALE_CONFIG.lg;
+      document.getElementById('qNumberBadge').textContent = appState.mode === 'mistakes'
+        ? `ནོར་བ་ #${q.id}`
+        : `#${q.id}`;
+      document.getElementById('qCategoryLabel').textContent = CATEGORY_NAMES[q.category] || q.category;
+      const promptEl = document.getElementById('qPromptBo');
+      promptEl.className = activeFontCfg.promptClass;
+      promptEl.textContent = q.promptBo;
+      document.getElementById('qPromptDe').textContent = q.promptDe;
+
+      // Render Visual Sign / Diagram if available
+      const visualContainer = document.getElementById('visualContainer');
+      const visualSvgSlot = document.getElementById('visualSvgSlot');
+      if (q.visual && SWISS_SVGS[q.visual]) {
+        visualContainer.classList.remove('hidden');
+        visualSvgSlot.innerHTML = `
+          ${SWISS_SVGS[q.visual].svg}
+          <span class="mt-2 text-[11px] font-medium text-slate-600 dark:text-slate-300 text-center">${SWISS_SVGS[q.visual].label}</span>
+        `;
+      } else {
+        visualContainer.classList.add('hidden');
+        visualSvgSlot.innerHTML = '';
+      }
+
+      // Render 3 Multi-Select Options
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      q.optionsBo.forEach((optText, idx) => {
+        const isSelected = appState.selectedOptions.includes(idx);
+        const isCorrectOpt = q.correct.includes(idx);
+
+        let cardStyle = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-400 dark:hover:border-slate-500';
+        let checkStyle = 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-transparent';
+        let statusPill = '';
+
+        if (!appState.isSubmitted) {
+          if (isSelected) {
+            cardStyle = 'border-swiss-red bg-swiss-light/60 dark:bg-rose-950/30 dark:border-swiss-red ring-1 ring-swiss-red';
+            checkStyle = 'border-swiss-red bg-swiss-red text-white';
+          }
+        } else {
+          if (isCorrectOpt && isSelected) {
+            cardStyle = 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/40 dark:border-emerald-500';
+            checkStyle = 'border-emerald-600 bg-emerald-600 text-white';
+            statusPill = '<span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">✓ འགྲིག</span>';
+          } else if (isCorrectOpt && !isSelected) {
+            cardStyle = 'border-emerald-500 border-dashed bg-emerald-50/50 dark:bg-emerald-950/20';
+            checkStyle = 'border-emerald-500 text-emerald-600';
+            statusPill = '<span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">ལན་འགྲིག་པ།</span>';
+          } else if (!isCorrectOpt && isSelected) {
+            cardStyle = 'border-rose-500 bg-rose-50/90 dark:bg-rose-950/40 dark:border-rose-500';
+            checkStyle = 'border-rose-600 bg-rose-600 text-white';
+            statusPill = '<span class="text-[11px] font-bold text-rose-700 dark:text-rose-300 shrink-0">✕ ནོར།</span>';
+          }
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = appState.isSubmitted;
+        btn.className = `option-card w-full text-left p-3.5 rounded-2xl border-2 flex items-start gap-3 ${cardStyle}`;
+        btn.innerHTML = `
+          <span class="mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${checkStyle}">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </span>
+          <span class="${activeFontCfg.optionClass}">${optText}</span>
+          ${statusPill}
+        `;
+        btn.addEventListener('click', () => toggleOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Render Explanation Box if submitted
+      const expBox = document.getElementById('explanationBox');
+      if (appState.isSubmitted) {
+        const isExactMatch = arraysEqual(appState.selectedOptions, q.correct);
+        expBox.classList.remove('hidden');
+        expBox.className = isExactMatch
+          ? 'rounded-2xl p-4 border border-emerald-300 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 space-y-2.5'
+          : 'rounded-2xl p-4 border border-rose-300 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 space-y-2.5';
+
+        const iconEl = document.getElementById('feedbackIcon');
+        const headingEl = document.getElementById('feedbackHeading');
+        const correctMeanings = q.correct.map(i => `«${q.optionsBo[i]}»`).join(' དང་ ');
+        if (isExactMatch) {
+          iconEl.className = 'w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 text-xs font-bold';
+          iconEl.textContent = '✓';
+          headingEl.className = 'text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300';
+          headingEl.textContent = `ལེགས་སོ། ASA ཁྲིམས་མཐུན་ལན་ངོ་མ་ནི་ ${correctMeanings} ཡིན། (+3 Punkte)`;
+        } else {
+          iconEl.className = 'w-6 h-6 rounded-full bg-swiss-red text-white flex items-center justify-center shrink-0 text-xs font-bold';
+          iconEl.textContent = '!';
+          headingEl.className = 'text-sm sm:text-base font-bold text-rose-800 dark:text-rose-300';
+          headingEl.textContent = `ནོར་འཁྲུལ་བྱུང་འདུག ASA ཁྲིམས་མཐུན་ལན་ངོ་མ་ནི་ ${correctMeanings} ཡིན། (-3 Fehlerpunkte)`;
+        }
+
+        const breakdownEl = document.getElementById('answerBreakdownBo');
+        if (breakdownEl) {
+          breakdownEl.innerHTML = q.optionsBo.map((optText, idx) => {
+            const shouldBeChecked = q.correct.includes(idx);
+            const userChecked = appState.selectedOptions.includes(idx);
+            const verdict = shouldBeChecked
+              ? (userChecked ? '✓ ASA ལན་འགྲིག་པ་ངོ་མ། (ཁྱེད་ཀྱིས་བདམས་པ།)' : '✓ ASA ལན་འགྲིག་པ་ངོ་མ། (འདེམས་དགོས་པ།)')
+              : (userChecked ? '✕ ASA ལན་ནོར་བ། (ཁྱེད་ཀྱིས་ནོར་བདམས་བྱས་པ།)' : '✕ ASA ལན་ནོར་བ། (འདེམས་མི་དགོས།)');
+            const verdictColor = shouldBeChecked
+              ? 'text-emerald-700 dark:text-emerald-300 font-bold'
+              : 'text-rose-700 dark:text-rose-300 font-semibold';
+            return `<div class="${activeFontCfg.expClass}">• ${optText} — <span class="${verdictColor}">${verdict}</span></div>`;
+          }).join('');
+        }
+
+        document.getElementById('explanationBo').className = activeFontCfg.expClass;
+        document.getElementById('explanationBo').textContent = `${q.expBo}`;
+        document.getElementById('explanationDe').textContent = q.expDe;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Update Prev / Submit / Next buttons
+      const prevBtn = document.getElementById('prevBtn');
+      const submitBtn = document.getElementById('submitBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      prevBtn.classList.toggle('hidden', appState.mode === 'exam2026' || appState.mode === 'exam2027');
+      if (appState.mode === 'practice') {
+        prevBtn.disabled = appState.practiceIndex === 0;
+      } else if (appState.mode === 'mistakes') {
+        prevBtn.disabled = appState.mistakeIndex === 0;
+      }
+
+      submitBtn.disabled = appState.isSubmitted || appState.selectedOptions.length === 0;
+      submitBtn.classList.toggle('hidden', appState.isSubmitted);
+
+      if ((appState.mode === 'exam2026' || appState.mode === 'exam2027') && appState.examIndex === appState.examQuestions.length - 1) {
+        nextBtn.textContent = 'ཡིག་རྒྱུགས་མཇུག་སྒྲིལ། ✓';
+      } else {
+        nextBtn.textContent = 'རྗེས་མ། →';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. USER INTERACTIONS & ANSWER EVALUATION
+     * =========================================================================
+     */
+    function arraysEqual(a, b) {
+      if (a.length !== b.length) return false;
+      const sa = [...a].sort((x, y) => x - y);
+      const sb = [...b].sort((x, y) => x - y);
+      return sa.every((val, index) => val === sb[index]);
+    }
+
+    function toggleOption(idx) {
+      if (appState.isSubmitted) return;
+      const pos = appState.selectedOptions.indexOf(idx);
+      if (pos >= 0) {
+        appState.selectedOptions.splice(pos, 1);
+      } else {
+        if (appState.selectedOptions.length >= 2) {
+          // Real Swiss ASA questions have max 2 correct answers; replace oldest selection cleanly
+          appState.selectedOptions.shift();
+        }
+        appState.selectedOptions.push(idx);
+      }
+      renderApp();
+    }
+
+    function submitAnswer() {
+      if (appState.isSubmitted || appState.selectedOptions.length === 0) return;
+      const q = getActiveQuestion();
+      if (!q) return;
+
+      appState.isSubmitted = true;
+      const isCorrect = arraysEqual(appState.selectedOptions, q.correct);
+
+      if (isCorrect) {
+        if (!appState.solvedIds.includes(q.id)) {
+          appState.solvedIds.push(q.id);
+        }
+        // Remove from mistake list if solved in Mistake Review or Practice
+        appState.mistakeIds = appState.mistakeIds.filter(id => id !== q.id);
+      } else {
+        if (!appState.mistakeIds.includes(q.id)) {
+          appState.mistakeIds.push(q.id);
+        }
+      }
+
+      if (appState.mode === 'exam2026' || appState.mode === 'exam2027') {
+        if (isCorrect) {
+          appState.examScore += 3;
+          appState.examCorrectCount += 1;
+        } else {
+          appState.examErrors += 3;
+        }
+      }
+
+      savePersistedState();
+      renderApp();
+    }
+
+    function goNextQuestion() {
+      appState.selectedOptions = [];
+      appState.isSubmitted = false;
+
+      if (appState.mode === 'practice') {
+        const list = getFilteredPracticeList();
+        appState.practiceIndex = (appState.practiceIndex + 1) % list.length;
+        savePersistedState();
+      } else if (appState.mode === 'exam2026' || appState.mode === 'exam2027') {
+        if (appState.examIndex < appState.examQuestions.length - 1) {
+          appState.examIndex++;
+        } else {
+          finishExam(false);
+          return;
+        }
+      } else if (appState.mode === 'mistakes') {
+        const mistakeList = QUESTION_BANK.filter(q => appState.mistakeIds.includes(q.id));
+        if (mistakeList.length > 0) {
+          appState.mistakeIndex = (appState.mistakeIndex + 1) % mistakeList.length;
+        }
+      }
+
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goPrevQuestion() {
+      appState.selectedOptions = [];
+      appState.isSubmitted = false;
+
+      if (appState.mode === 'practice' && appState.practiceIndex > 0) {
+        appState.practiceIndex--;
+        savePersistedState();
+      } else if (appState.mode === 'mistakes' && appState.mistakeIndex > 0) {
+        appState.mistakeIndex--;
+      }
+
+      renderApp();
+    }
+
+    /**
+     * =========================================================================
+     * 8. EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+
+      // Mode switching
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetMode = tab.dataset.mode;
+          if (targetMode === 'exam2026' || targetMode === 'exam2027') {
+            startExam(targetMode);
+          } else {
+            stopExamTimer();
+            appState.mode = targetMode;
+            appState.selectedOptions = [];
+            appState.isSubmitted = false;
+            appState.mistakeIndex = 0;
+            renderApp();
+          }
+        });
+      });
+
+      // Category filtering
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          appState.category = pill.dataset.cat;
+          appState.practiceIndex = 0;
+          appState.selectedOptions = [];
+          appState.isSubmitted = false;
+          renderApp();
+        });
+      });
+
+      // Jump to question #1..350
+      const jumpInput = document.getElementById('jumpInput');
+      const handleJump = () => {
+        const num = parseInt(jumpInput.value, 10);
+        if (!isNaN(num) && num >= 1 && num <= 350) {
+          appState.category = 'all';
+          appState.practiceIndex = num - 1;
+          appState.selectedOptions = [];
+          appState.isSubmitted = false;
+          jumpInput.value = '';
+          renderApp();
+          showToast(`དྲི་བ་ཨང་ #${num} ལ་སླེབས་སོང་།`);
+        } else {
+          showToast('ཨང་གྲངས་ 1 ནས་ 350 བར་འཇུག་རོགས།');
+        }
+      };
+      document.getElementById('jumpBtn').addEventListener('click', handleJump);
+      jumpInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleJump();
+      });
+
+      // Submit, Next, Prev
+      document.getElementById('submitBtn').addEventListener('click', submitAnswer);
+      document.getElementById('nextBtn').addEventListener('click', goNextQuestion);
+      document.getElementById('prevBtn').addEventListener('click', goPrevQuestion);
+
+      // Exam Result & Empty Mistakes Shortcuts
+      document.getElementById('restartExamBtn').addEventListener('click', () => {
+        startExam(appState.mode);
+      });
+      document.getElementById('reviewExamMistakesBtn').addEventListener('click', () => {
+        appState.mode = 'mistakes';
+        appState.mistakeIndex = 0;
+        appState.selectedOptions = [];
+        appState.isSubmitted = false;
+        renderApp();
+      });
+      document.getElementById('backToPracticeBtn').addEventListener('click', () => {
+        appState.mode = 'practice';
+        appState.selectedOptions = [];
+        appState.isSubmitted = false;
+        renderApp();
+      });
+
+      // Settings Drawer Controls
+      const drawer = document.getElementById('settingsDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const openDrawer = () => {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      };
+      const closeDrawer = () => {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+        document.getElementById('resetConfirmBox').classList.add('hidden');
+      };
+
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      document.getElementById('themeLightBtn').addEventListener('click', () => applyTheme('light'));
+      document.getElementById('themeDarkBtn').addEventListener('click', () => applyTheme('dark'));
+
+      document.querySelectorAll('.font-scale-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyFontScale(btn.dataset.fontScale);
+          renderApp();
+          showToast(`ཡིག་གཟུགས་${FONT_SCALE_CONFIG[appState.fontScale].label}རུ་བསྒྱུར་ཟིན།`);
+        });
+      });
+
+      // Reset Confirmation Flow
+      document.getElementById('resetTriggerBtn').addEventListener('click', () => {
+        document.getElementById('resetConfirmBox').classList.remove('hidden');
+      });
+      document.getElementById('confirmResetNo').addEventListener('click', () => {
+        document.getElementById('resetConfirmBox').classList.add('hidden');
+      });
+      document.getElementById('confirmResetYes').addEventListener('click', () => {
+        appState.solvedIds = [];
+        appState.mistakeIds = [];
+        appState.practiceIndex = 0;
+        appState.selectedOptions = [];
+        appState.isSubmitted = false;
+        savePersistedState();
+        document.getElementById('resetConfirmBox').classList.add('hidden');
+        closeDrawer();
+        renderApp();
+        showToast('སྦྱོང་ཚད་གཞི་གྲངས་གཙང་སེལ་བྱས་ཟིན།');
+      });
+
+      // Initial render
+      renderApp();
+    });
+  </script>
+</body>
+</html>
