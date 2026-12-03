@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Candle Light Offering — མར་མེ་མཆོད་འབུལ།</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&family=Noto+Serif+Tibetan:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-maroon: #17080a;
+      --gold-primary: #f5c364;
+      --amber-glow: #ff8c24;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-maroon);
+      font-family: 'Inter', 'Noto Serif Tibetan', sans-serif;
+      color: #faecd8;
+    }
+
+    .font-temple {
+      font-family: 'Cinzel', 'Noto Serif Tibetan', serif;
+    }
+
+    .font-tibetan {
+      font-family: 'Noto Serif Tibetan', serif;
+      line-height: 1.65;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Custom subtle scrollbars for drawer */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(25, 8, 10, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(245, 195, 100, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Warm temple glassmorphism */
+    .temple-panel {
+      background: linear-gradient(145deg, rgba(44, 14, 18, 0.84), rgba(22, 7, 9, 0.92));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 195, 100, 0.25);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 224, 163, 0.14);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #c98a2c 0%, #9b5916 100%);
+      border: 1px solid rgba(255, 224, 150, 0.45);
+      box-shadow: 0 4px 16px rgba(217, 130, 30, 0.3), inset 0 1px 0 rgba(255, 240, 200, 0.4);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gold-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+      box-shadow: 0 6px 22px rgba(245, 166, 35, 0.45);
+    }
+    .gold-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(245, 180, 70, 0.25); }
+      50% { box-shadow: 0 0 22px rgba(245, 180, 70, 0.55); }
+    }
+    .glow-pulse {
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="relative w-full h-full overflow-hidden">
+
+  <!-- Full-Viewport Interactive Altar Canvas -->
+  <canvas id="altarCanvas"></canvas>
+
+  <!-- Top Minimalist HUD -->
+  <header class="fixed top-0 left-0 right-0 z-20 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    
+    <!-- Left: Title & Merit Counter -->
+    <div class="flex items-center gap-2 sm:gap-3 pointer-events-auto">
+      <div class="temple-panel rounded-2xl px-3.5 py-2 flex items-center gap-3">
+        <!-- Lit Lamp Emblem SVG -->
+        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C10.5 4.8 9 6.6 9 8.7C9 10.5 10.3 12 12 12C13.7 12 15 10.5 15 8.7C15 6.6 13.5 4.8 12 2ZM5 14H19L17.4 18.2C17.1 18.9 16.4 19.4 15.6 19.4H8.4C7.6 19.4 6.9 18.9 6.6 18.2L5 14ZM7 21H17V22.5H7V21Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 id="uiTitle" class="font-temple text-sm sm:text-base font-bold text-amber-200 tracking-wide">Butter Lamp Offering</h1>
+            <span id="comboBadge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40 transition-all">
+              x1 Flow
+            </span>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-amber-100/80 mt-0.5">
+            <span><span id="uiMeritLabel">Merit</span>: <strong id="meritValue" class="text-amber-300 font-semibold">0</strong></span>
+            <span class="opacity-40">•</span>
+            <span><span id="uiLitLabel">Lit</span>: <strong id="litCountValue" class="text-amber-300 font-semibold">0/7</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Compact Controls (Language Switcher, Audio, Drawer Toggle) -->
+    <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+      
+      <!-- Language Switcher -->
+      <div class="temple-panel rounded-xl p-1 flex items-center gap-0.5" role="group" aria-label="Language Switcher">
+        <button data-lang="en" class="lang-btn px-2 py-1.5 rounded-lg text-xs font-medium transition-colors bg-amber-400/25 text-amber-200" title="English">
+          EN
+        </button>
+        <button data-lang="bo" class="lang-btn px-2 py-1.5 rounded-lg text-xs font-tibetan font-medium transition-colors text-amber-100/70 hover:text-amber-200" title="བོད་ཡིག">
+          བོད
+        </button>
+        <button data-lang="de" class="lang-btn px-2 py-1.5 rounded-lg text-xs font-medium transition-colors text-amber-100/70 hover:text-amber-200" title="Deutsch">
+          DE
+        </button>
+      </div>
+
+      <!-- Singing Bowl Drone Toggle -->
+      <button id="droneBtn" class="temple-panel rounded-xl p-2.5 text-amber-200/80 hover:text-amber-200 transition-all" title="Toggle Temple Drone">
+        <svg id="droneIcon" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+        </svg>
+      </button>
+
+      <!-- Mute / Unmute Button -->
+      <button id="muteBtn" class="temple-panel rounded-xl p-2.5 text-amber-200 hover:text-amber-100 transition-all" title="Sound On/Off">
+        <svg id="soundOnIcon" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+        </svg>
+        <svg id="soundOffIcon" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
+
+      <!-- Collapsible Altar & Offerings Drawer Button -->
+      <button id="drawerToggleBtn" class="temple-panel rounded-xl px-3 py-2.5 flex items-center gap-1.5 text-xs sm:text-sm font-medium text-amber-200 hover:bg-amber-500/15 transition-all glow-pulse">
+        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+        </svg>
+        <span id="uiAltarBtn">Altar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Subtle Center Toast Notification -->
+  <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-20 pointer-events-none opacity-0 transition-all duration-500 transform -translate-y-2">
+    <div class="temple-panel rounded-full px-4 py-1.5 text-xs sm:text-sm text-amber-200 font-medium shadow-lg border border-amber-400/40 whitespace-nowrap">
+      <span id="toastText">May all beings be illuminated with peace</span>
+    </div>
+  </div>
+
+  <!-- Bottom Minimalist Action Bar: Wish Input & Light All -->
+  <footer class="fixed bottom-0 left-0 right-0 z-20 p-3 sm:p-4 flex flex-col items-center pointer-events-none">
+    <div class="w-full max-w-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pointer-events-auto">
+      
+      <!-- Dedication / Prayer Wish Input -->
+      <form id="wishForm" class="temple-panel rounded-2xl p-1.5 flex items-center flex-1 gap-1.5">
+        <input
+          id="wishInput"
+          type="text"
+          maxlength="48"
+          placeholder="Dedicate a prayer or wish..."
+          class="bg-transparent text-xs sm:text-sm text-amber-100 placeholder-amber-200/45 px-3 py-2 flex-1 focus:outline-none"
+        />
+        <button
+          type="submit"
+          id="sendWishBtn"
+          class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/30 text-xs font-medium transition-all shrink-0"
+        >
+          <span id="uiOfferWishBtn">Release</span>
+        </button>
+      </form>
+
+      <!-- Light All / Offer Wave Button -->
+      <button id="lightAllBtn" class="gold-btn rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-amber-50 flex items-center justify-center gap-2 shrink-0">
+        <svg class="w-4 h-4 text-amber-100" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C10.5 4.8 9 6.6 9 8.7C9 10.5 10.3 12 12 12C13.7 12 15 10.5 15 8.7C15 6.6 13.5 4.8 12 2Z"/>
+          <path d="M6 14h12l-1.5 4h-9L6 14z"/>
+        </svg>
+        <span id="uiLightAllBtn">Light All</span>
+      </button>
+    </div>
+
+    <!-- Subtle Hint -->
+    <p id="uiHintText" class="text-[11px] text-amber-200/50 mt-2 text-center">
+      Tap or drag across the lamps to kindle light
+    </p>
+  </footer>
+
+  <!-- Collapsible Settings & Upgrades Drawer -->
+  <aside id="altarDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-sm z-30 temple-panel border-l border-amber-400/30 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="p-4 border-b border-amber-400/20 flex items-center justify-between">
+      <div>
+        <h2 id="uiDrawerTitle" class="font-temple text-base font-bold text-amber-200">Sanctuary & Offerings</h2>
+        <p id="uiDrawerSubtitle" class="text-xs text-amber-200/60">Expand your altar with accumulated merit</p>
+      </div>
+      <button id="closeDrawerBtn" class="p-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/25 text-amber-200 transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Content -->
+    <div class="p-4 overflow-y-auto flex-1 space-y-5">
+      
+      <!-- Altar Lamp Formation Selector -->
+      <div>
+        <label id="uiFormationLabel" class="block text-xs font-semibold uppercase tracking-wider text-amber-300/80 mb-2">
+          Lamp Formation (Rows)
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <button data-count="7" class="count-btn rounded-xl p-2.5 border border-amber-400/40 bg-amber-500/25 text-center transition-all">
+            <div class="text-base font-bold text-amber-200">7</div>
+            <div id="uiCount7" class="text-[11px] text-amber-100/70">Seven Bowls</div>
+          </button>
+          <button data-count="21" class="count-btn rounded-xl p-2.5 border border-amber-400/20 bg-black/25 text-center transition-all hover:border-amber-400/40">
+            <div class="text-base font-bold text-amber-200">21</div>
+            <div id="uiCount21" class="text-[11px] text-amber-100/70">Tara Array</div>
+          </button>
+          <button data-count="108" class="count-btn rounded-xl p-2.5 border border-amber-400/20 bg-black/25 text-center transition-all hover:border-amber-400/40">
+            <div class="text-base font-bold text-amber-200">108</div>
+            <div id="uiCount108" class="text-[11px] text-amber-100/70">Sacred Mala</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Unlockable Altar Upgrades -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span id="uiUpgradesLabel" class="text-xs font-semibold uppercase tracking-wider text-amber-300/80">
+            Sacred Offerings & Upgrades
+          </span>
+          <span class="text-xs text-amber-300 font-medium">
+            <span id="drawerMeritDisplay">0</span> ✨
+          </span>
+        </div>
+        <div id="upgradesList" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Mode Toggle: Contemplative vs Flow Waves -->
+      <div class="rounded-2xl p-3.5 bg-black/30 border border-amber-400/20">
+        <div class="flex items-center justify-between">
+          <div>
+            <div id="uiFlowModeTitle" class="text-sm font-medium text-amber-200">Gentle Wick Cycle</div>
+            <div id="uiFlowModeDesc" class="text-xs text-amber-100/60 mt-0.5">Lamps softly dim over time so you can re-offer light in peaceful waves</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer ml-3 shrink-0">
+            <input type="checkbox" id="wickCycleToggle" class="sr-only peer" checked>
+            <div class="w-11 h-6 bg-stone-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-amber-200 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600 border border-amber-400/30"></div>
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <script>
+    /**
+     * ============================================================================
+     * CANDLE LIGHT OFFERING (མར་མེ་འབུལ་བ།) — COMPLETE INTERACTIVE ENGINE
+     * ============================================================================
+     */
+
+    // ---------------------------------------------------------------------------
+    // 1. MULTILINGUAL DICTIONARY (English, Tibetan བོད་ཡིག, German)
+    // ---------------------------------------------------------------------------
+    const I18N = {
+      en: {
+        title: "Butter Lamp Offering",
+        merit: "Merit",
+        lit: "Lit",
+        altar: "Altar",
+        wishPlaceholder: "Dedicate a prayer or wish...",
+        release: "Release",
+        lightAll: "Light All",
+        hint: "Tap or drag across the lamps to kindle light",
+        drawerTitle: "Sanctuary & Offerings",
+        drawerSubtitle: "Expand your altar with accumulated merit",
+        formationLabel: "Lamp Formation",
+        count7: "Seven Bowls",
+        count21: "Tara Array",
+        count108: "Sacred Mala",
+        upgradesLabel: "Sacred Offerings & Upgrades",
+        flowModeTitle: "Gentle Wick Cycle",
+        flowModeDesc: "Lamps softly fade over time so you can re-offer light in peaceful waves",
+        flowSuffix: "Flow",
+        unlocked: "Active",
+        cost: "Merit",
+        allLitToast: "All lamps illuminated — may light dispel all darkness",
+        wishToast: "Your prayer rises into the golden light",
+        upgradeToast: "Offering unlocked for your altar",
+        defaultWishes: [
+          "May all beings have peace",
+          "Compassion & wisdom for the world",
+          "Health and harmony for loved ones"
+        ],
+        upgrades: {
+          brassLamps: {
+            name: "Engraved Brass Butter Lamps",
+            desc: "Ornate Tibetan pedestal lamps with richer golden radiance (+1 Merit per lamp)"
+          },
+          lotusLanterns: {
+            name: "Floating Lotus Lanterns",
+            desc: "Luminous lotus petals cradling each flame (+2 Merit per lamp)"
+          },
+          sevenBowls: {
+            name: "Golden Seven-Bowl Offering",
+            desc: "Traditional Yonchap water offering bowls arranged along the upper altar"
+          },
+          incenseKhata: {
+            name: "Sandalwood Incense & Silk Khata",
+            desc: "Drifting aromatic incense spirals & ceremonial white silk scarf"
+          }
+        }
+      },
+      bo: {
+        title: "མར་མེ་མཆོད་འབུལ།",
+        merit: "བསོད་ནམས",
+        lit: "སྒྲོན་མེ",
+        altar: "མཆོད་ཁང་",
+        wishPlaceholder: "སྨོན་ལམ་འདེབས་པ།...",
+        release: "འབུལ་བ།",
+        lightAll: "ཀུན་སྒྲོན།",
+        hint: "མར་མེའི་སྟེང་དུ་རེག་ནས་འོད་སྣང་སྒྲོན་པར་མཛོད།",
+        drawerTitle: "མཆོད་པ་དང་བསོད་ནམས།",
+        drawerSubtitle: "བསོད་ནམས་ཀྱིས་མཆོད་ཁང་རྒྱ་བསྐྱེད་པ།",
+        formationLabel: "མར་མེའི་གྲངས་ཚད།",
+        count7: "མཆོད་མེ་བདུན།",
+        count21: "སྒྲོལ་མ་ཉེར་གཅིག",
+        count108: "ཕྲེང་བ་བརྒྱ་རྩ་བརྒྱད།",
+        upgradesLabel: "མཆོད་རྫས་ཁྱད་པར་བ།",
+        flowModeTitle: "མར་མེའི་འཁོར་རྒྱུན།",
+        flowModeDesc: "མར་མེ་རིམ་གྱིས་ཞི་ནས་ཡང་བསྐྱར་སྒྲོན་ཐུབ་པ།",
+        flowSuffix: "རྒྱུན",
+        unlocked: "ཕུལ་ཟིན",
+        cost: "བསོད་ནམས",
+        allLitToast: "མར་མེ་ཡོངས་སུ་སྦར་ཟིན། འགྲོ་ཀུན་བདེ་བར་ཤོག",
+        wishToast: "སྨོན་ལམ་འོད་སྣང་དང་ལྷན་དུ་མཁའ་ལ་འཕགས།",
+        upgradeToast: "མཆོད་རྫས་གསར་པ་མཆོད་ཁང་དུ་བཤམས་ཟིན།",
+        defaultWishes: [
+          "སེམས་ཅན་ཐམས་ཅད་བདེ་བ་དང་ལྡན་པར་གྱུར་ཅིག",
+          "འཛམ་གླིང་ཞི་བདེ་ཡོང་བར་ཤོག",
+          "བྱམས་དང་སྙིང་རྗེ་འཕེལ་བར་ཤོག"
+        ],
+        upgrades: {
+          brassLamps: {
+            name: "ཟངས་གསེར་གྱི་མར་མེ།",
+            desc: "བོད་ལུགས་རྐང་ལྡན་མར་མེ་འོད་ཟེར་རྒྱས་པ། (+༡ བསོད་ནམས)"
+          },
+          lotusLanterns: {
+            name: "པདྨའི་མཆོད་མེ།",
+            desc: "མེ་ཏོག་པདྨའི་འདབ་མའི་དབུས་ཀྱི་སྒྲོན་མེ། (+༢ བསོད་ནམས)"
+          },
+          sevenBowls: {
+            name: "གསེར་གྱི་ཡོན་ཆབ་བདུན།",
+            desc: "མཆོད་སྟེགས་སྟེང་གི་ཡོན་ཆབ་ཏིང་བདུན་གྱི་མཆོད་པ།"
+          },
+          incenseKhata: {
+            name: "ཙན་དན་སྤོས་དང་ཁ་བཏགས།",
+            desc: "དྲི་ཞིམ་སྤོས་ཀྱི་དུད་སྤྲིན་དང་བཀྲ་ཤིས་ཁ་བཏགས།"
+          }
+        }
+      },
+      de: {
+        title: "Butterlampen-Opfer",
+        merit: "Verdienst",
+        lit: "Entzündet",
+        altar: "Altar",
+        wishPlaceholder: "Einen Wunsch oder Segen widmen...",
+        release: "Senden",
+        lightAll: "Alle entzünden",
+        hint: "Tippe oder streiche über die Lampen, um Licht zu schenken",
+        drawerTitle: "Heiligtum & Opfergaben",
+        drawerSubtitle: "Erweitere deinen Altar mit gesammeltem Verdienst",
+        formationLabel: "Lampen-Anordnung",
+        count7: "Sieben Schalen",
+        count21: "Tara-Reihe",
+        count108: "Heilige Mala",
+        upgradesLabel: "Opfergaben & Verzierungen",
+        flowModeTitle: "Sanfter Docht-Zyklus",
+        flowModeDesc: "Flammen verglühen sanft, um immer wieder neues Licht zu schenken",
+        flowSuffix: "Fluss",
+        unlocked: "Aktiv",
+        cost: "Verdienst",
+        allLitToast: "Alle Lampen leuchten — möge Licht alle Dunkelheit erhellen",
+        wishToast: "Dein Wunsch steigt im goldenen Licht empor",
+        upgradeToast: "Neue Opfergabe auf dem Altar platziert",
+        defaultWishes: [
+          "Mögen alle Wesen Frieden finden",
+          "Mitgefühl und Weisheit für die Welt",
+          "Gesundheit und Harmonie für alle"
+        ],
+        upgrades: {
+          brassLamps: {
+            name: "Ziselierte Messing-Butterlampen",
+            desc: "Traditionelle tibetische Kelchlampen mit warmer Aura (+1 Verdienst)"
+          },
+          lotusLanterns: {
+            name: "Schwebende Lotus-Laternen",
+            desc: "Leuchtende Lotusblüten umhüllen jede Flamme (+2 Verdienst)"
+          },
+          sevenBowls: {
+            name: "Goldene Sieben-Schalen-Gabe",
+            desc: "Traditionelle Yonchap-Wasserschalen auf dem oberen Altar"
+          },
+          incenseKhata: {
+            name: "Sandelholz-Weihrauch & Khata",
+            desc: "Aufsteigender Weihrauchduft & zeremonieller Seidenschal"
+          }
+        }
+      }
+    };
+
+    // ---------------------------------------------------------------------------
+    // 2. WEB AUDIO API SYNTHESIZED SOUNDSCAPE (Singing Bowl Chimes & Temple Drone)
+    // ---------------------------------------------------------------------------
+    class TempleAudio {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+        this.droneActive = false;
+        this.droneNodes = null;
+        // Pentatonic Tibetan/Himalayan singing bowl frequencies (Hz)
+        this.bowlScale = [256, 288, 320, 384, 432, 512, 576, 640];
+        this.lastNoteTime = 0;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      playChime(pitchIndex = null, intensity = 1) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        // Slight throttle for rapid drag gestures
+        if (now - this.lastNoteTime < 0.055) return;
+        this.lastNoteTime = now;
+
+        const idx = pitchIndex !== null
+          ? pitchIndex % this.bowlScale.length
+          : Math.floor(Math.random() * this.bowlScale.length);
+        const freq = this.bowlScale[idx];
+
+        // Fundamental + harmonic overtone for authentic singing bowl shimmer
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(freq * 2.756, now); // Singing bowl metallic partial
+
+        const osc2Gain = this.ctx.createGain();
+        osc2Gain.gain.setValueAtTime(0.16 * intensity, now);
+        osc2Gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11 * intensity, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+
+        osc1.connect(gain);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 2.7);
+        osc2.stop(now + 2.7);
+      }
+
+      playGong() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const freqs = [128, 192, 256, 384];
+        freqs.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = i === 0 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(f, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.08 / (i + 1), now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 4.3);
+        });
+      }
+
+      toggleDrone() {
+        this.init();
+        if (!this.ctx) return this.droneActive;
+
+        if (this.droneActive) {
+          this.stopDrone();
+          return false;
+        } else {
+          this.startDrone();
+          return true;
+        }
+      }
+
+      startDrone() {
+        if (this.droneNodes || !this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        const masterGain = this.ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.linearRampToValueAtTime(this.muted ? 0.0001 : 0.055, now + 2.0);
+        masterGain.connect(this.ctx.destination);
+
+        const droneFreqs = [64, 128, 192]; // Deep Om / C2 + C3 + G3 fifth
+        const oscs = droneFreqs.map((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = idx === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(idx === 0 ? 0.6 : 0.25, now);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now);
+          return osc;
+        });
+
+        this.droneNodes = { masterGain, oscs };
+        this.droneActive = true;
+      }
+
+      stopDrone() {
+        if (!this.droneNodes || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const { masterGain, oscs } = this.droneNodes;
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+        setTimeout(() => {
+          oscs.forEach(o => { try { o.stop(); } catch (e) {} });
+        }, 1300);
+        this.droneNodes = null;
+        this.droneActive = false;
+      }
+
+      setMuted(muteState) {
+        this.muted = muteState;
+        if (this.droneNodes && this.ctx) {
+          const now = this.ctx.currentTime;
+          this.droneNodes.masterGain.gain.setTargetAtTime(
+            this.muted ? 0.0001 : 0.055,
+            now,
+            0.3
+          );
+        }
+      }
+    }
+
+    const audio = new TempleAudio();
+
+    // ---------------------------------------------------------------------------
+    // 3. GAME STATE & PERSISTENCE
+    // ---------------------------------------------------------------------------
+    const UPGRADE_CATALOG = [
+      { id: "brassLamps", cost: 25, meritBonus: 1 },
+      { id: "sevenBowls", cost: 75, meritBonus: 0 },
+      { id: "lotusLanterns", cost: 160, meritBonus: 2 },
+      { id: "incenseKhata", cost: 300, meritBonus: 1 }
+    ];
+
+    const state = {
+      lang: "en",
+      merit: 0,
+      lampCount: 7,
+      wickCycle: true,
+      combo: 0,
+      lastLitTimestamp: 0,
+      unlocked: {
+        brassLamps: false,
+        lotusLanterns: false,
+        sevenBowls: false,
+        incenseKhata: false
+      },
+      lamps: [],
+      sparks: [],
+      smoke: [],
+      floatingWishes: [],
+      waveCelebrated: false,
+      pointerDown: false,
+      pointerX: 0,
+      pointerY: 0,
+      mandalaAngle: 0
+    };
+
+    // Load saved progress safely
+    try {
+      const saved = JSON.parse(localStorage.getItem("butter_lamp_save_v1"));
+      if (saved) {
+        state.merit = Number(saved.merit) || 0;
+        state.lampCount = [7, 21, 108].includes(saved.lampCount) ? saved.lampCount : 7;
+        state.wickCycle = typeof saved.wickCycle === "boolean" ? saved.wickCycle : true;
+        state.lang = ["en", "bo", "de"].includes(saved.lang) ? saved.lang : "en";
+        if (saved.unlocked) {
+          state.unlocked = { ...state.unlocked, ...saved.unlocked };
+        }
+      }
+    } catch (e) {
+      // Ignore storage errors in restricted iframes
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem("butter_lamp_save_v1", JSON.stringify({
+          merit: state.merit,
+          lampCount: state.lampCount,
+          wickCycle: state.wickCycle,
+          lang: state.lang,
+          unlocked: state.unlocked
+        }));
+      } catch (e) {}
+    }
+
+    // ---------------------------------------------------------------------------
+    // 4. CANVAS SETUP & RESPONSIVE ALTAR LAYOUT
+    // ---------------------------------------------------------------------------
+    const canvas = document.getElementById("altarCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layoutLamps(true);
+    }
+
+    /**
+     * Arranges 7, 21, or 108 traditional lamps neatly across tiered altar shelves
+     * adapting automatically to mobile portrait vs desktop landscape screens.
+     */
+    function layoutLamps(preserveLit = false) {
+      const prevLit = preserveLit ? state.lamps.map(l => ({ lit: l.lit, fuel: l.fuel })) : [];
+      state.lamps = [];
+
+      const count = state.lampCount;
+      let rows = [];
+
+      if (count === 7) {
+        rows = [7];
+      } else if (count === 21) {
+        rows = width < 520 ? [6, 8, 7] : [7, 7, 7];
+      } else {
+        // 108 Sacred Mala arranged in tiered temple rows
+        if (width < 520) {
+          rows = [10, 12, 12, 14, 14, 14, 12, 10, 10]; // sums to 108
+        } else if (width < 900) {
+          rows = [16, 18, 20, 20, 18, 16]; // sums to 108
+        } else {
+          rows = [20, 22, 24, 22, 20]; // sums to 108
+        }
+      }
+
+      const topSafe = width < 520 ? 145 : 135;
+      const bottomSafe = width < 520 ? 155 : 135;
+      const usableHeight = Math.max(200, height - topSafe - bottomSafe);
+      const maxCols = Math.max(...rows);
+      const horizontalMargin = Math.max(24, width * 0.06);
+      const usableWidth = width - horizontalMargin * 2;
+
+      const spacingX = usableWidth / maxCols;
+      const spacingY = usableHeight / (rows.length + 0.35);
+
+      // Scale lamp radius gracefully so 108 lamps remain crisp and never overlap
+      const baseRadius = Math.min(
+        spacingX * 0.38,
+        spacingY * 0.34,
+        count === 7 ? 32 : count === 21 ? 22 : 14
+      );
+
+      let index = 0;
+      rows.forEach((colsInRow, rIdx) => {
+        const rowWidth = (colsInRow - 1) * spacingX;
+        const startX = width / 2 - rowWidth / 2;
+        const y = topSafe + spacingY * (rIdx + 0.72);
+
+        for (let c = 0; c < colsInRow; c++) {
+          const x = startX + c * spacingX;
+          const prev = prevLit[index];
+          state.lamps.push({
+            id: index,
+            x,
+            y,
+            radius: Math.max(8, baseRadius),
+            lit: prev ? prev.lit : false,
+            fuel: prev ? prev.fuel : 0, // 0 to 1
+            flickerPhase: Math.random() * Math.PI * 2,
+            flickerSpeed: 4.5 + Math.random() * 2.5,
+            igniteAnim: prev && prev.lit ? 1 : 0
+          });
+          index++;
+        }
+      });
+
+      updateHUD();
+    }
+
+    // ---------------------------------------------------------------------------
+    // 5. CORE GAMEPLAY INTERACTIONS (Lighting, Sparks, Combos, Wishes)
+    // ---------------------------------------------------------------------------
+    function getMeritPerLamp() {
+      let bonus = 1;
+      if (state.unlocked.brassLamps) bonus += 1;
+      if (state.unlocked.lotusLanterns) bonus += 2;
+      if (state.unlocked.incenseKhata) bonus += 1;
+      return bonus;
+    }
+
+    function igniteLamp(lamp, silent = false) {
+      if (!lamp) return false;
+      // Allow re-kindling if lamp is unlit or below 45% fuel
+      if (lamp.lit && lamp.fuel > 0.45) return false;
+
+      const wasUnlit = !lamp.lit;
+      lamp.lit = true;
+      lamp.fuel = 1.0;
+      lamp.igniteAnim = 0.15;
+
+      const now = performance.now();
+      if (now - state.lastLitTimestamp < 1600) {
+        state.combo = Math.min(state.combo + 1, 108);
+      } else {
+        state.combo = 1;
+      }
+      state.lastLitTimestamp = now;
+
+      const multiplier = 1 + Math.floor(state.combo / 7) * 0.5;
+      const earned = Math.round(getMeritPerLamp() * multiplier);
+      state.merit += earned;
+
+      // Spawn celebratory golden embers
+      spawnSparks(lamp.x, lamp.y - lamp.radius * 0.55, wasUnlit ? 10 : 5);
+
+      if (!silent) {
+        audio.playChime(lamp.id);
+      }
+
+      // Check if all lamps are now lit
+      const litCount = state.lamps.filter(l => l.lit).length;
+      if (litCount === state.lamps.length && !state.waveCelebrated) {
+        state.waveCelebrated = true;
+        const waveBonus = state.lampCount * 2;
+        state.merit += waveBonus;
+        audio.playGong();
+        showToast(`${I18N[state.lang].allLitToast} (+${waveBonus})`);
+        // Ambient celebratory sparks across altar
+        for (let i = 0; i < 36; i++) {
+          spawnSparks(
+            width * 0.2 + Math.random() * width * 0.6,
+            height * 0.35 + Math.random() * height * 0.35,
+            2
+          );
+        }
+      }
+
+      updateHUD();
+      saveProgress();
+      return true;
+    }
+
+    function lightAllLamps() {
+      let newlyLit = 0;
+      state.lamps.forEach((lamp, idx) => {
+        if (!lamp.lit || lamp.fuel < 0.65) {
+          setTimeout(() => {
+            igniteLamp(lamp, idx % 3 !== 0);
+          }, idx * (state.lampCount === 108 ? 8 : 28));
+          newlyLit++;
+        }
+      });
+
+      if (newlyLit === 0) {
+        // Refresh all flames with a gentle chime
+        state.lamps.forEach(l => {
+          l.fuel = 1.0;
+          spawnSparks(l.x, l.y - l.radius * 0.5, 4);
+        });
+        audio.playGong();
+      }
+    }
+
+    function releaseFloatingWish(text) {
+      const clean = (text || "").trim();
+      const langPack = I18N[state.lang];
+      const finalWish = clean.length > 0
+        ? clean
+        : langPack.defaultWishes[Math.floor(Math.random() * langPack.defaultWishes.length)];
+
+      state.floatingWishes.push({
+        text: finalWish,
+        x: width * (0.28 + Math.random() * 0.44),
+        y: height - 130,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -36 - Math.random() * 14,
+        alpha: 0,
+        life: 0,
+        maxLife: 9.5,
+        swayPhase: Math.random() * Math.PI * 2
+      });
+
+      state.merit += 5;
+      audio.playChime(4, 1.15);
+      showToast(langPack.wishToast);
+      updateHUD();
+      saveProgress();
+    }
+
+    function spawnSparks(x, y, count = 6) {
+      for (let i = 0; i < count; i++) {
+        if (state.sparks.length > 320) state.sparks.shift();
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+        const speed = 22 + Math.random() * 55;
+        state.sparks.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 4,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 1.2 + Math.random() * 2.2,
+          life: 0,
+          maxLife: 0.7 + Math.random() * 0.85,
+          hue: 32 + Math.random() * 18
+        });
+      }
+    }
+
+    function spawnSmoke(x, y) {
+      if (state.smoke.length > 140) return;
+      state.smoke.push({
+        x: x + (Math.random() - 0.5) * 4,
+        y,
+        vx: (Math.random() - 0.5) * 8,
+        vy: -16 - Math.random() * 14,
+        radius: 2 + Math.random() * 3,
+        life: 0,
+        maxLife: 2.2 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    // Pointer / Touch Gesture Detection on Canvas
+    function checkPointerHit(px, py) {
+      const hitPadding = state.lampCount === 108 ? 10 : 16;
+      for (let i = 0; i < state.lamps.length; i++) {
+        const l = state.lamps[i];
+        const dx = px - l.x;
+        const dy = py - l.y;
+        const hitR = l.radius + hitPadding;
+        if (dx * dx + dy * dy <= hitR * hitR) {
+          igniteLamp(l);
+        }
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      state.pointerDown = true;
+      state.pointerX = e.clientX;
+      state.pointerY = e.clientY;
+      audio.init();
+      checkPointerHit(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      state.pointerX = e.clientX;
+      state.pointerY = e.clientY;
+      if (state.pointerDown) {
+        checkPointerHit(e.clientX, e.clientY);
+      }
+    });
+
+    window.addEventListener("pointerup", () => {
+      state.pointerDown = false;
+    });
+
+    // ---------------------------------------------------------------------------
+    // 6. CANVAS RENDERING (Temple Backdrop, Mandala, Altar, Lamps, Flames, FX)
+    // ---------------------------------------------------------------------------
+    function drawTempleBackground(time) {
+      // Deep warm maroon-crimson gradient
+      const bgGrad = ctx.createRadialGradient(
+        width * 0.5, height * 0.45, 20,
+        width * 0.5, height * 0.5, Math.max(width, height) * 0.85
+      );
+      bgGrad.addColorStop(0, "#381116");
+      bgGrad.addColorStop(0.55, "#21090c");
+      bgGrad.addColorStop(1, "#110406");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Ambient collective candlelight warmth behind the altar
+      const litRatio = state.lamps.length
+        ? state.lamps.reduce((acc, l) => acc + (l.lit ? l.fuel : 0), 0) / state.lamps.length
+        : 0;
+
+      if (litRatio > 0.01) {
+        const warmAura = ctx.createRadialGradient(
+          width * 0.5, height * 0.52, 10,
+          width * 0.5, height * 0.52, Math.max(width, height) * 0.55
+        );
+        warmAura.addColorStop(0, `rgba(255, 168, 52, ${0.18 * litRatio})`);
+        warmAura.addColorStop(0.5, `rgba(217, 95, 24, ${0.08 * litRatio})`);
+        warmAura.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = warmAura;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      // Subtle Sacred Lotus & Mandala Geometry in Background
+      ctx.save();
+      ctx.translate(width * 0.5, height * 0.48);
+      ctx.rotate(state.mandalaAngle);
+      const mandalaRadius = Math.min(width, height) * 0.36;
+      ctx.strokeStyle = `rgba(245, 195, 100, ${0.045 + litRatio * 0.045})`;
+      ctx.lineWidth = 1;
+
+      // Concentric sacred rings
+      [0.45, 0.72, 1.0].forEach(scale => {
+        ctx.beginPath();
+        ctx.arc(0, 0, mandalaRadius * scale, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // 16-petal lotus mandala pattern
+      const petals = 16;
+      for (let i = 0; i < petals; i++) {
+        const a = (i / petals) * Math.PI * 2;
+        ctx.save();
+        ctx.rotate(a);
+        ctx.beginPath();
+        ctx.moveTo(0, -mandalaRadius * 0.45);
+        ctx.quadraticCurveTo(mandalaRadius * 0.14, -mandalaRadius * 0.75, 0, -mandalaRadius);
+        ctx.quadraticCurveTo(-mandalaRadius * 0.14, -mandalaRadius * 0.75, 0, -mandalaRadius * 0.45);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Optional Upgrade: Ceremonial Silk Khata Drape at Top Altar Arch
+      if (state.unlocked.incenseKhata) {
+        drawSilkKhata(time);
+      }
+
+      // Optional Upgrade: Golden Seven-Bowl Offering (Yonchap) on Upper Altar Shelf
+      if (state.unlocked.sevenBowls) {
+        drawSevenWaterBowls();
+      }
+    }
+
+    function drawSilkKhata(time) {
+      ctx.save();
+      const archY = width < 520 ? 86 : 82;
+      const span = Math.min(width * 0.84, 760);
+      const leftX = width * 0.5 - span * 0.5;
+      const rightX = width * 0.5 + span * 0.5;
+      const sway = Math.sin(time * 1.1) * 4;
+
+      ctx.strokeStyle = "rgba(255, 250, 240, 0.24)";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(leftX, archY);
+      ctx.quadraticCurveTo(width * 0.5, archY + 28 + sway, rightX, archY);
+      ctx.stroke();
+
+      // Gold trim line along Khata
+      ctx.strokeStyle = "rgba(245, 195, 100, 0.32)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(leftX, archY + 3);
+      ctx.quadraticCurveTo(width * 0.5, archY + 31 + sway, rightX, archY + 3);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawSevenWaterBowls() {
+      const shelfY = width < 520 ? 114 : 108;
+      const bowlCount = 7;
+      const totalW = Math.min(width * 0.76, 480);
+      const step = totalW / (bowlCount - 1);
+      const startX = width * 0.5 - totalW * 0.5;
+
+      // Subtle altar ledge
+      ctx.fillStyle = "rgba(245, 195, 100, 0.14)";
+      ctx.fillRect(startX - 24, shelfY + 7, totalW + 48, 2);
+
+      for (let i = 0; i < bowlCount; i++) {
+        const bx = startX + i * step;
+        ctx.save();
+        // Golden offering bowl
+        const grad = ctx.createLinearGradient(bx - 12, shelfY, bx + 12, shelfY + 8);
+        grad.addColorStop(0, "#b87a24");
+        grad.addColorStop(0.5, "#f7cf78");
+        grad.addColorStop(1, "#8f5914");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(bx, shelfY, 11, 0, Math.PI, false);
+        ctx.fill();
+
+        // Shimmering pure water meniscus
+        ctx.fillStyle = "rgba(180, 230, 255, 0.55)";
+        ctx.beginPath();
+        ctx.ellipse(bx, shelfY, 9.5, 2.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawSingleLamp(lamp, time) {
+      const { x, y, radius, lit, fuel, flickerPhase, flickerSpeed, igniteAnim } = lamp;
+      const r = radius;
+
+      ctx.save();
+
+      // 1. Altar Shelf Shadow under each lamp
+      ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+      ctx.beginPath();
+      ctx.ellipse(x, y + r * 0.62, r * 0.85, r * 0.22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Optional Upgrade: Lotus Floating Lantern Petals around base
+      if (state.unlocked.lotusLanterns) {
+        const petalCount = 8;
+        for (let p = 0; p < petalCount; p++) {
+          const angle = (p / petalCount) * Math.PI + Math.PI * 0.05;
+          const px = x + Math.cos(angle) * (r * 0.72);
+          const py = y + r * 0.34 + Math.sin(angle) * (r * 0.18);
+          ctx.fillStyle = lit
+            ? "rgba(255, 165, 185, 0.55)"
+            : "rgba(215, 125, 145, 0.26)";
+          ctx.beginPath();
+          ctx.ellipse(px, py, r * 0.32, r * 0.15, angle * 0.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 3. Traditional Tibetan Butter Lamp Chalice (Stem + Base + Cup)
+      const isBrass = state.unlocked.brassLamps;
+      const cupGrad = ctx.createLinearGradient(x - r * 0.8, y - r * 0.2, x + r * 0.8, y + r * 0.5);
+      if (isBrass) {
+        cupGrad.addColorStop(0, "#9e6318");
+        cupGrad.addColorStop(0.45, "#ffd982");
+        cupGrad.addColorStop(0.8, "#c78326");
+        cupGrad.addColorStop(1, "#70410b");
+      } else {
+        cupGrad.addColorStop(0, "#7c4918");
+        cupGrad.addColorStop(0.5, "#d89c4a");
+        cupGrad.addColorStop(1, "#59300c");
+      }
+
+      // Pedestal foot
+      ctx.fillStyle = cupGrad;
+      ctx.beginPath();
+      ctx.ellipse(x, y + r * 0.52, r * 0.52, r * 0.14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Stem
+      ctx.fillRect(x - r * 0.12, y + r * 0.22, r * 0.24, r * 0.3);
+
+      // Chalice Bowl
+      ctx.beginPath();
+      ctx.moveTo(x - r * 0.78, y - r * 0.05);
+      ctx.quadraticCurveTo(x - r * 0.65, y + r * 0.34, x, y + r * 0.34);
+      ctx.quadraticCurveTo(x + r * 0.65, y + r * 0.34, x + r * 0.78, y - r * 0.05);
+      ctx.closePath();
+      ctx.fill();
+
+      // Rim of the butter lamp
+      ctx.fillStyle = lit ? "#ffe49e" : "#a37036";
+      ctx.beginPath();
+      ctx.ellipse(x, y - r * 0.05, r * 0.78, r * 0.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Clarified butter pool inside cup
+      ctx.fillStyle = lit ? "#f7b334" : "#6e471b";
+      ctx.beginPath();
+      ctx.ellipse(x, y - r * 0.05, r * 0.64, r * 0.14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Central wick
+      ctx.strokeStyle = lit ? "#fff5d6" : "#382210";
+      ctx.lineWidth = Math.max(1.4, r * 0.08);
+      ctx.beginPath();
+      ctx.moveTo(x, y - r * 0.05);
+      ctx.lineTo(x, y - r * 0.22);
+      ctx.stroke();
+
+      // 4. Organic Flickering Flame & Radial Halo when Lit
+      if (lit && fuel > 0.02) {
+        const flicker1 = Math.sin(time * flickerSpeed + flickerPhase);
+        const flicker2 = Math.cos(time * (flickerSpeed * 1.7) + flickerPhase * 2);
+        const swayX = (flicker1 * 0.12 + flicker2 * 0.06) * r;
+        const scalePulse = (0.85 + fuel * 0.25) * igniteAnim * (1 + flicker1 * 0.07);
+
+        const flameBaseY = y - r * 0.18;
+        const flameHeight = r * 1.15 * scalePulse;
+        const flameWidth = r * 0.42 * scalePulse;
+
+        // Soft warm radial aura
+        const glowRadius = r * (2.6 + (isBrass ? 0.5 : 0)) * (0.7 + fuel * 0.3);
+        const halo = ctx.createRadialGradient(
+          x + swayX * 0.5, flameBaseY - flameHeight * 0.45, 1,
+          x + swayX * 0.5, flameBaseY - flameHeight * 0.45, glowRadius
+        );
+        halo.addColorStop(0, `rgba(255, 210, 110, ${0.48 * fuel})`);
+        halo.addColorStop(0.45, `rgba(255, 130, 28, ${0.2 * fuel})`);
+        halo.addColorStop(1, "rgba(255, 90, 0, 0)");
+
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(x + swayX * 0.5, flameBaseY - flameHeight * 0.45, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outer amber teardrop flame
+        ctx.fillStyle = "rgba(255, 145, 25, 0.92)";
+        ctx.beginPath();
+        ctx.moveTo(x, flameBaseY);
+        ctx.bezierCurveTo(
+          x - flameWidth, flameBaseY - flameHeight * 0.28,
+          x - flameWidth * 0.65 + swayX, flameBaseY - flameHeight * 0.78,
+          x + swayX * 1.35, flameBaseY - flameHeight
+        );
+        ctx.bezierCurveTo(
+          x + flameWidth * 0.65 + swayX, flameBaseY - flameHeight * 0.78,
+          x + flameWidth, flameBaseY - flameHeight * 0.28,
+          x, flameBaseY
+        );
+        ctx.fill();
+
+        // Inner luminous white-gold core
+        ctx.fillStyle = "rgba(255, 250, 225, 0.96)";
+        ctx.beginPath();
+        ctx.moveTo(x, flameBaseY - flameHeight * 0.06);
+        ctx.bezierCurveTo(
+          x - flameWidth * 0.45, flameBaseY - flameHeight * 0.24,
+          x - flameWidth * 0.28 + swayX * 0.6, flameBaseY - flameHeight * 0.55,
+          x + swayX * 0.85, flameBaseY - flameHeight * 0.68
+        );
+        ctx.bezierCurveTo(
+          x + flameWidth * 0.28 + swayX * 0.6, flameBaseY - flameHeight * 0.55,
+          x + flameWidth * 0.45, flameBaseY - flameHeight * 0.24,
+          x, flameBaseY - flameHeight * 0.06
+        );
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function drawParticles(dt) {
+      // Rising Smoke Wisps
+      for (let i = state.smoke.length - 1; i >= 0; i--) {
+        const s = state.smoke[i];
+        s.life += dt;
+        if (s.life >= s.maxLife) {
+          state.smoke.splice(i, 1);
+          continue;
+        }
+        const progress = s.life / s.maxLife;
+        s.y += s.vy * dt;
+        s.x += (s.vx + Math.sin(s.life * 2.5 + s.phase) * 9) * dt;
+        const alpha = Math.sin(progress * Math.PI) * 0.16;
+
+        ctx.fillStyle = `rgba(235, 220, 205, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius * (1 + progress * 1.8), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Golden Rising Embers & Sparks
+      for (let i = state.sparks.length - 1; i >= 0; i--) {
+        const sp = state.sparks[i];
+        sp.life += dt;
+        if (sp.life >= sp.maxLife) {
+          state.sparks.splice(i, 1);
+          continue;
+        }
+        const progress = sp.life / sp.maxLife;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.vy -= 18 * dt; // Buoyancy upward
+        sp.vx *= 0.97;
+
+        const alpha = (1 - progress) * 0.95;
+        ctx.fillStyle = `hsla(${sp.hue}, 100%, 68%, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * (1 - progress * 0.4), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Floating Prayer Wishes / Lantern Scripts
+      for (let i = state.floatingWishes.length - 1; i >= 0; i--) {
+        const w = state.floatingWishes[i];
+        w.life += dt;
+        if (w.life >= w.maxLife) {
+          state.floatingWishes.splice(i, 1);
+          continue;
+        }
+        const progress = w.life / w.maxLife;
+        w.y += w.vy * dt;
+        w.x += Math.sin(w.life * 1.4 + w.swayPhase) * 14 * dt;
+
+        // Smooth fade in & fade out
+        if (progress < 0.15) {
+          w.alpha = progress / 0.15;
+        } else if (progress > 0.75) {
+          w.alpha = (1 - progress) / 0.25;
+        } else {
+          w.alpha = 1;
+        }
+
+        ctx.save();
+        // Glowing lantern orb behind the wish text
+        const orbGrad = ctx.createRadialGradient(w.x, w.y, 2, w.x, w.y, 65);
+        orbGrad.addColorStop(0, `rgba(255, 200, 95, ${0.26 * w.alpha})`);
+        orbGrad.addColorStop(1, "rgba(255, 140, 20, 0)");
+        ctx.fillStyle = orbGrad;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, 65, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Golden calligraphic prayer text
+        ctx.font = "600 15px 'Cinzel', 'Noto Serif Tibetan', serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = `rgba(255, 232, 168, ${0.95 * w.alpha})`;
+        ctx.shadowColor = "rgba(255, 150, 30, 0.8)";
+        ctx.shadowBlur = 10;
+        ctx.fillText(`✦ ${w.text} ✦`, w.x, w.y);
+        ctx.restore();
+      }
+    }
+
+    // ---------------------------------------------------------------------------
+    // 7. MAIN ANIMATION LOOP
+    // ---------------------------------------------------------------------------
+    let lastFrameTime = performance.now();
+    let incenseTimer = 0;
+
+    function animate(now) {
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
+      lastFrameTime = now;
+      const timeSec = now / 1000;
+
+      // Gentle mandala rotation
+      state.mandalaAngle += dt * 0.035;
+
+      // Reset combo badge if streak paused
+      if (state.combo > 0 && now - state.lastLitTimestamp > 2200) {
+        state.combo = 0;
+        updateHUD();
+      }
+
+      // Optional Sandalwood Incense smoke streams from altar sides
+      if (state.unlocked.incenseKhata) {
+        incenseTimer += dt;
+        if (incenseTimer > 0.22) {
+          incenseTimer = 0;
+          spawnSmoke(width * 0.14, height * 0.72);
+          spawnSmoke(width * 0.86, height * 0.72);
+        }
+      }
+
+      // Update each lamp's fuel & organic particles
+      let anyLitChanged = false;
+      const decayRate = state.lampCount === 108 ? 0.014 : 0.022;
+
+      for (let i = 0; i < state.lamps.length; i++) {
+        const lamp = state.lamps[i];
+        if (lamp.lit) {
+          if (lamp.igniteAnim < 1) {
+            lamp.igniteAnim = Math.min(1, lamp.igniteAnim + dt * 4.5);
+          }
+          if (state.wickCycle) {
+            lamp.fuel -= decayRate * dt;
+            if (lamp.fuel <= 0) {
+              lamp.fuel = 0;
+              lamp.lit = false;
+              state.waveCelebrated = false;
+              anyLitChanged = true;
+              spawnSmoke(lamp.x, lamp.y - lamp.radius * 0.4);
+            }
+          }
+          // Occasional gentle ember or wisp
+          if (Math.random() < dt * (state.lampCount === 108 ? 0.15 : 0.45)) {
+            spawnSmoke(lamp.x, lamp.y - lamp.radius * 0.9);
+          }
+        }
+      }
+
+      if (anyLitChanged) {
+        updateHUD();
+      }
+
+      // Render Frame
+      drawTempleBackground(timeSec);
+
+      for (let i = 0; i < state.lamps.length; i++) {
+        drawSingleLamp(state.lamps[i], timeSec);
+      }
+
+      drawParticles(dt);
+
+      requestAnimationFrame(animate);
+    }
+
+    // ---------------------------------------------------------------------------
+    // 8. UI SYNCHRONIZATION, DRAWER & CONTROLS
+    // ---------------------------------------------------------------------------
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      const textEl = document.getElementById("toastText");
+      textEl.textContent = msg;
+      banner.classList.remove("opacity-0", "-translate-y-2");
+      banner.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.remove("opacity-100", "translate-y-0");
+        banner.classList.add("opacity-0", "-translate-y-2");
+      }, 3200);
+    }
+
+    function updateHUD() {
+      const langPack = I18N[state.lang];
+      document.getElementById("meritValue").textContent = state.merit.toLocaleString();
+      document.getElementById("drawerMeritDisplay").textContent = state.merit.toLocaleString();
+
+      const litCount = state.lamps.filter(l => l.lit).length;
+      document.getElementById("litCountValue").textContent = `${litCount}/${state.lamps.length}`;
+
+      const comboBadge = document.getElementById("comboBadge");
+      if (state.combo >= 2) {
+        comboBadge.textContent = `x${state.combo} ${langPack.flowSuffix}`;
+        comboBadge.classList.remove("hidden");
+      } else {
+        comboBadge.classList.add("hidden");
+      }
+
+      renderUpgradesList();
+    }
+
+    function renderUpgradesList() {
+      const container = document.getElementById("upgradesList");
+      const langPack = I18N[state.lang];
+      container.innerHTML = "";
+
+      UPGRADE_CATALOG.forEach(item => {
+        const isUnlocked = state.unlocked[item.id];
+        const canAfford = state.merit >= item.cost;
+        const meta = langPack.upgrades[item.id];
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl p-3 border transition-all flex items-center justify-between gap-3 ${
+          isUnlocked
+            ? "bg-amber-500/15 border-amber-400/45"
+            : "bg-black/30 border-amber-400/20"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex-1 min-w-0">
+            <div class="text-xs sm:text-sm font-semibold text-amber-200 truncate">${meta.name}</div>
+            <div class="text-[11px] text-amber-100/65 leading-snug mt-0.5">${meta.desc}</div>
+          </div>
+          <button
+            data-upgrade="${item.id}"
+            ${isUnlocked || !canAfford ? "disabled" : ""}
+            class="px-3 py-2 rounded-xl text-xs font-semibold shrink-0 transition-all ${
+              isUnlocked
+                ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 cursor-default"
+                : canAfford
+                  ? "gold-btn text-amber-50 cursor-pointer"
+                  : "bg-stone-800/70 text-amber-200/35 border border-amber-400/15 cursor-not-allowed"
+            }"
+          >
+            ${isUnlocked ? `✓ ${langPack.unlocked}` : `${item.cost} ✨`}
+          </button>
+        `;
+
+        container.appendChild(card);
+      });
+
+      // Attach unlock click handlers
+      container.querySelectorAll("button[data-upgrade]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-upgrade");
+          const item = UPGRADE_CATALOG.find(u => u.id === id);
+          if (item && !state.unlocked[id] && state.merit >= item.cost) {
+            state.merit -= item.cost;
+            state.unlocked[id] = true;
+            audio.playGong();
+            showToast(I18N[state.lang].upgradeToast);
+            updateHUD();
+            saveProgress();
+          }
+        });
+      });
+    }
+
+    function applyLanguage(langCode) {
+      state.lang = langCode;
+      const t = I18N[langCode];
+
+      document.getElementById("uiTitle").textContent = t.title;
+      document.getElementById("uiMeritLabel").textContent = t.merit;
+      document.getElementById("uiLitLabel").textContent = t.lit;
+      document.getElementById("uiAltarBtn").textContent = t.altar;
+      document.getElementById("wishInput").placeholder = t.wishPlaceholder;
+      document.getElementById("uiOfferWishBtn").textContent = t.release;
+      document.getElementById("uiLightAllBtn").textContent = t.lightAll;
+      document.getElementById("uiHintText").textContent = t.hint;
+      document.getElementById("uiDrawerTitle").textContent = t.drawerTitle;
+      document.getElementById("uiDrawerSubtitle").textContent = t.drawerSubtitle;
+      document.getElementById("uiFormationLabel").textContent = t.formationLabel;
+      document.getElementById("uiCount7").textContent = t.count7;
+      document.getElementById("uiCount21").textContent = t.count21;
+      document.getElementById("uiCount108").textContent = t.count108;
+      document.getElementById("uiUpgradesLabel").textContent = t.upgradesLabel;
+      document.getElementById("uiFlowModeTitle").textContent = t.flowModeTitle;
+      document.getElementById("uiFlowModeDesc").textContent = t.flowModeDesc;
+
+      // Update active language pill styling
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-lang") === langCode;
+        btn.className = isCurrent
+          ? "lang-btn px-2 py-1.5 rounded-lg text-xs font-medium transition-colors bg-amber-400/25 text-amber-200"
+          : "lang-btn px-2 py-1.5 rounded-lg text-xs font-medium transition-colors text-amber-100/70 hover:text-amber-200";
+      });
+
+      updateHUD();
+      saveProgress();
+    }
+
+    // Wire up UI Event Listeners
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.getAttribute("data-lang"));
+      });
+    });
+
+    document.getElementById("lightAllBtn").addEventListener("click", () => {
+      audio.init();
+      lightAllLamps();
+    });
+
+    document.getElementById("wishForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      audio.init();
+      const input = document.getElementById("wishInput");
+      releaseFloatingWish(input.value);
+      input.value = "";
+    });
+
+    // Audio Controls
+    document.getElementById("muteBtn").addEventListener("click", () => {
+      const nextMuted = !audio.muted;
+      audio.setMuted(nextMuted);
+      document.getElementById("soundOnIcon").classList.toggle("hidden", nextMuted);
+      document.getElementById("soundOffIcon").classList.toggle("hidden", !nextMuted);
+    });
+
+    document.getElementById("droneBtn").addEventListener("click", () => {
+      const active = audio.toggleDrone();
+      const btn = document.getElementById("droneBtn");
+      if (active) {
+        btn.classList.add("bg-amber-500/25", "border-amber-400/50", "text-amber-200");
+      } else {
+        btn.classList.remove("bg-amber-500/25", "border-amber-400/50", "text-amber-200");
+      }
+    });
+
+    // Drawer Controls
+    const drawer = document.getElementById("altarDrawer");
+    document.getElementById("drawerToggleBtn").addEventListener("click", () => {
+      drawer.classList.remove("translate-x-full");
+    });
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      drawer.classList.add("translate-x-full");
+    });
+
+    // Lamp Formation Count Buttons (7, 21, 108)
+    function updateCountButtons() {
+      document.querySelectorAll(".count-btn").forEach(btn => {
+        const c = Number(btn.getAttribute("data-count"));
+        if (c === state.lampCount) {
+          btn.className = "count-btn rounded-xl p-2.5 border border-amber-400/50 bg-amber-500/25 text-center transition-all";
+        } else {
+          btn.className = "count-btn rounded-xl p-2.5 border border-amber-400/20 bg-black/25 text-center transition-all hover:border-amber-400/40";
+        }
+      });
+    }
+
+    document.querySelectorAll(".count-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextCount = Number(btn.getAttribute("data-count"));
+        if (nextCount !== state.lampCount) {
+          state.lampCount = nextCount;
+          state.waveCelebrated = false;
+          updateCountButtons();
+          layoutLamps(false);
+          saveProgress();
+          audio.playChime(2);
+        }
+      });
+    });
+
+    // Gentle Wick Cycle Toggle
+    const wickToggle = document.getElementById("wickCycleToggle");
+    wickToggle.checked = state.wickCycle;
+    wickToggle.addEventListener("change", (e) => {
+      state.wickCycle = e.target.checked;
+      saveProgress();
+    });
+
+    // Window Resize & Startup
+    window.addEventListener("resize", resizeCanvas);
+
+    window.onload = function () {
+      updateCountButtons();
+      applyLanguage(state.lang);
+      resizeCanvas();
+
+      // Pre-light the center lamp softly as an inviting welcome
+      if (state.lamps.length > 0) {
+        const centerIdx = Math.floor(state.lamps.length / 2);
+        state.lamps[centerIdx].lit = true;
+        state.lamps[centerIdx].fuel = 1.0;
+        state.lamps[centerIdx].igniteAnim = 1.0;
+        updateHUD();
+      }
+
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
