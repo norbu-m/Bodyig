@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Candle Light Offering — མར་མེ་མཆོད་འབུལ།</title>
+  <title>དགའ་ལྡན་ལྔ་མཆོད།</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,9 +113,9 @@
   <canvas id="altarCanvas"></canvas>
 
   <!-- Top Minimalist HUD -->
-  <header class="fixed top-0 left-0 right-0 z-20 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+  <header class="fixed top-0 left-0 right-0 z-20 p-3 sm:p-4 flex items-start justify-between gap-2 pointer-events-none">
     
-    <!-- Left: Title & Merit Counter -->
+    <!-- Left: Title & Merit Counter (བོད་ཡིག་གཅིག་པུ) -->
     <div class="flex items-center gap-2 sm:gap-3 pointer-events-auto">
       <div class="temple-panel rounded-2xl px-3.5 py-2 flex items-center gap-3">
         <!-- Lit Lamp Emblem SVG -->
@@ -126,45 +126,33 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 id="uiTitle" class="font-temple text-sm sm:text-base font-bold text-amber-200 tracking-wide">Butter Lamp Offering</h1>
+            <h1 id="uiTitle" class="font-temple text-sm sm:text-base font-bold text-amber-200 tracking-wide">དགའ་ལྡན་ལྔ་མཆོད།</h1>
             <span id="comboBadge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40 transition-all">
-              x1 Flow
+              x1 རྒྱུན
             </span>
           </div>
-          <div class="flex items-center gap-3 text-xs text-amber-100/80 mt-0.5">
-            <span><span id="uiMeritLabel">Merit</span>: <strong id="meritValue" class="text-amber-300 font-semibold">0</strong></span>
+          <div class="flex items-center gap-3 text-xs text-amber-100/80 mt-0.5 font-tibetan">
+            <span><span id="uiMeritLabel">བསོད་ནམས</span>: <strong id="meritValue" class="text-amber-300 font-semibold">0</strong></span>
             <span class="opacity-40">•</span>
-            <span><span id="uiLitLabel">Lit</span>: <strong id="litCountValue" class="text-amber-300 font-semibold">0/7</strong></span>
+            <span><span id="uiLitLabel">སྒྲོན་མེ</span>: <strong id="litCountValue" class="text-amber-300 font-semibold">0/7</strong></span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Right: Compact Controls (Language Switcher, Audio, Drawer Toggle) -->
-    <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+    <!-- Right: Vertical Controls on Right Edge (སྐད་སྒྲ་དང་མཆོད་ཁང་གི་མཐེབ་གཡས་ཟུར་ནས་མར་ཐུར་དུ་བསྒྲིགས་པ།) -->
+    <div class="flex flex-col items-end gap-2 pointer-events-auto">
       
-      <!-- Language Switcher -->
-      <div class="temple-panel rounded-xl p-1 flex items-center gap-0.5" role="group" aria-label="Language Switcher">
-        <button data-lang="en" class="lang-btn px-2 py-1.5 rounded-lg text-xs font-medium transition-colors bg-amber-400/25 text-amber-200" title="English">
-          EN
-        </button>
-        <button data-lang="bo" class="lang-btn px-2 py-1.5 rounded-lg text-xs font-tibetan font-medium transition-colors text-amber-100/70 hover:text-amber-200" title="བོད་ཡིག">
-          བོད
-        </button>
-        <button data-lang="de" class="lang-btn px-2 py-1.5 rounded-lg text-xs font-medium transition-colors text-amber-100/70 hover:text-amber-200" title="Deutsch">
-          DE
-        </button>
-      </div>
-
-      <!-- Singing Bowl Drone Toggle -->
-      <button id="droneBtn" class="temple-panel rounded-xl p-2.5 text-amber-200/80 hover:text-amber-200 transition-all" title="Toggle Temple Drone">
-        <svg id="droneIcon" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+      <!-- Collapsible Altar & Offerings Drawer Button -->
+      <button id="drawerToggleBtn" class="temple-panel rounded-xl px-3 py-2.5 flex items-center gap-1.5 text-xs sm:text-sm font-tibetan font-medium text-amber-200 hover:bg-amber-500/15 transition-all glow-pulse">
+        <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
         </svg>
+        <span id="uiAltarBtn">མཆོད་ཁང་</span>
       </button>
 
       <!-- Mute / Unmute Button -->
-      <button id="muteBtn" class="temple-panel rounded-xl p-2.5 text-amber-200 hover:text-amber-100 transition-all" title="Sound On/Off">
+      <button id="muteBtn" class="temple-panel rounded-xl p-2.5 text-amber-200 hover:text-amber-100 transition-all" title="སྒྲ་འབྱེད་གཅོད།">
         <svg id="soundOnIcon" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
         </svg>
@@ -173,12 +161,11 @@
         </svg>
       </button>
 
-      <!-- Collapsible Altar & Offerings Drawer Button -->
-      <button id="drawerToggleBtn" class="temple-panel rounded-xl px-3 py-2.5 flex items-center gap-1.5 text-xs sm:text-sm font-medium text-amber-200 hover:bg-amber-500/15 transition-all glow-pulse">
-        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+      <!-- Singing Bowl Drone Toggle -->
+      <button id="droneBtn" class="temple-panel rounded-xl p-2.5 text-amber-200/80 hover:text-amber-200 transition-all" title="ཏིང་ཤགས་རོལ་དབྱངས།">
+        <svg id="droneIcon" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
         </svg>
-        <span id="uiAltarBtn">Altar</span>
       </button>
     </div>
   </header>
@@ -246,6 +233,10 @@
     <!-- Subtle Hint -->
     <p id="uiHintText" class="text-[11px] text-amber-200/50 text-center">
       Tap or drag across the lamps to kindle light
+    </p>
+    <!-- Creator Credit -->
+    <p class="text-[11px] text-amber-300/75 text-center font-tibetan pointer-events-auto">
+      བཟོ་མཁན་བེ་རི་བ་ནོར་བུ། · <a href="https://bodyig.one" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-200">bodyig.one</a>
     </p>
   </footer>
 
@@ -445,7 +436,7 @@
 
     const I18N = {
       en: {
-        title: "Butter Lamp Offering",
+        title: "དགའ་ལྡན་ལྔ་མཆོད།",
         merit: "Merit",
         lit: "Lit",
         altar: "Altar",
@@ -515,7 +506,7 @@
         }
       },
       bo: {
-        title: "མར་མེ་མཆོད་འབུལ།",
+        title: "དགའ་ལྡན་ལྔ་མཆོད།",
         merit: "བསོད་ནམས",
         lit: "སྒྲོན་མེ",
         altar: "མཆོད་ཁང་",
@@ -585,7 +576,7 @@
         }
       },
       de: {
-        title: "Butterlampen-Opfer",
+        title: "དགའ་ལྡན་ལྔ་མཆོད།",
         merit: "Verdienst",
         lit: "Entzündet",
         altar: "Altar",
@@ -1038,14 +1029,14 @@
       mandalaAngle: 0
     };
 
-    // Load saved progress safely
+    // Load saved progress safely (བོད་སྐད་གཅིག་པུ)
     try {
       const saved = JSON.parse(localStorage.getItem("butter_lamp_save_v1"));
       if (saved) {
         state.merit = Number(saved.merit) || 0;
         state.lampCount = [7, 21, 108].includes(saved.lampCount) ? saved.lampCount : 7;
         state.wickCycle = typeof saved.wickCycle === "boolean" ? saved.wickCycle : true;
-        state.lang = ["en", "bo", "de"].includes(saved.lang) ? saved.lang : "bo";
+        state.lang = "bo";
         if (["monastic", "serene"].includes(saved.chantStyle)) {
           state.chantStyle = saved.chantStyle;
         }
@@ -1129,8 +1120,8 @@
 
       const panelBottom = getMigtsemaBottomY();
       const topSafe = panelBottom + (state.unlocked.sevenBowls ? 54 : 26);
-      const bottomSafe = width < 520 ? 235 : 210;
-      const usableHeight = Math.max(140, height - topSafe - bottomSafe);
+      const bottomSafe = width < 520 ? 275 : 245;
+      const usableHeight = Math.max(130, height - topSafe - bottomSafe);
       const maxCols = Math.max(...rows);
       const horizontalMargin = Math.max(24, width * 0.06);
       const usableWidth = width - horizontalMargin * 2;
@@ -1173,7 +1164,7 @@
     }
 
     function getMigtsemaBottomY() {
-      return width < 520 ? 156 : 185;
+      return width < 520 ? 225 : 265;
     }
 
     // ---------------------------------------------------------------------------
@@ -1320,7 +1311,7 @@
     function offerSensoryItem(type) {
       audio.init();
       const langPack = I18N[state.lang];
-      const baseY = height - (width < 520 ? 215 : 190);
+      const baseY = height - (width < 520 ? 255 : 225);
       const spreadX = width * 0.5 + (Math.random() - 0.5) * Math.min(width * 0.68, 520);
 
       if (state.altarOfferings.length >= 28) {
@@ -1568,14 +1559,12 @@
 
     /**
      * Renders a luminous, detailed traditional Thangka portrait of Je Tsongkhapa (རྗེ་རིན་པོ་ཆེ།)
-     * featuring his signature tall pointed yellow Pandita hat with long lappets (པཎ་ཞྭ་སྣེ་རིང་),
-     * serene slightly smiling Tibetan countenance, monastic robes with golden brocade trim,
-     * Dharmachakra (teaching) mudra at the heart, and lotus-borne Sword of Wisdom & Prajnaparamita sutra.
+     * positioned clearly in the upper-center sanctuary below the top HUD so every detail is unobstructed.
      */
     function drawJeTsongkhapaThangka(time) {
       const cx = width * 0.5;
-      const topY = width < 520 ? 58 : 62;
-      const thangkaH = width < 520 ? 124 : 154;
+      const topY = width < 520 ? 74 : 76;
+      const thangkaH = width < 520 ? 156 : 196;
       const scale = thangkaH / 154;
 
       ctx.save();
@@ -2300,52 +2289,54 @@
           spawnSmoke(item.x, item.y - 16);
         }
       } else if (item.type === "food") {
-        // ཞལ་ཟས་སུ་ཤིང་ཏོག་སྣ་ཚོགས། (Assorted Fruit Offering Platter: Banana, Apple, Orange, Grapes)
-        // Golden offering platter rim
+        // ཞལ་ཟས་མཆོད་རྫས་གཏོར་མའི་དབྱིབས་དང་ཤིང་ཏོག་ཀུ་ཤུ། (Tibetan Zhal-ze Torma & Apple)
+        // Golden offering pedestal dish
         ctx.fillStyle = "#e6a93b";
         ctx.beginPath();
-        ctx.ellipse(0, 5, 16, 4.8, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 6, 17, 5, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Banana (ངང་ལག) curved behind
-        ctx.strokeStyle = "#fdd835";
-        ctx.lineWidth = 3.6;
-        ctx.lineCap = "round";
+        // Traditional Tibetan Zhal-ze Torma (ཞལ་ཟས་གཏོར་མ།) on the left-center
+        const tormaGrad = ctx.createLinearGradient(-10, -18, 4, 6);
+        tormaGrad.addColorStop(0, "#fff8e1");
+        tormaGrad.addColorStop(0.65, "#f5d6a7");
+        tormaGrad.addColorStop(1, "#d99b52");
+        ctx.fillStyle = tormaGrad;
         ctx.beginPath();
-        ctx.arc(1, -4, 10, -0.85 * Math.PI, -0.15 * Math.PI);
+        ctx.moveTo(-10, 5);
+        ctx.quadraticCurveTo(-9, -6, -3, -18);
+        ctx.quadraticCurveTo(3, -6, 4, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#b87a24";
+        ctx.lineWidth = 0.8;
         ctx.stroke();
 
-        // Purple Grapes cluster (རྒུན་འབྲུམ) on the right
-        ctx.fillStyle = "#8e24aa";
-        [[6, -2], [9, -1], [7.5, 1.5], [10.5, 1.5], [9, 3.5]].forEach(([gx, gy]) => {
-          ctx.beginPath();
-          ctx.arc(gx, gy, 2.3, 0, Math.PI * 2);
-          ctx.fill();
-        });
+        // Crimson & Gold Butter Ornaments (དཀར་རྒྱན་དང་མེ་རི) on Torma
+        ctx.fillStyle = "#d32f2f";
+        ctx.beginPath();
+        ctx.arc(-3, -19, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffca28";
+        ctx.beginPath();
+        ctx.arc(-3, -10, 2.4, 0, Math.PI * 2);
+        ctx.arc(-5.5, -4, 2.0, 0, Math.PI * 2);
+        ctx.arc(-0.5, -4, 2.0, 0, Math.PI * 2);
+        ctx.fill();
 
-        // Red Apple (ཀུ་ཤུ) on the left
+        // Crisp Red Apple (ཤིང་ཏོག་ཀུ་ཤུ།) beside the Torma
         ctx.fillStyle = "#e53935";
         ctx.beginPath();
-        ctx.arc(-5.5, 0, 5.2, 0, Math.PI * 2);
+        ctx.arc(6.5, 1.5, 5.4, 0, Math.PI * 2);
         ctx.fill();
-        // Apple highlight & leaf
-        ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+        // Apple shine & green leaf
+        ctx.fillStyle = "rgba(255, 255, 255, 0.38)";
         ctx.beginPath();
-        ctx.arc(-7, -1.8, 1.5, 0, Math.PI * 2);
+        ctx.arc(4.8, -0.4, 1.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = "#43a047";
         ctx.beginPath();
-        ctx.ellipse(-4.5, -5.5, 2.6, 1.3, -0.4, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Mandarin Orange (ཚ་ལུ་མ) in front-center
-        ctx.fillStyle = "#fb8c00";
-        ctx.beginPath();
-        ctx.arc(1.5, 1.5, 4.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "rgba(255, 243, 224, 0.35)";
-        ctx.beginPath();
-        ctx.arc(0.2, 0, 1.3, 0, Math.PI * 2);
+        ctx.ellipse(7.5, -4.2, 2.7, 1.3, -0.4, 0, Math.PI * 2);
         ctx.fill();
       } else if (item.type === "music") {
         // Golden Tingsha cymbals with silk cord
@@ -2504,7 +2495,7 @@
       document.getElementById("uiRadianceLabel").textContent = t.radianceLabel;
       document.getElementById("uiClearOfferingsBtn").textContent = t.clearOfferingsBtn;
 
-      // Update active language pill styling
+      // Update active language pill styling (if present)
       document.querySelectorAll(".lang-btn").forEach(btn => {
         const isCurrent = btn.getAttribute("data-lang") === langCode;
         btn.className = isCurrent
