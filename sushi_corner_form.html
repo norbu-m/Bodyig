@@ -39,7 +39,7 @@
       box-sizing: border-box;
       background: #ffffff;
       color: #0f172a;
-      padding: 6mm 7mm;
+      padding: 7mm 8.5mm;
       font-family: 'Inter', 'Noto Sans Tibetan', Arial, sans-serif;
       display: flex;
       flex-direction: column;
@@ -49,84 +49,65 @@
     .a4-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1.24fr;
-      gap: 0;
-      border-top: 1.2px solid #1e293b;
-      border-left: 1.2px solid #1e293b;
+      border-top: 1.5px solid #0f172a;
+      border-left: 1.5px solid #0f172a;
       flex: 1;
     }
 
     .a4-col {
       display: flex;
       flex-direction: column;
-      border-right: 1.2px solid #1e293b;
-      border-bottom: 1.2px solid #1e293b;
+      border-right: 1.5px solid #0f172a;
+      border-bottom: 1.5px solid #0f172a;
     }
 
-    .a4-cat-header {
-      background-color: #e2e8f0;
-      font-weight: 800;
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
       font-size: 7.4pt;
       line-height: 1.15;
-      padding: 2px 4px;
-      text-align: center;
-      border-bottom: 1px solid #1e293b;
-      letter-spacing: 0.2px;
-      color: #0f172a;
     }
 
-    .a4-cat-header-dual {
-      display: grid;
-      grid-template-columns: 1fr 44px 44px;
-      align-items: center;
+    .a4-table th {
       background-color: #e2e8f0;
-      font-weight: 800;
-      font-size: 7.4pt;
-      line-height: 1.15;
-      border-bottom: 1px solid #1e293b;
       color: #0f172a;
-    }
-
-    .a4-cat-header-dual > div {
-      padding: 2px 2px;
+      font-weight: 800;
       text-align: center;
+      padding: 3.5px 4px;
+      border-top: 1px solid #0f172a;
+      border-bottom: 1px solid #0f172a;
+      font-size: 8pt;
+      letter-spacing: 0.01em;
     }
 
-    .a4-cat-header-dual > div:nth-child(2),
-    .a4-cat-header-dual > div:nth-child(3) {
-      border-left: 1px solid #1e293b;
-      font-size: 6.9pt;
+    .a4-table:first-child th {
+      border-top: none;
     }
 
-    .a4-row {
-      display: grid;
-      grid-template-columns: 1fr 46px;
-      border-bottom: 0.6px solid #64748b;
-      font-size: 6.7pt;
-      line-height: 1.12;
-      flex: 1;
-      align-items: center;
+    .a4-table th.a4-sub-th {
+      border-left: 1px solid #0f172a;
+      width: 44px;
+      font-size: 7.5pt;
     }
 
-    .a4-row:last-child {
-      border-bottom: none;
+    .a4-table td {
+      border-bottom: 1px solid #64748b;
+      height: 18px;
+      padding: 0 4px;
+      vertical-align: middle;
     }
 
-    .a4-row-dual {
-      display: grid;
-      grid-template-columns: 1fr 44px 44px;
-      border-bottom: 0.6px solid #64748b;
-      font-size: 6.7pt;
-      line-height: 1.12;
-      flex: 1;
-      align-items: center;
+    .a4-table tr:last-child td {
+      border-bottom: 1.5px solid #0f172a;
     }
 
-    .a4-row-dual:last-child {
-      border-bottom: none;
+    .a4-col .a4-table:last-child tr:last-child td {
+      border-bottom: 1.5px solid #0f172a;
     }
 
     .a4-item-name {
-      padding: 1px 4px;
+      padding: 1px 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -134,27 +115,61 @@
     }
 
     .a4-qty-cell {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-left: 0.8px solid #475569;
+      border-left: 1px solid #0f172a;
+      width: 46px;
+      text-align: center;
       font-weight: 700;
-      font-size: 7.5pt;
       color: #0f172a;
     }
 
-    .a4-filled-row {
-      background-color: #fef3c7 !important;
+    .a4-qty-sub {
+      border-left: 1px solid #0f172a;
+      width: 44px;
+      text-align: center;
+      font-weight: 700;
+      color: #0f172a;
     }
 
-    .a4-filled-cell {
-      background-color: #fde68a !important;
-      color: #9a3412 !important;
-      font-weight: 800 !important;
+    .a4-filled {
+      background-color: #fef08a !important;
+      color: #000000 !important;
     }
 
-    /* Hide scrollbar for horizontal category pills on mobile */
+    /* Native Browser Print Styling */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #a4-print-wrapper, #a4-print-wrapper * {
+        visibility: visible;
+      }
+      #a4-print-wrapper {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 210mm;
+        height: 296mm;
+        z-index: 99999;
+        display: block !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    /* Hide scrollbars cleanly for horizontal category pills */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -162,2010 +177,1888 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    @page {
-      size: A4 portrait;
-      margin: 0;
-    }
-
-    @media print {
-      body * {
-        visibility: hidden !important;
-      }
-      #a4-print-wrapper, #a4-print-wrapper * {
-        visibility: visible !important;
-      }
-      #a4-print-wrapper {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 210mm !important;
-        height: 296mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        z-index: 99999 !important;
-        background: white !important;
-      }
-    }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen pb-24 antialiased">
-  <!-- Toast Notification Banner -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 translate-y-[-150%] opacity-0 pointer-events-none">
-    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 border border-slate-700">
-      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span id="toast-message">Gespeichert</span>
-    </div>
-  </div>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-28">
 
-  <!-- Confirmation Modal for Reset -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
-      <h3 id="confirmModalTitle" class="text-base font-bold text-slate-900">Alle Eingaben zurücksetzen?</h3>
-      <p id="confirmModalDesc" class="text-sm text-slate-600">Alle eingetragenen Mengen werden auf 0 zurückgesetzt. Möchten Sie fortfahren?</p>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button type="button" id="confirmCancelBtn" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-          Abbrechen
+  <!-- Sticky Top App Bar (Clean Mobile-First Header) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Compact Status -->
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center flex-wrap gap-1">
+          <!-- Custom Japanese-Style SUSHI MANIA SVG Logo -->
+          <svg id="brandLogoSvg" class="h-6 sm:h-7 w-auto shrink-0" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sushi Mania">
+            <g stroke="#0f172a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 22 9 L 22 14" />
+              <path d="M 38 14 L 18 14 C 10 14, 10 27, 19 27 L 31 27 C 40 27, 40 43, 28 43 L 10 43" />
+              <path d="M 52 13 L 52 38 C 52 41, 54 43, 57 43 L 75 43 C 78 43, 80 41, 80 38 L 80 13" />
+              <path d="M 66 43 L 66 48" />
+              <path d="M 105 9 L 105 14" />
+              <path d="M 121 14 L 101 14 C 93 14, 93 27, 102 27 L 114 27 C 123 27, 123 43, 111 43 L 93 43" />
+              <path d="M 135 13 L 135 43" />
+              <path d="M 164 13 L 164 43" />
+              <path d="M 135 28 L 164 28" />
+              <path d="M 178 24 L 178 43" />
+              <path d="M 178 28 L 195 28 C 201 28, 205 24, 206 18" />
+            </g>
+            <circle cx="178" cy="12" r="4.8" stroke="#0f172a" stroke-width="2.6" fill="none" />
+            <g stroke="#FF0000" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 233 43 L 233 15 L 265 15 C 269 15, 271 17, 271 21 L 271 43" />
+              <path d="M 252 11 L 252 43" />
+              <path d="M 285 43 L 285 15 L 296 15 C 304 15, 311 22, 313 30 L 316 43" />
+              <path d="M 285 28 L 311 28" />
+              <path d="M 329 43 L 329 15 L 351 15 C 355 15, 357 17, 357 21 L 357 43" />
+              <path d="M 371 24 L 371 43" />
+              <path d="M 371 28 L 388 28 C 394 28, 398 24, 399 18" />
+              <path d="M 401 43 L 401 15 C 409 15, 417 21, 421 29 L 427 43" />
+              <path d="M 401 28 L 424 28" />
+            </g>
+            <circle cx="371" cy="12" r="5.2" fill="#FF0000" />
+          </svg>
+        </div>
+        <!-- Active Location, Form Type & Date Summary Pill -->
+        <button type="button" onclick="toggleSettingsDrawer()" class="mt-0.5 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-slate-500 hover:text-slate-800 truncate max-w-full">
+          <span id="compactSubtitle" class="truncate">Dreispitz • Bestellung • 04.12.2026</span>
+          <svg class="w-3 h-3 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
         </button>
-        <button type="button" id="confirmActionBtn" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition">
-          Zurücksetzen
+      </div>
+
+      <!-- Compact Action Icons: Quick Language Toggle & Settings Gear -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Quick 1-Tap Language Pill -->
+        <button type="button" id="quickLangBtn" onclick="toggleQuickLang()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-bold text-slate-700 transition border border-slate-200/80" title="Sprache / སྐད་ཡིག">
+          བོད་ཡིག
+        </button>
+
+        <!-- Settings Drawer Toggle Button -->
+        <button type="button" id="settingsToggleBtn" onclick="toggleSettingsDrawer()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition border border-slate-200/80 relative" aria-label="Einstellungen">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
         </button>
       </div>
     </div>
-  </div>
 
-  <!-- Summary & A4 PDF Preview Modal -->
-  <div id="summaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-xs p-2 sm:p-5">
-    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <!-- Modal Header -->
-      <div class="px-4 sm:px-6 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="summaryBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-orange-500 text-white">Bestellung</span>
-            <span class="text-xs text-slate-300"><span id="summaryDateLabel">Datum:</span> <strong id="summaryDate" class="text-white"></strong></span>
-          </div>
-          <h2 class="text-base sm:text-lg font-bold leading-tight mt-0.5">Sushi Corner: <span id="summaryLocation" class="text-orange-400">Dreispitz</span></h2>
-        </div>
-
-        <!-- View Switcher Tabs (A4 Sheet vs Compact List) -->
-        <div class="flex items-center gap-2">
-          <div class="bg-slate-800 p-1 rounded-xl flex items-center text-xs font-semibold">
-            <button type="button" id="tabA4Btn" onclick="switchSummaryTab('a4')" class="px-3 py-1.5 rounded-lg bg-orange-600 text-white transition">
-              A4 Vorschau (1 Seite)
-            </button>
-            <button type="button" id="tabListBtn" onclick="switchSummaryTab('list')" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
-              Nur Ausgefüllte
-            </button>
-          </div>
-
-          <button onclick="closeSummaryModal()" class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition" aria-label="Schliessen">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Modal Content -->
-      <div class="flex-1 overflow-auto bg-slate-200/80 p-3 sm:p-5 flex flex-col">
-        <!-- Tab 1: Exact Single-Page A4 Preview with Fit & Zoom Controls -->
-        <div id="a4PreviewContainer" class="flex flex-col items-center w-full">
-          <!-- Zoom & Fit Toolbar -->
-          <div class="sticky top-0 z-10 mb-3 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-xs px-2.5 py-1.5 rounded-xl shadow-md border border-slate-300/90 text-xs font-bold text-slate-700">
-            <button type="button" id="a4FitBtn" onclick="fitA4PreviewToScreen()" class="px-2.5 py-1 rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition flex items-center gap-1">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-              <span id="a4FitBtnText">Ganze Seite</span>
-            </button>
-            <div class="h-4 w-[1px] bg-slate-200 mx-0.5"></div>
-            <button type="button" onclick="adjustA4Zoom(-0.15)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm flex items-center justify-center transition" aria-label="Verkleinern">−</button>
-            <span id="a4ZoomPercent" class="min-w-[44px] text-center font-extrabold text-slate-800">100%</span>
-            <button type="button" onclick="adjustA4Zoom(0.15)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm flex items-center justify-center transition" aria-label="Vergrössern">+</button>
-            <button type="button" onclick="setA4Zoom(1)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">100%</button>
-          </div>
-
-          <!-- Scaled Wrapper so scrollbars match the zoomed A4 dimensions -->
-          <div id="a4-scale-outer" class="overflow-hidden shadow-xl border border-slate-300 bg-white transition-all duration-150">
-            <div id="a4-preview-mount" style="transform-origin: top left;"></div>
-          </div>
-        </div>
-
-        <!-- Tab 2: Compact Filled Items List -->
-        <div id="summaryContent" class="hidden max-w-2xl mx-auto bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-5 text-sm">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-
-      <!-- Modal Footer Actions: PDF Download, Share, Print, Copy -->
-      <div class="px-4 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2">
-          <button id="modalCloseFooterBtn" onclick="closeSummaryModal()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-            Schliessen
-          </button>
-
-          <!-- PDF Language Selector (Default: Deutsch) -->
-          <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="PDF Sprache">
-            <button type="button" id="pdfLangBtnDe" onclick="setPdfLanguage('de')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-xs transition">
-              PDF: DE
-            </button>
-            <button type="button" id="pdfLangBtnBo" onclick="setPdfLanguage('bo')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
-              PDF: བོད་ཡིག
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="copySummaryText()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-            <span id="modalCopyBtnText">Text</span>
-          </button>
-
-          <button type="button" onclick="window.print()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-            <span id="modalPrintBtnText">Drucken</span>
-          </button>
-
-          <button type="button" onclick="exportA4PDF('download')" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-red-600 hover:bg-red-700 transition flex items-center gap-1.5 shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-            <span id="modalDownloadBtnText">PDF herunterladen (A4)</span>
-          </button>
-
-          <button type="button" onclick="exportA4PDF('share')" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition flex items-center gap-1.5 shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
-            <span id="modalShareBtnText">PDF teilen</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hidden Print Wrapper for Direct Browser Printing on 1 A4 Page -->
-  <div id="a4-print-wrapper" class="hidden print:block"></div>
-
-  <!-- Clean, Spacious Mobile-First Header -->
-  <header class="bg-white border-b border-slate-200/90 shadow-2xs no-print">
-    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-3">
-      <!-- Clean Top Brand Bar: Stylized SUSHI MANIA SVG Logo + Migros Orange M + Language & Settings Toggle -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="min-w-0">
-            <div class="flex items-center flex-wrap gap-1">
-              <h1 class="flex items-center" aria-label="Sushi Mania Migros">
-                <!-- Authentic SUSHI MANIA SVG matching user's exact calligraphy/brush curves (Black SUSHI + Red MANIA) -->
-                <span class="inline-flex items-center py-0.5 pr-1">
-                  <svg class="h-5 sm:h-6 w-auto block" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SUSHI MANIA">
-                    <!-- SUSHI (Black #0f172a) -->
-                    <g fill="#0f172a">
-                      <!-- S -->
-                      <path d="M16 4 H21 V11 H39 V16 H18 C13 16 10 18 10 21 C10 24 13 25 18 25 H28 C36 25 41 29 41 35 C41 42 34 46 22 46 H5 V41 H22 C30 41 35 38 35 34 C35 31 32 30 27 30 H17 C9 30 4 26 4 21 C4 15 9 11 16 11 V4 Z" />
-                      <!-- U -->
-                      <path d="M51 9 H57 V38 H66 V45 H72 V38 H81 V9 H87 V43 H51 V9 Z" />
-                      <!-- S -->
-                      <path d="M111 4 H116 V11 H134 V16 H113 C108 16 105 18 105 21 C105 24 108 25 113 25 H123 C131 25 136 29 136 35 C136 42 129 46 117 46 H100 V41 H117 C125 41 130 38 130 34 C130 31 127 30 122 30 H112 C104 30 99 26 99 21 C99 15 104 11 111 11 V4 Z" />
-                      <!-- H -->
-                      <path d="M148 9 H154 V24 H174 V9 H180 V36 C180 41 182 44 185 45 L181 48 C176 46 174 42 174 36 V29 H154 V46 H148 V9 Z" />
-                      <!-- I (dot + curved sweep right) -->
-                      <circle cx="198" cy="8" r="5.5" />
-                      <path d="M195 18 H201 V27 H212 C218 27 222 25 225 21 L229 24 C225 30 220 32 212 32 H201 V46 H195 V18 Z" />
-                    </g>
-                    <!-- MANIA (Red #FF0000) -->
-                    <g fill="#FF0000">
-                      <!-- M (torii style with top center nub and curved outer legs) -->
-                      <path d="M266 5 C268 5 269 6.5 269 9 H282 C288 9 292 13 292 20 V46 H286 V20 C286 16 284 14 280 14 H269 V46 H263 V14 H252 V35 C252 41 250 45 246 47 L242 43 C245 41 246 39 246 35 V9 H263 C263 6.5 264 5 266 5 Z" />
-                      <!-- A (curved left leg, top peak, crossbar) -->
-                      <path d="M306 7 L323 15 C328 17 330 21 330 26 V46 H324 V31 H311 V36 C311 41 309 45 305 47 L301 43 C304 41 305 39 305 35 V7 H306 Z M311 15 V26 H324 V24 C324 21 323 20 320 18 L311 15 Z" />
-                      <!-- N (clean arch) -->
-                      <path d="M342 11 H363 C369 11 372 14 372 20 V46 H366 V20 C366 17 365 16 362 16 H348 V46 H342 V11 Z" />
-                      <!-- I (red dot + curved sweep right) -->
-                      <circle cx="387" cy="8" r="5.5" />
-                      <path d="M384 18 H390 V27 H401 C407 27 411 25 414 21 L418 24 C414 30 409 32 401 32 H390 V46 H384 V18 Z" />
-                      <!-- A (curved left leg + right flick) -->
-                      <path d="M412 7 L427 15 C431 17 433 20 433 24 L436 22 L438 26 C436 28 434 29 432 29 V46 H426 V31 H416 V36 C416 41 414 45 410 47 L406 43 C409 41 410 39 410 35 V7 H412 Z M416 15 V26 H426 V24 C426 21 425 20 422 18 L416 15 Z" />
-                    </g>
-                  </svg>
-                </span>
-                <span class="inline-flex items-center"><span class="inline-flex items-center justify-center px-1.5 py-1 rounded-md bg-[#FF6600] text-white font-black text-xs sm:text-sm leading-none shadow-2xs">M</span><span class="text-[#FF6600] font-extrabold text-lg sm:text-xl tracking-tight">Migros</span></span>
-              </h1>
+    <!-- Collapsible Settings Panel (Hidden by default for a clean mobile view) -->
+    <div id="settingsDrawer" class="hidden border-t border-slate-200 bg-slate-50/95 backdrop-blur">
+      <div class="max-w-4xl mx-auto px-4 py-3.5 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Language Toggle (Deutsch / བོད་ཡིག) -->
+          <div>
+            <label id="lblLanguage" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Sprache / སྐད་ཡིག</label>
+            <div class="grid grid-cols-2 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
+              <button type="button" id="btnLangDe" onclick="setLanguage('de')" class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs">
+                Deutsch
+              </button>
+              <button type="button" id="btnLangBo" onclick="setLanguage('bo')" class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                བོད་ཡིག
+              </button>
             </div>
-            <!-- Compact Status Pill Trigger (Click to open/close settings) -->
-            <button type="button" onclick="toggleSettingsDrawer()" class="mt-1 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition text-left">
-              <span id="compactMetaSummary" class="truncate">Dreispitz • Bestellung • 04.12.2026</span>
-              <svg id="settingsChevron" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
+          </div>
+
+          <!-- Location Selector: Dreispitz / Drachen / SBB -->
+          <div>
+            <label id="lblLocation" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Sushi Corner (Standort)</label>
+            <div class="grid grid-cols-3 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
+              <button type="button" id="btnDreispitz" onclick="setLocation('Dreispitz')" class="py-1.5 px-2 rounded-lg text-xs font-bold transition bg-orange-600 text-white shadow-xs">
+                Dreispitz
+              </button>
+              <button type="button" id="btnDrachen" onclick="setLocation('Drachen')" class="py-1.5 px-2 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                Drachen
+              </button>
+              <button type="button" id="btnSBB" onclick="setLocation('SBB')" class="py-1.5 px-2 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                SBB
+              </button>
+            </div>
+          </div>
+
+          <!-- Form Type Selector: Bestellung / Inventar -->
+          <div>
+            <label id="lblFormType" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Formulartyp</label>
+            <div class="grid grid-cols-2 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
+              <button type="button" id="btnBestellung" onclick="setFormType('Bestellung')" class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs">
+                Bestellung
+              </button>
+              <button type="button" id="btnInventar" onclick="setFormType('Inventar')" class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                Inventar
+              </button>
+            </div>
+          </div>
+
+          <!-- Date Picker -->
+          <div>
+            <label id="lblDate" for="orderDate" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Datum (ཟླ་ཚེས།)</label>
+            <input type="date" id="orderDate" value="2026-12-04" onchange="onDateChange()" class="w-full h-[36px] px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500 shadow-2xs" />
           </div>
         </div>
 
-        <!-- Right Compact Controls: Language Pill + Settings Gear Button -->
-        <div class="flex items-center gap-1.5 shrink-0 no-print">
-          <!-- Mini Language Switcher -->
-          <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80" role="group" aria-label="Sprache wählen">
-            <button type="button" id="langBtnDe" onclick="setLanguage('de')" class="px-2 py-1 rounded-md text-[11px] font-bold bg-white text-slate-900 shadow-xs transition">
-              DE
-            </button>
-            <button type="button" id="langBtnBo" onclick="setLanguage('bo')" class="px-2 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">
-              བོད
-            </button>
-          </div>
-
-          <!-- Settings Toggle Button -->
-          <button
-            type="button"
-            id="settingsToggleBtn"
-            onclick="toggleSettingsDrawer()"
-            class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 border border-slate-200/80"
-            aria-label="Einstellungen öffnen"
-          >
-            <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        <!-- Reset & Close Settings Row -->
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200/80">
+          <button type="button" onclick="confirmReset()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition border border-rose-200/70">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
             </svg>
-            <span id="settingsBtnLabel" class="hidden sm:inline text-xs font-bold">Optionen</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Collapsible Settings Panel (Hidden by default for spacious mobile view) -->
-      <div id="settingsDrawer" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <!-- 1. Sushi Corner Location -->
-          <div>
-            <label id="labelLocation" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Sushi Corner (Standort)</label>
-            <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80" role="radiogroup" aria-label="Sushi Corner Standort">
-              <label class="cursor-pointer">
-                <input type="radio" name="location" value="Dreispitz" class="peer sr-only" checked onchange="onLocationChange()" />
-                <div class="py-2 px-1.5 text-center text-xs font-bold rounded-lg text-slate-600 peer-checked:bg-white peer-checked:text-red-600 peer-checked:shadow-xs transition select-none">
-                  Dreispitz
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="location" value="Drachen" class="peer sr-only" onchange="onLocationChange()" />
-                <div class="py-2 px-1.5 text-center text-xs font-bold rounded-lg text-slate-600 peer-checked:bg-white peer-checked:text-red-600 peer-checked:shadow-xs transition select-none">
-                  Drachen
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="location" value="SBB" class="peer sr-only" onchange="onLocationChange()" />
-                <div class="py-2 px-1.5 text-center text-xs font-bold rounded-lg text-slate-600 peer-checked:bg-white peer-checked:text-red-600 peer-checked:shadow-xs transition select-none">
-                  SBB
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- 2. Form Type -->
-          <div>
-            <label id="labelFormType" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Formulartyp</label>
-            <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80" role="radiogroup" aria-label="Formulartyp">
-              <label class="cursor-pointer">
-                <input type="radio" name="formType" value="Bestellung" class="peer sr-only" checked onchange="updateMeta()" />
-                <div id="radioBestellungText" class="py-2 px-2 text-center text-xs font-bold rounded-lg text-slate-600 peer-checked:bg-red-600 peer-checked:text-white peer-checked:shadow-xs transition select-none">
-                  Bestellung
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="formType" value="Inventar" class="peer sr-only" onchange="updateMeta()" />
-                <div id="radioInventarText" class="py-2 px-2 text-center text-xs font-bold rounded-lg text-slate-600 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:shadow-xs transition select-none">
-                  Inventar
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- 3. Order Date (Datum) -->
-          <div>
-            <label id="labelDate" for="orderDate" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Datum</label>
-            <input
-              type="date"
-              id="orderDate"
-              value="2026-12-04"
-              onchange="updateMeta()"
-              class="w-full h-[38px] px-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition"
-            />
-          </div>
-        </div>
-
-        <!-- Bottom Row in Settings: Reset Button & Done Button -->
-        <div class="flex items-center justify-between pt-1">
-          <button type="button" id="resetBtn" onclick="askResetAll()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 transition flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
             <span id="resetBtnText">Zurücksetzen</span>
           </button>
 
-          <button type="button" id="closeSettingsBtn" onclick="toggleSettingsDrawer(false)" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">
-            Fertig
+          <button type="button" onclick="toggleSettingsDrawer()" class="px-4 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+            OK
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- Search & Category Filter Bar -->
+    <div class="max-w-4xl mx-auto px-3.5 pb-2.5 pt-1.5 space-y-2 border-t border-slate-100">
+      <!-- Search Input + Only Filled Toggle -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input type="text" id="searchInput" oninput="renderForm()" placeholder="Artikel suchen..." class="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 bg-slate-100/70 focus:bg-white text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition" />
+          <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-300 text-slate-700 text-xs flex items-center justify-center hover:bg-slate-400">
+            &times;
+          </button>
+        </div>
+
+        <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer select-none hover:bg-slate-50 shrink-0 active:scale-95 transition">
+          <input type="checkbox" id="onlyFilledCheckbox" onchange="renderForm()" class="w-4 h-4 rounded text-orange-600 focus:ring-orange-500 border-slate-300" />
+          <span id="onlyFilledLabel">Nur ausgefüllte</span>
+        </label>
+      </div>
+
+      <!-- Horizontal Scrollable Mobile Category Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Injected dynamically via JS -->
       </div>
     </div>
   </header>
 
-  <!-- Sticky Filter & Search Bar (Mobile Optimized) -->
-  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs no-print">
-    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2 space-y-2">
-      <div class="flex items-center gap-2">
-        <!-- Search Input -->
-        <div class="relative flex-1">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-          <input
-            type="text"
-            id="searchInput"
-            oninput="renderCategories()"
-            placeholder="Suchen (z.B. Lachs, Box 203...)"
-            class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-100 border border-transparent focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 text-sm transition outline-none"
-          />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg" aria-label="Suche löschen">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
-        </div>
-
-        <!-- Compact Show Only Filled Toggle for Mobile -->
-        <label class="shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 active:bg-slate-200 cursor-pointer select-none transition">
-          <span id="onlyFilledLabel" class="text-xs font-bold text-slate-700">Ausgefüllt</span>
-          <div class="relative inline-flex items-center">
-            <input type="checkbox" id="onlyFilledToggle" onchange="renderCategories()" class="sr-only peer" />
-            <div class="w-8 h-4.5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-red-600"></div>
-          </div>
-        </label>
-      </div>
-
-      <!-- Mobile-Friendly Category Tabs ("Alle" + Each Category) -->
-      <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
-        <!-- Populated by JS -->
-      </div>
-    </div>
-  </div>
-
   <!-- Main Form Content -->
-  <main id="categoriesContainer" class="max-w-4xl mx-auto px-3 sm:px-4 pt-3.5 space-y-4">
-    <!-- Categories and Items rendered here -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-3">
+    <div id="formContainer" class="space-y-4">
+      <!-- Categories & items will be dynamically injected here -->
+    </div>
   </main>
 
-  <!-- Empty Filter State -->
-  <div id="emptyFilterState" class="hidden max-w-md mx-auto px-4 py-16 text-center">
-    <div class="w-14 h-14 rounded-2xl bg-slate-200/70 text-slate-500 flex items-center justify-center mx-auto mb-3">
-      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-    </div>
-    <h3 id="emptyFilterTitle" class="text-base font-bold text-slate-800">Keine Artikel gefunden</h3>
-    <p id="emptyFilterDesc" class="text-sm text-slate-500 mt-1">Passen Sie Ihren Suchbegriff an oder deaktivieren Sie den Filter „Nur ausgefüllte Artikel“.</p>
-    <button id="emptyFilterResetBtn" onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-orange-600 text-white text-sm font-semibold hover:bg-orange-700 transition">
-      Filter zurücksetzen
-    </button>
-  </div>
-
   <!-- Sticky Bottom Action Bar -->
-  <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] no-print">
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg">
     <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <div class="bg-red-50 text-red-700 border border-red-200/80 font-extrabold text-xs sm:text-sm px-2.5 py-1.5 rounded-xl" id="filledCountBadge">
-          0 Positionen
+      <div class="min-w-0">
+        <div id="bottomSummaryLabel" class="text-[11px] text-slate-500 font-medium truncate">Ausgewählte Positionen</div>
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+          <span id="totalItemsBadge" class="text-orange-600">0</span> <span id="itemsUnitLabel">Artikel</span>
+          <span class="text-slate-300 mx-1">|</span>
+          <span id="totalQtyBadge" class="text-slate-800">0</span> <span id="qtyUnitLabel">Stk.</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button type="button" onclick="openSummaryModal('a4')" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-          <span id="footerPreviewBtnText">A4</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="openSummaryModal(true)" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition active:scale-95" title="A4 Vorschau">
+          <span id="previewBtnText">A4 Vorschau</span>
         </button>
 
-        <!-- Quick PDF Language Toggle on Footer Bar -->
-        <button type="button" id="footerPdfLangToggle" onclick="togglePdfLanguage()" title="PDF Sprache wechseln (DE / བོད་ཡིག)" class="px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-extrabold text-xs transition">
-          PDF: DE
+        <button type="button" id="quickPdfBtn" onclick="exportA4PDF('download')" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-600/25 transition active:scale-95">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span>PDF</span>
         </button>
 
-        <button type="button" onclick="exportA4PDF('download')" class="px-3.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-          <span id="footerDownloadBtnText">PDF</span>
-        </button>
-
-        <button type="button" onclick="exportA4PDF('share')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
-          <span id="footerShareBtnText" class="hidden sm:inline">Teilen</span>
+        <button type="button" id="quickShareBtn" onclick="exportA4PDF('share')" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/25 transition active:scale-95" title="PDF teilen">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span id="shareBtnText" class="hidden sm:inline">Teilen</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Summary & Single-Page A4 PDF Preview Modal -->
+  <div id="summaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+        <div>
+          <h2 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Bestellung - Dreispitz</h2>
+          <p id="modalSubtitle" class="text-xs text-slate-500">Datum: 04.12.2026</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- PDF Language Selector (Default: Deutsch, Optional: བོད་ཡིག) -->
+          <div class="flex items-center bg-slate-200/80 p-0.5 rounded-xl text-[11px] font-bold">
+            <button type="button" id="pdfLangDeBtn" onclick="setPdfLang('de')" class="px-2 py-1 rounded-lg bg-slate-900 text-white shadow-xs transition">
+              PDF: DE
+            </button>
+            <button type="button" id="pdfLangBoBtn" onclick="setPdfLang('bo')" class="px-2 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition">
+              PDF: བོད་ཡིག
+            </button>
+          </div>
+
+          <!-- View Switcher: List vs Full A4 Page -->
+          <div class="flex bg-slate-200/80 p-0.5 rounded-xl text-xs font-bold">
+            <button type="button" id="tabListView" onclick="switchModalTab('list')" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-xs transition">
+              Liste
+            </button>
+            <button type="button" id="tabA4View" onclick="switchModalTab('a4')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">
+              A4 Seite (1 Blatt)
+            </button>
+          </div>
+
+          <button type="button" onclick="closeSummaryModal()" class="w-8 h-8 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-700 flex items-center justify-center font-bold">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body: List View -->
+      <div id="modalListContainer" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Summary content injected dynamically -->
+      </div>
+
+      <!-- Modal Body: A4 Single-Page Preview View with Fit & Zoom Controls -->
+      <div id="modalA4Container" class="hidden flex-1 flex flex-col bg-slate-600 overflow-hidden">
+        <!-- Zoom & Fit Toolbar -->
+        <div class="bg-slate-800 text-white px-3 py-2 flex items-center justify-between gap-2 border-b border-slate-700 shrink-0">
+          <button type="button" id="btnFitA4" onclick="setA4Zoom('fit')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white transition active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+            </svg>
+            <span id="fitA4Label">Ganze Seite</span>
+          </button>
+
+          <div class="flex items-center gap-1 bg-slate-900/80 p-1 rounded-lg">
+            <button type="button" onclick="stepA4Zoom(-0.2)" class="w-7 h-7 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold flex items-center justify-center active:scale-95" title="Verkleinern">
+              &minus;
+            </button>
+            <button type="button" id="zoomLevelBadge" onclick="setA4Zoom(1)" class="px-2 h-7 rounded text-xs font-bold text-slate-200 hover:bg-slate-700 min-w-[52px] text-center" title="100% Ansicht">
+              Fit
+            </button>
+            <button type="button" onclick="stepA4Zoom(0.2)" class="w-7 h-7 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold flex items-center justify-center active:scale-95" title="Vergrössern">
+              +
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable A4 Viewport -->
+        <div id="a4PreviewViewport" class="p-3 sm:p-5 overflow-auto flex-1 flex justify-center items-start">
+          <div id="a4PreviewSizer" class="relative shrink-0 shadow-2xl bg-white">
+            <div id="a4PreviewSlot" style="transform-origin: top left;">
+              <!-- Live A4 sheet rendered here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-4 py-3 border-t border-slate-200 bg-slate-50 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" onclick="copyToClipboard()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span id="modalCopyBtnText">Text kopieren</span>
+        </button>
+
+        <button type="button" onclick="printA4Sheet()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs sm:text-sm font-bold transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span id="modalPrintBtnText">A4 Drucken</span>
+        </button>
+
+        <button type="button" id="modalPdfDownloadBtn" onclick="exportA4PDF('download')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span id="modalDownloadBtnText">PDF herunterladen</span>
+        </button>
+
+        <button type="button" id="modalPdfShareBtn" onclick="exportA4PDF('share')" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span id="modalShareBtnText">PDF teilen</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Print Wrapper for Native Browser Printing (100% Single A4 Page) -->
+  <div id="a4-print-wrapper" class="hidden"></div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900">Alle Mengen zurücksetzen?</h3>
+      <p id="confirmDesc" class="text-sm text-slate-600">Möchten Sie wirklich alle eingegebenen Mengen auf 0 setzen?</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="confirmCancelBtn" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Abbrechen</button>
+        <button type="button" id="confirmProceedBtn" onclick="proceedReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastMessage" class="bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+      Kopiert!
     </div>
   </div>
 
   <script>
-    // Tibetan Translations for UI, Categories, and Items
-    const UI_TEXT = {
+    // UI Translations (German & Tibetan)
+    const UI_STRINGS = {
       de: {
-        settingsBtn: "Optionen",
-        doneBtn: "Fertig",
-        resetBtn: "Zurücksetzen",
-        labelLocation: "Sushi Corner (Standort)",
-        labelFormType: "Formulartyp",
+        langLabel: "Sprache / སྐད་ཡིག",
+        quickLangSwitch: "བོད་ཡིག",
+        locationLabel: "Sushi Corner (Standort)",
+        formTypeLabel: "Formulartyp",
+        dateLabel: "Datum",
         bestellung: "Bestellung",
         inventar: "Inventar",
-        labelDate: "Datum",
-        searchPlaceholder: "Suchen (z.B. Lachs, Box 203...)",
-        onlyFilled: "Ausgefüllt",
-        allCat: "Alle",
-        qtyHeader: "Menge",
-        topHeader: "Top",
-        bodenHeader: "Boden",
-        nextTo: "Weiter zu:",
-        emptyTitle: "Keine Artikel gefunden",
-        emptyDesc: "Passen Sie Ihren Suchbegriff an oder deaktivieren Sie den Filter „Nur ausgefüllte Artikel“.",
-        resetFilters: "Filter zurücksetzen",
-        posSingle: "1 Position",
-        posPlural: "{n} Positionen",
-        a4Preview: "A4",
-        pdfA4: "PDF",
+        reset: "Zurücksetzen",
+        searchPlaceholder: "Artikel suchen...",
+        onlyFilled: "Nur ausgefüllte",
+        allTab: "Alle",
+        selectedPositions: "Ausgewählte Positionen",
+        articles: "Artikel",
+        pcs: "Stk.",
+        preview: "A4 Vorschau",
         share: "Teilen",
-        tabA4: "A4 Vorschau (1 Seite)",
-        tabList: "Nur Ausgefüllte",
-        close: "Schliessen",
-        textBtn: "Text",
-        printBtn: "Drucken",
-        downloadPdfA4: "PDF herunterladen (A4)",
+        listView: "Liste",
+        a4View: "A4 Seite (1 Blatt)",
+        fitPage: "Ganze Seite",
+        copyText: "Text kopieren",
+        printA4: "A4 Drucken",
+        downloadPdf: "PDF herunterladen",
         sharePdf: "PDF teilen",
-        datePrefix: "Datum:",
-        confirmTitle: "Alle Eingaben zurücksetzen?",
-        confirmDesc: "Alle eingetragenen Mengen werden auf 0 zurückgesetzt. Möchten Sie fortfahren?",
+        confirmTitle: "Alle Mengen zurücksetzen?",
+        confirmDesc: "Möchten Sie wirklich alle eingegebenen Mengen auf 0 setzen?",
         cancel: "Abbrechen",
-        noItemsYet: "Noch keine Mengen eingegeben",
-        noItemsYetDesc: "Sie können trotzdem ein leeres A4-Formular herunterladen oder zuerst Mengen erfassen.",
-        fitPageBtn: "Ganze Seite"
+        proceed: "Zurücksetzen",
+        noSearchResults: "Keine passenden Artikel gefunden.",
+        noFilledItems: "Noch keine Artikel mit Menge > 0 eingetragen.",
+        allItemsShown: "Alle Artikel werden angezeigt.",
+        nextCategory: "Weiter zu:",
+        backToTop: "Nach oben",
+        generatingPdf: "A4 PDF wird erstellt...",
+        pdfDownloaded: "A4 PDF heruntergeladen!",
+        pdfError: "PDF konnte nicht erstellt werden.",
+        copiedToast: "In die Zwischenablage kopiert!",
+        resetToast: "Alle Mengen wurden auf 0 gesetzt.",
+        sharedSuccess: "PDF erfolgreich geteilt!",
+        shareFallback: "PDF heruntergeladen & Text kopiert!",
+        a4HeaderMigros: "Migros",
+        a4HeaderSbb: "Gastro SBB",
+        a4DatePrefix: "Datum:",
+        qtyCol: "Menge"
       },
       bo: {
-        settingsBtn: "སྒྲིག་འགོད",
-        doneBtn: "འགྲིགས",
-        resetBtn: "བསྐྱར་སྒྲིག",
-        labelLocation: "ས་གནས་ (Sushi Corner)",
-        labelFormType: "འགེངས་ཤོག་རིགས",
-        bestellung: "མངགས་ཐོ་",
-        inventar: "མཛོད་ཐོ་",
-        labelDate: "ཟླ་ཚེས (Datum)",
-        searchPlaceholder: "འཚོལ་བཤེར (དཔེར་ན་ ཉ་ཤ, Box 203...)",
-        onlyFilled: "བཀང་ཟིན་པ",
-        allCat: "ཚང་མ",
-        qtyHeader: "ཁ་གྲངས",
-        topHeader: "སྟེང་ (Top)",
-        bodenHeader: "འོག (Boden)",
-        nextTo: "མུ་མཐུད་འགྲོ་ས།",
-        emptyTitle: "ཅ་དངོས་རྙེད་མ་སོང་",
-        emptyDesc: "འཚོལ་བཤེར་མིང་ཚིག་བརྗེ་བོ་རྒྱག་པའམ་བཀང་ཟིན་པའི་གདམ་ཀ་ཕྱིར་འཐེན་གནང་རོགས།",
-        resetFilters: "འཚོལ་བཤེར་བསྐྱར་སྒྲིག",
-        posSingle: "རྣམ་གྲངས་ 1",
-        posPlural: "རྣམ་གྲངས་ {n}",
-        a4Preview: "A4",
-        pdfA4: "PDF",
-        share: "མཉམ་སྤྱོད",
-        tabA4: "A4 སྔོན་ལྟ (ཤོག་ལེབ་ ༡)",
-        tabList: "བཀང་ཟིན་པ་ཁོ་ན",
-        close: "སྒོ་རྒྱག",
-        textBtn: "ཡི་གེ",
-        printBtn: "དཔར་འདེབས",
-        downloadPdfA4: "PDF ཕབ་ལེན (A4)",
-        sharePdf: "PDF མཉམ་སྤྱོད",
-        datePrefix: "ཟླ་ཚེས:",
-        confirmTitle: "བཀང་ཟིན་པ་ཚང་མ་གཙང་སེལ་བྱེད་དམ?",
-        confirmDesc: "བཀང་ཟིན་པའི་ཁ་གྲངས་ཚང་མ་ 0 ལ་ཕྱིར་སློག་རྒྱུ་ཡིན། མུ་མཐུད་བྱེད་དམ?",
-        cancel: "མི་བྱེད",
-        noItemsYet: "ད་དུང་ཁ་གྲངས་གང་ཡང་བཀང་མི་འདུག",
-        noItemsYetDesc: "ཁྱེད་ཀྱིས་ A4 འགེངས་ཤོག་སྟོང་པ་ཕབ་ལེན་བྱེད་པའམ་ཐོག་མར་ཁ་གྲངས་འཇུག་ཆོག",
-        fitPageBtn: "ཤོག་ངོས་ཆ་ཚང་"
+        langLabel: "སྐད་ཡིག / Sprache",
+        quickLangSwitch: "Deutsch",
+        locationLabel: "ས་གནས། (Sushi Corner)",
+        formTypeLabel: "འགེངས་ཤོག་རིགས།",
+        dateLabel: "ཟླ་ཚེས། (Datum)",
+        bestellung: "མངགས་ཉོ། (Bestellung)",
+        inventar: "རྩིས་བཤེར། (Inventar)",
+        reset: "བསྐྱར་སྒྲིག",
+        searchPlaceholder: "ཅ་དངོས་མིང་འཚོལ་བཤེར།...",
+        onlyFilled: "བཀང་ཟིན་པ་གཅིག་པུ།",
+        allTab: "ཚང་མ།",
+        selectedPositions: "བདམས་ཟིན་པའི་ཅ་དངོས།",
+        articles: "རིགས།",
+        pcs: "གྲངས།",
+        preview: "A4 སྔོན་ལྟ།",
+        share: "མཉམ་སྤྱོད།",
+        listView: "ཐོ་གཞུང་།",
+        a4View: "A4 ཤོག་ལེབ་གཅིག",
+        fitPage: "ཤོག་ངོས་ཆ་ཚང་།",
+        copyText: "འདྲ་བཤུས།",
+        printA4: "དཔར་འདེབས།",
+        downloadPdf: "PDF ཕབ་ལེན།",
+        sharePdf: "PDF མཉམ་སྤྱོད།",
+        confirmTitle: "ཁ་གྲངས་ཚང་མ་ 0 ལ་བསྐྱར་སྒྲིག་བྱེད་དམ།",
+        confirmDesc: "ཁྱེད་ཀྱིས་བཀང་ཟིན་པའི་གྲངས་ཐོ་རྣམས་གཙང་སེལ་བྱེད་རྒྱུ་གཏན་འཁེལ་ལམ།",
+        cancel: "མི་བྱེད།",
+        proceed: "གཙང་སེལ།",
+        noSearchResults: "འཚོལ་བཤེར་བྱས་པའི་ཅ་དངོས་མ་རྙེད།",
+        noFilledItems: "ད་ལྟ་ཁ་གྲངས་བཀང་བའི་ཅ་དངོས་གཅིག་ཀྱང་མེད།",
+        allItemsShown: "ཅ་དངོས་ཚང་མ་བསྟན་ཡོད།",
+        nextCategory: "རྗེས་མ།:",
+        backToTop: "སྟེང་དུ་ལོག",
+        generatingPdf: "A4 PDF བཟོ་བཞིན་པ...",
+        pdfDownloaded: "A4 PDF ཕབ་ལེན་ཟིན།",
+        pdfError: "PDF བཟོ་ཐུབ་མ་སོང་།",
+        copiedToast: "ཡི་གེ་འདྲ་བཤུས་ཟིན།",
+        resetToast: "ཁ་གྲངས་ཚང་མ་ 0 ལ་བསྒྱུར་ཟིན།",
+        sharedSuccess: "PDF མཉམ་སྤྱོད་ཟིན།",
+        shareFallback: "PDF ཕབ་ལེན་དང་ཡི་གེ་འདྲ་བཤུས་ཟིན།",
+        a4HeaderMigros: "Migros",
+        a4HeaderSbb: "Gastro SBB",
+        a4DatePrefix: "ཟླ་ཚེས།:",
+        qtyCol: "ཁ་གྲངས།"
       }
     };
 
-    const CAT_BO = {
-      non_food: "ཟས་རིགས་མིན་པ (Non Food)",
-      tiefkuehlware: "འཁྱགས་ཉར་ཅ་དངོས (Tiefkühlware)",
-      saucen: "བྲོ་རྫས་ཁུ་བ (Saucen)",
-      food: "ཟས་རིགས (Food)",
-      food_frisch: "ཟས་རིགས་གསར་པ (Food Frisch)",
-      ettiketen: "ཁ་བྱང་ཤོག་འཛར (Ettiketen)",
-      etiketten: "ཁ་བྱང་ཤོག་འཛར (Etiketten)",
-      banderollen: "ཤོག་དཀྲིས (Banderollen)",
-      ice_tea: "ཇ་གྲང་མོ (Ice Tea)"
+    // Category Tibetan Translations
+    const CATEGORY_BO = {
+      "Non Food": "ཟས་རིགས་མིན་པ། (Non Food)",
+      "Tiefkühlware": "འཁྱགས་ཉར་ཅ་དངོས། (Tiefkühlware)",
+      "Saucen": "བྲོ་རྫས་ཁུ་བ། (Saucen)",
+      "Food": "ཟས་རིགས་སྐམ་པོ། (Food)",
+      "Food Frisch": "ཟས་རིགས་སོས་པ། (Food Frisch)",
+      "Ettiketen": "ཁ་བྱང་ཤོག་བྱང་། (Ettiketen)",
+      "Etiketten": "ཁ་བྱང་ཤོག་བྱང་། (Etiketten)",
+      "Banderollen": "ཤོག་སྒྲིལ་ཁ་བྱང་། (Banderollen)",
+      "Ice Tea": "ཇ་གྲང་མོ། (Ice Tea)"
     };
 
+    // Comprehensive Tibetan Item Name Dictionary
     const ITEM_BO = {
       // Non Food
-      "Partyplatten 50 stk.": "སྡེར་མ་ཆེན་པོ་ 50 stk.",
-      "Box 203 - 50 stk.": "སྒམ་ཆུང་ Box 203 - 50 stk.",
-      "Box 203 - 150stk.": "སྒམ་ཆུང་ Box 203 - 150stk.",
-      "Box 202 - 50 stk.": "སྒམ་ཆུང་ Box 202 - 50 stk.",
-      "Box 202 - 150stk.": "སྒམ་ཆུང་ Box 202 - 150stk.",
-      "Box 205 - 50 stk.": "སྒམ་ཆུང་ Box 205 - 50 stk.",
-      "Box 205 - 150stk.": "སྒམ་ཆུང་ Box 205 - 150stk.",
-      "DH8 - 50stk.": "སྒམ་ཆུང་ DH8 - 50stk.",
-      "Vegi Sticker 250 stk.": "དཀར་ཟས་རྟགས་འཛར་ 250 stk.",
-      "Yakumizara leer": "སྣོད་ཆུང་སྟོང་པ་ Yakumizara",
-      "Salatschalde 1000ml - 50stk.": "ཚལ་སྣོད་ 1000ml - 50stk.",
-      "Poke 500ml - 50stk.": "ཕོ་ཁེ་སྣོད་ 500ml - 50stk.",
-      "Deckel Saucenschale - 100stk": "ཁུ་སྣོད་ཁ་གཅོད་ 100stk",
-      "Saucenschale - 100stk.": "ཁུ་བའི་སྣོད་ཆུང་ 100stk.",
-      "Stäbchen - 100stk.": "ཟ་ཐུར་ 100stk.",
-      "Frischhaltefolie": "འགྱིག་ཤོག་སྲབ་མོ་ (Folie)",
+      "Partyplatten 50 stk.": "སྡེར་མ་ཆེན་པོ་ 50 ཅན།",
+      "Box 203 - 50 stk.": "སྒམ་ཆུང་ 203 - 50 ཅན།",
+      "Box 203 - 150stk.": "སྒམ་ཆུང་ 203 - 150 ཅན།",
+      "Box 202 - 50 stk.": "སྒམ་ཆུང་ 202 - 50 ཅན།",
+      "Box 202 - 150stk.": "སྒམ་ཆུང་ 202 - 150 ཅན།",
+      "Box 205 - 50 stk.": "སྒམ་ཆུང་ 205 - 50 ཅན།",
+      "Box 205 - 150stk.": "སྒམ་ཆུང་ 205 - 150 ཅན།",
+      "DH8 - 50stk.": "སྒམ་ DH8 - 50 ཅན།",
+      "Vegi Sticker 250 stk.": "དཀར་ཟས་ཤོག་བྱང་ 250 ཅན།",
+      "Yakumizara leer": "ཁུ་སྣོད་སྟོང་པ།",
+      "Salatschalde 1000ml - 50stk.": "ཚལ་སྣོད་ 1000ml - 50 ཅན།",
+      "Poke 500ml - 50stk.": "ཕོ་ཀེ་སྣོད་ 500ml - 50 ཅན།",
+      "Deckel Saucenschale - 100stk": "ཁུ་སྣོད་ཁ་གཅོད་ 100 ཅན།",
+      "Saucenschale - 100stk.": "ཁུ་སྣོད་ཆུང་ཆུང་ 100 ཅན།",
+      "Stäbchen - 100stk.": "ཁ་ཐུར་ 100 ཅན།",
+      "Frischhaltefolie": "འགྱིག་ཤོག་སྲབ་མོ།",
       "Handschuhe XL": "ལག་ཤུབས་ XL",
       "Handschuhe L": "ལག་ཤུབས་ L",
       "Handschuhe M": "ལག་ཤུབས་ M",
       "Handschuhe S": "ལག་ཤུབས་ S",
       "Küchenpapier Ninfea": "ཐབ་ཚང་ཤོག་བུ་ Ninfea",
-      "Tork Rolle": "ལག་ཕྱིས་ཤོག་སྒྲིལ་ Tork",
-      "Wypall Blaues Papier": "ཤོག་ཕྱིས་སྔོན་པོ་ Wypall",
-      "Handdesinfektion": "ལག་པའི་དུག་སེལ་ཆུ་",
-      "Handseife": "ལག་འཁྲུད་འདག་རྫས་",
+      "Tork Rolle": "ཤོག་སྒྲིལ་ Tork",
+      "Wypall Blaues Papier": "ཤོག་བུ་སྔོན་པོ་ Wypall",
+      "Handdesinfektion": "ལག་པའི་དུག་སེལ་ཆུ།",
+      "Handseife": "ལག་འཁྲུད་འདག་རྫས།",
       "RelaClean": "གཙང་བཟོའི་ཆུ་ RelaClean",
-      "Rote Etiketten (Datum)": "ཟླ་ཚེས་ཤོག་འཛར་དམར་པོ་",
-      "Metolabel": "རིན་གོང་ཤོག་འཛར་ Metolabel",
-      "Schwarzes Schneidebrett": "གཏུབ་གདན་ནག་པོ་",
-      "Datumpistole": "ཟླ་ཚེས་རྒྱག་བྱེད་མེ་མདའ་",
-      "Tinte für Metopistole": "ཟླ་ཚེས་རྒྱག་བྱེད་སྣག་ཚ་",
-      "Schleifstein": "གྲི་བརྡར་རྡོ་",
-      "Bambusmatte": "སྨྱུག་གདན་ (Sushi སྒྲིལ་བྱེད་)",
-      "Grätenzange": "ཉ་རུས་འཐེན་བྱེད་སྐམ་པ་",
+      "Rote Etiketten (Datum)": "ཟླ་ཚེས་ཤོག་བྱང་དམར་པོ།",
+      "Metolabel": "རིན་གོང་ཤོག་བྱང་།",
+      "Schwarzes Schneidebrett": "གཏུབ་གདན་ནག་པོ།",
+      "Datumpistole": "ཟླ་ཚེས་རྒྱག་བྱེད་མེ་མདའ།",
+      "Tinte für Metopistole": "ཟླ་ཚེས་མེ་མདའི་སྣག་ཚ།",
+      "Schleifstein": "གྲི་བརྡར་རྡོ།",
+      "Bambusmatte": "སྨྱུག་གདན། (Sushi སྒྲིལ་བྱེད།)",
+      "Grätenzange": "ཉ་རུས་འཐེན་བྱེད་སྐམ་པ།",
+
       // Tiefkühlware
-      "Lachsfilet Norwegen - 10KG": "ནོར་ཝེ་ཉ་ཤ་དམར་པོ་ 10KG",
+      "Lachsfilet Norwegen - 10KG": "ནོར་ཝེ་ཉ་ཤ་ 10KG",
       "Tuna Plate - 15KG": "ཐུ་ན་ཉ་ཤ་ 15KG",
-      "Pulled Beef 500g": "གླང་ཤ་བཙོས་མ་ 500g",
-      "Massago": "ཉ་སྒོང་ཆུང་བ་ Massago",
+      "Pulled Beef 500g": "གླང་ཤ་ཧྲལ་པོ་ 500g",
+      "Massago": "ཉ་སྒོང་ Massago",
       "Ebi 2L": "སྡིག་སྲིན་ Ebi 2L",
-      "Crevetten gekocht": "སྡིག་སྲིན་བཙོས་མ་",
-      "Räucherlachs": "ཉ་ཤ་དུད་བཙོས་ (Räucherlachs)",
-      "Lachswürfel gekocht": "ཉ་ཤ་ཤོ་མིག་བཙོས་མ་",
-      "Wakame Gomae": "མཚོ་རྩྭའི་ཚལ་ Wakame",
-      "Edamame in der Schale": "སྲན་ལྗང་ཤུན་ལྡན་",
-      "Edamame geschält": "སྲན་ལྗང་ཤུན་བཤུས་",
-      "Plant based shredded BBQ": "དཀར་ཟས་ཤ་རྫུས་ BBQ",
-      "Ananas Würfel": "ཨ་ན་ནཱ་སི་གཏུབ་མ་",
-      "Yakisoba": "ཡ་ཀི་སོ་བ་ཐུག་པ་",
-      "Poulet Brust": "བྱ་ཤ་བྲང་ཤ་",
-      "Vuna": "དཀར་ཟས་ཐུ་ན་ Vuna",
-      "Mochi Choco": "མོ་ཆི་ཅོག་ལེ་ཊི་",
-      "Mochi Mango": "མོ་ཆི་ཨམ་འབྲས་ (Mango)",
-      "Mochi matcha": "མོ་ཆི་ཇ་ལྗང་ (Matcha)",
-      "Dorayaki Chocolate": "དོ་ར་ཡ་ཀི་ཅོག་ལེ་ཊི་",
-      "Dorayaki Strawberry": "དོ་ར་ཡ་ཀི་འབྲི་ཏ་ས་འཛིན་",
-      "Momo beef": "མོག་མོག་གླང་ཤ་",
-      "momo chicken": "མོག་མོག་བྱ་ཤ་",
-      "momo spinat": "མོག་མོག་ཚལ་ལྗང་",
-      "momo potato": "མོག་མོག་ཞོག་ཁོག་",
+      "Crevetten gekocht": "སྡིག་སྲིན་བཙོས་མ།",
+      "Räucherlachs": "ཉ་ཤ་དུད་བསྲེགས་མ།",
+      "Lachswürfel gekocht": "ཉ་ཤ་ཤོ་དབྱིབས་བཙོས་མ།",
+      "Yakisoba": "ཐུག་པ་ Yakisoba",
+      "Wakame Gomae": "མཚོ་རྩྭ་ Wakame Gomae",
+      "Edamame in der Schale": "སྲན་མ་ལྗང་ཁུ་ཤུན་ཅན།",
+      "Edamame geschält": "སྲན་མ་ལྗང་ཁུ་ཤུན་བཤུས་མ།",
+      "Plant based shredded BBQ": "རྩི་ཤིང་ཤ་ཧྲལ་ BBQ",
+      "Ananas Würfel": "ཚ་ལུ་མ་ཤོ་དབྱིབས།",
+      "Vuna": "རྩི་ཤིང་ཐུ་ན་ཉ་ཤ་ Vuna",
+      "Mochi Choco": "མོ་ཆི་ཅོག་ལེ་ཊི།",
+      "Mochi Mango": "མོ་ཆི་ཨམ་འབྲས།",
+      "Mochi matcha": "མོ་ཆི་ཇ་ལྗང་མ་ཆ།",
+      "Dorayaki Chocolate": "དོ་ར་ཡ་ཀི་ཅོག་ལེ་ཊི།",
+      "Dorayaki Strawberry": "དོ་ར་ཡ་ཀི་འབྲི་ཏ་ས་འཛིན།",
+      "Momo beef": "མོག་མོག་གླང་ཤ།",
+      "momo chicken": "མོག་མོག་བྱ་ཤ།",
+      "momo spinat": "མོག་མོག་ལོ་ཚལ།",
+      "momo potato": "མོག་མོག་ཞོག་ཁོག",
+
       // Saucen
-      "Spicy Yuzu 750ml": "ཡུ་ཛུ་ཁ་ཚ་ཁུ་བ་ 750ml",
+      "Spicy Yuzu 750ml": "ཡུ་ཛུ་ཁ་ཚ་ 750ml",
       "Cocktailsauce 960ml": "ཀོག་ཊེལ་ཁུ་བ་ 960ml",
       "Beef Tataki 750ml": "གླང་ཤ་ཏ་ཏ་ཀི་ཁུ་བ་ 750ml",
       "Senfsauce 750ml": "ཡུངས་དཀར་ཁུ་བ་ 750ml",
-      "Gomasuce 750ml": "ཏིལ་ཁུ་ Gomasauce 750ml",
+      "Senf Dill Mayonnaise 385stk": "ཡུངས་དཀར་མ་ཡོ་ནེ་སི་ 385 ཅན།",
+      "BBQ Sauce 750ml": "བསྲེགས་ཤ་ཁུ་བ་ BBQ 750ml",
+      "BBQ Sauce 385stk": "བསྲེགས་ཤ་ཁུ་བ་ BBQ 385 ཅན།",
+      "BBQ für Pulled Beef 750ml": "གླང་ཤ་ BBQ ཁུ་བ་ 750ml",
+      "Gomasuce 750ml": "ཏིལ་ཁུ་ Goma 750ml",
       "Zukedon 750ml": "ཛུ་ཀེ་ཌོན་ཁུ་བ་ 750ml",
       "Yamakake 750ml": "ཡ་མ་ཀ་ཀེ་ཁུ་བ་ 750ml",
       "Teriyaki 750ml": "ཏེ་རི་ཡ་ཀི་ཁུ་བ་ 750ml",
-      "BBQ Sauce 750ml": "BBQ ཁུ་བ་ 750ml",
-      "BBQ Sauce 385stk": "BBQ ཁུ་བ་ 385stk",
       "Shichimi 750ml": "ཤི་ཆི་མི་ཁུ་བ་ 750ml",
       "Pinacolada 750ml": "པི་ན་ཀོ་ལ་ཌ་ཁུ་བ་ 750ml",
       "Piniacolada 750ml": "པི་ན་ཀོ་ལ་ཌ་ཁུ་བ་ 750ml",
-      "Bo-Bun Sauce": "བྷོ་བྷན་ཁུ་བ་ Bo-Bun",
-      "Shrimp Cocktailsauce": "སྡིག་སྲིན་ཀོག་ཊེལ་ཁུ་བ་",
-      "Senf Dill Mayonnaise 385stk": "ཡུངས་དཀར་མ་ཡོ་ནེ་སི་ 385stk",
-      "BBQ für Pulled Beef 750ml": "གླང་ཤའི་ BBQ ཁུ་བ་ 750ml",
+      "Bo-Bun Sauce": "བོ་བུན་ཁུ་བ།",
+      "Shrimp Cocktailsauce": "སྡིག་སྲིན་ཀོག་ཊེལ་ཁུ་བ།",
       "Klein Sauce Teriyaki 250ml": "ཏེ་རི་ཡ་ཀི་ཁུ་ཆུང་ 250ml",
       "Klein Sauce Shichimi 250 ml": "ཤི་ཆི་མི་ཁུ་ཆུང་ 250ml",
       "Klein sauce Zukedon 250ml": "ཛུ་ཀེ་ཌོན་ཁུ་ཆུང་ 250ml",
       "Klein sauce Yamakake 250ml": "ཡ་མ་ཀ་ཀེ་ཁུ་ཆུང་ 250ml",
+
       // Food
-      "Gehackte Erdnüsse": "བ་དམ་བརྡུངས་མ་",
-      "Cashewnusse": "ཀ་ཤུ་འབྲས་བུ་",
-      "Cashewnüsse": "ཀ་ཤུ་འབྲས་བུ་",
-      "Sesam Weiss": "ཏིལ་དཀར་པོ་",
-      "Sesam Schwarz": "ཏིལ་ནག་པོ་",
-      "Shichimi Togarashi": "སི་པན་ཕྱེ་མ་ Shichimi",
-      "Noriblätter 1/1": "མཚོ་རྩྭ་ཤོག་ལེབ་ཆ་ཚང་ 1/1",
-      "Noriblätter 1/2": "མཚོ་རྩྭ་ཤོག་ལེབ་ཕྱེད་ཀ་ 1/2",
-      "Wasabi - 200stk": "ཝ་ས་བི་ 200stk",
-      "Ingwer eingelegt": "སྒ་སྨུག་བསྙལ་མ་",
-      "Eingelegter Rettich": "ལ་ཕུག་སེར་པོ་བསྙལ་མ་",
-      "Sojasauce - 125stk": "སྲན་ཁུ་ Sojasauce - 125stk",
-      "Yakumizara Komplett": "སྣོད་ཆུང་ཆ་ཚང་ Yakumizara",
-      "Erdnüsse Wasabi - Nori": "བ་དམ་ཝ་ས་བི་དང་མཚོ་རྩྭ་",
-      "Erdnüsse Coco Flavour": "བ་དམ་བེ་ཏའི་བྲོ་བ་",
+      "Gehackte Erdnüsse": "བ་དམ་བརྡུངས་མ།",
+      "Cashewnüsse": "ཀ་ཤུ་འབྲས་བུ།",
+      "Sesam Weiss": "ཏིལ་དཀར་པོ།",
+      "Sesam Schwarz": "ཏིལ་ནག་པོ།",
+      "Shichimi Togarashi": "སུར་པན་ཕྱེ་མ་ Shichimi",
+      "Noriblätter 1/1": "མཚོ་རྩྭ་ཤོག་བུ་ཆ་ཚང་ 1/1",
+      "Noriblätter 1/2": "མཚོ་རྩྭ་ཤོག་བུ་ཕྱེད་ཀ་ 1/2",
+      "Wasabi - 200stk": "ཝ་ས་བི་ 200 ཅན།",
+      "Ingwer eingelegt": "སྒ་སྨུག་བསྙལ་མ།",
+      "Eingelegter Rettich": "ལ་ཕུག་སེར་པོ་བསྙལ་མ།",
+      "Sojasauce - 125stk": "སྲན་ཁུ་ Sojasauce 125 ཅན།",
+      "Yakumizara Komplett": "ཁུ་སྣོད་ཆ་ཚང་།",
+      "Erdnüsse Wasabi - Nori": "བ་དམ་ཝ་ས་བི་དང་མཚོ་རྩྭ།",
+      "Erdnüsse Coco Flavour": "བ་དམ་བེ་ཏའི་བྲོ་བ།",
       "Siracha Erbsen": "སྲན་མ་ཁ་ཚ་ Sriracha",
-      "Peperoni Kugeln eingelegt": "སི་པན་རིལ་བུ་བསྙལ་མ་",
-      "Peperoni eingelegt ganz": "སི་པན་རིལ་པོ་བསྙལ་མ་",
-      "Peperoni einegelgt Kugeln": "སི་པན་རིལ་བུ་བསྙལ་མ་",
-      "Kimchi Ragi": "ཀིམ་ཆི་ཚལ་ Kimchi",
+      "Peperoni eingelegt ganz": "སུར་པན་བསྙལ་མ་ཧྲིལ་པོ།",
+      "Peperoni eingelegt Kugeln": "སུར་པན་རིལ་བུ་བསྙལ་མ།",
+      "Peperoni Kugeln eingelegt": "སུར་པན་རིལ་བུ་བསྙལ་མ།",
+      "Kimchi Ragi": "ཀིམ་ཆི་ཚལ་བསྙལ།",
       "Nori Furikake": "མཚོ་རྩྭ་ཕྱེ་མ་ Furikake",
-      "Scharlottenflocken": "བཙོང་སྐམ་ཕྱེ་མ་",
-      "Gebratene Paprika": "སི་པན་བརྔོས་མ་",
-      "Algen for Poke": "ཕོ་ཁེ་མཚོ་རྩྭ་",
-      "Tassago Vegi Eier": "དཀར་ཟས་ཉ་སྒོང་རྫུས་མ་",
+      "scharlottenflocken": "བཙོང་སྐམ་ཕྱེ་མ།",
+      "Gebratene Paprika": "སུར་པན་སྔོ་ཚལ་བརྔོས་མ།",
+      "Algen for Poke": "ཕོ་ཀེ་མཚོ་རྩྭ།",
+      "Tassago Vegi Eier": "དཀར་ཟས་སྒོ་ང་ Tassago",
+
       // Food Frisch
-      "Nigiris 36stk,": "ནི་གི་རི་ 36stk",
-      "Sushi Reis 4,5 KG": "སུ་ཤི་འབྲས་ 4,5 KG",
-      "Curry Noodles": "ཀ་རི་ཐུག་པ་ Curry Noodles",
-      "Japchae Noodles": "ཇབ་ཅེ་ཐུག་པ་ Japchae",
+      "Nigiris 36stk": "ནི་གི་རི་ 36 ཅན།",
+      "Sushi Reis 4,5 KG": "སུ་ཤི་འབྲས་ 4.5 KG",
+      "Curry Noodles": "ཀ་རི་ཐུག་པ།",
+      "Japchae Noodles": "ཇབ་ཅེ་ཐུག་པ།",
       "Spicy Korean Noodles": "ཀོ་རིའི་ཁ་ཚ་ཐུག་པ།",
-      "Quinoa 1KG": "ཀི་ནོ་ཝ་འབྲུ་རིགས་ 1KG",
+      "Quinoa 1KG": "ཀི་ནོ་ཨ་འབྲུ་ 1KG",
+
       // Banderollen & Ice Tea
-      "202": "ཤོག་དཀྲིས་ 202",
-      "203": "ཤོག་དཀྲིས་ 203",
-      "205": "ཤོག་དཀྲིས་ 205",
-      "Oolong Tea": "ཨུ་ལོང་ཇ་ Oolong Tea",
-      "Oishi Green Tea": "ཇ་ལྗང་མངར་མོ་ Oishi"
+      "202": "ཤོག་སྒྲིལ་ 202",
+      "203": "ཤོག་སྒྲིལ་ 203",
+      "205": "ཤོག་སྒྲིལ་ 205",
+      "Oolong Tea": "ཨུ་ལོང་ཇ་གྲང་མོ།",
+      "Oishi Green Tea": "ཇ་ལྗང་གྲང་མོ་ Oishi"
     };
 
-    let currentLang = "de";
-    let pdfLang = "de"; // Default PDF export language is always German
-
-    function t(key) {
-      return (UI_TEXT[currentLang] && UI_TEXT[currentLang][key]) || UI_TEXT.de[key] || key;
+    function getCatLabel(catName, lang = currentLang) {
+      if (lang === "bo") return CATEGORY_BO[catName] || catName;
+      return catName;
     }
 
-    function getCatLabel(cat, langOverride = currentLang) {
-      if (langOverride === "bo" && CAT_BO[cat.id]) {
-        return CAT_BO[cat.id];
-      }
-      return cat.title;
-    }
-
-    function getItemLabel(itemName, langOverride = currentLang) {
-      if (langOverride === "bo" && ITEM_BO[itemName]) {
-        return ITEM_BO[itemName];
-      }
+    function getItemLabel(itemName, lang = currentLang) {
+      if (lang === "bo") return ITEM_BO[itemName] || itemName;
       return itemName;
     }
 
-    function setPdfLanguage(lang) {
-      pdfLang = lang;
-      const modalDe = document.getElementById("pdfLangBtnDe");
-      const modalBo = document.getElementById("pdfLangBtnBo");
-      const footerToggle = document.getElementById("footerPdfLangToggle");
-
-      if (lang === "bo") {
-        if (modalBo) modalBo.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white shadow-xs transition";
-        if (modalDe) modalDe.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
-        if (footerToggle) {
-          footerToggle.textContent = "PDF: བོད་ཡིག";
-          footerToggle.className = "px-2.5 py-2.5 rounded-xl bg-orange-100 hover:bg-orange-200 border border-orange-300 text-orange-800 font-extrabold text-xs transition";
+    // Catalogs by Location (Migros = Dreispitz/Drachen, Gastro SBB = SBB)
+    const CATALOGS = {
+      MIGROS: [
+        {
+          id: "non_food",
+          title: "Non Food",
+          col: 1,
+          hasSubCols: false,
+          items: [
+            "Partyplatten 50 stk.",
+            "Box 203 - 50 stk.",
+            "Box 202 - 50 stk.",
+            "Box 205 - 50 stk.",
+            "DH8 - 50stk.",
+            "Vegi Sticker 250 stk.",
+            "Yakumizara leer",
+            "Salatschalde 1000ml - 50stk.",
+            "Poke 500ml - 50stk.",
+            "Deckel Saucenschale - 100stk",
+            "Saucenschale - 100stk.",
+            "Stäbchen - 100stk.",
+            "Frischhaltefolie",
+            "Handschuhe L",
+            "Handschuhe M",
+            "Handschuhe S",
+            "Küchenpapier Ninfea",
+            "Tork Rolle",
+            "Handdesinfektion",
+            "Handseife",
+            "Rote Etiketten (Datum)",
+            "Metolabel",
+            "Datumpistole",
+            "Tinte für Metopistole",
+            "Schleifstein",
+            "Bambusmatte"
+          ]
+        },
+        {
+          id: "tiefkuehlware",
+          title: "Tiefkühlware",
+          col: 1,
+          hasSubCols: false,
+          items: [
+            "Lachsfilet Norwegen - 10KG",
+            "Tuna Plate - 15KG",
+            "Pulled Beef 500g",
+            "Massago",
+            "Ebi 2L",
+            "Crevetten gekocht",
+            "Räucherlachs",
+            "Lachswürfel gekocht",
+            "Yakisoba",
+            "Edamame geschält",
+            "Poulet Brust",
+            "Vuna",
+            "Mochi Choco",
+            "Mochi Mango",
+            "Mochi matcha",
+            "Dorayaki Chocolate",
+            "Dorayaki Strawberry",
+            "Momo beef",
+            "momo chicken",
+            "momo spinat",
+            "momo potato"
+          ]
+        },
+        {
+          id: "saucen",
+          title: "Saucen",
+          col: 2,
+          hasSubCols: false,
+          items: [
+            "Spicy Yuzu 750ml",
+            "Cocktailsauce 960ml",
+            "Beef Tataki 750ml",
+            "Senfsauce 750ml",
+            "Gomasuce 750ml",
+            "Zukedon 750ml",
+            "Yamakake 750ml",
+            "Teriyaki 750ml",
+            "BBQ Sauce 750ml",
+            "Shichimi 750ml",
+            "Pinacolada 750ml",
+            "Bo-Bun Sauce",
+            "Shrimp Cocktailsauce",
+            "Klein Sauce Teriyaki 250ml",
+            "Klein Sauce Shichimi 250 ml",
+            "Klein sauce Zukedon 250ml",
+            "Klein sauce Yamakake 250ml"
+          ]
+        },
+        {
+          id: "food",
+          title: "Food",
+          col: 2,
+          hasSubCols: false,
+          items: [
+            "Gehackte Erdnüsse",
+            "Cashewnüsse",
+            "Sesam Weiss",
+            "Sesam Schwarz",
+            "Shichimi Togarashi",
+            "Noriblätter 1/1",
+            "Noriblätter 1/2",
+            "Wasabi - 200stk",
+            "Ingwer eingelegt",
+            "Eingelegter Rettich",
+            "Sojasauce - 125stk",
+            "Peperoni Kugeln eingelegt",
+            "Kimchi Ragi",
+            "Nori Furikake",
+            "scharlottenflocken",
+            "Gebratene Paprika",
+            "Algen for Poke",
+            "Tassago Vegi Eier"
+          ]
+        },
+        {
+          id: "food_frisch",
+          title: "Food Frisch",
+          col: 2,
+          hasSubCols: false,
+          items: [
+            "Sushi Reis 4,5 KG",
+            "Curry Noodles",
+            "Japchae Noodles",
+            "Spicy Korean Noodles",
+            "Quinoa 1KG"
+          ]
+        },
+        {
+          id: "ettiketen",
+          title: "Ettiketen",
+          col: 3,
+          hasSubCols: true,
+          items: [
+            "Sushi Inzai",
+            "Sushi Katori",
+            "Sushi Sano",
+            "Sushi Toyama",
+            "Sushi Sakura",
+            "Sushi Kyoto",
+            "Sushi Tama",
+            "Sushi Akita",
+            "Sushi Aomori",
+            "Sushi Kobe",
+            "Sushi Seto",
+            "Sushi Kasai",
+            "Sushi Komaki",
+            "Sushi Yatomi",
+            "Sushi Yokohama",
+            "Sushi Nara",
+            "Sushi Amami",
+            "Sushi Asakura",
+            "Sushi Kamakura",
+            "Sushi Takayama",
+            "Sushi Wakkanai",
+            "Pulled Beef",
+            "Smoked Salmon Salad",
+            "Sashimi Salad",
+            "Chicken Quinoa Salad",
+            "Chirashi Salmon",
+            "Poke Sushi Rice Bowl",
+            "Poke Bowl Shrimp",
+            "Poke Bowl Zuke Don",
+            "Poke Bowl Yamakake",
+            "Poke Bowl Spicy Salmon",
+            "Poke bowl Salmon Teriyaki",
+            "Chicken Curry Noodle",
+            "K. Chicken Japchae",
+            "Spicy Korean Noodles",
+            "Yakisoba Veg.",
+            "Yakisoba Chicken",
+            "Dorayaki Chocolate",
+            "Dorayaki Strawberry",
+            "DUO Mochi Mango",
+            "DUO Mochi Matcha",
+            "DUO Mochi Chocolate",
+            "DUO Mochi Coco-Choco"
+          ]
         }
-      } else {
-        if (modalDe) modalDe.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-xs transition";
-        if (modalBo) modalBo.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
-        if (footerToggle) {
-          footerToggle.textContent = "PDF: DE";
-          footerToggle.className = "px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-extrabold text-xs transition";
+      ],
+      SBB: [
+        {
+          id: "non_food",
+          title: "Non Food",
+          col: 1,
+          hasSubCols: false,
+          items: [
+            "Box 203 - 150stk.",
+            "Box 202 - 150stk.",
+            "Box 205 - 150stk.",
+            "DH8 - 50stk.",
+            "Vegi Sticker 250 stk.",
+            "Yakumizara leer",
+            "Salatschalde 1000ml - 50stk.",
+            "Poke 500ml - 50stk.",
+            "Deckel Saucenschale - 100stk",
+            "Saucenschale - 100stk.",
+            "Stäbchen - 100stk.",
+            "Frischhaltefolie",
+            "Handschuhe XL",
+            "Handschuhe L",
+            "Handschuhe M",
+            "Handschuhe S",
+            "Küchenpapier Ninfea",
+            "Tork Rolle",
+            "Wypall Blaues Papier",
+            "Handdesinfektion",
+            "Handseife",
+            "RelaClean",
+            "Rote Etiketten (Datum)",
+            "Metolabel",
+            "Schwarzes Schneidebrett",
+            "Datumpistole",
+            "Tinte für Metopistole",
+            "Schleifstein",
+            "Bambusmatte",
+            "Grätenzange"
+          ]
+        },
+        {
+          id: "tiefkuehlware",
+          title: "Tiefkühlware",
+          col: 1,
+          hasSubCols: false,
+          items: [
+            "Lachsfilet Norwegen - 10KG",
+            "Tuna Plate - 15KG",
+            "Pulled Beef 500g",
+            "Massago",
+            "Ebi 2L",
+            "Crevetten gekocht",
+            "Räucherlachs",
+            "Wakame Gomae",
+            "Edamame in der Schale",
+            "Edamame geschält",
+            "Plant based shredded BBQ",
+            "Ananas Würfel",
+            "Vuna"
+          ]
+        },
+        {
+          id: "saucen",
+          title: "Saucen",
+          col: 2,
+          hasSubCols: false,
+          items: [
+            "Cocktailsauce 960ml",
+            "Beef Tataki 750ml",
+            "Senfsauce 750ml",
+            "BBQ Sauce 385stk",
+            "Zukedon 750ml",
+            "Yamakake 750ml",
+            "Teriyaki 750ml",
+            "Senf Dill Mayonnaise 385stk",
+            "Shichimi 750ml",
+            "Piniacolada 750ml",
+            "BBQ für Pulled Beef 750ml"
+          ]
+        },
+        {
+          id: "food",
+          title: "Food",
+          col: 2,
+          hasSubCols: false,
+          items: [
+            "Gehackte Erdnüsse",
+            "Cashewnüsse",
+            "Sesam Weiss",
+            "Sesam Schwarz",
+            "Shichimi Togarashi",
+            "Noriblätter 1/1",
+            "Noriblätter 1/2",
+            "Wasabi - 200stk",
+            "Ingwer eingelegt",
+            "Eingelegter Rettich",
+            "Sojasauce - 125stk",
+            "Yakumizara Komplett",
+            "Erdnüsse Wasabi - Nori",
+            "Erdnüsse Coco Flavour",
+            "Siracha Erbsen",
+            "Peperoni eingelegt ganz",
+            "Peperoni eingelegt Kugeln",
+            "Tassago Vegi Eier"
+          ]
+        },
+        {
+          id: "food_frisch",
+          title: "Food Frisch",
+          col: 2,
+          hasSubCols: false,
+          items: [
+            "Nigiris 36stk",
+            "Sushi Reis 4,5 KG",
+            "Curry Noodles",
+            "Japchae Noodles",
+            "Spicy Korean Noodles"
+          ]
+        },
+        {
+          id: "etiketten",
+          title: "Etiketten",
+          col: 3,
+          hasSubCols: true,
+          items: [
+            "Poke Bowl Mix",
+            "Poke Bowl Salmon",
+            "Poke Bowl Smoked Salmon",
+            "Poke Bowl Tuna",
+            "Poke Bowl Vegi",
+            "Poke Pulled Beef",
+            "Piniacolada Crevetten Bowl",
+            "Pulled Beef Salat",
+            "Smoked Salmon Salat",
+            "Aktia",
+            "Narita",
+            "Chiba",
+            "Yokohama",
+            "Tama",
+            "Inzai",
+            "Sakai",
+            "Nara",
+            "Kobe",
+            "Kumuru",
+            "Yatomi",
+            "Seto",
+            "Vutoyama",
+            "Kimitsu",
+            "Spicy Korean Noodles",
+            "Japchae Noodles",
+            "Curry Noodles"
+          ]
+        },
+        {
+          id: "banderollen",
+          title: "Banderollen",
+          col: 3,
+          hasSubCols: false,
+          items: [
+            "202",
+            "203",
+            "205"
+          ]
+        },
+        {
+          id: "ice_tea",
+          title: "Ice Tea",
+          col: 3,
+          hasSubCols: false,
+          items: [
+            "Oolong Tea",
+            "Oishi Green Tea"
+          ]
         }
-      }
-      syncA4Sheet();
-      saveStateToStorage();
-    }
+      ]
+    };
 
-    function togglePdfLanguage() {
-      setPdfLanguage(pdfLang === "de" ? "bo" : "de");
-      showToast(pdfLang === "de" ? "PDF-Sprache: Deutsch (Standard)" : "PDF སྐད་ཡིག: བོད་ཡིག");
-    }
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      const btnDe = document.getElementById("langBtnDe");
-      const btnBo = document.getElementById("langBtnBo");
-      if (lang === "bo") {
-        btnBo.className = "px-2 py-1 rounded-md text-[11px] font-bold bg-red-600 text-white shadow-xs transition";
-        btnDe.className = "px-2 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:text-slate-900 transition";
-      } else {
-        btnDe.className = "px-2 py-1 rounded-md text-[11px] font-bold bg-white text-slate-900 shadow-xs transition";
-        btnBo.className = "px-2 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:text-slate-900 transition";
-      }
-      applyStaticTranslations();
-      renderCategoryPills();
-      renderCategories();
-      updateMeta();
-      updateFilledCounter();
-      saveStateToStorage();
-    }
-
-    function toggleSettingsDrawer(forceState) {
-      const drawer = document.getElementById("settingsDrawer");
-      const chevron = document.getElementById("settingsChevron");
-      const isHidden = drawer.classList.contains("hidden");
-      const shouldOpen = typeof forceState === "boolean" ? forceState : isHidden;
-
-      drawer.classList.toggle("hidden", !shouldOpen);
-      if (chevron) {
-        chevron.style.transform = shouldOpen ? "rotate(180deg)" : "rotate(0deg)";
-      }
-    }
-
-    function applyStaticTranslations() {
-      document.getElementById("settingsBtnLabel").textContent = t("settingsBtn");
-      document.getElementById("closeSettingsBtn").textContent = t("doneBtn");
-      document.getElementById("resetBtnText").textContent = t("resetBtn");
-      document.getElementById("labelLocation").textContent = t("labelLocation");
-      document.getElementById("labelFormType").textContent = t("labelFormType");
-      document.getElementById("radioBestellungText").textContent = t("bestellung");
-      document.getElementById("radioInventarText").textContent = t("inventar");
-      document.getElementById("labelDate").textContent = t("labelDate");
-      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-      document.getElementById("onlyFilledLabel").textContent = t("onlyFilled");
-      document.getElementById("emptyFilterTitle").textContent = t("emptyTitle");
-      document.getElementById("emptyFilterDesc").textContent = t("emptyDesc");
-      document.getElementById("emptyFilterResetBtn").textContent = t("resetFilters");
-      document.getElementById("footerPreviewBtnText").textContent = t("a4Preview");
-      document.getElementById("footerDownloadBtnText").textContent = t("pdfA4");
-      document.getElementById("footerShareBtnText").textContent = t("share");
-      document.getElementById("tabA4Btn").textContent = t("tabA4");
-      document.getElementById("tabListBtn").textContent = t("tabList");
-      document.getElementById("modalCloseFooterBtn").textContent = t("close");
-      document.getElementById("modalCopyBtnText").textContent = t("textBtn");
-      document.getElementById("modalPrintBtnText").textContent = t("printBtn");
-      document.getElementById("modalDownloadBtnText").textContent = t("downloadPdfA4");
-      document.getElementById("modalShareBtnText").textContent = t("sharePdf");
-      document.getElementById("summaryDateLabel").textContent = t("datePrefix");
-      document.getElementById("confirmModalTitle").textContent = t("confirmTitle");
-      document.getElementById("confirmModalDesc").textContent = t("confirmDesc");
-      document.getElementById("confirmCancelBtn").textContent = t("cancel");
-      document.getElementById("confirmActionBtn").textContent = t("resetBtn");
-      const fitText = document.getElementById("a4FitBtnText");
-      if (fitText) fitText.textContent = t("fitPageBtn");
-    }
-
-    // Catalog for Dreispitz & Drachen (Migros)
-    const CATALOG_MIGROS = [
-      {
-        id: "non_food",
-        title: "Non Food",
-        type: "standard",
-        badgeColor: "bg-slate-700",
-        items: [
-          "Partyplatten 50 stk.",
-          "Box 203 - 50 stk.",
-          "Box 202 - 50 stk.",
-          "Box 205 - 50 stk.",
-          "DH8 - 50stk.",
-          "Vegi Sticker 250 stk.",
-          "Yakumizara leer",
-          "Salatschalde 1000ml - 50stk.",
-          "Poke 500ml - 50stk.",
-          "Deckel Saucenschale - 100stk",
-          "Saucenschale - 100stk.",
-          "Stäbchen - 100stk.",
-          "Frischhaltefolie",
-          "Handschuhe L",
-          "Handschuhe M",
-          "Handschuhe S",
-          "Küchenpapier Ninfea",
-          "Tork Rolle",
-          "Handdesinfektion",
-          "Handseife",
-          "Rote Etiketten (Datum)",
-          "Metolabel",
-          "Datumpistole",
-          "Tinte für Metopistole",
-          "Schleifstein",
-          "Bambusmatte"
-        ]
-      },
-      {
-        id: "tiefkuehlware",
-        title: "Tiefkühlware",
-        type: "standard",
-        badgeColor: "bg-sky-700",
-        items: [
-          "Lachsfilet Norwegen - 10KG",
-          "Tuna Plate - 15KG",
-          "Pulled Beef 500g",
-          "Massago",
-          "Ebi 2L",
-          "Crevetten gekocht",
-          "Räucherlachs",
-          "Lachswürfel gekocht",
-          "Yakisoba",
-          "Edamame geschält",
-          "Poulet Brust",
-          "Vuna",
-          "Mochi Choco",
-          "Mochi Mango",
-          "Mochi matcha",
-          "Dorayaki Chocolate",
-          "Dorayaki Strawberry",
-          "Momo beef",
-          "momo chicken",
-          "momo spinat",
-          "momo potato"
-        ]
-      },
-      {
-        id: "saucen",
-        title: "Saucen",
-        type: "standard",
-        badgeColor: "bg-amber-700",
-        items: [
-          "Spicy Yuzu 750ml",
-          "Cocktailsauce 960ml",
-          "Beef Tataki 750ml",
-          "Senfsauce 750ml",
-          "Gomasuce 750ml",
-          "Zukedon 750ml",
-          "Yamakake 750ml",
-          "Teriyaki 750ml",
-          "BBQ Sauce 750ml",
-          "Shichimi 750ml",
-          "Pinacolada 750ml",
-          "Bo-Bun Sauce",
-          "Shrimp Cocktailsauce",
-          "Klein Sauce Teriyaki 250ml",
-          "Klein Sauce Shichimi 250 ml",
-          "Klein sauce Zukedon 250ml",
-          "Klein sauce Yamakake 250ml"
-        ]
-      },
-      {
-        id: "food",
-        title: "Food",
-        type: "standard",
-        badgeColor: "bg-emerald-700",
-        items: [
-          "Gehackte Erdnüsse",
-          "Cashewnusse",
-          "Sesam Weiss",
-          "Sesam Schwarz",
-          "Shichimi Togarashi",
-          "Noriblätter 1/1",
-          "Noriblätter 1/2",
-          "Wasabi - 200stk",
-          "Ingwer eingelegt",
-          "Eingelegter Rettich",
-          "Sojasauce - 125stk",
-          "Peperoni Kugeln eingelegt",
-          "Kimchi Ragi",
-          "Nori Furikake",
-          "Scharlottenflocken",
-          "Gebratene Paprika",
-          "Algen for Poke",
-          "Tassago Vegi Eier"
-        ]
-      },
-      {
-        id: "food_frisch",
-        title: "Food Frisch",
-        type: "standard",
-        badgeColor: "bg-teal-700",
-        items: [
-          "Sushi Reis 4,5 KG",
-          "Curry Noodles",
-          "Japchae Noodles",
-          "Spicy Korean Noodles",
-          "Quinoa 1KG"
-        ]
-      },
-      {
-        id: "ettiketen",
-        title: "Ettiketen",
-        type: "dual", // Top & Boden columns
-        badgeColor: "bg-purple-700",
-        items: [
-          "Sushi Inzai",
-          "Sushi Katori",
-          "Sushi Sano",
-          "Sushi Toyama",
-          "Sushi Sakura",
-          "Sushi Kyoto",
-          "Sushi Tama",
-          "Sushi Akita",
-          "Sushi Aomori",
-          "Sushi Kobe",
-          "Sushi Seto",
-          "Sushi Kasai",
-          "Sushi Komaki",
-          "Sushi Yatomi",
-          "Sushi Yokohama",
-          "Sushi Nara",
-          "Sushi Amami",
-          "Sushi Asakura",
-          "Sushi Kamakura",
-          "Sushi Takayama",
-          "Sushi Wakkanai",
-          "Pulled Beef",
-          "Smoked Salmon Salad",
-          "Sashimi Salad",
-          "Chicken Quinoa Salad",
-          "Chirashi Salmon",
-          "Poke Sushi Rice Bowl",
-          "Poke Bowl Shrimp",
-          "Poke Bowl Zuke Don",
-          "Poke Bowl Yamakake",
-          "Poke Bowl Spicy Salmon",
-          "Poke bowl Salmon Teriyaki",
-          "Chicken Curry Noodle",
-          "K. Chicken Japchae",
-          "Spicy Korean Noodles",
-          "Yakisoba Veg.",
-          "Yakisoba Chicken",
-          "DUO Mochi Mango",
-          "DUO Mochi Matcha",
-          "DUO Mochi Chocolate",
-          "DUO Mochi Coco-Choco",
-          "Dorayaki Chocolate",
-          "Dorayaki Strawberry"
-        ]
-      }
-    ];
-
-    // Catalog for SBB (Bestellung/Inventur Gastro SBB)
-    const CATALOG_SBB = [
-      {
-        id: "non_food",
-        title: "Non Food",
-        type: "standard",
-        badgeColor: "bg-slate-700",
-        items: [
-          "Box 203 - 150stk.",
-          "Box 202 - 150stk.",
-          "Box 205 - 150stk.",
-          "DH8 - 50stk.",
-          "Vegi Sticker 250 stk.",
-          "Yakumizara leer",
-          "Salatschalde 1000ml - 50stk.",
-          "Poke 500ml - 50stk.",
-          "Deckel Saucenschale - 100stk",
-          "Saucenschale - 100stk.",
-          "Stäbchen - 100stk.",
-          "Frischhaltefolie",
-          "Handschuhe XL",
-          "Handschuhe L",
-          "Handschuhe M",
-          "Handschuhe S",
-          "Küchenpapier Ninfea",
-          "Tork Rolle",
-          "Wypall Blaues Papier",
-          "Handdesinfektion",
-          "Handseife",
-          "RelaClean",
-          "Rote Etiketten (Datum)",
-          "Metolabel",
-          "Schwarzes Schneidebrett",
-          "Datumpistole",
-          "Tinte für Metopistole",
-          "Schleifstein",
-          "Bambusmatte",
-          "Grätenzange"
-        ]
-      },
-      {
-        id: "tiefkuehlware",
-        title: "Tiefkühlware",
-        type: "standard",
-        badgeColor: "bg-sky-700",
-        items: [
-          "Lachsfilet Norwegen - 10KG",
-          "Tuna Plate - 15KG",
-          "Pulled Beef 500g",
-          "Massago",
-          "Ebi 2L",
-          "Crevetten gekocht",
-          "Räucherlachs",
-          "Wakame Gomae",
-          "Edamame in der Schale",
-          "Edamame geschält",
-          "Plant based shredded BBQ",
-          "Ananas Würfel",
-          "Vuna"
-        ]
-      },
-      {
-        id: "saucen",
-        title: "Saucen",
-        type: "standard",
-        badgeColor: "bg-amber-700",
-        items: [
-          "Cocktailsauce 960ml",
-          "Beef Tataki 750ml",
-          "Senfsauce 750ml",
-          "BBQ Sauce 385stk",
-          "Zukedon 750ml",
-          "Yamakake 750ml",
-          "Teriyaki 750ml",
-          "Senf Dill Mayonnaise 385stk",
-          "Shichimi 750ml",
-          "Piniacolada 750ml",
-          "BBQ für Pulled Beef 750ml"
-        ]
-      },
-      {
-        id: "food",
-        title: "Food",
-        type: "standard",
-        badgeColor: "bg-emerald-700",
-        items: [
-          "Gehackte Erdnüsse",
-          "Cashewnüsse",
-          "Sesam Weiss",
-          "Sesam Schwarz",
-          "Shichimi Togarashi",
-          "Noriblätter 1/1",
-          "Noriblätter 1/2",
-          "Wasabi - 200stk",
-          "Ingwer eingelegt",
-          "Eingelegter Rettich",
-          "Sojasauce - 125stk",
-          "Yakumizara Komplett",
-          "Erdnüsse Wasabi - Nori",
-          "Erdnüsse Coco Flavour",
-          "Siracha Erbsen",
-          "Peperoni eingelegt ganz",
-          "Peperoni einegelgt Kugeln",
-          "Tassago Vegi Eier"
-        ]
-      },
-      {
-        id: "food_frisch",
-        title: "Food Frisch",
-        type: "standard",
-        badgeColor: "bg-teal-700",
-        items: [
-          "Nigiris 36stk,",
-          "Sushi Reis 4,5 KG",
-          "Curry Noodles",
-          "Japchae Noodles",
-          "Spicy Korean Noodles"
-        ]
-      },
-      {
-        id: "etiketten",
-        title: "Etiketten",
-        type: "dual",
-        badgeColor: "bg-purple-700",
-        items: [
-          "Poke Bowl Mix",
-          "Poke Bowl Salmon",
-          "Poke Bowl Smoked Salmon",
-          "Poke Bowl Tuna",
-          "Poke Bowl Vegi",
-          "Poke Pulled Beef",
-          "Piniacolada Crevetten Bowl",
-          "Pulled Beef Salat",
-          "Smoked Salmon Salat",
-          "Aktia",
-          "Narita",
-          "Chiba",
-          "Yokohama",
-          "Tama",
-          "Inzai",
-          "Sakai",
-          "Nara",
-          "Kobe",
-          "Kumuru",
-          "Yatomi",
-          "Seto",
-          "Vutoyama",
-          "Kimitsu",
-          "Spicy Korean Noodles",
-          "Japchae Noodles",
-          "Curry Noodles"
-        ]
-      },
-      {
-        id: "banderollen",
-        title: "Banderollen",
-        type: "standard",
-        badgeColor: "bg-indigo-700",
-        items: [
-          "202",
-          "203",
-          "205"
-        ]
-      },
-      {
-        id: "ice_tea",
-        title: "Ice Tea",
-        type: "standard",
-        badgeColor: "bg-cyan-700",
-        items: [
-          "Oolong Tea",
-          "Oishi Green Tea"
-        ]
-      }
-    ];
+    // App State
+    const STORAGE_KEY = "sushi_corner_form_v4";
+    let currentLang = "de";
+    let pdfLang = "de"; // PDF defaults strictly to German unless user explicitly switches to Tibetan
+    let currentLocation = "Dreispitz";
+    let currentFormType = "Bestellung";
+    let activeCategory = "all";
+    let quantities = {};
+    let currentModalTab = "list";
+    let a4ZoomMode = "fit"; // 'fit' or numeric scale (e.g., 1.0, 1.2)
+    let settingsOpen = false;
 
     function getActiveCatalog() {
-      const loc = document.querySelector('input[name="location"]:checked')?.value || "Dreispitz";
-      return loc === "SBB" ? CATALOG_SBB : CATALOG_MIGROS;
+      return currentLocation === "SBB" ? CATALOGS.SBB : CATALOGS.MIGROS;
     }
 
-    // State object: key -> { qty } or { top, boden }
-    let quantitiesByGroup = {
-      migros: {},
-      sbb: {}
-    };
-    let activeCategoryFilter = "all"; // "all" or specific cat.id for quick mobile navigation
-    const STORAGE_KEY = "migros_sushi_corner_form_v2";
-
-    function getActiveGroupKey() {
-      const loc = document.querySelector('input[name="location"]:checked')?.value || "Dreispitz";
-      return loc === "SBB" ? "sbb" : "migros";
+    function t(key) {
+      return UI_STRINGS[currentLang][key] || UI_STRINGS.de[key] || key;
     }
 
-    function getQuantities() {
-      const group = getActiveGroupKey();
-      if (!quantitiesByGroup[group]) quantitiesByGroup[group] = {};
-      return quantitiesByGroup[group];
+    function tp(key) {
+      return UI_STRINGS[pdfLang][key] || UI_STRINGS.de[key] || key;
     }
 
-    // Helper to build unique key
-    function makeKey(catId, itemName) {
-      return `${catId}__${itemName}`;
+    function toggleSettingsDrawer() {
+      settingsOpen = !settingsOpen;
+      const drawer = document.getElementById("settingsDrawer");
+      const btn = document.getElementById("settingsToggleBtn");
+      if (settingsOpen) {
+        drawer.classList.remove("hidden");
+        btn.classList.add("bg-slate-900", "text-white", "border-slate-900");
+        btn.classList.remove("bg-slate-100", "text-slate-700", "border-slate-200/80");
+      } else {
+        drawer.classList.add("hidden");
+        btn.classList.remove("bg-slate-900", "text-white", "border-slate-900");
+        btn.classList.add("bg-slate-100", "text-slate-700", "border-slate-200/80");
+      }
     }
 
-    function saveStateToStorage() {
+    function toggleQuickLang() {
+      setLanguage(currentLang === "de" ? "bo" : "de");
+    }
+
+    function updateCompactSubtitle() {
+      const formLabel = currentFormType === "Bestellung" ? t("bestellung") : t("inventar");
+      const dateStr = formatDisplayDate(document.getElementById("orderDate").value);
+      document.getElementById("compactSubtitle").textContent = `${currentLocation} • ${formLabel} • ${dateStr}`;
+    }
+
+    function saveStateToLocal() {
       try {
-        const meta = getMeta();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          quantitiesByGroup,
-          location: meta.location,
-          formType: meta.formType,
-          rawDate: meta.rawDate,
+        const payload = {
           lang: currentLang,
-          pdfLang
-        }));
-      } catch (e) {}
+          location: currentLocation,
+          formType: currentFormType,
+          date: document.getElementById("orderDate").value,
+          quantities
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
     }
 
-    function loadStateFromStorage() {
+    function loadStateFromLocal() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) return;
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === "object") {
-          if (parsed.quantitiesByGroup) quantitiesByGroup = parsed.quantitiesByGroup;
-          if (parsed.location) {
-            const locEl = document.querySelector(`input[name="location"][value="${parsed.location}"]`);
-            if (locEl) locEl.checked = true;
-          }
-          if (parsed.formType) {
-            const typeEl = document.querySelector(`input[name="formType"][value="${parsed.formType}"]`);
-            if (typeEl) typeEl.checked = true;
-          }
-          if (parsed.rawDate) {
-            document.getElementById("orderDate").value = parsed.rawDate;
-          }
-          if (parsed.lang === "bo" || parsed.lang === "de") {
-            currentLang = parsed.lang;
-          }
-          if (parsed.pdfLang === "bo" || parsed.pdfLang === "de") {
-            pdfLang = parsed.pdfLang;
-          }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed.lang === "de" || parsed.lang === "bo") {
+          currentLang = parsed.lang;
         }
-      } catch (e) {}
-    }
-
-    // Initialize app on load
-    document.addEventListener("DOMContentLoaded", () => {
-      loadStateFromStorage();
-      const dateInput = document.getElementById("orderDate");
-      if (!dateInput.value) {
-        dateInput.value = "2026-12-04";
+        if (parsed.location === "Dreispitz" || parsed.location === "Drachen" || parsed.location === "SBB") {
+          currentLocation = parsed.location;
+        }
+        if (parsed.formType === "Bestellung" || parsed.formType === "Inventar") {
+          currentFormType = parsed.formType;
+        }
+        if (parsed.date) {
+          document.getElementById("orderDate").value = parsed.date;
+        }
+        if (parsed.quantities && typeof parsed.quantities === "object") {
+          quantities = parsed.quantities;
+        }
+        return true;
+      } catch (e) {
+        return false;
       }
-      setPdfLanguage(pdfLang);
-      setLanguage(currentLang);
-    });
-
-    function onLocationChange() {
-      activeCategoryFilter = "all";
-      renderCategoryPills();
-      renderCategories();
-      updateMeta();
-      updateFilledCounter();
     }
 
-    function getMeta() {
-      const location = document.querySelector('input[name="location"]:checked')?.value || "Dreispitz";
-      const formType = document.querySelector('input[name="formType"]:checked')?.value || "Bestellung";
-      const rawDate = document.getElementById("orderDate").value || "2026-12-04";
-      // Format YYYY-MM-DD to DD.MM.YYYY for German display
-      const parts = rawDate.split("-");
-      const formattedDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : rawDate;
-      return { location, formType, rawDate, formattedDate };
-    }
+    function setLanguage(lang, skipSave = false) {
+      currentLang = lang;
+      const btnDe = document.getElementById("btnLangDe");
+      const btnBo = document.getElementById("btnLangBo");
 
-    function updateMeta() {
-      const { location, formType, formattedDate } = getMeta();
-      const displayType = formType === "Bestellung" ? t("bestellung") : t("inventar");
-      const compactEl = document.getElementById("compactMetaSummary");
-      if (compactEl) {
-        compactEl.textContent = `${location} • ${displayType} • ${formattedDate}`;
+      if (lang === "de") {
+        btnDe.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs";
+        btnBo.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+      } else {
+        btnBo.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs";
+        btnDe.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
       }
-      saveStateToStorage();
-      syncA4Sheet();
+
+      document.getElementById("quickLangBtn").textContent = t("quickLangSwitch");
+      document.getElementById("lblLanguage").textContent = t("langLabel");
+      document.getElementById("lblLocation").textContent = t("locationLabel");
+      document.getElementById("lblFormType").textContent = t("formTypeLabel");
+      document.getElementById("lblDate").textContent = t("dateLabel");
+      document.getElementById("btnBestellung").textContent = t("bestellung");
+      document.getElementById("btnInventar").textContent = t("inventar");
+      document.getElementById("resetBtnText").textContent = t("reset");
+      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+      document.getElementById("onlyFilledLabel").textContent = t("onlyFilled");
+      document.getElementById("bottomSummaryLabel").textContent = t("selectedPositions");
+      document.getElementById("itemsUnitLabel").textContent = t("articles");
+      document.getElementById("qtyUnitLabel").textContent = t("pcs");
+      document.getElementById("previewBtnText").textContent = t("preview");
+      document.getElementById("shareBtnText").textContent = t("share");
+      document.getElementById("tabListView").textContent = t("listView");
+      document.getElementById("tabA4View").textContent = t("a4View");
+      document.getElementById("fitA4Label").textContent = t("fitPage");
+      document.getElementById("modalCopyBtnText").textContent = t("copyText");
+      document.getElementById("modalPrintBtnText").textContent = t("printA4");
+      document.getElementById("modalDownloadBtnText").textContent = t("downloadPdf");
+      document.getElementById("modalShareBtnText").textContent = t("sharePdf");
+      document.getElementById("confirmTitle").textContent = t("confirmTitle");
+      document.getElementById("confirmDesc").textContent = t("confirmDesc");
+      document.getElementById("confirmCancelBtn").textContent = t("cancel");
+      document.getElementById("confirmProceedBtn").textContent = t("proceed");
+
+      updateCompactSubtitle();
+      renderCategoryTabs();
+      renderForm();
+      if (!skipSave) saveStateToLocal();
     }
 
-    function selectCategoryFilter(catId) {
-      activeCategoryFilter = catId;
-      renderCategoryPills();
-      renderCategories();
+    function setPdfLang(lang) {
+      pdfLang = lang;
+      const btnDe = document.getElementById("pdfLangDeBtn");
+      const btnBo = document.getElementById("pdfLangBoBtn");
+      if (lang === "de") {
+        btnDe.className = "px-2 py-1 rounded-lg bg-slate-900 text-white shadow-xs transition";
+        btnBo.className = "px-2 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition";
+      } else {
+        btnBo.className = "px-2 py-1 rounded-lg bg-slate-900 text-white shadow-xs transition";
+        btnDe.className = "px-2 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition";
+      }
+
+      if (!document.getElementById("summaryModal").classList.contains("hidden")) {
+        openSummaryModal(currentModalTab === "a4");
+      }
+    }
+
+    function setLocation(loc, skipSave = false) {
+      currentLocation = loc;
+      const btnDreispitz = document.getElementById("btnDreispitz");
+      const btnDrachen = document.getElementById("btnDrachen");
+      const btnSBB = document.getElementById("btnSBB");
+      const activeCls = "py-1.5 px-2 rounded-lg text-xs font-bold transition bg-orange-600 text-white shadow-xs";
+      const inactiveCls = "py-1.5 px-2 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+
+      btnDreispitz.className = loc === "Dreispitz" ? activeCls : inactiveCls;
+      btnDrachen.className = loc === "Drachen" ? activeCls : inactiveCls;
+      btnSBB.className = loc === "SBB" ? activeCls : inactiveCls;
+
+      const catalog = getActiveCatalog();
+      if (activeCategory !== "all" && !catalog.some(c => c.id === activeCategory)) {
+        activeCategory = "all";
+      }
+
+      updateCompactSubtitle();
+      renderCategoryTabs();
+      renderForm();
+      updateTotals();
+      if (!skipSave) saveStateToLocal();
+    }
+
+    function setFormType(type, skipSave = false) {
+      currentFormType = type;
+      const btnBestellung = document.getElementById("btnBestellung");
+      const btnInventar = document.getElementById("btnInventar");
+      if (type === "Bestellung") {
+        btnBestellung.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs";
+        btnInventar.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+      } else {
+        btnInventar.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs";
+        btnBestellung.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+      }
+      updateCompactSubtitle();
+      if (!skipSave) saveStateToLocal();
+    }
+
+    function onDateChange() {
+      updateCompactSubtitle();
+      saveStateToLocal();
+    }
+
+    function setActiveCategory(catId) {
+      activeCategory = catId;
+      renderCategoryTabs();
+      renderForm();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderCategoryPills() {
-      const container = document.getElementById("categoryPills");
-      const allActive = activeCategoryFilter === "all";
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return "";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function getItemKey(catId, idx, sub = "") {
+      return sub ? `${currentLocation}__${catId}_${idx}_${sub}` : `${currentLocation}__${catId}_${idx}`;
+    }
+
+    function getCategoryStats(cat) {
+      let filledCount = 0;
+      let totalSum = 0;
+      cat.items.forEach((_, idx) => {
+        if (cat.hasSubCols) {
+          const top = quantities[getItemKey(cat.id, idx, "top")] || 0;
+          const boden = quantities[getItemKey(cat.id, idx, "boden")] || 0;
+          if (top > 0 || boden > 0) filledCount++;
+          totalSum += top + boden;
+        } else {
+          const val = quantities[getItemKey(cat.id, idx)] || 0;
+          if (val > 0) filledCount++;
+          totalSum += val;
+        }
+      });
+      return { filledCount, totalSum };
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      if (!container) return;
+
       const catalog = getActiveCatalog();
-      const allBtn = `
-        <button
-          type="button"
-          onclick="selectCategoryFilter('all')"
-          class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${allActive ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
-        >
-          <span>${t("allCat")}</span>
+      let totalFilled = 0;
+      catalog.forEach(c => { totalFilled += getCategoryStats(c).filledCount; });
+
+      let html = `
+        <button type="button" onclick="setActiveCategory('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
+          activeCategory === "all"
+            ? "bg-slate-900 text-white shadow-xs"
+            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+        }">
+          <span>${t("allTab")}</span>
+          ${totalFilled > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] ${activeCategory === "all" ? "bg-orange-500 text-white" : "bg-orange-100 text-orange-700"}">${totalFilled}</span>` : ""}
         </button>
       `;
 
-      const catBtns = catalog.map(cat => {
-        const isActive = activeCategoryFilter === cat.id;
-        return `
-          <button
-            type="button"
-            onclick="selectCategoryFilter('${cat.id}')"
-            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${isActive ? 'bg-orange-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-orange-100 hover:text-orange-700'}"
-          >
-            <span>${getCatLabel(cat)}</span>
-            <span id="pill-count-${cat.id}" class="hidden px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white text-orange-600' : 'bg-orange-600 text-white'} text-[10px] font-extrabold">0</span>
+      catalog.forEach(cat => {
+        const stats = getCategoryStats(cat);
+        const isActive = activeCategory === cat.id;
+        const shortCatName = currentLang === "bo" ? (CATEGORY_BO[cat.title] || cat.title).split(" (")[0] : cat.title;
+        html += `
+          <button type="button" onclick="setActiveCategory('${cat.id}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
+            isActive
+              ? "bg-orange-600 text-white shadow-xs"
+              : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+          }">
+            <span>${shortCatName}</span>
+            ${stats.filledCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${isActive ? "bg-white text-orange-700" : "bg-orange-100 text-orange-700"}">${stats.filledCount}</span>` : ""}
           </button>
         `;
-      }).join("");
+      });
 
-      container.innerHTML = allBtn + catBtns;
-      updateFilledCounter();
+      container.innerHTML = html;
     }
 
-    function isItemFilled(catType, key) {
-      const quantities = getQuantities();
-      const entry = quantities[key];
-      if (!entry) return false;
-      if (catType === "dual") {
-        return (Number(entry.top) > 0) || (Number(entry.boden) > 0);
-      }
-      return Number(entry.qty) > 0;
-    }
-
-    function renderCategories() {
-      const searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
-      const onlyFilled = document.getElementById("onlyFilledToggle").checked;
+    function renderForm() {
+      const container = document.getElementById("formContainer");
+      const searchInput = document.getElementById("searchInput");
       const clearBtn = document.getElementById("clearSearchBtn");
-      clearBtn.classList.toggle("hidden", searchQuery.length === 0);
-
-      const container = document.getElementById("categoriesContainer");
+      const onlyFilled = document.getElementById("onlyFilledCheckbox").checked;
+      const query = searchInput.value.trim().toLowerCase();
       const catalog = getActiveCatalog();
-      const quantities = getQuantities();
-      let totalVisibleItems = 0;
 
-      // If user types in search box, search across all categories automatically
-      const effectiveCatFilter = searchQuery.length > 0 ? "all" : activeCategoryFilter;
+      if (query.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
 
-      const html = catalog.map((cat, catIndex) => {
-        if (effectiveCatFilter !== "all" && cat.id !== effectiveCatFilter) return "";
+      let html = "";
+      let visibleSections = 0;
 
-        const filteredItems = cat.items.filter(itemName => {
-          const key = makeKey(cat.id, itemName);
-          const boLabel = getItemLabel(itemName).toLowerCase();
-          const boCat = getCatLabel(cat).toLowerCase();
-          const matchesSearch = !searchQuery || itemName.toLowerCase().includes(searchQuery) || boLabel.includes(searchQuery) || cat.title.toLowerCase().includes(searchQuery) || boCat.includes(searchQuery);
-          const matchesFilled = !onlyFilled || isItemFilled(cat.type, key);
-          return matchesSearch && matchesFilled;
-        });
+      catalog.forEach((cat, catIndex) => {
+        if (!query && activeCategory !== "all" && activeCategory !== cat.id) {
+          return;
+        }
 
-        if (filteredItems.length === 0) return "";
-        totalVisibleItems += filteredItems.length;
+        const filteredItems = cat.items
+          .map((name, idx) => ({ name, boName: getItemLabel(name, "bo"), idx }))
+          .filter(item => {
+            const matchesSearch =
+              item.name.toLowerCase().includes(query) ||
+              item.boName.toLowerCase().includes(query);
+            if (!matchesSearch) return false;
+            if (!onlyFilled) return true;
+            if (cat.hasSubCols) {
+              const top = quantities[getItemKey(cat.id, item.idx, "top")] || 0;
+              const boden = quantities[getItemKey(cat.id, item.idx, "boden")] || 0;
+              return top > 0 || boden > 0;
+            } else {
+              return (quantities[getItemKey(cat.id, item.idx)] || 0) > 0;
+            }
+          });
 
-        const isDual = cat.type === "dual";
+        if (filteredItems.length === 0) return;
+        visibleSections++;
 
-        const rowsHtml = filteredItems.map(itemName => {
-          const key = makeKey(cat.id, itemName);
-          const safeKey = key.replace(/"/g, '&quot;');
-          const entry = quantities[key] || {};
-          const filled = isItemFilled(cat.type, key);
-          const displayName = getItemLabel(itemName);
-          const showSubDe = currentLang === "bo" && displayName !== itemName;
+        const stats = getCategoryStats(cat);
+        const catDisplayTitle = getCatLabel(cat.title);
 
-          if (!isDual) {
-            const val = entry.qty > 0 ? entry.qty : "";
-            return `
-              <div id="row-${safeKey}" class="flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 transition-colors ${filled ? 'bg-orange-50/80' : 'hover:bg-slate-50'}">
-                <div class="flex-1 min-w-0 pr-1" onclick="adjustQty('${safeKey}', 'qty', 1)">
-                  <span class="block text-[15px] sm:text-sm leading-snug ${filled ? 'text-slate-900 font-bold' : 'text-slate-800 font-medium'} break-words">${displayName}</span>
-                  ${showSubDe ? `<span class="block text-[11px] text-slate-400 font-normal">${itemName}</span>` : ''}
+        html += `
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <h2 class="text-sm sm:text-base font-extrabold tracking-wide truncate">${catDisplayTitle}</h2>
+                ${stats.filledCount > 0 ? `<span class="shrink-0 text-[11px] font-bold bg-orange-500 text-white px-2 py-0.5 rounded-full">${stats.filledCount}</span>` : ""}
+              </div>
+              ${
+                cat.hasSubCols
+                  ? `<div class="flex items-center gap-4 sm:gap-8 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-300 pr-2 shrink-0">
+                      <span class="w-24 text-center">Top</span>
+                      <span class="w-24 text-center">Boden</span>
+                    </div>`
+                  : `<span class="text-xs font-medium text-slate-400 shrink-0">${filteredItems.length}</span>`
+              }
+            </div>
+            <div class="divide-y divide-slate-100">
+        `;
+
+        filteredItems.forEach(item => {
+          const primaryName = getItemLabel(item.name);
+          const secondaryName = currentLang === "bo" && item.boName !== item.name ? item.name : "";
+
+          if (!cat.hasSubCols) {
+            const key = getItemKey(cat.id, item.idx);
+            const val = quantities[key] || 0;
+            const activeRowClass = val > 0 ? "bg-orange-50/75" : "hover:bg-slate-50/70";
+            const activeInputClass = val > 0 ? "border-orange-500 bg-orange-50 text-orange-700 font-extrabold" : "border-slate-200 bg-white text-slate-700";
+
+            html += `
+              <div id="row_${key}" class="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 transition-colors ${activeRowClass}">
+                <div class="min-w-0 flex-1 pr-1">
+                  <div class="text-sm sm:text-base font-semibold text-slate-800 leading-snug break-words">${primaryName}</div>
+                  ${secondaryName ? `<div class="text-[11px] text-slate-400 font-medium truncate">${secondaryName}</div>` : ""}
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onclick="adjustQty('${safeKey}', 'qty', -1)"
-                    class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 active:bg-slate-300 text-slate-700 font-bold text-xl flex items-center justify-center transition select-none"
-                    aria-label="Menge verringern"
-                  >−</button>
-                  <input
-                    type="number"
-                    min="0"
-                    inputmode="numeric"
-                    pattern="[0-9]*"
-                    placeholder="0"
-                    value="${val}"
+                  <button type="button" onclick="adjustQty('${key}', -1)" aria-label="Minus" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-xl flex items-center justify-center transition select-none">
+                    &minus;
+                  </button>
+                  <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" id="inp_${key}" value="${val > 0 ? val : ""}" placeholder="0"
                     onfocus="this.select()"
-                    oninput="setQty('${safeKey}', 'qty', this.value)"
-                    class="w-16 h-11 text-center rounded-xl border-2 ${filled ? 'border-orange-500 bg-white text-orange-700 font-extrabold' : 'border-slate-200 bg-slate-50 text-slate-800 font-bold'} text-base focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition"
-                  />
-                  <button
-                    type="button"
-                    onclick="adjustQty('${safeKey}', 'qty', 1)"
-                    class="w-11 h-11 rounded-xl bg-orange-100 hover:bg-orange-200 active:scale-95 active:bg-orange-300 text-orange-700 font-bold text-xl flex items-center justify-center transition select-none"
-                    aria-label="Menge erhöhen"
-                  >+</button>
+                    onchange="setQty('${key}', this.value)"
+                    oninput="setQty('${key}', this.value)"
+                    class="w-14 h-11 text-center rounded-xl border text-base font-bold focus:outline-none focus:ring-2 focus:ring-orange-500 transition ${activeInputClass}" />
+                  <button type="button" onclick="adjustQty('${key}', 1)" aria-label="Plus" class="w-11 h-11 rounded-xl bg-orange-100 hover:bg-orange-200 active:scale-95 text-orange-700 font-bold text-xl flex items-center justify-center transition select-none">
+                    +
+                  </button>
                 </div>
               </div>
             `;
           } else {
-            // Dual column for Ettiketen (Top & Boden) - large touch targets for mobile
-            const topVal = entry.top > 0 ? entry.top : "";
-            const bodenVal = entry.boden > 0 ? entry.boden : "";
-            return `
-              <div id="row-${safeKey}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3.5 transition-colors ${filled ? 'bg-purple-50/70' : 'hover:bg-slate-50'}">
-                <div class="flex-1 min-w-0">
-                  <span class="block text-[15px] sm:text-sm leading-snug ${filled ? 'text-slate-900 font-bold' : 'text-slate-800 font-medium'} break-words">${displayName}</span>
-                  ${showSubDe ? `<span class="block text-[11px] text-slate-400 font-normal">${itemName}</span>` : ''}
+            const keyTop = getItemKey(cat.id, item.idx, "top");
+            const keyBoden = getItemKey(cat.id, item.idx, "boden");
+            const valTop = quantities[keyTop] || 0;
+            const valBoden = quantities[keyBoden] || 0;
+            const isActive = valTop > 0 || valBoden > 0;
+            const activeRowClass = isActive ? "bg-orange-50/75" : "hover:bg-slate-50/70";
+            const topInputClass = valTop > 0 ? "border-orange-500 bg-orange-50 text-orange-700 font-extrabold" : "border-slate-200 bg-white text-slate-700";
+            const bodenInputClass = valBoden > 0 ? "border-orange-500 bg-orange-50 text-orange-700 font-extrabold" : "border-slate-200 bg-white text-slate-700";
+
+            html += `
+              <div id="row_${cat.id}_${item.idx}" class="px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors ${activeRowClass}">
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm sm:text-base font-semibold text-slate-800 leading-snug break-words">${primaryName}</div>
+                  ${secondaryName ? `<div class="text-[11px] text-slate-400 font-medium truncate">${secondaryName}</div>` : ""}
                 </div>
-                <div class="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 shrink-0">
-                  <!-- Top Stepper -->
-                  <div class="flex flex-col items-center bg-white/80 p-1.5 rounded-xl border border-slate-200/80 sm:border-none sm:bg-transparent sm:p-0">
-                    <span class="sm:hidden text-[11px] font-extrabold uppercase tracking-wider text-purple-700 mb-1">${t("topHeader")}</span>
+                <div class="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-5 shrink-0">
+                  <!-- Top Control -->
+                  <div class="flex items-center justify-between sm:justify-start gap-1 bg-slate-50 sm:bg-transparent p-1.5 sm:p-0 rounded-xl border border-slate-100 sm:border-0">
+                    <span class="sm:hidden text-[11px] font-bold uppercase text-slate-500 pl-1">Top</span>
                     <div class="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onclick="adjustQty('${safeKey}', 'top', -1)"
-                        class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center transition select-none"
-                        aria-label="Top verringern"
-                      >−</button>
-                      <input
-                        type="number"
-                        min="0"
-                        inputmode="numeric"
-                        pattern="[0-9]*"
-                        placeholder="0"
-                        value="${topVal}"
+                      <button type="button" onclick="adjustQty('${keyTop}', -1)" class="w-10 h-10 rounded-xl bg-slate-200/80 sm:bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center select-none">&minus;</button>
+                      <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" id="inp_${keyTop}" value="${valTop > 0 ? valTop : ""}" placeholder="0"
                         onfocus="this.select()"
-                        oninput="setQty('${safeKey}', 'top', this.value)"
-                        class="w-14 h-10 text-center rounded-xl border-2 ${entry.top > 0 ? 'border-purple-500 bg-white text-purple-700 font-extrabold' : 'border-slate-200 bg-slate-50 text-slate-800 font-bold'} text-base focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition"
-                      />
-                      <button
-                        type="button"
-                        onclick="adjustQty('${safeKey}', 'top', 1)"
-                        class="w-10 h-10 rounded-xl bg-purple-100 hover:bg-purple-200 active:scale-95 text-purple-700 font-bold text-lg flex items-center justify-center transition select-none"
-                        aria-label="Top erhöhen"
-                      >+</button>
+                        onchange="setQty('${keyTop}', this.value)"
+                        oninput="setQty('${keyTop}', this.value)"
+                        class="w-12 h-10 text-center rounded-xl border text-base font-bold focus:outline-none focus:ring-2 focus:ring-orange-500 transition ${topInputClass}" />
+                      <button type="button" onclick="adjustQty('${keyTop}', 1)" class="w-10 h-10 rounded-xl bg-orange-100 hover:bg-orange-200 active:scale-95 text-orange-700 font-bold text-lg flex items-center justify-center select-none">+</button>
                     </div>
                   </div>
-
-                  <!-- Boden Stepper -->
-                  <div class="flex flex-col items-center bg-white/80 p-1.5 rounded-xl border border-slate-200/80 sm:border-none sm:bg-transparent sm:p-0">
-                    <span class="sm:hidden text-[11px] font-extrabold uppercase tracking-wider text-purple-700 mb-1">${t("bodenHeader")}</span>
+                  <!-- Boden Control -->
+                  <div class="flex items-center justify-between sm:justify-start gap-1 bg-slate-50 sm:bg-transparent p-1.5 sm:p-0 rounded-xl border border-slate-100 sm:border-0">
+                    <span class="sm:hidden text-[11px] font-bold uppercase text-slate-500 pl-1">Boden</span>
                     <div class="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onclick="adjustQty('${safeKey}', 'boden', -1)"
-                        class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center transition select-none"
-                        aria-label="Boden verringern"
-                      >−</button>
-                      <input
-                        type="number"
-                        min="0"
-                        inputmode="numeric"
-                        pattern="[0-9]*"
-                        placeholder="0"
-                        value="${bodenVal}"
+                      <button type="button" onclick="adjustQty('${keyBoden}', -1)" class="w-10 h-10 rounded-xl bg-slate-200/80 sm:bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center select-none">&minus;</button>
+                      <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" id="inp_${keyBoden}" value="${valBoden > 0 ? valBoden : ""}" placeholder="0"
                         onfocus="this.select()"
-                        oninput="setQty('${safeKey}', 'boden', this.value)"
-                        class="w-14 h-10 text-center rounded-xl border-2 ${entry.boden > 0 ? 'border-purple-500 bg-white text-purple-700 font-extrabold' : 'border-slate-200 bg-slate-50 text-slate-800 font-bold'} text-base focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition"
-                      />
-                      <button
-                        type="button"
-                        onclick="adjustQty('${safeKey}', 'boden', 1)"
-                        class="w-10 h-10 rounded-xl bg-purple-100 hover:bg-purple-200 active:scale-95 text-purple-700 font-bold text-lg flex items-center justify-center transition select-none"
-                        aria-label="Boden erhöhen"
-                      >+</button>
+                        onchange="setQty('${keyBoden}', this.value)"
+                        oninput="setQty('${keyBoden}', this.value)"
+                        class="w-12 h-10 text-center rounded-xl border text-base font-bold focus:outline-none focus:ring-2 focus:ring-orange-500 transition ${bodenInputClass}" />
+                      <button type="button" onclick="adjustQty('${keyBoden}', 1)" class="w-10 h-10 rounded-xl bg-orange-100 hover:bg-orange-200 active:scale-95 text-orange-700 font-bold text-lg flex items-center justify-center select-none">+</button>
                     </div>
                   </div>
                 </div>
               </div>
             `;
           }
-        }).join("");
-
-        // Next category button when viewing a single category tab on mobile
-        const nextCat = catalog[catIndex + 1];
-        const nextBtnHtml = (effectiveCatFilter !== "all" && nextCat) ? `
-          <div class="p-3 bg-slate-50 border-t border-slate-200 flex justify-end">
-            <button type="button" onclick="selectCategoryFilter('${nextCat.id}')" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 transition">
-              <span>${t("nextTo")} ${getCatLabel(nextCat)}</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-            </button>
-          </div>
-        ` : "";
-
-        return `
-          <section id="cat-section-${cat.id}" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <!-- Category Header -->
-            <div class="px-4 py-3 ${cat.badgeColor} text-white flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold tracking-wide">${getCatLabel(cat)}</h2>
-                <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full font-medium">${filteredItems.length}</span>
-              </div>
-              ${isDual ? `
-                <div class="hidden sm:flex items-center gap-20 pr-8 text-xs font-bold uppercase tracking-wider text-white/90">
-                  <span>${t("topHeader")}</span>
-                  <span>${t("bodenHeader")}</span>
-                </div>
-              ` : `
-                <span class="text-xs font-semibold uppercase tracking-wider text-white/80 pr-4">${t("qtyHeader")}</span>
-              `}
-            </div>
-
-            <!-- Items List -->
-            <div class="divide-y divide-slate-100">
-              ${rowsHtml}
-            </div>
-            ${nextBtnHtml}
-          </section>
-        `;
-      }).join("");
-
-      container.innerHTML = html;
-      document.getElementById("emptyFilterState").classList.toggle("hidden", totalVisibleItems > 0);
-    }
-
-    function adjustQty(key, field, delta) {
-      const quantities = getQuantities();
-      if (!quantities[key]) quantities[key] = {};
-      const current = Number(quantities[key][field]) || 0;
-      const next = Math.max(0, current + delta);
-      if (next === 0) {
-        delete quantities[key][field];
-      } else {
-        quantities[key][field] = next;
-      }
-      cleanEmptyEntry(key);
-      updateRowUI(key);
-      updateFilledCounter();
-      saveStateToStorage();
-      syncA4Sheet();
-    }
-
-    function setQty(key, field, rawVal) {
-      const quantities = getQuantities();
-      if (!quantities[key]) quantities[key] = {};
-      const parsed = parseInt(rawVal, 10);
-      if (isNaN(parsed) || parsed <= 0) {
-        delete quantities[key][field];
-      } else {
-        quantities[key][field] = parsed;
-      }
-      cleanEmptyEntry(key);
-      updateRowUI(key, true);
-      updateFilledCounter();
-      saveStateToStorage();
-      syncA4Sheet();
-    }
-
-    function cleanEmptyEntry(key) {
-      const quantities = getQuantities();
-      const entry = quantities[key];
-      if (!entry) return;
-      const hasQty = Number(entry.qty) > 0;
-      const hasTop = Number(entry.top) > 0;
-      const hasBoden = Number(entry.boden) > 0;
-      if (!hasQty && !hasTop && !hasBoden) {
-        delete quantities[key];
-      }
-    }
-
-    function updateRowUI(key, skipInputValueUpdate = false) {
-      const row = document.getElementById(`row-${key}`);
-      if (!row) return;
-      const quantities = getQuantities();
-      const isDual = key.startsWith("ettiketen__") || key.startsWith("etiketten__");
-      const entry = quantities[key] || {};
-      const filled = isItemFilled(isDual ? "dual" : "standard", key);
-
-      const labelSpan = row.querySelector("span");
-      if (labelSpan) {
-        labelSpan.className = `text-[15px] sm:text-sm leading-snug ${filled ? 'text-slate-900 font-bold' : 'text-slate-800 font-medium'} break-words`;
-      }
-
-      if (!isDual) {
-        row.className = `flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 transition-colors ${filled ? 'bg-orange-50/80' : 'hover:bg-slate-50'}`;
-        const input = row.querySelector('input[type="number"]');
-        if (input) {
-          if (!skipInputValueUpdate) {
-            input.value = entry.qty > 0 ? entry.qty : "";
-          }
-          input.className = `w-16 h-11 text-center rounded-xl border-2 ${filled ? 'border-orange-500 bg-white text-orange-700 font-extrabold' : 'border-slate-200 bg-slate-50 text-slate-800 font-bold'} text-base focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition`;
-        }
-      } else {
-        row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3.5 transition-colors ${filled ? 'bg-purple-50/70' : 'hover:bg-slate-50'}`;
-        const inputs = row.querySelectorAll('input[type="number"]');
-        if (inputs.length === 2) {
-          if (!skipInputValueUpdate) {
-            inputs[0].value = entry.top > 0 ? entry.top : "";
-            inputs[1].value = entry.boden > 0 ? entry.boden : "";
-          }
-          inputs[0].className = `w-14 h-10 text-center rounded-xl border-2 ${entry.top > 0 ? 'border-purple-500 bg-white text-purple-700 font-extrabold' : 'border-slate-200 bg-slate-50 text-slate-800 font-bold'} text-base focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition`;
-          inputs[1].className = `w-14 h-10 text-center rounded-xl border-2 ${entry.boden > 0 ? 'border-purple-500 bg-white text-purple-700 font-extrabold' : 'border-slate-200 bg-slate-50 text-slate-800 font-bold'} text-base focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white transition`;
-        }
-      }
-
-      // If "Only filled" filter is active and item became empty, re-render list
-      if (document.getElementById("onlyFilledToggle").checked && !filled) {
-        renderCategories();
-      }
-    }
-
-    function updateFilledCounter() {
-      let totalFilled = 0;
-      const catalog = getActiveCatalog();
-      catalog.forEach(cat => {
-        let catCount = 0;
-        cat.items.forEach(itemName => {
-          if (isItemFilled(cat.type, makeKey(cat.id, itemName))) {
-            catCount++;
-            totalFilled++;
-          }
         });
-        const pillBadge = document.getElementById(`pill-count-${cat.id}`);
-        if (pillBadge) {
-          pillBadge.textContent = catCount;
-          pillBadge.classList.toggle("hidden", catCount === 0);
+
+        html += `</div>`;
+
+        if (!query && activeCategory !== "all") {
+          const nextCat = catalog[catIndex + 1];
+          const nextCatName = nextCat ? getCatLabel(nextCat.title) : "";
+          html += `
+            <div class="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+              <button type="button" onclick="setActiveCategory('all')" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+                ${t("allTab")}
+              </button>
+              ${
+                nextCat
+                  ? `<button type="button" onclick="setActiveCategory('${nextCat.id}')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 active:scale-95 transition">
+                      <span>${t("nextCategory")} ${nextCatName}</span>
+                      <span>&rarr;</span>
+                    </button>`
+                  : `<button type="button" onclick="openSummaryModal(true)" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 active:scale-95 transition">
+                      <span>${t("preview")}</span>
+                      <span>&rarr;</span>
+                    </button>`
+              }
+            </div>
+          `;
         }
+
+        html += `</section>`;
       });
 
-      const badge = document.getElementById("filledCountBadge");
-      badge.textContent = totalFilled === 1 ? t("posSingle") : t("posPlural").replace("{n}", totalFilled);
+      if (visibleSections === 0) {
+        html = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <p class="text-slate-600 font-semibold">${onlyFilled ? t("noFilledItems") : t("noSearchResults")}</p>
+            <button type="button" onclick="resetFilters()" class="text-sm font-bold text-orange-600 hover:underline">${t("allItemsShown")}</button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      updateTotals();
+    }
+
+    function adjustQty(key, delta) {
+      const current = quantities[key] || 0;
+      const next = Math.max(0, current + delta);
+      updateSingleItemUI(key, next);
+    }
+
+    function setQty(key, rawValue) {
+      let parsed = parseInt(rawValue, 10);
+      if (isNaN(parsed) || parsed < 0) parsed = 0;
+      updateSingleItemUI(key, parsed);
+    }
+
+    function updateSingleItemUI(key, val) {
+      if (val > 0) {
+        quantities[key] = val;
+      } else {
+        delete quantities[key];
+      }
+
+      const input = document.getElementById(`inp_${key}`);
+      if (input) {
+        input.value = val > 0 ? val : "";
+        if (val > 0) {
+          input.classList.add("border-orange-500", "bg-orange-50", "text-orange-700", "font-extrabold");
+          input.classList.remove("border-slate-200", "bg-white", "text-slate-700");
+        } else {
+          input.classList.remove("border-orange-500", "bg-orange-50", "text-orange-700", "font-extrabold");
+          input.classList.add("border-slate-200", "bg-white", "text-slate-700");
+        }
+      }
+
+      const singleRow = document.getElementById(`row_${key}`);
+      if (singleRow) {
+        if (val > 0) {
+          singleRow.classList.add("bg-orange-50/75");
+          singleRow.classList.remove("hover:bg-slate-50/70");
+        } else {
+          singleRow.classList.remove("bg-orange-50/75");
+          singleRow.classList.add("hover:bg-slate-50/70");
+        }
+      } else {
+        const stripped = key.replace(`${currentLocation}__`, "");
+        const parts = stripped.split("_");
+        parts.pop();
+        const itemIdx = parts.pop();
+        const catId = parts.join("_");
+        const dualRow = document.getElementById(`row_${catId}_${itemIdx}`);
+        if (dualRow) {
+          const topVal = quantities[getItemKey(catId, itemIdx, "top")] || 0;
+          const bodenVal = quantities[getItemKey(catId, itemIdx, "boden")] || 0;
+          if (topVal > 0 || bodenVal > 0) {
+            dualRow.classList.add("bg-orange-50/75");
+            dualRow.classList.remove("hover:bg-slate-50/70");
+          } else {
+            dualRow.classList.remove("bg-orange-50/75");
+            dualRow.classList.add("hover:bg-slate-50/70");
+          }
+        }
+      }
+
+      updateTotals();
+      renderCategoryTabs();
+      saveStateToLocal();
+    }
+
+    function updateTotals() {
+      let itemCount = 0;
+      let totalQty = 0;
+      const catalog = getActiveCatalog();
+
+      catalog.forEach(cat => {
+        cat.items.forEach((_, idx) => {
+          if (cat.hasSubCols) {
+            const top = quantities[getItemKey(cat.id, idx, "top")] || 0;
+            const boden = quantities[getItemKey(cat.id, idx, "boden")] || 0;
+            if (top > 0 || boden > 0) itemCount++;
+            totalQty += top + boden;
+          } else {
+            const val = quantities[getItemKey(cat.id, idx)] || 0;
+            if (val > 0) itemCount++;
+            totalQty += val;
+          }
+        });
+      });
+
+      document.getElementById("totalItemsBadge").textContent = itemCount;
+      document.getElementById("totalQtyBadge").textContent = totalQty;
     }
 
     function clearSearch() {
       document.getElementById("searchInput").value = "";
-      renderCategories();
+      renderForm();
     }
 
     function resetFilters() {
       document.getElementById("searchInput").value = "";
-      document.getElementById("onlyFilledToggle").checked = false;
-      activeCategoryFilter = "all";
-      renderCategoryPills();
-      renderCategories();
+      document.getElementById("onlyFilledCheckbox").checked = false;
+      activeCategory = "all";
+      renderCategoryTabs();
+      renderForm();
     }
 
-    function askResetAll() {
-      const modal = document.getElementById("confirmModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.getElementById("confirmActionBtn").onclick = () => {
-        const group = getActiveGroupKey();
-        quantitiesByGroup[group] = {};
-        saveStateToStorage();
-        resetFilters();
-        updateFilledCounter();
-        syncA4Sheet();
-        closeConfirmModal();
-        showToast("Alle Eingaben wurden zurückgesetzt");
-      };
+    function confirmReset() {
+      document.getElementById("confirmModal").classList.remove("hidden");
     }
 
     function closeConfirmModal() {
-      const modal = document.getElementById("confirmModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+      document.getElementById("confirmModal").classList.add("hidden");
     }
 
-    // Collect structured filled items grouped by category
-    function getGroupedFilledItems() {
-      const grouped = [];
+    function proceedReset() {
       const catalog = getActiveCatalog();
-      const quantities = getQuantities();
       catalog.forEach(cat => {
-        const filledInCat = [];
-        cat.items.forEach(itemName => {
-          const key = makeKey(cat.id, itemName);
-          const entry = quantities[key];
-          if (!entry) return;
-          if (cat.type === "dual") {
-            const top = Number(entry.top) || 0;
-            const boden = Number(entry.boden) || 0;
-            if (top > 0 || boden > 0) {
-              filledInCat.push({ name: itemName, top, boden });
-            }
+        cat.items.forEach((_, idx) => {
+          if (cat.hasSubCols) {
+            delete quantities[getItemKey(cat.id, idx, "top")];
+            delete quantities[getItemKey(cat.id, idx, "boden")];
           } else {
-            const qty = Number(entry.qty) || 0;
-            if (qty > 0) {
-              filledInCat.push({ name: itemName, qty });
-            }
+            delete quantities[getItemKey(cat.id, idx)];
           }
         });
-        if (filledInCat.length > 0) {
-          grouped.push({
-            category: cat.title,
-            type: cat.type,
-            items: filledInCat
-          });
-        }
       });
-      return grouped;
+      closeConfirmModal();
+      saveStateToLocal();
+      renderCategoryTabs();
+      renderForm();
+      showToast(t("resetToast"));
     }
 
-    // Build exact 1-Page A4 HTML matching either Migros or SBB 3-column sheet
-    function generateA4SheetHTML(langForPdf = pdfLang) {
-      const { location, formType, formattedDate } = getMeta();
-      const isSBB = location === "SBB";
+    // Generate Standalone Single-Page A4 HTML (Uses pdfLang: German by default, Tibetan if selected)
+    function generateA4SheetHTML() {
+      const dateStr = formatDisplayDate(document.getElementById("orderDate").value);
+      const isSBB = currentLocation === "SBB";
       const catalog = getActiveCatalog();
-      const quantities = getQuantities();
+      const formTitleWord = currentFormType === "Bestellung" ? tp("bestellung") : tp("inventar");
+      const sheetHeading = isSBB
+        ? `${formTitleWord} ${tp("a4HeaderSbb")}`
+        : `${formTitleWord} ${tp("a4HeaderMigros")}`;
 
-      const renderStandardCatBlock = (catId) => {
-        const cat = catalog.find(c => c.id === catId);
-        if (!cat) return "";
-        const rows = cat.items.map(itemName => {
-          const key = makeKey(cat.id, itemName);
-          const qty = Number(quantities[key]?.qty) || 0;
-          const isFilled = qty > 0;
-          const displayName = getItemLabel(itemName, langForPdf);
-          return `
-            <div class="a4-row ${isFilled ? 'a4-filled-row' : ''}">
-              <div class="a4-item-name" title="${displayName}">${displayName}</div>
-              <div class="a4-qty-cell ${isFilled ? 'a4-filled-cell' : ''}">${isFilled ? qty : ''}</div>
-            </div>
-          `;
+      const col1Cats = catalog.filter(c => c.col === 1);
+      const col2Cats = catalog.filter(c => c.col === 2);
+      const col3Cats = catalog.filter(c => c.col === 3);
+
+      const renderColTables = (cats) => {
+        return cats.map((cat) => {
+          const catTitle = getCatLabel(cat.title, pdfLang);
+          if (!cat.hasSubCols) {
+            let rows = cat.items.map((item, i) => {
+              const val = quantities[getItemKey(cat.id, i)] || 0;
+              const label = getItemLabel(item, pdfLang);
+              return `
+                <tr>
+                  <td class="a4-item-name">${label}</td>
+                  <td class="a4-qty-cell ${val > 0 ? "a4-filled" : ""}">${val > 0 ? val : ""}</td>
+                </tr>
+              `;
+            }).join("");
+            return `
+              <table class="a4-table">
+                <thead>
+                  <tr>
+                    <th>${catTitle}</th>
+                    <th class="a4-qty-cell" style="background:#e2e8f0;"></th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            `;
+          } else {
+            let rows = cat.items.map((item, i) => {
+              const top = quantities[getItemKey(cat.id, i, "top")] || 0;
+              const boden = quantities[getItemKey(cat.id, i, "boden")] || 0;
+              const label = getItemLabel(item, pdfLang);
+              return `
+                <tr>
+                  <td class="a4-item-name">${label}</td>
+                  <td class="a4-qty-sub ${top > 0 ? "a4-filled" : ""}">${top > 0 ? top : ""}</td>
+                  <td class="a4-qty-sub ${boden > 0 ? "a4-filled" : ""}">${boden > 0 ? boden : ""}</td>
+                </tr>
+              `;
+            }).join("");
+            return `
+              <table class="a4-table">
+                <thead>
+                  <tr>
+                    <th>${catTitle}</th>
+                    <th class="a4-sub-th">Top</th>
+                    <th class="a4-sub-th">Boden</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            `;
+          }
         }).join("");
-
-        return `
-          <div class="a4-cat-header">${getCatLabel(cat, langForPdf)}</div>
-          ${rows}
-        `;
       };
 
-      const renderDualCatBlock = (catId) => {
-        const cat = catalog.find(c => c.id === catId);
-        if (!cat) return "";
-        const rows = cat.items.map(itemName => {
-          const key = makeKey(cat.id, itemName);
-          const top = Number(quantities[key]?.top) || 0;
-          const boden = Number(quantities[key]?.boden) || 0;
-          const isFilled = top > 0 || boden > 0;
-          const displayName = getItemLabel(itemName, langForPdf);
-          return `
-            <div class="a4-row-dual ${isFilled ? 'a4-filled-row' : ''}">
-              <div class="a4-item-name" title="${displayName}">${displayName}</div>
-              <div class="a4-qty-cell ${top > 0 ? 'a4-filled-cell' : ''}">${top > 0 ? top : ''}</div>
-              <div class="a4-qty-cell ${boden > 0 ? 'a4-filled-cell' : ''}">${boden > 0 ? boden : ''}</div>
-            </div>
-          `;
-        }).join("");
-
-        return `
-          <div class="a4-cat-header-dual">
-            <div>${getCatLabel(cat, langForPdf)}</div>
-            <div>${langForPdf === "bo" ? "སྟེང་" : "Top"}</div>
-            <div>${langForPdf === "bo" ? "འོག" : "Boden"}</div>
-          </div>
-          ${rows}
-        `;
-      };
-
-      const isBestellung = formType === "Bestellung";
-      const displayFormType = langForPdf === "bo"
-        ? (isBestellung ? "མངགས་ཐོ་ (Bestellung)" : "མཛོད་ཐོ་ (Inventar)")
-        : formType;
-      const dateLabelText = langForPdf === "bo" ? "ཟླ་ཚེས:" : "Datum:";
-      const pdfSushiManiaLogo = `
-        <img class="pdf-logo-img" src="data:image/svg+xml;utf8,${encodeURIComponent(`<svg width="436" height="52" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg"><g fill="#0f172a"><path d="M16 4 H21 V11 H39 V16 H18 C13 16 10 18 10 21 C10 24 13 25 18 25 H28 C36 25 41 29 41 35 C41 42 34 46 22 46 H5 V41 H22 C30 41 35 38 35 34 C35 31 32 30 27 30 H17 C9 30 4 26 4 21 C4 15 9 11 16 11 V4 Z"/><path d="M51 9 H57 V38 H66 V45 H72 V38 H81 V9 H87 V43 H51 V9 Z"/><path d="M111 4 H116 V11 H134 V16 H113 C108 16 105 18 105 21 C105 24 108 25 113 25 H123 C131 25 136 29 136 35 C136 42 129 46 117 46 H100 V41 H117 C125 41 130 38 130 34 C130 31 127 30 122 30 H112 C104 30 99 26 99 21 C99 15 104 11 111 11 V4 Z"/><path d="M148 9 H154 V24 H174 V9 H180 V36 C180 41 182 44 185 45 L181 48 C176 46 174 42 174 36 V29 H154 V46 H148 V9 Z"/><circle cx="198" cy="8" r="5.5"/><path d="M195 18 H201 V27 H212 C218 27 222 25 225 21 L229 24 C225 30 220 32 212 32 H201 V46 H195 V18 Z"/></g><g fill="#FF0000"><path d="M266 5 C268 5 269 6.5 269 9 H282 C288 9 292 13 292 20 V46 H286 V20 C286 16 284 14 280 14 H269 V46 H263 V14 H252 V35 C252 41 250 45 246 47 L242 43 C245 41 246 39 246 35 V9 H263 C263 6.5 264 5 266 5 Z"/><path d="M306 7 L323 15 C328 17 330 21 330 26 V46 H324 V31 H311 V36 C311 41 309 45 305 47 L301 43 C304 41 305 39 305 35 V7 H306 Z M311 15 V26 H324 V24 C324 21 323 20 320 18 L311 15 Z"/><path d="M342 11 H363 C369 11 372 14 372 20 V46 H366 V20 C366 17 365 16 362 16 H348 V46 H342 V11 Z"/><circle cx="387" cy="8" r="5.5"/><path d="M384 18 H390 V27 H401 C407 27 411 25 414 21 L418 24 C414 30 409 32 401 32 H390 V46 H384 V18 Z"/><path d="M412 7 L427 15 C431 17 433 20 433 24 L436 22 L438 26 C436 28 434 29 432 29 V46 H426 V31 H416 V36 C416 41 414 45 410 47 L406 43 C409 41 410 39 410 35 V7 H412 Z M416 15 V26 H426 V24 C426 21 425 20 422 18 L416 15 Z"/></g></svg>`)}" alt="SUSHI MANIA" style="height: 16px; width: 134px; display: block;" />
+      const sushiManiaLogoHtml = `
+        <svg class="a4-logo-svg" style="height:24px;width:auto;display:block;" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#0f172a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 22 9 L 22 14" />
+            <path d="M 38 14 L 18 14 C 10 14, 10 27, 19 27 L 31 27 C 40 27, 40 43, 28 43 L 10 43" />
+            <path d="M 52 13 L 52 38 C 52 41, 54 43, 57 43 L 75 43 C 78 43, 80 41, 80 38 L 80 13" />
+            <path d="M 66 43 L 66 48" />
+            <path d="M 105 9 L 105 14" />
+            <path d="M 121 14 L 101 14 C 93 14, 93 27, 102 27 L 114 27 C 123 27, 123 43, 111 43 L 93 43" />
+            <path d="M 135 13 L 135 43" />
+            <path d="M 164 13 L 164 43" />
+            <path d="M 135 28 L 164 28" />
+            <path d="M 178 24 L 178 43" />
+            <path d="M 178 28 L 195 28 C 201 28, 205 24, 206 18" />
+          </g>
+          <circle cx="178" cy="12" r="4.8" stroke="#0f172a" stroke-width="2.6" fill="none" />
+          <g stroke="#FF0000" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 233 43 L 233 15 L 265 15 C 269 15, 271 17, 271 21 L 271 43" />
+            <path d="M 252 11 L 252 43" />
+            <path d="M 285 43 L 285 15 L 296 15 C 304 15, 311 22, 313 30 L 316 43" />
+            <path d="M 285 28 L 311 28" />
+            <path d="M 329 43 L 329 15 L 351 15 C 355 15, 357 17, 357 21 L 357 43" />
+            <path d="M 371 24 L 371 43" />
+            <path d="M 371 28 L 388 28 C 394 28, 398 24, 399 18" />
+            <path d="M 401 43 L 401 15 C 409 15, 417 21, 421 29 L 427 43" />
+            <path d="M 401 28 L 424 28" />
+          </g>
+          <circle cx="371" cy="12" r="5.2" fill="#FF0000" />
+        </svg>
       `;
-
-      if (isSBB) {
-        return `
-          <div id="a4-sheet">
-            <!-- SBB A4 Document Header -->
-            <div style="margin-bottom: 4px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
-                <div>${pdfSushiManiaLogo}</div>
-                <div style="font-size: 13pt; font-weight: 800; letter-spacing: 0.2px; color: #0f172a;">
-                  <span style="color: ${isBestellung ? '#c2410c' : '#4338ca'};">${displayFormType}</span>
-                  <span> Gastro SBB</span>
-                </div>
-                <div style="width: 110px;"></div>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5pt; padding: 0 2px;">
-                <div>
-                  <span style="font-weight: 600;">Sushi Corner:</span>
-                  <strong style="font-size: 10.5pt; margin-left: 4px; color: #0f172a;">SBB</strong>
-                </div>
-                <div>
-                  <span style="font-weight: 600;">${dateLabelText}</span>
-                  <strong style="font-size: 10pt; margin-left: 4px; border-bottom: 1px solid #334155; padding: 0 6px;">${formattedDate}</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- SBB 3-Column Master Table (Fits 100% on 1 A4 Page) -->
-            <div class="a4-grid" style="grid-template-columns: 1fr 1fr 1.24fr;">
-              <!-- Column 1: Non Food + Tiefkühlware -->
-              <div class="a4-col">
-                ${renderStandardCatBlock("non_food")}
-                ${renderStandardCatBlock("tiefkuehlware")}
-              </div>
-
-              <!-- Column 2: Saucen + Food + Food Frisch -->
-              <div class="a4-col">
-                ${renderStandardCatBlock("saucen")}
-                ${renderStandardCatBlock("food")}
-                ${renderStandardCatBlock("food_frisch")}
-              </div>
-
-              <!-- Column 3: Etiketten (Top & Boden) + Banderollen + Ice Tea -->
-              <div class="a4-col">
-                ${renderDualCatBlock("etiketten")}
-                <div style="height: 6px; border-bottom: 1px solid #1e293b; background: #f8fafc;"></div>
-                ${renderStandardCatBlock("banderollen")}
-                <div style="height: 6px; border-bottom: 1px solid #1e293b; background: #f8fafc;"></div>
-                ${renderStandardCatBlock("ice_tea")}
-              </div>
-            </div>
-          </div>
-        `;
-      }
 
       return `
         <div id="a4-sheet">
-          <!-- A4 Document Header -->
-          <div style="margin-bottom: 4px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
-              <div>${pdfSushiManiaLogo}</div>
-              <div style="font-size: 13pt; font-weight: 800; letter-spacing: 0.2px; color: #0f172a;">
-                <span style="color: ${isBestellung ? '#c2410c' : '#4338ca'};">${displayFormType}</span>
+          <!-- Sheet Header -->
+          <div style="margin-bottom: 5px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom: 4px;">
+              ${sushiManiaLogoHtml}
+              <div style="text-align:center; font-size:14pt; font-weight:800; letter-spacing:0.01em; color:#0f172a; flex:1;">
+                ${sheetHeading}
               </div>
-              <div style="width: 110px;"></div>
+              <div style="width:90px;"></div>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5pt; padding: 0 2px;">
-              <div>
-                <span style="font-weight: 600;">Sushi Corner:</span>
-                <strong style="font-size: 10.5pt; margin-left: 4px; color: #0f172a;">${location}</strong>
-              </div>
-              <div>
-                <span style="font-weight: 600;">${dateLabelText}</span>
-                <strong style="font-size: 10pt; margin-left: 4px; border-bottom: 1px solid #334155; padding: 0 6px;">${formattedDate}</strong>
-              </div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; font-size:10pt; font-weight:600; padding:0 2px;">
+              <div>Sushi Corner: <strong style="font-weight:800;">${currentLocation}</strong></div>
+              <div>${tp("a4DatePrefix")} <span style="display:inline-block; min-width:110px; border-bottom:1.5px solid #0f172a; text-align:center; font-weight:800; color:#1e3a8a;">${dateStr}</span></div>
             </div>
           </div>
 
-          <!-- 3-Column Master Table (Fits 100% on 1 A4 Page) -->
+          <!-- 3-Column Master Grid -->
           <div class="a4-grid">
-            <!-- Column 1: Non Food + Tiefkühlware -->
-            <div class="a4-col">
-              ${renderStandardCatBlock("non_food")}
-              ${renderStandardCatBlock("tiefkuehlware")}
-            </div>
-
-            <!-- Column 2: Saucen + Food + Food Frisch -->
-            <div class="a4-col">
-              ${renderStandardCatBlock("saucen")}
-              ${renderStandardCatBlock("food")}
-              ${renderStandardCatBlock("food_frisch")}
-            </div>
-
-            <!-- Column 3: Ettiketen (Top & Boden) -->
-            <div class="a4-col">
-              ${renderDualCatBlock("ettiketen")}
-            </div>
+            <div class="a4-col">${renderColTables(col1Cats)}</div>
+            <div class="a4-col">${renderColTables(col2Cats)}</div>
+            <div class="a4-col">${renderColTables(col3Cats)}</div>
           </div>
         </div>
       `;
     }
 
-    function syncA4Sheet() {
-      const sheetHTML = generateA4SheetHTML();
-      const printWrapper = document.getElementById("a4-print-wrapper");
-      if (printWrapper) {
-        printWrapper.innerHTML = sheetHTML;
+    function openSummaryModal(openA4Directly = false) {
+      const dateStr = formatDisplayDate(document.getElementById("orderDate").value);
+      const formLabel = currentFormType === "Bestellung" ? t("bestellung") : t("inventar");
+      document.getElementById("modalTitle").textContent = `${formLabel} – Sushi Corner: ${currentLocation}`;
+      document.getElementById("modalSubtitle").textContent = `${t("dateLabel")}: ${dateStr}`;
+
+      const listContainer = document.getElementById("modalListContainer");
+      const catalog = getActiveCatalog();
+      let html = "";
+      let hasItems = false;
+
+      catalog.forEach(cat => {
+        const itemsInCat = [];
+        cat.items.forEach((name, idx) => {
+          const displayName = getItemLabel(name);
+          if (!cat.hasSubCols) {
+            const val = quantities[getItemKey(cat.id, idx)] || 0;
+            if (val > 0) itemsInCat.push({ name: displayName, detail: `${val}` });
+          } else {
+            const top = quantities[getItemKey(cat.id, idx, "top")] || 0;
+            const boden = quantities[getItemKey(cat.id, idx, "boden")] || 0;
+            if (top > 0 || boden > 0) {
+              const parts = [];
+              if (top > 0) parts.push(`Top: ${top}`);
+              if (boden > 0) parts.push(`Boden: ${boden}`);
+              itemsInCat.push({ name: displayName, detail: parts.join(" | ") });
+            }
+          }
+        });
+
+        if (itemsInCat.length > 0) {
+          hasItems = true;
+          html += `
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <div class="bg-slate-100 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                ${getCatLabel(cat.title)} (${itemsInCat.length})
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${itemsInCat.map(i => `
+                  <div class="px-3.5 py-2 flex items-center justify-between text-sm">
+                    <span class="font-medium text-slate-800">${i.name}</span>
+                    <span class="font-extrabold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded-lg">${i.detail}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      if (!hasItems) {
+        html = `
+          <div class="text-center py-8 text-slate-500 text-sm">
+            ${t("noFilledItems")}
+          </div>
+        `;
       }
-      const previewMount = document.getElementById("a4-preview-mount");
-      if (previewMount && !document.getElementById("summaryModal").classList.contains("hidden")) {
-        previewMount.innerHTML = sheetHTML;
-        applyA4Zoom();
-      }
+
+      listContainer.innerHTML = html;
+
+      const a4HTML = generateA4SheetHTML();
+      document.getElementById("a4PreviewSlot").innerHTML = a4HTML;
+      document.getElementById("a4-print-wrapper").innerHTML = a4HTML;
+
+      switchModalTab(openA4Directly ? "a4" : "list");
+      document.getElementById("summaryModal").classList.remove("hidden");
     }
 
-    let a4ZoomScale = 1;
-    let isA4FitMode = true;
+    function applyA4Scale() {
+      const slot = document.getElementById("a4PreviewSlot");
+      const sizer = document.getElementById("a4PreviewSizer");
+      const viewport = document.getElementById("a4PreviewViewport");
+      const sheet = slot ? slot.querySelector("#a4-sheet") : null;
+      const fitBtn = document.getElementById("btnFitA4");
+      const badge = document.getElementById("zoomLevelBadge");
 
-    function applyA4Zoom() {
-      const mount = document.getElementById("a4-preview-mount");
-      const outer = document.getElementById("a4-scale-outer");
-      const sheet = mount ? mount.querySelector("#a4-sheet") : null;
-      const pctLabel = document.getElementById("a4ZoomPercent");
-      const fitBtn = document.getElementById("a4FitBtn");
-      if (!mount || !outer || !sheet) return;
+      if (!sheet || !sizer || !slot || !viewport) return;
 
       const baseWidth = sheet.offsetWidth || 794;
       const baseHeight = sheet.offsetHeight || 1119;
 
-      mount.style.width = `${baseWidth}px`;
-      mount.style.height = `${baseHeight}px`;
-      mount.style.transform = `scale(${a4ZoomScale})`;
-
-      outer.style.width = `${Math.round(baseWidth * a4ZoomScale)}px`;
-      outer.style.height = `${Math.round(baseHeight * a4ZoomScale)}px`;
-
-      if (pctLabel) {
-        pctLabel.textContent = `${Math.round(a4ZoomScale * 100)}%`;
+      let scale = 1;
+      if (a4ZoomMode === "fit") {
+        const availWidth = Math.max(240, viewport.clientWidth - 28);
+        scale = Math.min(1, availWidth / baseWidth);
+        if (fitBtn) {
+          fitBtn.classList.add("bg-orange-600", "text-white");
+          fitBtn.classList.remove("bg-slate-700", "text-slate-200");
+        }
+        if (badge) badge.textContent = `${Math.round(scale * 100)}%`;
+      } else {
+        scale = a4ZoomMode;
+        if (fitBtn) {
+          fitBtn.classList.remove("bg-orange-600", "text-white");
+          fitBtn.classList.add("bg-slate-700", "text-slate-200");
+        }
+        if (badge) badge.textContent = `${Math.round(scale * 100)}%`;
       }
-      if (fitBtn) {
-        fitBtn.className = isA4FitMode
-          ? "px-2.5 py-1 rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition flex items-center gap-1"
-          : "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1";
+
+      slot.style.transform = `scale(${scale})`;
+      sizer.style.width = `${Math.round(baseWidth * scale)}px`;
+      sizer.style.height = `${Math.round(baseHeight * scale)}px`;
+    }
+
+    function setA4Zoom(mode) {
+      a4ZoomMode = mode;
+      applyA4Scale();
+    }
+
+    function stepA4Zoom(delta) {
+      const slot = document.getElementById("a4PreviewSlot");
+      const sheet = slot ? slot.querySelector("#a4-sheet") : null;
+      const viewport = document.getElementById("a4PreviewViewport");
+      let currentScale = 1;
+
+      if (a4ZoomMode === "fit" && sheet && viewport) {
+        const baseWidth = sheet.offsetWidth || 794;
+        const availWidth = Math.max(240, viewport.clientWidth - 28);
+        currentScale = Math.min(1, availWidth / baseWidth);
+      } else if (typeof a4ZoomMode === "number") {
+        currentScale = a4ZoomMode;
       }
-    }
 
-    function setA4Zoom(scale) {
-      isA4FitMode = false;
-      a4ZoomScale = Math.min(2.0, Math.max(0.3, scale));
-      applyA4Zoom();
-    }
-
-    function adjustA4Zoom(delta) {
-      isA4FitMode = false;
-      a4ZoomScale = Math.min(2.0, Math.max(0.3, +(a4ZoomScale + delta).toFixed(2)));
-      applyA4Zoom();
-    }
-
-    function fitA4PreviewToScreen() {
-      const container = document.getElementById("a4PreviewContainer");
-      const mount = document.getElementById("a4-preview-mount");
-      const sheet = mount ? mount.querySelector("#a4-sheet") : null;
-      if (!container || !sheet) return;
-
-      const availableWidth = Math.max(260, container.clientWidth - 8);
-      const baseWidth = sheet.offsetWidth || 794;
-      isA4FitMode = true;
-      a4ZoomScale = Math.min(1.1, Math.max(0.3, availableWidth / baseWidth));
-      applyA4Zoom();
+      const nextScale = Math.min(2.0, Math.max(0.35, +(currentScale + delta).toFixed(2)));
+      a4ZoomMode = nextScale;
+      applyA4Scale();
     }
 
     window.addEventListener("resize", () => {
-      if (isA4FitMode && !document.getElementById("summaryModal").classList.contains("hidden")) {
-        fitA4PreviewToScreen();
+      if (currentModalTab === "a4" && !document.getElementById("summaryModal").classList.contains("hidden")) {
+        applyA4Scale();
       }
     });
 
-    function switchSummaryTab(tab) {
-      const a4TabBtn = document.getElementById("tabA4Btn");
-      const listTabBtn = document.getElementById("tabListBtn");
-      const a4Container = document.getElementById("a4PreviewContainer");
-      const listContainer = document.getElementById("summaryContent");
+    function switchModalTab(tab) {
+      currentModalTab = tab;
+      const tabList = document.getElementById("tabListView");
+      const tabA4 = document.getElementById("tabA4View");
+      const listContainer = document.getElementById("modalListContainer");
+      const a4Container = document.getElementById("modalA4Container");
 
-      if (tab === "a4") {
-        a4TabBtn.className = "px-3 py-1.5 rounded-lg bg-orange-600 text-white transition";
-        listTabBtn.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
-        a4Container.classList.remove("hidden");
-        listContainer.classList.add("hidden");
-        requestAnimationFrame(() => {
-          if (isA4FitMode) fitA4PreviewToScreen();
-          else applyA4Zoom();
-        });
-      } else {
-        listTabBtn.className = "px-3 py-1.5 rounded-lg bg-orange-600 text-white transition";
-        a4TabBtn.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
+      if (tab === "list") {
+        tabList.className = "px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-xs transition";
+        tabA4.className = "px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition";
         listContainer.classList.remove("hidden");
         a4Container.classList.add("hidden");
-      }
-    }
-
-    function openSummaryModal(defaultTab = "a4") {
-      const { location, formType, formattedDate } = getMeta();
-      const grouped = getGroupedFilledItems();
-
-      document.getElementById("summaryLocation").textContent = location;
-      document.getElementById("summaryDate").textContent = formattedDate;
-      const badge = document.getElementById("summaryBadge");
-      badge.textContent = formType === "Bestellung" ? t("bestellung") : t("inventar");
-      badge.className = `inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white ${formType === 'Inventar' ? 'bg-indigo-500' : 'bg-orange-500'}`;
-
-      // Mount exact A4 preview
-      document.getElementById("a4-preview-mount").innerHTML = generateA4SheetHTML();
-
-      // Populate compact list view
-      const content = document.getElementById("summaryContent");
-      if (grouped.length === 0) {
-        content.innerHTML = `
-          <div class="py-10 text-center">
-            <p class="text-base font-bold text-slate-800">${t("noItemsYet")}</p>
-            <p class="text-sm text-slate-500 mt-1">${t("noItemsYetDesc")}</p>
-          </div>
-        `;
       } else {
-        const catalog = getActiveCatalog();
-        content.innerHTML = grouped.map(group => {
-          const catObj = catalog.find(c => c.title === group.category);
-          const catDisplay = catObj ? getCatLabel(catObj) : group.category;
-          const rows = group.items.map(item => {
-            const itemDisplay = getItemLabel(item.name);
-            if (group.type === "dual") {
-              const parts = [];
-              if (item.top > 0) parts.push(`${currentLang === "bo" ? "སྟེང་" : "Top"}: <strong>${item.top}</strong>`);
-              if (item.boden > 0) parts.push(`${currentLang === "bo" ? "འོག" : "Boden"}: <strong>${item.boden}</strong>`);
-              return `
-                <li class="flex items-center justify-between py-2 px-3 bg-slate-50 rounded-lg">
-                  <span class="font-medium text-slate-800">${itemDisplay}</span>
-                  <span class="text-purple-700 text-xs sm:text-sm">${parts.join(" | ")}</span>
-                </li>
-              `;
-            } else {
-              return `
-                <li class="flex items-center justify-between py-2 px-3 bg-slate-50 rounded-lg">
-                  <span class="font-medium text-slate-800">${itemDisplay}</span>
-                  <span class="font-bold text-orange-700 bg-orange-100 px-2.5 py-0.5 rounded-md">${item.qty}</span>
-                </li>
-              `;
-            }
-          }).join("");
-
-          return `
-            <div>
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">${catDisplay} (${group.items.length})</h3>
-              <ul class="space-y-1.5">${rows}</ul>
-            </div>
-          `;
-        }).join("");
-      }
-
-      switchSummaryTab(defaultTab);
-      const modal = document.getElementById("summaryModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      if (defaultTab === "a4") {
-        requestAnimationFrame(() => fitA4PreviewToScreen());
+        tabA4.className = "px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-xs transition";
+        tabList.className = "px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition";
+        listContainer.classList.add("hidden");
+        a4Container.classList.remove("hidden");
+        a4ZoomMode = "fit";
+        requestAnimationFrame(() => applyA4Scale());
       }
     }
 
     function closeSummaryModal() {
-      const modal = document.getElementById("summaryModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+      document.getElementById("summaryModal").classList.add("hidden");
     }
 
-    // Rasterize SVG logo onto a crisp high-DPI Canvas PNG so html2pdf never drops SVG paths
-    function rasterizeLogoForPdf(imgEl) {
-      return new Promise((resolve) => {
-        if (!imgEl || !imgEl.src) return resolve();
-        const loader = new Image();
-        loader.onload = () => {
+    // Convert inline SVG logo to crisp high-DPI PNG <img> so html2canvas renders every stroke cleanly in PDF
+    function rasterizeSvgLogosToImages(rootEl) {
+      const svgs = rootEl.querySelectorAll("svg");
+      const promises = Array.from(svgs).map(svg => {
+        return new Promise((resolve) => {
           try {
-            const canvas = document.createElement("canvas");
-            canvas.width = 872;
-            canvas.height = 104;
-            const ctx = canvas.getContext("2d");
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(loader, 0, 0, canvas.width, canvas.height);
-            imgEl.src = canvas.toDataURL("image/png");
-          } catch (e) {}
-          resolve();
-        };
-        loader.onerror = () => resolve();
-        loader.src = imgEl.src;
+            const serializer = new XMLSerializer();
+            let svgString = serializer.serializeToString(svg);
+            if (!svgString.includes('xmlns="http://www.w3.org/2000/svg"')) {
+              svgString = svgString.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+            }
+            const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+            const url = URL.createObjectURL(svgBlob);
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              canvas.width = 872;
+              canvas.height = 104;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              URL.revokeObjectURL(url);
+
+              const pngImg = document.createElement("img");
+              pngImg.src = canvas.toDataURL("image/png");
+              pngImg.style.height = svg.style.height || "24px";
+              pngImg.style.width = "auto";
+              pngImg.style.display = "block";
+              if (svg.parentNode) {
+                svg.parentNode.replaceChild(pngImg, svg);
+              }
+              resolve();
+            };
+            img.onerror = () => {
+              URL.revokeObjectURL(url);
+              resolve();
+            };
+            img.src = url;
+          } catch (e) {
+            resolve();
+          }
+        });
       });
+      return Promise.all(promises);
     }
 
-    // Generate single-page A4 PDF and either download or share via Web Share API
+    // Generate Single-Page A4 PDF and Download or Share (Uses pdfLang: German by default)
     async function exportA4PDF(mode = "download") {
-      const { location, formType, rawDate } = getMeta();
-      const filename = `${formType}_${location}_${rawDate}.pdf`;
+      if (typeof html2pdf === "undefined") {
+        printA4Sheet();
+        return;
+      }
 
-      showToast(mode === "share" ? "A4 PDF wird zum Teilen vorbereitet..." : "A4 PDF wird erstellt...");
+      const isoDate = document.getElementById("orderDate").value || "2026-12-04";
+      const formWord = currentFormType === "Bestellung" ? tp("bestellung") : tp("inventar");
+      const filename = `${currentFormType}_${currentLocation}_${isoDate}.pdf`;
+      const shareTitle = `${formWord} - Sushi Corner ${currentLocation} (${formatDisplayDate(isoDate)})`;
 
-      // Create off-screen full-scale A4 container (no CSS zoom transform) so html2pdf captures crisp 210mm x 296mm
+      showToast(t("generatingPdf"));
+
       const tempHost = document.createElement("div");
       tempHost.style.position = "fixed";
-      tempHost.style.left = "-9999px";
+      tempHost.style.left = "0";
       tempHost.style.top = "0";
-      tempHost.style.width = "210mm";
+      tempHost.style.zIndex = "-1";
+      tempHost.style.opacity = "1";
+      tempHost.style.pointerEvents = "none";
       tempHost.style.background = "#ffffff";
-      tempHost.innerHTML = generateA4SheetHTML(pdfLang);
+      tempHost.innerHTML = generateA4SheetHTML();
       document.body.appendChild(tempHost);
 
+      await rasterizeSvgLogosToImages(tempHost);
       const sheetElement = tempHost.querySelector("#a4-sheet");
-      const logoImg = sheetElement.querySelector(".pdf-logo-img");
-      await rasterizeLogoForPdf(logoImg);
 
       const opt = {
         margin: 0,
@@ -2174,7 +2067,13 @@
         html2canvas: {
           scale: 2,
           useCORS: true,
-          letterRendering: true,
+          backgroundColor: "#ffffff",
+          x: 0,
+          y: 0,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: sheetElement.offsetWidth,
+          windowHeight: sheetElement.offsetHeight,
           width: sheetElement.offsetWidth,
           height: sheetElement.offsetHeight
         },
@@ -2187,92 +2086,90 @@
       };
 
       try {
-        if (typeof html2pdf === "undefined") {
-          document.body.removeChild(tempHost);
-          syncA4Sheet();
-          window.print();
-          return;
-        }
-
-        const worker = html2pdf().set(opt).from(sheetElement);
-
         if (mode === "share") {
-          const pdfBlob = await worker.outputPdf("blob");
+          const pdfBlob = await html2pdf().set(opt).from(sheetElement).outputPdf("blob");
           const pdfFile = new File([pdfBlob], filename, { type: "application/pdf" });
 
           if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
             await navigator.share({
-              title: `${formType} Sushi Corner (${location})`,
-              text: `${formType} Sushi Corner ${location} – ${rawDate}`,
+              title: shareTitle,
+              text: shareTitle,
               files: [pdfFile]
             });
-            showToast("A4 PDF erfolgreich geteilt!");
+            showToast(t("sharedSuccess"));
           } else {
-            // Desktop fallback: download PDF & copy summary text
-            const url = URL.createObjectURL(pdfBlob);
+            const blobUrl = URL.createObjectURL(pdfBlob);
             const a = document.createElement("a");
-            a.href = url;
+            a.href = blobUrl;
             a.download = filename;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            copySummaryText();
-            showToast("PDF heruntergeladen & Text kopiert");
+            URL.revokeObjectURL(blobUrl);
+            copyToClipboard(true);
+            showToast(t("shareFallback"));
           }
         } else {
-          await worker.save();
-          showToast(`A4 PDF gespeichert (${filename})`);
+          await html2pdf().set(opt).from(sheetElement).save();
+          showToast(t("pdfDownloaded"));
         }
       } catch (err) {
         if (err && err.name !== "AbortError") {
-          console.error("PDF Export Fehler:", err);
-          showToast("Fehler beim PDF-Export – Druckansicht wird geöffnet");
-          syncA4Sheet();
-          window.print();
+          console.error("PDF Export Error:", err);
+          showToast(t("pdfError"));
         }
       } finally {
-        if (tempHost.parentNode) {
-          document.body.removeChild(tempHost);
-        }
+        document.body.removeChild(tempHost);
       }
     }
 
     function buildFormattedText() {
-      const { location, formType, formattedDate } = getMeta();
-      const grouped = getGroupedFilledItems();
-      if (grouped.length === 0) return "";
-
+      const dateStr = formatDisplayDate(document.getElementById("orderDate").value);
+      const isSBB = currentLocation === "SBB";
+      const catalog = getActiveCatalog();
+      const formWord = currentFormType === "Bestellung" ? tp("bestellung") : tp("inventar");
       let lines = [
-        `*${formType} Migros – Sushi Corner*`,
-        `Standort: *${location}*`,
-        `Datum: *${formattedDate}*`,
-        `--------------------------------`
+        `${formWord} ${isSBB ? tp("a4HeaderSbb") : tp("a4HeaderMigros")}`,
+        `Sushi Corner: ${currentLocation}`,
+        `${tp("a4DatePrefix")} ${dateStr}`,
+        "----------------------------------------"
       ];
 
-      grouped.forEach(group => {
-        lines.push(`\n*${group.category}:*`);
-        group.items.forEach(item => {
-          if (group.type === "dual") {
-            const sub = [];
-            if (item.top > 0) sub.push(`Top: ${item.top}`);
-            if (item.boden > 0) sub.push(`Boden: ${item.boden}`);
-            lines.push(`• ${item.name} (${sub.join(", ")})`);
+      let hasAny = false;
+      catalog.forEach(cat => {
+        const catLines = [];
+        cat.items.forEach((name, idx) => {
+          const label = getItemLabel(name, pdfLang);
+          if (!cat.hasSubCols) {
+            const val = quantities[getItemKey(cat.id, idx)] || 0;
+            if (val > 0) catLines.push(`• ${label}: ${val}`);
           } else {
-            lines.push(`• ${item.name}: ${item.qty}`);
+            const top = quantities[getItemKey(cat.id, idx, "top")] || 0;
+            const boden = quantities[getItemKey(cat.id, idx, "boden")] || 0;
+            if (top > 0 || boden > 0) {
+              const subParts = [];
+              if (top > 0) subParts.push(`Top: ${top}`);
+              if (boden > 0) subParts.push(`Boden: ${boden}`);
+              catLines.push(`• ${label} (${subParts.join(", ")})`);
+            }
           }
         });
+        if (catLines.length > 0) {
+          hasAny = true;
+          lines.push(`\n[${getCatLabel(cat.title, pdfLang)}]`);
+          lines.push(...catLines);
+        }
       });
+
+      if (!hasAny) {
+        lines.push("\nKeine Artikel ausgewählt.");
+      }
 
       return lines.join("\n");
     }
 
-    function copySummaryText() {
+    function copyToClipboard(silent = false) {
       const text = buildFormattedText();
-      if (!text) {
-        showToast("Keine Daten zum Kopieren vorhanden");
-        return;
-      }
       const textarea = document.createElement("textarea");
       textarea.value = text;
       textarea.style.position = "fixed";
@@ -2281,77 +2178,39 @@
       textarea.select();
       try {
         document.execCommand("copy");
-        showToast("Text in die Zwischenablage kopiert!");
+        if (!silent) showToast(t("copiedToast"));
       } catch (err) {
-        showToast("Kopieren fehlgeschlagen");
+        if (!silent) showToast("Fehler beim Kopieren.");
       }
       document.body.removeChild(textarea);
     }
 
-    function downloadCSV() {
-      const { location, formType, rawDate } = getMeta();
-      const grouped = getGroupedFilledItems();
-      if (grouped.length === 0) {
-        showToast("Keine Daten für CSV-Export vorhanden");
-        return;
-      }
-
-      const csvRows = [
-        ["Formulartyp", "Standort", "Datum", "Kategorie", "Artikel", "Menge", "Top", "Boden"].join(";")
-      ];
-
-      grouped.forEach(group => {
-        group.items.forEach(item => {
-          if (group.type === "dual") {
-            csvRows.push([
-              formType,
-              location,
-              rawDate,
-              `"${group.category}"`,
-              `"${item.name}"`,
-              "",
-              item.top || 0,
-              item.boden || 0
-            ].join(";"));
-          } else {
-            csvRows.push([
-              formType,
-              location,
-              rawDate,
-              `"${group.category}"`,
-              `"${item.name}"`,
-              item.qty || 0,
-              "",
-              ""
-            ].join(";"));
-          }
-        });
-      });
-
-      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${formType}_${location}_${rawDate}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("CSV-Datei wurde heruntergeladen");
+    function printA4Sheet() {
+      const a4HTML = generateA4SheetHTML();
+      document.getElementById("a4-print-wrapper").innerHTML = a4HTML;
+      window.print();
     }
 
     let toastTimeout;
     function showToast(msg) {
       const toast = document.getElementById("toast");
-      document.getElementById("toast-message").textContent = msg;
-      toast.classList.remove("translate-y-[-150%]", "opacity-0");
-      toast.classList.add("translate-y-0", "opacity-100");
+      const toastMessage = document.getElementById("toastMessage");
+      toastMessage.textContent = msg;
+      toast.classList.remove("opacity-0");
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
-        toast.classList.add("translate-y-[-150%]", "opacity-0");
-        toast.classList.remove("translate-y-0", "opacity-100");
-      }, 2800);
+        toast.classList.add("opacity-0");
+      }, 2400);
     }
+
+    // Initialize App on Load (Starts clean with 0 or saved user data)
+    window.onload = function () {
+      loadStateFromLocal();
+      setLocation(currentLocation, true);
+      setFormType(currentFormType, true);
+      setLanguage(currentLang, true);
+      setPdfLang("de");
+    };
   </script>
 </body>
 </html>
