@@ -119,11 +119,24 @@
         }
 
         /* =====================================================================
-           BASE TYPOGRAPHY & DEFAULT FONT (Ouchen 2)
+           BASE TYPOGRAPHY, LIGHT/DARK THEME TOKENS & DEFAULT FONT (Ouchen 2)
            ===================================================================== */
         :root {
             --active-tibetan-font: 'Monlam Uni OuChan2', 'Noto Sans Tibetan', 'Inter', sans-serif;
             --base-font-size: 16px;
+            --color-paper: #FAF7F2;
+            --color-surface: #FFFFFF;
+            --color-ink: #1E1B18;
+            --color-muted: #645C54;
+            --color-borderwarm: #E8DFD3;
+        }
+
+        html.dark {
+            --color-paper: #0F172A;
+            --color-surface: #1E293B;
+            --color-ink: #F8FAFC;
+            --color-muted: #94A3B8;
+            --color-borderwarm: #334155;
         }
 
         html {
@@ -133,11 +146,26 @@
 
         body {
             font-family: var(--active-tibetan-font);
-            background-color: #FAF7F2;
-            color: #1E1B18;
+            background-color: var(--color-paper);
+            color: var(--color-ink);
             line-height: 1.85;
             overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
+
+        html.dark .bg-paper { background-color: #0F172A !important; }
+        html.dark .bg-surface { background-color: #1E293B !important; }
+        html.dark .text-ink { color: #F8FAFC !important; }
+        html.dark .text-muted { color: #94A3B8 !important; }
+        html.dark .border-borderwarm { border-color: #334155 !important; }
+        html.dark .text-maroon { color: #FBBF24 !important; }
+        html.dark .bg-saffron-light\/40,
+        html.dark .bg-saffron-light\/45,
+        html.dark .bg-saffron-light\/85 { background-color: rgba(245, 158, 11, 0.16) !important; }
+        html.dark .hover\:bg-paper:hover { background-color: #293548 !important; }
+        html.dark .bg-paper\/75 { background-color: rgba(15, 23, 42, 0.75) !important; }
+        html.dark .bg-surface\/95 { background-color: rgba(30, 41, 59, 0.95) !important; }
+        html.dark nav[aria-label="Mobile Navigation"] { background-color: rgba(15, 23, 42, 0.96) !important; }
 
         /* Glossy Luminous Deep Navy Top Utility Bar */
         .glossy-navy-bar {
@@ -152,7 +180,7 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #FAF7F2;
+            background: var(--color-paper);
         }
         ::-webkit-scrollbar-thumb {
             background: #D6C7B2;
@@ -166,106 +194,152 @@
 <body class="min-h-screen flex flex-col bg-paper text-ink antialiased selection:bg-maroon selection:text-white">
 
     <!-- =====================================================================
-         TOP UTILITY BAR (Sticky Top: Language + Monlam Fonts + Font Size)
+         TOP UTILITY BAR (Sticky Top: Combined Language + Date + Day/Night + Settings)
          ===================================================================== -->
     <header class="sticky top-0 z-50 glossy-navy-bar text-white px-3 sm:px-5 py-2">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <!-- Left: Language Switcher (Flags Only + Trilingual Side-by-Side Toggle) -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <div class="inline-flex items-center bg-white/10 backdrop-blur-xs rounded-lg p-0.5 border border-white/15 gap-0.5" role="group" aria-label="Language Switcher">
-                    <!-- Tibetan Flag Only -->
-                    <button type="button" onclick="setLanguage('bo')" id="lang-bo" title="བོད་ཡིག (སོ་སོར་ལྟ་བ)"
-                        class="inline-flex items-center justify-center p-1.5 rounded-md bg-amber-500 text-slate-950 shadow-xs transition">
-                        <svg class="w-5 h-3.5 rounded-[2px] shrink-0 shadow-2xs border border-black/20" viewBox="0 0 36 24" aria-hidden="true">
-                            <rect width="36" height="24" fill="#1E3A8A"/>
-                            <polygon points="18,12 0,0 12,0" fill="#B91C1C"/>
-                            <polygon points="18,12 24,0 36,0" fill="#B91C1C"/>
-                            <polygon points="18,12 36,6 36,18" fill="#B91C1C"/>
-                            <polygon points="18,12 0,6 0,18" fill="#B91C1C"/>
-                            <polygon points="18,12 6,24 30,24" fill="#FFFFFF"/>
-                            <circle cx="18" cy="11" r="3.2" fill="#FBBF24"/>
-                        </svg>
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <!-- Left: Single Combined Language Dropdown + Today's Date Pill (No Mobile Badge) -->
+            <div class="flex items-center gap-2 min-w-0">
+                <!-- Single Unified Language Button & Dropdown -->
+                <div class="relative shrink-0" id="lang-menu-wrapper">
+                    <button type="button" onclick="toggleTopPopover('lang-popover')" id="lang-dropdown-btn"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white shadow-2xs transition"
+                        aria-haspopup="true" aria-expanded="false">
+                        <span id="active-lang-flag" class="inline-flex items-center">
+                            <svg class="w-4 h-3 rounded-[2px] border border-black/20" viewBox="0 0 36 24" aria-hidden="true">
+                                <rect width="36" height="24" fill="#1E3A8A"/>
+                                <polygon points="18,12 0,0 12,0" fill="#B91C1C"/>
+                                <polygon points="18,12 24,0 36,0" fill="#B91C1C"/>
+                                <polygon points="18,12 36,6 36,18" fill="#B91C1C"/>
+                                <polygon points="18,12 0,6 0,18" fill="#B91C1C"/>
+                                <polygon points="18,12 6,24 30,24" fill="#FFFFFF"/>
+                                <circle cx="18" cy="11" r="3.2" fill="#FBBF24"/>
+                            </svg>
+                        </span>
+                        <span id="active-lang-label">བོད་ཡིག</span>
+                        <span class="text-[10px] text-amber-300">▾</span>
                     </button>
-                    <!-- Swiss Flag Only (Deutsch) -->
-                    <button type="button" onclick="setLanguage('de')" id="lang-de" title="Deutsch (སུད་སི་ / Einzeln)"
-                        class="inline-flex items-center justify-center p-1.5 rounded-md text-blue-100 hover:bg-white/10 transition">
-                        <svg class="w-5 h-3.5 rounded-[2px] shrink-0 shadow-2xs border border-black/20" viewBox="0 0 36 24" aria-hidden="true">
-                            <rect width="36" height="24" fill="#D52B1E"/>
-                            <rect x="15.5" y="4.5" width="5" height="15" fill="#FFFFFF"/>
-                            <rect x="10.5" y="9.5" width="15" height="5" fill="#FFFFFF"/>
-                        </svg>
-                    </button>
-                    <!-- UK Flag Only (English) -->
-                    <button type="button" onclick="setLanguage('en')" id="lang-en" title="English (Single View)"
-                        class="inline-flex items-center justify-center p-1.5 rounded-md text-blue-100 hover:bg-white/10 transition">
-                        <svg class="w-5 h-3.5 rounded-[2px] shrink-0 shadow-2xs border border-black/20" viewBox="0 0 36 24" aria-hidden="true">
-                            <rect width="36" height="24" fill="#012169"/>
-                            <path d="M0,0 L36,24 M36,0 L0,24" stroke="#FFFFFF" stroke-width="4.5"/>
-                            <path d="M0,0 L36,24 M36,0 L0,24" stroke="#C8102E" stroke-width="2.2"/>
-                            <path d="M18,0 V24 M0,12 H36" stroke="#FFFFFF" stroke-width="7"/>
-                            <path d="M18,0 V24 M0,12 H36" stroke="#C8102E" stroke-width="4"/>
-                        </svg>
-                    </button>
-                    <!-- Trilingual Combined View (བོད་·འཇར་·དབྱིན་གསུམ་ཤན་སྦྱར།) -->
-                    <button type="button" onclick="setLanguage('all')" id="lang-all" title="བོད་འཇར་དབྱིན་གསུམ་ཤན་སྦྱར།"
-                        class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold text-blue-100 hover:text-white hover:bg-white/10 transition">
-                        <span>གསུམ་ཤན་སྦྱར།</span>
-                    </button>
+
+                    <!-- Language Popover Menu -->
+                    <div id="lang-popover" class="hidden absolute left-0 mt-1.5 w-48 rounded-xl bg-slate-900/95 backdrop-blur-md border border-blue-300/30 shadow-xl p-1.5 z-50 flex-col gap-1">
+                        <button type="button" onclick="setLanguage('bo'); closeAllPopovers();" id="lang-opt-bo"
+                            class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition text-left">
+                            <svg class="w-4 h-3 rounded-[2px] shrink-0 border border-black/20" viewBox="0 0 36 24" aria-hidden="true">
+                                <rect width="36" height="24" fill="#1E3A8A"/>
+                                <polygon points="18,12 0,0 12,0" fill="#B91C1C"/>
+                                <polygon points="18,12 24,0 36,0" fill="#B91C1C"/>
+                                <polygon points="18,12 36,6 36,18" fill="#B91C1C"/>
+                                <polygon points="18,12 0,6 0,18" fill="#B91C1C"/>
+                                <polygon points="18,12 6,24 30,24" fill="#FFFFFF"/>
+                                <circle cx="18" cy="11" r="3.2" fill="#FBBF24"/>
+                            </svg>
+                            <span>བོད་ཡིག</span>
+                        </button>
+                        <button type="button" onclick="setLanguage('de'); closeAllPopovers();" id="lang-opt-de"
+                            class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-blue-100 hover:bg-white/10 transition text-left">
+                            <svg class="w-4 h-3 rounded-[2px] shrink-0 border border-black/20" viewBox="0 0 36 24" aria-hidden="true">
+                                <rect width="36" height="24" fill="#D52B1E"/>
+                                <rect x="15.5" y="4.5" width="5" height="15" fill="#FFFFFF"/>
+                                <rect x="10.5" y="9.5" width="15" height="5" fill="#FFFFFF"/>
+                            </svg>
+                            <span>Deutsch (སུད་སི)</span>
+                        </button>
+                        <button type="button" onclick="setLanguage('en'); closeAllPopovers();" id="lang-opt-en"
+                            class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-blue-100 hover:bg-white/10 transition text-left">
+                            <svg class="w-4 h-3 rounded-[2px] shrink-0 border border-black/20" viewBox="0 0 36 24" aria-hidden="true">
+                                <rect width="36" height="24" fill="#012169"/>
+                                <path d="M0,0 L36,24 M36,0 L0,24" stroke="#FFFFFF" stroke-width="4.5"/>
+                                <path d="M0,0 L36,24 M36,0 L0,24" stroke="#C8102E" stroke-width="2.2"/>
+                                <path d="M18,0 V24 M0,12 H36" stroke="#FFFFFF" stroke-width="7"/>
+                                <path d="M18,0 V24 M0,12 H36" stroke="#C8102E" stroke-width="4"/>
+                            </svg>
+                            <span>English</span>
+                        </button>
+                        <button type="button" onclick="setLanguage('all'); closeAllPopovers();" id="lang-opt-all"
+                            class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-amber-200 hover:bg-white/10 transition text-left border-t border-white/10 mt-0.5 pt-1.5">
+                            <span>🌐</span>
+                            <span>གསུམ་ཤན་སྦྱར།</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Today's Gregorian + Tibetan Date Pill beside Language Switcher -->
-                <div id="top-today-date" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] sm:text-xs text-amber-100 font-medium shadow-2xs truncate max-w-[230px] sm:max-w-none" title="དེ་རིང་གི་ཕྱི་ཚེས་དང་བོད་ཚེས།">
+                <!-- Today's Gregorian + Tibetan Date Pill -->
+                <div id="top-today-date" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] sm:text-xs text-amber-100 font-medium shadow-2xs truncate min-w-0" title="དེ་རིང་གི་ཕྱི་ཚེས་དང་བོད་ཚེས།">
                     <span class="text-amber-300 shrink-0">📅</span>
                     <span id="top-today-text" class="truncate">དེ་རིང་། ...</span>
                 </div>
-
-                <!-- Mobile Active View Badge -->
-                <span id="mobile-view-badge" class="lg:hidden px-2 py-0.5 rounded-full bg-white/10 text-amber-200 text-[11px] font-semibold border border-white/15">
-                    གཙོ་ངོས།
-                </span>
             </div>
 
-            <!-- Right: Monlam Font Selector + Font Size Controls -->
-            <div class="flex items-center gap-2 ml-auto">
-                <!-- Font Selector -->
-                <div class="flex items-center gap-1.5">
-                    <label for="font-selector" class="hidden sm:inline text-xs text-blue-200 font-medium" data-i18n="toolbar.fontLabel">ཡིག་གཟུགས:</label>
-                    <select id="font-selector" onchange="setFont(this.value)"
-                        class="bg-slate-900/90 text-white text-xs rounded-lg px-2.5 py-1.5 border border-blue-300/30 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer max-w-[165px] sm:max-w-none">
-                        <option value="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" selected>Ouchen 2 (དབུ་ཅན་ ༢)</option>
-                        <option value="'Monlam Uni OuChan1', 'Noto Sans Tibetan', sans-serif">Ouchen 1 (དབུ་ཅན་ ༡)</option>
-                        <option value="'Monlam Uni OuChan3', 'Noto Sans Tibetan', sans-serif">Ouchen 3 (དབུ་ཅན་ ༣)</option>
-                        <option value="'Monlam Uni OuChan4', 'Noto Sans Tibetan', sans-serif">Ouchen 4 (དབུ་ཅན་ ༤)</option>
-                        <option value="'Monlam Uni OuChan5', 'Noto Sans Tibetan', sans-serif">Ouchen 5 (དབུ་ཅན་ ༥)</option>
-                        <option value="'Monlam Lakdi Ouchen', 'Noto Sans Tibetan', sans-serif">Ouchen Lakdi (ལག་བྲིས)</option>
-                        <option value="'Monlam Uni Tikrang', 'Noto Sans Tibetan', sans-serif">Tsikrang (ཚུགས་རིང་)</option>
-                        <option value="'Monlam Uni TikTong', 'Noto Sans Tibetan', sans-serif">Tsiktong (ཚུགས་ཐུང་)</option>
-                        <option value="'Monlam Tsikmachok', 'Noto Sans Tibetan', sans-serif">Tsikmachok (ཚུགས་མ་འཁྱུག)</option>
-                        <option value="'Monlam Uni Chouk', 'Noto Sans Tibetan', sans-serif">Chouk (འཁྱུག་ཡིག)</option>
-                        <option value="'Monlam Uni ChoukMatik', 'Noto Sans Tibetan', sans-serif">ChoukMatik (འཁྱུག་མ་ཏིག)</option>
-                        <option value="'Monlam Uni Dutsa1', 'Noto Sans Tibetan', sans-serif">Dutsa 1 (འབྲུ་ཚ་ ༡)</option>
-                        <option value="'Monlam Uni Dutsa2', 'Noto Sans Tibetan', sans-serif">Dutsa 2 (འབྲུ་ཚ་ ༢)</option>
-                        <option value="'Monlam Uni PayTsik', 'Noto Sans Tibetan', sans-serif">Paytsik (དཔེ་ཚུགས)</option>
-                        <option value="'Monlam Uni Sans Serif', 'Noto Sans Tibetan', sans-serif">Sans Serif (སྨོན་ལམ)</option>
-                        <option value="'Jomolhari', 'Noto Serif Tibetan', serif">Jomolhari (ཇོ་མོ་ལྷ་རི)</option>
-                        <option value="'Noto Sans Tibetan', 'Inter', sans-serif">Noto Sans Tibetan</option>
-                    </select>
-                </div>
+            <!-- Right: Day/Night Toggle + Unified Settings Popover (Font + Size) -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <!-- Day / Night Mode Button -->
+                <button type="button" onclick="toggleDarkMode()" id="theme-toggle-btn" title="ཉིན་མཚན་བརྗེ་བ།"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-amber-200 shadow-2xs transition">
+                    <span id="theme-toggle-icon">☀️</span>
+                    <span class="hidden sm:inline" id="theme-toggle-label" data-i18n="toolbar.themeDay">ཉིན་མོ།</span>
+                </button>
 
-                <!-- Font Size Switcher -->
-                <div class="inline-flex items-center bg-white/10 rounded-lg p-0.5 border border-white/15" role="group" aria-label="Font Size">
-                    <button type="button" onclick="setSize('sm')" id="size-sm"
-                        class="px-2 py-1 rounded-md text-[11px] font-medium text-blue-100 hover:text-white transition" data-i18n="toolbar.sizeSm">
-                        ཆུང་།
+                <!-- Unified Settings Button & Popover (Font + Size inside) -->
+                <div class="relative" id="settings-menu-wrapper">
+                    <button type="button" onclick="toggleTopPopover('settings-popover')" id="settings-dropdown-btn"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white shadow-2xs transition"
+                        aria-haspopup="true" aria-expanded="false">
+                        <span>⚙️</span>
+                        <span data-i18n="toolbar.settingsBtn">སྒྲིག་འགོད།</span>
                     </button>
-                    <button type="button" onclick="setSize('md')" id="size-md"
-                        class="px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-2xs transition" data-i18n="toolbar.sizeMd">
-                        འབྲིང་།
-                    </button>
-                    <button type="button" onclick="setSize('lg')" id="size-lg"
-                        class="px-2 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white transition" data-i18n="toolbar.sizeLg">
-                        ཆེ།
-                    </button>
+
+                    <!-- Settings Popover Panel -->
+                    <div id="settings-popover" class="hidden absolute right-0 mt-1.5 w-64 rounded-2xl bg-slate-900/95 backdrop-blur-md border border-blue-300/30 shadow-2xl p-3.5 z-50 flex-col gap-3 text-white">
+                        <!-- Font Family Selector inside Settings -->
+                        <div class="flex flex-col gap-1.5">
+                            <label for="font-selector" class="text-xs text-amber-200 font-bold flex items-center gap-1.5">
+                                <span>✒️</span>
+                                <span data-i18n="toolbar.fontLabel">ཡིག་གཟུགས:</span>
+                            </label>
+                            <select id="font-selector" onchange="setFont(this.value)"
+                                class="w-full bg-slate-800 text-white text-xs rounded-xl px-2.5 py-2 border border-blue-300/30 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+                                <option value="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" selected>Ouchen 2 (དབུ་ཅན་ ༢)</option>
+                                <option value="'Monlam Uni OuChan1', 'Noto Sans Tibetan', sans-serif">Ouchen 1 (དབུ་ཅན་ ༡)</option>
+                                <option value="'Monlam Uni OuChan3', 'Noto Sans Tibetan', sans-serif">Ouchen 3 (དབུ་ཅན་ ༣)</option>
+                                <option value="'Monlam Uni OuChan4', 'Noto Sans Tibetan', sans-serif">Ouchen 4 (དབུ་ཅན་ ༤)</option>
+                                <option value="'Monlam Uni OuChan5', 'Noto Sans Tibetan', sans-serif">Ouchen 5 (དབུ་ཅན་ ༥)</option>
+                                <option value="'Monlam Lakdi Ouchen', 'Noto Sans Tibetan', sans-serif">Ouchen Lakdi (ལག་བྲིས)</option>
+                                <option value="'Monlam Uni Tikrang', 'Noto Sans Tibetan', sans-serif">Tsikrang (ཚུགས་རིང་)</option>
+                                <option value="'Monlam Uni TikTong', 'Noto Sans Tibetan', sans-serif">Tsiktong (ཚུགས་ཐུང་)</option>
+                                <option value="'Monlam Tsikmachok', 'Noto Sans Tibetan', sans-serif">Tsikmachok (ཚུགས་མ་འཁྱུག)</option>
+                                <option value="'Monlam Uni Chouk', 'Noto Sans Tibetan', sans-serif">Chouk (འཁྱུག་ཡིག)</option>
+                                <option value="'Monlam Uni ChoukMatik', 'Noto Sans Tibetan', sans-serif">ChoukMatik (འཁྱུག་མ་ཏིག)</option>
+                                <option value="'Monlam Uni Dutsa1', 'Noto Sans Tibetan', sans-serif">Dutsa 1 (འབྲུ་ཚ་ ༡)</option>
+                                <option value="'Monlam Uni Dutsa2', 'Noto Sans Tibetan', sans-serif">Dutsa 2 (འབྲུ་ཚ་ ༢)</option>
+                                <option value="'Monlam Uni PayTsik', 'Noto Sans Tibetan', sans-serif">Paytsik (དཔེ་ཚུགས)</option>
+                                <option value="'Monlam Uni Sans Serif', 'Noto Sans Tibetan', sans-serif">Sans Serif (སྨོན་ལམ)</option>
+                                <option value="'Jomolhari', 'Noto Serif Tibetan', serif">Jomolhari (ཇོ་མོ་ལྷ་རི)</option>
+                                <option value="'Noto Sans Tibetan', 'Inter', sans-serif">Noto Sans Tibetan</option>
+                            </select>
+                        </div>
+
+                        <!-- Font Size Switcher inside Settings -->
+                        <div class="flex flex-col gap-1.5 border-t border-white/10 pt-2.5">
+                            <span class="text-xs text-amber-200 font-bold flex items-center gap-1.5">
+                                <span>🔠</span>
+                                <span data-i18n="toolbar.sizeLabel">ཡིག་ཚད་ཆེ་ཆུང་།</span>
+                            </span>
+                            <div class="grid grid-cols-3 gap-1 bg-white/10 rounded-xl p-1 border border-white/15" role="group" aria-label="Font Size">
+                                <button type="button" onclick="setSize('sm')" id="size-sm"
+                                    class="py-1.5 rounded-lg text-xs font-medium text-blue-100 hover:text-white transition" data-i18n="toolbar.sizeSm">
+                                    ཆུང་།
+                                </button>
+                                <button type="button" onclick="setSize('md')" id="size-md"
+                                    class="py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-2xs transition" data-i18n="toolbar.sizeMd">
+                                    འབྲིང་།
+                                </button>
+                                <button type="button" onclick="setSize('lg')" id="size-lg"
+                                    class="py-1.5 rounded-lg text-xs font-medium text-blue-100 hover:text-white transition" data-i18n="toolbar.sizeLg">
+                                    ཆེ།
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -352,31 +426,22 @@
                 </button>
             </nav>
 
-            <!-- TIBETAN CALENDAR WIDGET (Desktop Sidebar Placement) -->
+            <!-- TIBETAN CALENDAR WIDGET (Desktop Left Sidebar Placement) -->
             <div class="hidden lg:flex bg-surface rounded-2xl border border-borderwarm p-3 shadow-2xs flex-col gap-2">
-                <!-- Header: Title & Month Navigation -->
+                <!-- Header: Title & Expand/Collapse Toggle -->
                 <div class="flex items-center justify-between border-b border-borderwarm pb-2">
-                    <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="toggleTibCalendar()" class="flex items-center gap-1.5 text-left group">
                         <span class="w-5 h-5 rounded-full bg-maroon/10 text-maroon flex items-center justify-center text-xs shadow-2xs">☸</span>
-                        <span class="font-bold text-ink text-xs tracking-wide" data-i18n="calendar.title">བོད་ཀྱི་ལོ་ཐོ།</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="changeTibMonth(-1)" title="ཟླ་སྔོན་མ།"
-                            class="w-5 h-5 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
-                            ◀
-                        </button>
-                        <button type="button" onclick="resetTibMonth()" title="དེ་རིང་།"
-                            class="px-1.5 h-5 rounded-md bg-paper border border-borderwarm text-[10px] font-semibold text-maroon hover:bg-maroon hover:text-white transition shadow-2xs" data-i18n="calendar.todayBtn">
-                            དེ་རིང་།
-                        </button>
-                        <button type="button" onclick="changeTibMonth(1)" title="ཟླ་རྗེས་མ།"
-                            class="w-5 h-5 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
-                            ▶
-                        </button>
-                    </div>
+                        <span class="font-bold text-ink text-xs tracking-wide group-hover:text-maroon transition" data-i18n="calendar.title">བོད་ཀྱི་ལོ་ཐོ།</span>
+                    </button>
+                    <button type="button" onclick="toggleTibCalendar()" id="cal-toggle-btn"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-paper border border-borderwarm text-[10px] font-bold text-maroon hover:bg-maroon hover:text-white transition shadow-2xs">
+                        <span id="cal-toggle-text" data-i18n="calendar.expandBtn">རྒྱས་པ།</span>
+                        <span id="cal-toggle-arrow" class="text-[9px]">▼</span>
+                    </button>
                 </div>
 
-                <!-- Tradition Switcher: Men-Tsee-Khang (སྨན་རྩིས་ཁང་།) vs Phugpa Astronomical Table (ཕུག་ལུགས་རེའུ་མིག) -->
+                <!-- Tradition Switcher: Men-Tsee-Khang vs Phugpa -->
                 <div class="grid grid-cols-2 gap-1 bg-gradient-to-b from-paper to-amber-50/70 p-1 rounded-xl border border-borderwarm shadow-inner" role="group" aria-label="Tibetan Calendar Tradition">
                     <button type="button" onclick="setCalSystem('mtk')" id="cal-sys-mtk"
                         class="py-1.5 px-1.5 rounded-lg text-[10px] font-bold bg-gradient-to-b from-maroon to-maroon-dark text-white shadow-sm ring-1 ring-saffron/40 transition-all truncate flex items-center justify-center gap-1" data-i18n="calendar.sysMtk">
@@ -388,8 +453,8 @@
                     </button>
                 </div>
 
-                <!-- Tibetan Year & Month Summary Banner -->
-                <div class="rounded-xl bg-gradient-to-br from-maroon via-maroon-dark to-slate-900 text-white p-2.5 shadow-sm border border-saffron/30 relative overflow-hidden">
+                <!-- Compact Always-Visible Summary Banner + Daily Almanac Results -->
+                <div onclick="toggleTibCalendar()" class="cursor-pointer rounded-xl bg-gradient-to-br from-maroon via-maroon-dark to-slate-900 text-white p-2.5 shadow-sm border border-saffron/30 relative overflow-hidden hover:ring-2 hover:ring-saffron/60 transition">
                     <div class="flex items-center justify-between gap-1 text-[10px] text-amber-200 font-medium">
                         <span id="tib-cal-year">རབ་བྱུང་ ༡༧ མེ་རྟ་ལོ།</span>
                         <span id="tib-cal-sys-pill" class="px-1.5 py-0.5 rounded-full bg-white/15 text-amber-100 text-[9px] font-semibold">སྨན་རྩིས་ཁང་།</span>
@@ -398,35 +463,56 @@
                         <span id="tib-cal-month-day" class="text-xs font-bold text-white tracking-wide">བོད་ཟླ་ ༡༠ ཚེས་ ༡༩</span>
                     </div>
                     <div id="tib-cal-weekday" class="text-[10px] text-amber-100/90 mt-0.5">གཟའ་ཉི་མ།</div>
+
+                    <!-- Daily Almanac Results (ཉིན་རེའི་གཟའ་སྐར་འབྱུང་འཕྲོད་དང་ཚེས་འབྲས།) -->
+                    <div id="tib-cal-almanac" class="mt-2 pt-2 border-t border-white/15 text-[10.5px] leading-snug text-amber-50 flex flex-col gap-1">
+                        <!-- Populated dynamically with Lunar Mansion, Elemental Combination, Yoga & Daily Prognosis -->
+                    </div>
                 </div>
 
-                <!-- Weekday Headers (Starts Monday: ཟླ། དམར། ལྷག ཕུར། སངས། སྤེན། ཉི།) -->
-                <div class="grid grid-cols-7 gap-0.5 text-center text-[10px] font-bold text-maroon bg-saffron-light/40 rounded-lg py-1 border border-borderwarm/70">
-                    <span>ཟླ།</span>
-                    <span>དམར།</span>
-                    <span>ལྷག</span>
-                    <span>ཕུར།</span>
-                    <span>སངས།</span>
-                    <span>སྤེན།</span>
-                    <span class="text-rose-700">ཉི།</span>
-                </div>
+                <!-- Collapsible Full Month Grid Section (Starts Collapsed by Default) -->
+                <div id="tib-cal-collapsible" class="hidden flex-col gap-2 pt-1">
+                    <div class="flex items-center justify-end gap-1">
+                        <button type="button" onclick="changeTibMonth(-1)" title="ཟླ་སྔོན་མ།"
+                            class="w-6 h-6 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
+                            ◀
+                        </button>
+                        <button type="button" onclick="resetTibMonth()" title="དེ་རིང་།"
+                            class="px-2 h-6 rounded-md bg-paper border border-borderwarm text-[10px] font-semibold text-maroon hover:bg-maroon hover:text-white transition shadow-2xs" data-i18n="calendar.todayBtn">
+                            དེ་རིང་།
+                        </button>
+                        <button type="button" onclick="changeTibMonth(1)" title="ཟླ་རྗེས་མ།"
+                            class="w-6 h-6 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
+                            ▶
+                        </button>
+                    </div>
 
-                <!-- Tibetan Numerals Day Grid (༡ - ༣༠) + Gregorian Date (1 - 31) -->
-                <div id="tib-cal-grid" class="grid grid-cols-7 gap-1 text-center">
-                    <!-- Populated dynamically with Tibetan digits ༡..༣༠ and English digits 1..31 -->
-                </div>
+                    <!-- Weekday Headers (Starts Monday) -->
+                    <div class="grid grid-cols-7 gap-0.5 text-center text-[10px] font-bold text-maroon bg-saffron-light/40 rounded-lg py-1 border border-borderwarm/70">
+                        <span>ཟླ།</span>
+                        <span>དམར།</span>
+                        <span>ལྷག</span>
+                        <span>ཕུར།</span>
+                        <span>སངས།</span>
+                        <span>སྤེན།</span>
+                        <span class="text-rose-700">ཉི།</span>
+                    </div>
 
-                <!-- Legend for Skipped / Doubled Days & System Note -->
-                <div id="tib-cal-legend" class="pt-1.5 border-t border-borderwarm flex flex-wrap items-center justify-between gap-1 text-[9.5px] text-muted">
-                    <span class="inline-flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-xs bg-saffron-light border border-saffron/60 inline-block"></span>
-                        <span data-i18n="calendar.legendAusp">ཚེས་བཟང་།</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1">
-                        <span class="px-1 rounded-xs bg-sky-100 text-sky-800 font-bold text-[8.5px]">ལྷག</span>
-                        <span data-i18n="calendar.legendDouble">ཚེས་ལྷག</span>
-                    </span>
-                    <span id="tib-cal-skipped-note" class="text-[9px] text-rose-700 font-semibold"></span>
+                    <!-- Tibetan Numerals Day Grid (༡ - ༣༠) + Gregorian Date (1 - 31) -->
+                    <div id="tib-cal-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+
+                    <!-- Legend for Skipped / Doubled Days -->
+                    <div id="tib-cal-legend" class="pt-1.5 border-t border-borderwarm flex flex-wrap items-center justify-between gap-1 text-[9.5px] text-muted">
+                        <span class="inline-flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-xs bg-saffron-light border border-saffron/60 inline-block"></span>
+                            <span data-i18n="calendar.legendAusp">ཚེས་བཟང་།</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1">
+                            <span class="px-1 rounded-xs bg-sky-100 text-sky-800 font-bold text-[8.5px]">ལྷག</span>
+                            <span data-i18n="calendar.legendDouble">ཚེས་ལྷག</span>
+                        </span>
+                        <span id="tib-cal-skipped-note" class="text-[9px] text-rose-700 font-semibold"></span>
+                    </div>
                 </div>
             </div>
             </div>
@@ -1282,40 +1368,36 @@
                             <textarea id="contact-message" name="message" rows="4" required placeholder="འདིར་བསམ་འཆར་དང་དྲི་བ་འབྲི་རོགས།" data-i18n-placeholder="contact.msgPlaceholder"
                                 class="w-full rounded-xl border border-borderwarm bg-paper px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-maroon"></textarea>
                         </div>
-                        <div class="pt-1">
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
                             <button type="submit" id="contact-submit-btn"
-                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-bold shadow-xs transition">
                                 <span>✉️</span>
                                 <span data-i18n="contact.sendBtn">འཕྲིན་ཡིག་སྐུར།</span>
                             </button>
+                            <button type="button" id="copy-email-btn" onclick="copyContactEmail()"
+                                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-paper hover:bg-saffron-light/40 text-maroon border border-borderwarm text-xs font-bold transition">
+                                <span>📋</span>
+                                <span>info@bodyig.one</span>
+                            </button>
                         </div>
-                        <div id="contact-feedback" class="text-xs font-bold hidden mt-1 p-2.5 rounded-xl border"></div>
+                        <p id="contact-feedback" class="hidden"></p>
                     </form>
                 </div>
             </section>
 
-            <!-- TIBETAN CALENDAR WIDGET (Mobile Bottom Placement) -->
+            <!-- TIBETAN CALENDAR WIDGET (Mobile Bottom Placement with Expand/Collapse & Daily Almanac) -->
             <div class="flex lg:hidden bg-surface rounded-2xl border border-borderwarm p-3.5 shadow-2xs flex-col gap-2 mt-1">
-                <!-- Header: Title & Month Navigation -->
+                <!-- Header: Title & Expand/Collapse Toggle -->
                 <div class="flex items-center justify-between border-b border-borderwarm pb-2">
-                    <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="toggleTibCalendar()" class="flex items-center gap-1.5 text-left group">
                         <span class="w-5 h-5 rounded-full bg-maroon/10 text-maroon flex items-center justify-center text-xs shadow-2xs">☸</span>
-                        <span class="font-bold text-ink text-xs tracking-wide" data-i18n="calendar.title">བོད་ཀྱི་ལོ་ཐོ།</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="changeTibMonth(-1)" title="ཟླ་སྔོན་མ།"
-                            class="w-6 h-6 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
-                            ◀
-                        </button>
-                        <button type="button" onclick="resetTibMonth()" title="དེ་རིང་།"
-                            class="px-2 h-6 rounded-md bg-paper border border-borderwarm text-[10px] font-semibold text-maroon hover:bg-maroon hover:text-white transition shadow-2xs" data-i18n="calendar.todayBtn">
-                            དེ་རིང་།
-                        </button>
-                        <button type="button" onclick="changeTibMonth(1)" title="ཟླ་རྗེས་མ།"
-                            class="w-6 h-6 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
-                            ▶
-                        </button>
-                    </div>
+                        <span class="font-bold text-ink text-xs tracking-wide group-hover:text-maroon transition" data-i18n="calendar.title">བོད་ཀྱི་ལོ་ཐོ།</span>
+                    </button>
+                    <button type="button" onclick="toggleTibCalendar()" id="mob-cal-toggle-btn"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-paper border border-borderwarm text-[10px] font-bold text-maroon hover:bg-maroon hover:text-white transition shadow-2xs">
+                        <span id="mob-cal-toggle-text" data-i18n="calendar.expandBtn">རྒྱས་པ།</span>
+                        <span id="mob-cal-toggle-arrow" class="text-[9px]">▼</span>
+                    </button>
                 </div>
 
                 <!-- Tradition Switcher: Men-Tsee-Khang vs Phugpa -->
@@ -1330,8 +1412,8 @@
                     </button>
                 </div>
 
-                <!-- Tibetan Year & Month Summary Banner -->
-                <div class="rounded-xl bg-gradient-to-br from-maroon via-maroon-dark to-slate-900 text-white p-2.5 shadow-sm border border-saffron/30 relative overflow-hidden">
+                <!-- Tibetan Year & Month Summary Banner + Daily Almanac Results -->
+                <div onclick="toggleTibCalendar()" class="cursor-pointer rounded-xl bg-gradient-to-br from-maroon via-maroon-dark to-slate-900 text-white p-2.5 shadow-sm border border-saffron/30 relative overflow-hidden">
                     <div class="flex items-center justify-between gap-1 text-[10px] text-amber-200 font-medium">
                         <span id="mob-tib-cal-year">རབ་བྱུང་ ༡༧ མེ་རྟ་ལོ།</span>
                         <span id="mob-tib-cal-sys-pill" class="px-1.5 py-0.5 rounded-full bg-white/15 text-amber-100 text-[9px] font-semibold">སྨན་རྩིས་ཁང་།</span>
@@ -1340,33 +1422,54 @@
                         <span id="mob-tib-cal-month-day" class="text-xs font-bold text-white tracking-wide">བོད་ཟླ་ ༡༠ ཚེས་ ༡༩</span>
                     </div>
                     <div id="mob-tib-cal-weekday" class="text-[10px] text-amber-100/90 mt-0.5">གཟའ་ཉི་མ།</div>
+
+                    <!-- Daily Almanac Results -->
+                    <div id="mob-tib-cal-almanac" class="mt-2 pt-2 border-t border-white/15 text-[10.5px] leading-snug text-amber-50 flex flex-col gap-1"></div>
                 </div>
 
-                <!-- Weekday Headers -->
-                <div class="grid grid-cols-7 gap-0.5 text-center text-[10px] font-bold text-maroon bg-saffron-light/40 rounded-lg py-1 border border-borderwarm/70">
-                    <span>ཟླ།</span>
-                    <span>དམར།</span>
-                    <span>ལྷག</span>
-                    <span>ཕུར།</span>
-                    <span>སངས།</span>
-                    <span>སྤེན།</span>
-                    <span class="text-rose-700">ཉི།</span>
-                </div>
+                <!-- Collapsible Full Month Grid Section -->
+                <div id="mob-tib-cal-collapsible" class="hidden flex-col gap-2 pt-1">
+                    <div class="flex items-center justify-end gap-1">
+                        <button type="button" onclick="changeTibMonth(-1)" title="ཟླ་སྔོན་མ།"
+                            class="w-7 h-7 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
+                            ◀
+                        </button>
+                        <button type="button" onclick="resetTibMonth()" title="དེ་རིང་།"
+                            class="px-2.5 h-7 rounded-md bg-paper border border-borderwarm text-[10px] font-semibold text-maroon hover:bg-maroon hover:text-white transition shadow-2xs" data-i18n="calendar.todayBtn">
+                            དེ་རིང་།
+                        </button>
+                        <button type="button" onclick="changeTibMonth(1)" title="ཟླ་རྗེས་མ།"
+                            class="w-7 h-7 rounded-md bg-paper border border-borderwarm text-ink hover:bg-maroon hover:text-white flex items-center justify-center text-[10px] transition shadow-2xs">
+                            ▶
+                        </button>
+                    </div>
 
-                <!-- Tibetan Numerals Day Grid -->
-                <div id="mob-tib-cal-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+                    <!-- Weekday Headers -->
+                    <div class="grid grid-cols-7 gap-0.5 text-center text-[10px] font-bold text-maroon bg-saffron-light/40 rounded-lg py-1 border border-borderwarm/70">
+                        <span>ཟླ།</span>
+                        <span>དམར།</span>
+                        <span>ལྷག</span>
+                        <span>ཕུར།</span>
+                        <span>སངས།</span>
+                        <span>སྤེན།</span>
+                        <span class="text-rose-700">ཉི།</span>
+                    </div>
 
-                <!-- Legend -->
-                <div class="pt-1.5 border-t border-borderwarm flex flex-wrap items-center justify-between gap-1 text-[9.5px] text-muted">
-                    <span class="inline-flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-xs bg-saffron-light border border-saffron/60 inline-block"></span>
-                        <span data-i18n="calendar.legendAusp">ཚེས་བཟང་།</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1">
-                        <span class="px-1 rounded-xs bg-sky-100 text-sky-800 font-bold text-[8.5px]">ལྷག</span>
-                        <span data-i18n="calendar.legendDouble">ཚེས་ལྷག</span>
-                    </span>
-                    <span id="mob-tib-cal-skipped-note" class="text-[9px] text-rose-700 font-semibold"></span>
+                    <!-- Tibetan Numerals Day Grid -->
+                    <div id="mob-tib-cal-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+
+                    <!-- Legend -->
+                    <div class="pt-1.5 border-t border-borderwarm flex flex-wrap items-center justify-between gap-1 text-[9.5px] text-muted">
+                        <span class="inline-flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-xs bg-saffron-light border border-saffron/60 inline-block"></span>
+                            <span data-i18n="calendar.legendAusp">ཚེས་བཟང་།</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1">
+                            <span class="px-1 rounded-xs bg-sky-100 text-sky-800 font-bold text-[8.5px]">ལྷག</span>
+                            <span data-i18n="calendar.legendDouble">ཚེས་ལྷག</span>
+                        </span>
+                        <span id="mob-tib-cal-skipped-note" class="text-[9px] text-rose-700 font-semibold"></span>
+                    </div>
                 </div>
             </div>
 
@@ -1473,6 +1576,75 @@
     <script>
         let currentView = 'home';
         let currentLang = 'bo';
+        let isDarkMode = false;
+        let isCalExpanded = false;
+        let selectedCalDate = new Date();
+
+        // Top Bar Popover Controls (Language & Settings)
+        function toggleTopPopover(popoverId) {
+            const target = document.getElementById(popoverId);
+            const otherId = popoverId === 'lang-popover' ? 'settings-popover' : 'lang-popover';
+            const other = document.getElementById(otherId);
+            if (other) {
+                other.classList.add('hidden');
+                other.classList.remove('flex');
+            }
+            if (target) {
+                const willOpen = target.classList.contains('hidden');
+                target.classList.toggle('hidden', !willOpen);
+                target.classList.toggle('flex', willOpen);
+            }
+        }
+
+        function closeAllPopovers() {
+            ['lang-popover', 'settings-popover'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#lang-menu-wrapper') && !e.target.closest('#settings-menu-wrapper')) {
+                closeAllPopovers();
+            }
+        });
+
+        // Day / Night Theme Toggle
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            document.documentElement.classList.toggle('dark', isDarkMode);
+            const iconEl = document.getElementById('theme-toggle-icon');
+            const labelEl = document.getElementById('theme-toggle-label');
+            const dict = translations[currentLang === 'all' ? 'bo' : currentLang] || translations.bo;
+            if (iconEl) iconEl.textContent = isDarkMode ? '🌙' : '☀️';
+            if (labelEl) {
+                labelEl.setAttribute('data-i18n', isDarkMode ? 'toolbar.themeNight' : 'toolbar.themeDay');
+                labelEl.textContent = isDarkMode ? dict['toolbar.themeNight'] : dict['toolbar.themeDay'];
+            }
+        }
+
+        // Tibetan Calendar Expand / Collapse Toggle
+        function toggleTibCalendar() {
+            isCalExpanded = !isCalExpanded;
+            const dict = translations[currentLang === 'all' ? 'bo' : currentLang] || translations.bo;
+            ['', 'mob-'].forEach(prefix => {
+                const box = document.getElementById(prefix + 'tib-cal-collapsible');
+                const txt = document.getElementById(prefix + 'cal-toggle-text');
+                const arr = document.getElementById(prefix + 'cal-toggle-arrow');
+                if (box) {
+                    box.classList.toggle('hidden', !isCalExpanded);
+                    box.classList.toggle('flex', isCalExpanded);
+                }
+                if (txt) {
+                    txt.setAttribute('data-i18n', isCalExpanded ? 'calendar.collapseBtn' : 'calendar.expandBtn');
+                    txt.textContent = isCalExpanded ? dict['calendar.collapseBtn'] : dict['calendar.expandBtn'];
+                }
+                if (arr) arr.textContent = isCalExpanded ? '▲' : '▼';
+            });
+        }
 
         // 1. View Switcher (App Tabs)
         function switchView(viewName) {
@@ -1510,11 +1682,6 @@
                     }
                 }
             });
-
-            // Sync Mobile Header Badge
-            const dict = translations[currentLang === 'all' ? 'bo' : currentLang] || translations.bo;
-            const badge = document.getElementById('mobile-view-badge');
-            if (badge) badge.textContent = dict['nav.' + viewName] || '';
         }
 
         // 2. Monlam Font Switcher (Default: Ouchen 2)
@@ -1532,9 +1699,9 @@
                 const btn = document.getElementById('size-' + k);
                 if (!btn) return;
                 if (k === sizeKey) {
-                    btn.className = 'px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-2xs transition';
+                    btn.className = 'py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-2xs transition';
                 } else {
-                    btn.className = 'px-2 py-1 rounded-md text-xs font-medium text-blue-100 hover:text-white transition';
+                    btn.className = 'py-1.5 rounded-lg text-xs font-medium text-blue-100 hover:text-white transition';
                 }
             });
         }
@@ -1542,7 +1709,11 @@
         // 4. Trilingual Translations (བོད་ཡིག / Deutsch / English)
         const translations = {
             bo: {
+                "toolbar.settingsBtn": "སྒྲིག་འགོད།",
+                "toolbar.themeDay": "ཉིན་མོ།",
+                "toolbar.themeNight": "མཚན་མོ།",
                 "toolbar.fontLabel": "ཡིག་གཟུགས:",
+                "toolbar.sizeLabel": "ཡིག་ཚད་ཆེ་ཆུང་།",
                 "toolbar.sizeSm": "ཆུང་།",
                 "toolbar.sizeMd": "འབྲིང་།",
                 "toolbar.sizeLg": "ཆེ།",
@@ -1680,6 +1851,8 @@
                 "contact.fallbackFeedback": "གློག་འཕྲིན་མཉེན་ཆས་ནང་སྐུར་རྒྱུར་གྲ་སྒྲིག་བྱས་ཟིན།",
                 "footer.rights": "བོད་ཡིག་དྲ་བ། བདག་དབང་ཡོངས་རྫོགས་སྲུང་བརྩི་ཡོད།",
                 "calendar.title": "བོད་ཀྱི་ལོ་ཐོ།",
+                "calendar.expandBtn": "རྒྱས་པ།",
+                "calendar.collapseBtn": "བསྡུ་བ།",
                 "calendar.todayBtn": "དེ་རིང་།",
                 "calendar.sysMtk": "སྨན་རྩིས་ཁང་།",
                 "calendar.sysPhugpa": "ཕུག་ལུགས་རེའུ་མིག",
@@ -1693,7 +1866,11 @@
                 "stats.yourLocationLabel": "ཁྱེད་ཀྱི་ས་གནས།"
             },
             de: {
+                "toolbar.settingsBtn": "Einstellungen",
+                "toolbar.themeDay": "Tag",
+                "toolbar.themeNight": "Nacht",
                 "toolbar.fontLabel": "Schriftart:",
+                "toolbar.sizeLabel": "Schriftgröße:",
                 "toolbar.sizeSm": "Klein",
                 "toolbar.sizeMd": "Mittel",
                 "toolbar.sizeLg": "Groß",
@@ -1831,6 +2008,8 @@
                 "contact.fallbackFeedback": "Im E-Mail-Programm zum Senden vorbereitet.",
                 "footer.rights": "Tibetisches Web-Portal. Alle Rechte vorbehalten.",
                 "calendar.title": "Tibetischer Kalender",
+                "calendar.expandBtn": "Erweitern",
+                "calendar.collapseBtn": "Einklappen",
                 "calendar.todayBtn": "Heute",
                 "calendar.sysMtk": "Men-Tsee-Khang",
                 "calendar.sysPhugpa": "Phugpa-Tabelle",
@@ -1844,7 +2023,11 @@
                 "stats.yourLocationLabel": "Ihr Standort:"
             },
             en: {
+                "toolbar.settingsBtn": "Settings",
+                "toolbar.themeDay": "Day",
+                "toolbar.themeNight": "Night",
                 "toolbar.fontLabel": "Font:",
+                "toolbar.sizeLabel": "Text Size:",
                 "toolbar.sizeSm": "Small",
                 "toolbar.sizeMd": "Medium",
                 "toolbar.sizeLg": "Large",
@@ -1982,6 +2165,8 @@
                 "contact.fallbackFeedback": "Prepared in your email client for sending.",
                 "footer.rights": "Tibetan Web Portal. All rights reserved.",
                 "calendar.title": "Tibetan Calendar",
+                "calendar.expandBtn": "Expand",
+                "calendar.collapseBtn": "Collapse",
                 "calendar.todayBtn": "Today",
                 "calendar.sysMtk": "Men-Tsee-Khang",
                 "calendar.sysPhugpa": "Phugpa Table",
@@ -2000,24 +2185,39 @@
             currentLang = lang;
             document.documentElement.lang = lang === 'all' ? 'bo' : lang;
 
-            ['bo', 'de', 'en'].forEach(code => {
-                const btn = document.getElementById('lang-' + code);
-                if (!btn) return;
+            const langMeta = {
+                bo: {
+                    label: 'བོད་ཡིག',
+                    svg: `<svg class="w-4 h-3 rounded-[2px] border border-black/20" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#1E3A8A"/><polygon points="18,12 0,0 12,0" fill="#B91C1C"/><polygon points="18,12 24,0 36,0" fill="#B91C1C"/><polygon points="18,12 36,6 36,18" fill="#B91C1C"/><polygon points="18,12 0,6 0,18" fill="#B91C1C"/><polygon points="18,12 6,24 30,24" fill="#FFFFFF"/><circle cx="18" cy="11" r="3.2" fill="#FBBF24"/></svg>`
+                },
+                de: {
+                    label: 'Deutsch',
+                    svg: `<svg class="w-4 h-3 rounded-[2px] border border-black/20" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#D52B1E"/><rect x="15.5" y="4.5" width="5" height="15" fill="#FFFFFF"/><rect x="10.5" y="9.5" width="15" height="5" fill="#FFFFFF"/></svg>`
+                },
+                en: {
+                    label: 'English',
+                    svg: `<svg class="w-4 h-3 rounded-[2px] border border-black/20" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#012169"/><path d="M0,0 L36,24 M36,0 L0,24" stroke="#FFFFFF" stroke-width="4.5"/><path d="M0,0 L36,24 M36,0 L0,24" stroke="#C8102E" stroke-width="2.2"/><path d="M18,0 V24 M0,12 H36" stroke="#FFFFFF" stroke-width="7"/><path d="M18,0 V24 M0,12 H36" stroke="#C8102E" stroke-width="4"/></svg>`
+                },
+                all: {
+                    label: 'གསུམ་ཤན་སྦྱར།',
+                    svg: `<span class="text-xs leading-none">🌐</span>`
+                }
+            };
+
+            const activeFlagEl = document.getElementById('active-lang-flag');
+            const activeLabelEl = document.getElementById('active-lang-label');
+            if (activeFlagEl && langMeta[lang]) activeFlagEl.innerHTML = langMeta[lang].svg;
+            if (activeLabelEl && langMeta[lang]) activeLabelEl.textContent = langMeta[lang].label;
+
+            ['bo', 'de', 'en', 'all'].forEach(code => {
+                const opt = document.getElementById('lang-opt-' + code);
+                if (!opt) return;
                 if (code === lang) {
-                    btn.className = 'inline-flex items-center justify-center p-1.5 rounded-md bg-amber-500 text-slate-950 shadow-xs ring-1 ring-white/60 transition';
+                    opt.className = 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition text-left';
                 } else {
-                    btn.className = 'inline-flex items-center justify-center p-1.5 rounded-md text-blue-100 hover:bg-white/15 opacity-80 hover:opacity-100 transition';
+                    opt.className = 'w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-blue-100 hover:bg-white/10 transition text-left';
                 }
             });
-
-            const allBtn = document.getElementById('lang-all');
-            if (allBtn) {
-                if (lang === 'all') {
-                    allBtn.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 shadow-xs transition';
-                } else {
-                    allBtn.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold text-blue-100 hover:text-white hover:bg-white/10 transition';
-                }
-            }
 
             if (lang === 'all') {
                 // Trilingual Mode: Show Tibetan + German + English together
@@ -2028,7 +2228,7 @@
                     const enVal = translations.en[key];
                     if (!boVal) return;
 
-                    if (key.startsWith('toolbar.') || key === 'common.openApp' || key === 'common.viewDetails' || key === 'common.playNow' || key === 'common.comingSoonNote' || key === 'calendar.todayBtn') {
+                    if (key.startsWith('toolbar.') || key === 'common.openApp' || key === 'common.viewDetails' || key === 'common.playNow' || key === 'common.comingSoonNote' || key === 'calendar.todayBtn' || key === 'calendar.expandBtn' || key === 'calendar.collapseBtn') {
                         el.textContent = `${boVal} / ${deVal} / ${enVal}`;
                     } else if (key.startsWith('nav.')) {
                         el.innerHTML = `<span>${boVal}</span><span class="block text-[10px] font-sans font-normal opacity-80 leading-tight">${deVal} · ${enVal}</span>`;
@@ -2072,10 +2272,6 @@
                     if (dict[key]) el.setAttribute('placeholder', dict[key]);
                 });
             }
-
-            const badgeDict = translations[lang === 'all' ? 'bo' : lang] || translations.bo;
-            const badge = document.getElementById('mobile-view-badge');
-            if (badge) badge.textContent = badgeDict['nav.' + currentView] || '';
 
             renderTopTodayDate();
             renderTibetanCalendar();
@@ -2248,6 +2444,7 @@
         function renderTibetanCalendar() {
             const today = new Date();
             const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12, 0, 0);
+            const selMid = new Date(selectedCalDate.getFullYear(), selectedCalDate.getMonth(), selectedCalDate.getDate(), 12, 0, 0);
 
             const { startDate, tibMonth, tibYear } = getMonthStartGregorian(calOffsetMonths);
             const { seq, skipped } = buildLunarMonthSequence(tibYear, tibMonth, currentCalSystem);
@@ -2266,18 +2463,26 @@
                 ? (translations[currentLang]?.['calendar.sysMtk'] || 'སྨན་རྩིས་ཁང་།')
                 : (translations[currentLang]?.['calendar.sysPhugpa'] || 'ཕུག་ལུགས་རེའུ་མིག');
 
-            let matchedTodayEntry = null;
+            let matchedActiveEntry = null;
+            let matchedActiveDate = selMid;
+
             seq.forEach((item, idx) => {
                 const dObj = new Date(startDate);
                 dObj.setDate(startDate.getDate() + idx);
                 if (
-                    dObj.getFullYear() === todayMid.getFullYear() &&
-                    dObj.getMonth() === todayMid.getMonth() &&
-                    dObj.getDate() === todayMid.getDate()
+                    dObj.getFullYear() === selMid.getFullYear() &&
+                    dObj.getMonth() === selMid.getMonth() &&
+                    dObj.getDate() === selMid.getDate()
                 ) {
-                    matchedTodayEntry = item;
+                    matchedActiveEntry = item;
+                    matchedActiveDate = dObj;
                 }
             });
+
+            if (!matchedActiveEntry && seq.length > 0) {
+                matchedActiveEntry = seq[0];
+                matchedActiveDate = new Date(startDate);
+            }
 
             // Starts Monday: Monday = 0, ..., Sunday = 6
             const startWeekday = (startDate.getDay() + 6) % 7;
@@ -2299,13 +2504,21 @@
                     cellGregDate.getMonth() === todayMid.getMonth() &&
                     cellGregDate.getDate() === todayMid.getDate();
 
+                const isSelected =
+                    cellGregDate.getFullYear() === selMid.getFullYear() &&
+                    cellGregDate.getMonth() === selMid.getMonth() &&
+                    cellGregDate.getDate() === selMid.getDate();
+
                 const isAuspicious = auspiciousDays.has(item.tibDay);
-                let cellClass = 'py-1.5 px-0.5 rounded-lg flex flex-col items-center justify-center leading-tight select-none transition relative ';
+                let cellClass = 'py-1.5 px-0.5 rounded-lg flex flex-col items-center justify-center leading-tight select-none transition relative cursor-pointer ';
                 let gregSubClass = 'font-sans text-[10px] sm:text-[11px] leading-none mt-1 ';
 
                 if (isToday) {
                     cellClass += 'bg-maroon text-white font-bold shadow-2xs ring-1 ring-saffron';
                     gregSubClass += 'text-amber-200 font-semibold';
+                } else if (isSelected) {
+                    cellClass += 'bg-amber-200/90 text-slate-950 font-bold ring-2 ring-maroon';
+                    gregSubClass += 'text-maroon font-bold';
                 } else if (item.isDoubled) {
                     cellClass += 'bg-sky-100/90 text-sky-950 font-bold ring-1 ring-sky-300/70';
                     gregSubClass += 'text-sky-700 font-medium';
@@ -2319,11 +2532,14 @@
 
                 const dblBadge = item.isDoubled ? `<span class="text-[8px] leading-none opacity-85">ལྷག</span>` : '';
 
-                cellsHtml += `<span class="${cellClass}" title="བོད་ཚེས་ ${toTibNum(item.tibDay)}${item.isDoubled ? ' (ལྷག)' : ''} · ${gregFullLabel}">
+                cellsHtml += `<button type="button" onclick="selectTibCalDay(${cellGregDate.getFullYear()}, ${cellGregDate.getMonth()}, ${cellGregDate.getDate()})" class="${cellClass}" title="བོད་ཚེས་ ${toTibNum(item.tibDay)}${item.isDoubled ? ' (ལྷག)' : ''} · ${gregFullLabel}">
                     <span class="text-sm sm:text-[15px] font-bold leading-none flex items-center gap-0.5">${toTibNum(item.tibDay)}${dblBadge}</span>
                     <span class="${gregSubClass}">${gregDayNum}</span>
-                </span>`;
+                </button>`;
             });
+
+            // Daily Tibetan Almanac Prognosis (ཉིན་རེའི་གཟའ་སྐར་འབྱུང་འཕྲོད་དང་ཚེས་འབྲས།)
+            const almanacHtml = buildDailyTibetanAlmanac(matchedActiveDate, tibMonth, matchedActiveEntry?.tibDay || 1, currentCalSystem);
 
             // Sync both Desktop Sidebar Calendar and Mobile Bottom Calendar
             ['', 'mob-'].forEach(prefix => {
@@ -2332,20 +2548,25 @@
                 const sysPillEl     = document.getElementById(prefix + 'tib-cal-sys-pill');
                 const monthDayEl    = document.getElementById(prefix + 'tib-cal-month-day');
                 const weekdayEl     = document.getElementById(prefix + 'tib-cal-weekday');
+                const almanacEl     = document.getElementById(prefix + 'tib-cal-almanac');
                 const skippedNoteEl = document.getElementById(prefix + 'tib-cal-skipped-note');
                 if (!gridEl || !yearEl || !monthDayEl || !weekdayEl) return;
 
                 yearEl.textContent = getTibetanYearLabel(tibYear);
                 if (sysPillEl) sysPillEl.textContent = sysTag;
 
-                if (matchedTodayEntry) {
-                    const gregTodayStr = `${today.getDate()} ${gregMonthNames[today.getMonth()]} ${today.getFullYear()}`;
-                    const dblLabel = matchedTodayEntry.isDoubled ? ' (ལྷག)' : '';
-                    monthDayEl.innerHTML = `བོད་ཟླ་ ${toTibNum(tibMonth)} ཚེས་ ${toTibNum(matchedTodayEntry.tibDay)}${dblLabel} <span class="font-sans font-normal text-amber-200 text-[11px]">(${gregTodayStr})</span>`;
-                    weekdayEl.innerHTML  = `${tibWeekdays[today.getDay()]} · <span class="font-sans">${gregRangeStr}</span>`;
+                if (matchedActiveEntry) {
+                    const gregActiveStr = `${matchedActiveDate.getDate()} ${gregMonthNames[matchedActiveDate.getMonth()]} ${matchedActiveDate.getFullYear()}`;
+                    const dblLabel = matchedActiveEntry.isDoubled ? ' (ལྷག)' : '';
+                    monthDayEl.innerHTML = `བོད་ཟླ་ ${toTibNum(tibMonth)} ཚེས་ ${toTibNum(matchedActiveEntry.tibDay)}${dblLabel} <span class="font-sans font-normal text-amber-200 text-[11px]">(${gregActiveStr})</span>`;
+                    weekdayEl.innerHTML  = `${tibWeekdays[matchedActiveDate.getDay()]} · <span class="font-sans">${gregRangeStr}</span>`;
                 } else {
                     monthDayEl.textContent = `བོད་ཟླ་ ${toTibNum(tibMonth)} པ།`;
                     weekdayEl.innerHTML  = `<span class="font-sans">${gregRangeStr}</span>`;
+                }
+
+                if (almanacEl) {
+                    almanacEl.innerHTML = almanacHtml;
                 }
 
                 if (skippedNoteEl) {
@@ -2360,61 +2581,101 @@
             });
         }
 
+        function buildDailyTibetanAlmanac(dateObj, tibMonth, tibDay, sys) {
+            const nakshatras = [
+                'ཐ་སྐར།', 'བྲ་ཉེ།', 'སྨིན་དྲུག', 'སྣར་མ།', 'མགོ', 'ལག', 'ནབས་སོ།', 'རྒྱལ།', 'སྐག',
+                'མཆུ།', 'གྲེ།', 'དབོ།', 'མེ་བཞི།', 'ནག་པ།', 'ས་རི།', 'ས་ག', 'ལྷ་མཚམས།', 'སྣྲོན།',
+                'སྣྲུབས།', 'ཆུ་སྟོད།', 'ཆུ་སྨད།', 'གྲོ་བཞིན།', 'བྱི་བཞིན།', 'མོན་གྲེ།', 'མོན་གྲུ།', 'ཁྲུམས་སྟོད།', 'ཁྲུམས་སྨད།', 'ནམ་གྲུ།'
+            ];
+            const combinations = [
+                'ས་ཆུ་འཕྲོད། (བདུད་རྩིའི་སྦྱོར་བ། — བྱ་བ་ཀུན་འགྲུབ་བཟང་།)',
+                'ས་གཉིས་འཕྲོད། (དངོས་གྲུབ་སྦྱོར་བ། — མཁར་ལས་དང་བསྟན་བཅོས་རྩོམ་པར་བཟང་།)',
+                'ཆུ་གཉིས་འཕྲོད། (བདུད་རྩིའི་སྦྱོར་བ། — ཚེ་སྒྲུབ་དང་སྨན་སྦྱོར་ལ་ཤིས་པ།)',
+                'མེ་རླུང་འཕྲོད། (སྟོབས་ལྡན་སྦྱོར་བ། — བསམ་དོན་མྱུར་དུ་འགྲུབ་པར་བཟང་།)',
+                'ས་རླུང་འཕྲོད། (མི་འཕྲོད་སྦྱོར་བ། — བགེགས་བཟློག་དང་ཞི་བའི་ལས་ལ་བཟང་།)',
+                'མེ་ཆུ་འཕྲོད། (འཆི་བའི་སྦྱོར་བ། — གསར་འཛུགས་དང་ཐག་རིང་འགྲུལ་བཞུད་འཛེམ།)'
+            ];
+            const auspiciousNotes = {
+                1: 'ཚེས་གཅིག — ཆོས་སྤྱོད་དང་དགེ་བའི་ལས་གསར་འཛུགས་ལ་བཟང་།',
+                8: 'ཚེས་བརྒྱད། — སྨན་བླ་དང་སྒྲོལ་མའི་དུས་ཆེན། ནད་གསོ་དང་ཚེ་སྒྲུབ་ལ་མཆོག་ཏུ་བཟང་།',
+                10: 'ཚེས་བཅུ། — གུ་རུ་རིན་པོ་ཆེའི་ཚོགས་མཆོད་དུས་ཆེན། བར་ཆད་སེལ་ཞིང་བསམ་དོན་འགྲུབ།',
+                15: 'བཅོ་ལྔ། — ཉ་གང་བའི་དུས་ཆེན། གསོ་སྦྱོང་དང་སྨོན་ལམ་དགེ་སྦྱོར་ལ་འགྱུར་ཁྱད་ཆེ།',
+                25: 'ཉེར་ལྔ། — མཁའ་འགྲོའི་འདུ་བའི་དུས་ཆེན། ཚོགས་འཁོར་དང་སྒྲུབ་མཆོད་ལ་ཤིས་པ།',
+                29: 'ཉེར་དགུ། — ཆོས་སྐྱོང་སྲུང་མའི་དུས་ཆེན། བར་ཆད་བཟློག་པའི་ལས་ལ་བཟང་།',
+                30: 'གནམ་གང་། — སངས་རྒྱས་ཤཱཀྱ་ཐུབ་པའི་དུས་ཆེན། དགེ་བ་གང་བསྒྲུབས་འབུམ་འགྱུར།'
+            };
+
+            const daySeed = Math.floor(dateObj.getTime() / 86400000) + (sys === 'phugpa' ? 1 : 0);
+            const star = nakshatras[((daySeed % nakshatras.length) + nakshatras.length) % nakshatras.length];
+            const combo = combinations[((daySeed + tibDay) % combinations.length + combinations.length) % combinations.length];
+            const specialNote = auspiciousNotes[tibDay] || `ཚེས་ ${toTibNum(tibDay)} — རྒྱུན་ལྡན་གྱི་ལས་དོན་དང་སློབ་གཉེར་། དགེ་སྦྱོར་བཅས་ལ་རན་པ།`;
+
+            return `
+                <div class="flex flex-wrap items-center justify-between gap-1 text-amber-200 font-semibold">
+                    <span>🌟 རྒྱུ་སྐར: <strong class="text-white">${star}</strong></span>
+                    <span>☸ ཚེས་འབྲས: <strong class="text-white">ཚེས་${toTibNum(tibDay)}</strong></span>
+                </div>
+                <div class="text-amber-100/95">🔮 འབྱུང་འཕྲོད: ${combo}</div>
+                <div class="text-white/95 bg-white/10 rounded-lg px-2 py-1 mt-0.5">📜 ${specialNote}</div>
+            `;
+        }
+
+        function selectTibCalDay(y, m, d) {
+            selectedCalDate = new Date(y, m, d, 12, 0, 0);
+            renderTibetanCalendar();
+        }
+
+        function resetTibMonth() {
+            calOffsetMonths = 0;
+            selectedCalDate = new Date();
+            renderTibetanCalendar();
+        }
+
+        function changeTibMonth(delta) {
+            calOffsetMonths += delta;
+            const { startDate } = getMonthStartGregorian(calOffsetMonths);
+            selectedCalDate = new Date(startDate);
+            renderTibetanCalendar();
+        }
+
         function renderTopTodayDate() {
             const topTextEl = document.getElementById('top-today-text');
             if (!topTextEl) return;
 
             const today = new Date();
             const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12, 0, 0);
-            const { startDate, tibMonth } = getMonthStartGregorian(0);
-            const { seq } = buildLunarMonthSequence(today.getFullYear(), tibMonth, currentCalSystem);
+            const gregMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const gregStr = `${today.getDate()} ${gregMonths[today.getMonth()]} ${today.getFullYear()}`;
+            const weekdayStr = tibWeekdays[today.getDay()];
 
-            let todayTibDay = null;
-            let todayIsDoubled = false;
-            seq.forEach((item, idx) => {
-                const dObj = new Date(startDate);
-                dObj.setDate(startDate.getDate() + idx);
-                if (
-                    dObj.getFullYear() === todayMid.getFullYear() &&
-                    dObj.getMonth() === todayMid.getMonth() &&
-                    dObj.getDate() === todayMid.getDate()
-                ) {
-                    todayTibDay = item.tibDay;
-                    todayIsDoubled = item.isDoubled;
+            // Find today's Tibetan month & day
+            let tibStr = '';
+            for (let offset = -1; offset <= 1; offset++) {
+                const { startDate, tibMonth, tibYear } = getMonthStartGregorian(offset);
+                const { seq } = buildLunarMonthSequence(tibYear, tibMonth, currentCalSystem);
+                for (let idx = 0; idx < seq.length; idx++) {
+                    const dObj = new Date(startDate);
+                    dObj.setDate(startDate.getDate() + idx);
+                    if (
+                        dObj.getFullYear() === todayMid.getFullYear() &&
+                        dObj.getMonth() === todayMid.getMonth() &&
+                        dObj.getDate() === todayMid.getDate()
+                    ) {
+                        const dbl = seq[idx].isDoubled ? ' (ལྷག)' : '';
+                        tibStr = `བོད་ཟླ་ ${toTibNum(tibMonth)} ཚེས་ ${toTibNum(seq[idx].tibDay)}${dbl}`;
+                        break;
+                    }
                 }
-            });
-
-            const gYear = today.getFullYear();
-            const gMonth = today.getMonth() + 1;
-            const gDay = today.getDate();
-            const wIdx = today.getDay();
-
-            const tibStr = todayTibDay !== null
-                ? `བོད་ཟླ་ ${toTibNum(tibMonth)} ཚེས་ ${toTibNum(todayTibDay)}${todayIsDoubled ? ' (ལྷག)' : ''}`
-                : `བོད་ཟླ་ ${toTibNum(tibMonth)} པ།`;
-
-            const activeLang = currentLang === 'all' ? 'bo' : currentLang;
-            if (activeLang === 'de') {
-                const deWeekdays = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-                const deMonths = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
-                topTextEl.innerHTML = `<span class="font-sans text-white font-semibold">${deWeekdays[wIdx]}, ${gDay}. ${deMonths[gMonth - 1]} ${gYear}</span> <span class="text-amber-300 mx-1">·</span> <span>${tibStr}</span>`;
-            } else if (activeLang === 'en') {
-                const enWeekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-                const enMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                topTextEl.innerHTML = `<span class="font-sans text-white font-semibold">${enWeekdays[wIdx]}, ${enMonths[gMonth - 1]} ${gDay}, ${gYear}</span> <span class="text-amber-300 mx-1">·</span> <span>${tibStr}</span>`;
-            } else {
-                topTextEl.innerHTML = `<span class="text-white font-semibold">ཕྱི་ལོ་ ${toTibNum(gYear)} ཟླ་ ${toTibNum(gMonth)} ཚེས་ ${toTibNum(gDay)} ${tibWeekdays[wIdx]}</span> <span class="text-amber-300 mx-1">·</span> <span class="text-amber-200 font-bold">${tibStr}</span>`;
+                if (tibStr) break;
             }
-        }
 
-        function changeTibMonth(delta) {
-            calOffsetMonths += delta;
-            renderTibetanCalendar();
-        }
-
-        function resetTibMonth() {
-            calOffsetMonths = 0;
-            renderTibetanCalendar();
+            if (currentLang === 'de') {
+                topTextEl.innerHTML = `<span class="font-sans">${gregStr}</span> · ${weekdayStr}${tibStr ? ' · ' + tibStr : ''}`;
+            } else if (currentLang === 'en') {
+                topTextEl.innerHTML = `<span class="font-sans">${gregStr}</span> · ${weekdayStr}${tibStr ? ' · ' + tibStr : ''}`;
+            } else {
+                topTextEl.innerHTML = `<span class="font-sans">${gregStr}</span> · ${weekdayStr}${tibStr ? ' · ' + tibStr : ''}`;
+            }
         }
 
         // =====================================================================
