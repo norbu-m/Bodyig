@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="bo" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EuroMillions ལྟུ་མཉེན་ཆས</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Tibetan, Jomolhari, and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Jomolhari&family=Noto+Sans+Tibetan:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            euroNavy: {
+              50: '#eef4ff',
+              100: '#d9e6ff',
+              500: '#1d4ed8',
+              700: '#102a63',
+              800: '#0b1e48',
+              900: '#071330',
+            },
+            euroGold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          },
+          fontFamily: {
+            tibetan: ['"Noto Sans Tibetan"', '"Jomolhari"', '"Inter"', 'sans-serif'],
+            sans: ['"Inter"', '"Noto Sans Tibetan"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base typography & smooth transitions */
+    :root {
+      --base-font-size: 16px;
+    }
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+    body {
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-bo {
+      font-family: 'Noto Sans Tibetan', 'Jomolhari', 'Inter', sans-serif;
+      line-height: 1.8;
+    }
+
+    /* Lottery Ball Animations & 3D Gloss */
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.4) translateY(10px) rotate(-15deg);
+      }
+      70% {
+        transform: scale(1.08) translateY(-2px) rotate(4deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0deg);
+      }
+    }
+    .ball-reveal {
+      animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .main-ball {
+      background: radial-gradient(circle at 32% 28%, #3b82f6, #1d4ed8 58%, #0f2557 100%);
+      box-shadow: 0 4px 10px rgba(15, 37, 87, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+    .dark .main-ball {
+      background: radial-gradient(circle at 32% 28%, #60a5fa, #2563eb 58%, #102a63 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
+
+    .star-badge {
+      background: radial-gradient(circle at 32% 28%, #fef08a, #eab308 62%, #a16207 100%);
+      box-shadow: 0 4px 10px rgba(202, 138, 4, 0.38), inset 0 1px 3px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-bo selection:bg-euroGold-400 selection:text-euroNavy-900">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-euroNavy-900 text-white shadow-lg border-b border-euroNavy-700/70">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand Logo & Title -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-euroGold-300 via-euroGold-500 to-amber-600 flex items-center justify-center text-euroNavy-900 shadow-md shrink-0">
+            <!-- Star SVG Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 id="app-title" class="text-base sm:text-lg font-bold tracking-tight text-white truncate">EuroMillions ལྟུ་མཉེན་ཆས</h1>
+            <p id="app-subtitle" class="text-[11px] sm:text-xs text-blue-200/90 truncate">རྟེན་འབྲེལ་ཨང་གྲངས་དང་འཛིན་བྱང་བརྟག་དཔྱད།</p>
+          </div>
+        </div>
+
+        <!-- Compact Language Switcher & Settings Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Language Buttons -->
+          <div class="flex items-center bg-euroNavy-800/90 p-1 rounded-xl border border-blue-800/60" role="group" aria-label="Language Switcher">
+            <button onclick="setLanguage('bo')" id="lang-btn-bo" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all bg-euroGold-400 text-euroNavy-900 shadow-sm">
+              བོད
+            </button>
+            <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-blue-200 hover:text-white">
+              EN
+            </button>
+            <button onclick="setLanguage('de')" id="lang-btn-de" class="px-2 py-1 rounded-lg text-xs font-semibold transition-all text-blue-200 hover:text-white">
+              DE
+            </button>
+          </div>
+
+          <!-- Display Settings Toggle Button -->
+          <button onclick="toggleSettingsDrawer()" id="settings-toggle-btn" aria-label="Display Settings" class="p-2 rounded-xl bg-euroNavy-800 hover:bg-euroNavy-700 border border-blue-800/60 text-blue-100 transition-colors flex items-center gap-1">
+            <svg class="w-4 h-4 text-euroGold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            <span class="hidden sm:inline text-xs font-medium" data-i18n="settingsBtn">སྒྲིག་འགོད</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Compact Settings Bar (Font Size, Theme, Tibetan Numerals) -->
+      <div id="settings-drawer" class="hidden mt-3 pt-3 border-t border-blue-800/70">
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+          <!-- Font Size Controls -->
+          <div class="flex items-center gap-2">
+            <span class="text-blue-200 font-medium" data-i18n="fontSizeLabel">ཡིག་གཟུགས་ཆེ་ཆུང་།</span>
+            <div class="inline-flex rounded-xl bg-euroNavy-800 p-0.5 border border-blue-800/60">
+              <button onclick="setFontSize('sm')" id="font-sm" class="px-2.5 py-1 rounded-lg transition-colors text-blue-200 hover:text-white" data-i18n="sizeSmall">ཆུང་བ</button>
+              <button onclick="setFontSize('md')" id="font-md" class="px-2.5 py-1 rounded-lg transition-colors bg-blue-600 text-white font-semibold" data-i18n="sizeMedium">འབྲིང་བ</button>
+              <button onclick="setFontSize('lg')" id="font-lg" class="px-2.5 py-1 rounded-lg transition-colors text-blue-200 hover:text-white" data-i18n="sizeLarge">ཆེ་བ</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <!-- Tibetan / Western Numeral Toggle (Visible primarily in Tibetan mode) -->
+            <button onclick="toggleNumerals()" id="numeral-toggle-btn" class="px-3 py-1.5 rounded-xl bg-euroNavy-800 hover:bg-euroNavy-700 border border-blue-800/60 text-blue-100 flex items-center gap-1.5 transition-colors">
+              <span class="text-euroGold-400 font-bold" id="numeral-preview">༡༢༣</span>
+              <span id="numeral-label">བོད་ཨང་།</span>
+            </button>
+
+            <!-- Light / Dark Theme Toggle -->
+            <button onclick="toggleTheme()" id="theme-toggle-btn" class="px-3 py-1.5 rounded-xl bg-euroNavy-800 hover:bg-euroNavy-700 border border-blue-800/60 text-blue-100 flex items-center gap-1.5 transition-colors">
+              <span id="theme-icon">🌙</span>
+              <span id="theme-label" data-i18n="darkMode">མཚན་མོའི་རྣམ་པ།</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Next Draw Live Countdown Banner -->
+  <section class="bg-gradient-to-r from-euroNavy-800 via-euroNavy-700 to-euroNavy-800 text-white border-b border-blue-900/40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 text-center sm:text-left">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <div>
+          <span class="text-xs sm:text-sm font-semibold text-euroGold-300" data-i18n="nextDrawTitle">རྗེས་མའི་འཐེན་ཐེངས། (གཟའ་མིག་དམར་དང་པ་སངས། 20:45 CET)</span>
+          <p class="text-[11px] text-blue-200" id="next-draw-date-text">Swisslos སྒོ་རྒྱག་དུས། 19:30 CET</p>
+        </div>
+      </div>
+
+      <!-- Countdown Pills -->
+      <div class="flex items-center gap-1.5 sm:gap-2" id="countdown-box">
+        <div class="bg-euroNavy-900/80 border border-blue-700/50 rounded-xl px-2.5 py-1 text-center min-w-[50px]">
+          <div id="cd-days" class="text-sm sm:text-base font-extrabold text-euroGold-400 leading-tight">00</div>
+          <div class="text-[10px] text-blue-200 uppercase" data-i18n="cdDays">ཉིན</div>
+        </div>
+        <span class="text-blue-300 font-bold">:</span>
+        <div class="bg-euroNavy-900/80 border border-blue-700/50 rounded-xl px-2.5 py-1 text-center min-w-[50px]">
+          <div id="cd-hours" class="text-sm sm:text-base font-extrabold text-white leading-tight">00</div>
+          <div class="text-[10px] text-blue-200 uppercase" data-i18n="cdHours">ཆུ་ཚོད</div>
+        </div>
+        <span class="text-blue-300 font-bold">:</span>
+        <div class="bg-euroNavy-900/80 border border-blue-700/50 rounded-xl px-2.5 py-1 text-center min-w-[50px]">
+          <div id="cd-mins" class="text-sm sm:text-base font-extrabold text-white leading-tight">00</div>
+          <div class="text-[10px] text-blue-200 uppercase" data-i18n="cdMins">སྐར་མ</div>
+        </div>
+        <span class="text-blue-300 font-bold">:</span>
+        <div class="bg-euroNavy-900/80 border border-blue-700/50 rounded-xl px-2.5 py-1 text-center min-w-[50px]">
+          <div id="cd-secs" class="text-sm sm:text-base font-extrabold text-euroGold-300 leading-tight">00</div>
+          <div class="text-[10px] text-blue-200 uppercase" data-i18n="cdSecs">སྐར་ཆ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="max-w-5xl w-full mx-auto px-3 sm:px-6 pt-4">
+    <div class="grid grid-cols-3 gap-1.5 sm:gap-2 p-1.5 bg-slate-200/80 dark:bg-slate-900 rounded-2xl border border-slate-300/60 dark:border-slate-800">
+      <button onclick="switchTab('generator')" id="tab-generator" class="tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-white dark:bg-euroNavy-800 text-euroNavy-800 dark:text-white shadow-sm">
+        <span>✨</span>
+        <span class="truncate" data-i18n="tabGenerator">ཨང་གྲངས་འདེམས་ཆས</span>
+      </button>
+      <button onclick="switchTab('tickets')" id="tab-tickets" class="tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        <span>🎟️</span>
+        <span class="truncate" data-i18n="tabTickets">འཛིན་བྱང་དང་བརྟག་དཔྱད</span>
+        <span id="saved-count-badge" class="ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-euroNavy-700 text-white dark:bg-euroGold-400 dark:text-euroNavy-900 font-bold">0</span>
+      </button>
+      <button onclick="switchTab('odds')" id="tab-odds" class="tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        <span>📊</span>
+        <span class="truncate" data-i18n="tabOdds">འཐེན་ཐེངས་དང་གོ་སྐབས</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== TAB 1: SMART NUMBER GENERATOR ==================== -->
+    <div id="view-generator" class="space-y-5">
+      <!-- Mode Selection Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-euroNavy-800 dark:text-white flex items-center gap-2">
+              <span class="text-euroGold-500">★</span>
+              <span data-i18n="genHeading">རྟེན་འབྲེལ་ཨང་གྲངས་འདེམས་ཆས</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="genSubheading">ཨང་གྲངས་གཙོ་བོ་ ༥ (༡–༥༠) དང་བཀྲ་ཤིས་སྐར་མ་ ༢ (༡–༡༢) འདེམས་དགོས།</p>
+          </div>
+        </div>
+
+        <!-- Generation Mode Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4">
+          <button onclick="setGenMode('random')" id="mode-random" class="mode-card p-3.5 rounded-2xl border-2 border-euroNavy-700 bg-euroNavy-50/70 dark:bg-euroNavy-900/40 dark:border-euroGold-400 text-left transition-all">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-euroNavy-800 dark:text-euroGold-300" data-i18n="modeRandomTitle">རང་འགུལ་འདེམས་སྒྲུག</span>
+              <span class="text-lg">🎲</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1" data-i18n="modeRandomDesc">སྐབས་བསྟུན་རྟེན་འབྲེལ་ཨང་གྲངས་མགྱོགས་པོར་འདོན་པ།</p>
+          </button>
+
+          <button onclick="setGenMode('balanced')" id="mode-balanced" class="mode-card p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700 text-left transition-all">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-slate-800 dark:text-slate-200" data-i18n="modeBalancedTitle">ཆ་སྙོམས་འདེམས་སྒྲུག</span>
+              <span class="text-lg">⚖️</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1" data-i18n="modeBalancedDesc">ཆ་ཡ་དང་མཐོ་དམན་ཆ་སྙོམས་པའི་ཨང་གྲངས་སྒྲིག་པ།</p>
+          </button>
+
+          <button onclick="setGenMode('manual')" id="mode-manual" class="mode-card p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700 text-left transition-all">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-slate-800 dark:text-slate-200" data-i18n="modeManualTitle">རང་ཉིད་ཀྱིས་འདེམས་པ</span>
+              <span class="text-lg">👆</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1" data-i18n="modeManualDesc">དྲ་མིག་ཐོག་ནས་རང་ཉིད་དགའ་བའི་ཨང་གྲངས་འདེམས་པ།</p>
+          </button>
+        </div>
+
+        <!-- AUTO GENERATOR CONTROLS (Random & Balanced) -->
+        <div id="auto-gen-panel" class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <!-- Line Count Selector (1-5 Lines) -->
+          <div class="flex items-center justify-between sm:justify-start gap-3">
+            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300" data-i18n="lineCountLabel">ཐིག་ཕྲེང་གྲངས། (༡–༥)</label>
+            <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700" id="line-count-selector">
+              <button onclick="setLineCount(1)" data-lines="1" class="line-cnt-btn w-9 h-9 rounded-lg text-sm font-bold bg-euroNavy-700 text-white shadow-sm transition-all">1</button>
+              <button onclick="setLineCount(2)" data-lines="2" class="line-cnt-btn w-9 h-9 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition-all">2</button>
+              <button onclick="setLineCount(3)" data-lines="3" class="line-cnt-btn w-9 h-9 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition-all">3</button>
+              <button onclick="setLineCount(4)" data-lines="4" class="line-cnt-btn w-9 h-9 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition-all">4</button>
+              <button onclick="setLineCount(5)" data-lines="5" class="line-cnt-btn w-9 h-9 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition-all">5</button>
+            </div>
+          </div>
+
+          <!-- Generate CTA Button -->
+          <button onclick="generateLines()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-euroNavy-700 via-blue-700 to-euroNavy-800 hover:from-euroNavy-800 hover:to-blue-800 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-euroGold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span data-i18n="generateBtn">ཨང་གྲངས་གསར་པ་འདོན་པ</span>
+          </button>
+        </div>
+
+        <!-- MANUAL PICK GRID PANEL -->
+        <div id="manual-gen-panel" class="hidden mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-5">
+          <!-- Main Numbers 1-50 Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-sm font-bold text-euroNavy-800 dark:text-blue-300" data-i18n="pickMainLabel">༡. ཨང་གྲངས་གཙོ་བོ་ ༥ འདེམས་རོགས། (༡–༥༠)</span>
+              <span id="manual-main-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-euroNavy-800 dark:bg-blue-900/50 dark:text-blue-200">0 / 5</span>
+            </div>
+            <div id="manual-main-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Lucky Stars 1-12 Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-sm font-bold text-amber-700 dark:text-euroGold-400" data-i18n="pickStarsLabel">༢. བཀྲ་ཤིས་སྐར་མ་ ༢ འདེམས་རོགས། (༡–༡༢)</span>
+              <span id="manual-star-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-euroGold-300">0 / 2</span>
+            </div>
+            <div id="manual-star-grid" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Manual Actions -->
+          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+            <button onclick="clearManualSelection()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold transition-colors" data-i18n="clearBtn">གཙང་སེལ་བྱེད་པ</button>
+            <button onclick="fillRemainingManual()" class="px-4 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-euroNavy-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 text-xs sm:text-sm font-semibold transition-colors" data-i18n="autoCompleteBtn">ལྷག་མ་རང་འགུལ་གྱིས་སྐོང་བ</button>
+            <button onclick="confirmManualLine()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-euroGold-500 to-amber-500 hover:from-euroGold-400 hover:to-amber-400 text-euroNavy-900 font-bold text-xs sm:text-sm shadow-md transition-all" data-i18n="addManualLineBtn">འཛིན་བྱང་ནང་འཇུག་པ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated Results Display Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="generatedResultTitle">བདམས་ཟིན་པའི་རྟེན་འབྲེལ་ཨང་གྲངས།</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400" id="result-meta-info">ཐིག་ཕྲེང་ ༡ གྲ་སྒྲིག་ཟིན།</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyCurrentLines()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="copyBtn">འདྲ་བཤུས</span>
+            </button>
+            <button onclick="saveAllCurrentLines()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+              <span data-i18n="saveAllBtn">ཚང་མ་ཉར་ཚགས་བྱེད་པ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Draw Date / Note Input before Saving -->
+        <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-2xl border border-slate-200/70 dark:border-slate-800">
+          <span class="text-xs font-semibold text-slate-600 dark:text-slate-400 px-1 shrink-0" data-i18n="noteLabel">ཟིན་བྲིས་སམ་འཐེན་ཚེས།:</span>
+          <input type="text" id="ticket-note-input" class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-euroNavy-500" placeholder="དཔེར་ན། གཟའ་པ་སངས་ཀྱི་འཛིན་བྱང་..." />
+        </div>
+
+        <!-- Lines Container -->
+        <div id="generated-lines-container" class="mt-4 space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: SAVED TICKETS & RESULT CHECKER ==================== -->
+    <div id="view-tickets" class="hidden space-y-5">
+      <!-- Official Winning Numbers Checker Box -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-euroNavy-800 dark:text-white flex items-center gap-2">
+              <span>🔍</span>
+              <span data-i18n="checkerTitle">རྒྱལ་ཁའི་ཨང་གྲངས་བརྟག་དཔྱད་ཆས</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="checkerDesc">གཞུང་འབྲེལ་ཐོན་པའི་ཨང་གྲངས་ ༥ དང་སྐར་མ་ ༢ བཅུག་ནས་ཉར་ཚགས་བྱས་པའི་འཛིན་བྱང་ཚང་མར་བརྟག་དཔྱད་བྱོས།</p>
+          </div>
+          <button onclick="clearCheckerInputs()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" data-i18n="resetCheckerBtn">བརྟག་དཔྱད་གཙང་སེལ</button>
+        </div>
+
+        <!-- Winning Number Inputs -->
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- 5 Main Winning Inputs -->
+          <div class="md:col-span-7">
+            <label class="block text-xs font-bold text-euroNavy-800 dark:text-blue-300 mb-2" data-i18n="winMainLabel">རྒྱལ་ཁའི་ཨང་གྲངས་གཙོ་བོ་ ༥ (༡–༥༠)</label>
+            <div class="grid grid-cols-5 gap-2">
+              <input type="number" min="1" max="50" oninput="onWinningInputChange()" id="win-m-0" placeholder="1-50" class="win-main-input w-full text-center font-bold text-sm sm:text-base py-2.5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-2 border-blue-200 dark:border-blue-900 focus:border-euroNavy-600 focus:outline-none" />
+              <input type="number" min="1" max="50" oninput="onWinningInputChange()" id="win-m-1" placeholder="1-50" class="win-main-input w-full text-center font-bold text-sm sm:text-base py-2.5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-2 border-blue-200 dark:border-blue-900 focus:border-euroNavy-600 focus:outline-none" />
+              <input type="number" min="1" max="50" oninput="onWinningInputChange()" id="win-m-2" placeholder="1-50" class="win-main-input w-full text-center font-bold text-sm sm:text-base py-2.5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-2 border-blue-200 dark:border-blue-900 focus:border-euroNavy-600 focus:outline-none" />
+              <input type="number" min="1" max="50" oninput="onWinningInputChange()" id="win-m-3" placeholder="1-50" class="win-main-input w-full text-center font-bold text-sm sm:text-base py-2.5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-2 border-blue-200 dark:border-blue-900 focus:border-euroNavy-600 focus:outline-none" />
+              <input type="number" min="1" max="50" oninput="onWinningInputChange()" id="win-m-4" placeholder="1-50" class="win-main-input w-full text-center font-bold text-sm sm:text-base py-2.5 rounded-xl bg-blue-50/70 dark:bg-slate-800 border-2 border-blue-200 dark:border-blue-900 focus:border-euroNavy-600 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- 2 Lucky Star Winning Inputs -->
+          <div class="md:col-span-5">
+            <label class="block text-xs font-bold text-amber-700 dark:text-euroGold-400 mb-2" data-i18n="winStarLabel">བཀྲ་ཤིས་སྐར་མ་ ༢ (༡–༡༢)</label>
+            <div class="grid grid-cols-2 gap-2 max-w-[200px]">
+              <input type="number" min="1" max="12" oninput="onWinningInputChange()" id="win-s-0" placeholder="★ 1-12" class="win-star-input w-full text-center font-bold text-sm sm:text-base py-2.5 rounded-xl bg-amber-50/80 dark:bg-slate-800 border-2 border-amber-300 dark:border-amber-700/70 focus:border-euroGold-500 focus:outline-none" />
+              <input type="number" min="1" max="12" oninput="onWinningInputChange()" id="win-s-1" placeholder="★ 1-12" class="win-star-input w-full text-center font-bold text-sm sm:text-base py-2.5 rounded-xl bg-amber-50/80 dark:bg-slate-800 border-2 border-amber-300 dark:border-amber-700/70 focus:border-euroGold-500 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Checker Summary Status Banner -->
+        <div id="checker-status-banner" class="hidden mt-4 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 flex items-center justify-between text-xs sm:text-sm">
+          <span id="checker-summary-text" class="font-semibold text-emerald-800 dark:text-emerald-300"></span>
+        </div>
+      </div>
+
+      <!-- Saved Tickets List Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="savedTicketsTitle">ཉར་ཚགས་བྱས་པའི་ངའི་འཛིན་བྱང་ཁག</h3>
+          <button onclick="clearAllSavedTickets()" id="clear-all-saved-btn" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline" data-i18n="deleteAllBtn">ཚང་མ་སུབ་པ</button>
+        </div>
+
+        <div id="saved-tickets-container" class="mt-4 space-y-3">
+          <!-- Populated dynamically from localStorage -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: DRAW SCHEDULE & ODDS ==================== -->
+    <div id="view-odds" class="hidden space-y-5">
+      <!-- Swisslos / EuroMillions Schedule Info -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
+        <h2 class="text-lg sm:text-xl font-bold text-euroNavy-800 dark:text-white flex items-center gap-2 mb-3">
+          <span>🗓️</span>
+          <span data-i18n="scheduleHeading">འཐེན་ཐེངས་དུས་ཚོད་དང་སྒྲིག་གཞི།</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
+            <div class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase" data-i18n="schedDaysLabel">འཐེན་ཐེངས་གཟའ་འཁོར།</div>
+            <div class="text-base font-bold mt-1" data-i18n="schedDaysVal">གཟའ་མིག་དམར་དང་པ་སངས།</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="schedDaysSub">བདུན་ཕྲག་རེར་ཐེངས་གཉིས་རེ་འཐེན་གྱི་ཡོད།</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
+            <div class="text-xs font-bold text-amber-600 dark:text-euroGold-400 uppercase" data-i18n="schedCutoffLabel">སྒོ་རྒྱག་དུས། (Swisslos)</div>
+            <div class="text-base font-bold mt-1">19:30 CET</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="schedCutoffSub">འཐེན་ཐེངས་དངོས་གཞི་པ་རི་སིར་ 20:45 CET ལ་འཚོགས།</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
+            <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase" data-i18n="schedRulesLabel">རྩེད་མོའི་སྒྲིག་གཞི།</div>
+            <div class="text-base font-bold mt-1" data-i18n="schedRulesVal">༥ (༡–༥༠) + ༢ ★ (༡–༡༢)</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="schedRulesSub">སྤྱིར་བཏང་རྒྱལ་ཁ་ཐོབ་པའི་གོ་སྐབས། 1 ནས་ 13 བར་ཡོད།</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prize Tiers & Odds Table (All 13 Categories) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-euroNavy-800 dark:text-white flex items-center gap-2">
+            <span>🏆</span>
+            <span data-i18n="oddsTableTitle">བྱ་དགའི་རིམ་པ་ ༡༣ དང་རྒྱལ་ཁའི་གོ་སྐབས།</span>
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="oddsTableSub">Swisslos / EuroMillions གཞུང་འབྲེལ་བྱ་དགའི་རིམ་པ་ཁག</p>
+        </div>
+
+        <div class="overflow-x-auto -mx-4 sm:mx-0">
+          <table class="w-full text-left border-collapse min-w-[460px]">
+            <thead>
+              <tr class="bg-euroNavy-900 text-white text-xs">
+                <th class="py-3 px-4 rounded-tl-xl font-bold" data-i18n="colTier">རིམ་པ།</th>
+                <th class="py-3 px-4 font-bold" data-i18n="colMatch">མཐུན་པའི་ཨང་གྲངས།</th>
+                <th class="py-3 px-4 font-bold" data-i18n="colOdds">རྒྱལ་ཁའི་གོ་སྐབས།</th>
+                <th class="py-3 px-4 rounded-tr-xl font-bold text-right" data-i18n="colEstPrize">ཚོད་དཔག་བྱ་དགའ། (CHF)</th>
+              </tr>
+            </thead>
+            <tbody id="odds-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 py-5 px-4 text-center">
+    <div class="max-w-5xl mx-auto space-y-1.5">
+      <p class="text-xs sm:text-sm font-bold text-euroNavy-800 dark:text-euroGold-400">
+        བེ་རི་བ་ནོར་བུས་བཟོས།
+      </p>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="footerDisclaimer">
+        འདི་ནི་རྟེན་འབྲེལ་ཨང་གྲངས་འདེམས་ཆས་དང་འཛིན་བྱང་བརྟག་དཔྱད་ཀྱི་ལག་ཆ་ཙམ་ཡིན། འགན་འཁྲི་ཡོད་པའི་སྒོ་ནས་རྩེད་མོར་ཞུགས་རོགས།
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // 1. TRILINGUAL DICTIONARY (Tibetan, English, German)
+    const I18N = {
+      bo: {
+        appTitle: "EuroMillions ལྟུ་མཉེན་ཆས",
+        appSubtitle: "རྟེན་འབྲེལ་ཨང་གྲངས་དང་འཛིན་བྱང་བརྟག་དཔྱད།",
+        settingsBtn: "སྒྲིག་འགོད",
+        fontSizeLabel: "ཡིག་གཟུགས་ཆེ་ཆུང་།",
+        sizeSmall: "ཆུང་བ",
+        sizeMedium: "འབྲིང་བ",
+        sizeLarge: "ཆེ་བ",
+        darkMode: "མཚན་མོའི་རྣམ་པ།",
+        lightMode: "ཉིན་མོའི་རྣམ་པ།",
+        numeralTib: "བོད་ཨང་།",
+        numeralWest: "སྤྱི་ཨང་།",
+        nextDrawTitle: "རྗེས་མའི་འཐེན་ཐེངས། (གཟའ་མིག་དམར་དང་པ་སངས། 20:45 CET)",
+        nextDrawSub: "Swisslos སྒོ་རྒྱག་དུས། 19:30 CET",
+        cdDays: "ཉིན",
+        cdHours: "ཆུ་ཚོད",
+        cdMins: "སྐར་མ",
+        cdSecs: "སྐར་ཆ",
+        tabGenerator: "ཨང་གྲངས་འདེམས་ཆས",
+        tabTickets: "འཛིན་བྱང་དང་བརྟག་དཔྱད",
+        tabOdds: "འཐེན་ཐེངས་དང་གོ་སྐབས",
+        genHeading: "རྟེན་འབྲེལ་ཨང་གྲངས་འདེམས་ཆས",
+        genSubheading: "ཨང་གྲངས་གཙོ་བོ་ ༥ (༡–༥༠) དང་བཀྲ་ཤིས་སྐར་མ་ ༢ (༡–༡༢) འདེམས་དགོས།",
+        modeRandomTitle: "རང་འགུལ་འདེམས་སྒྲུག",
+        modeRandomDesc: "སྐབས་བསྟུན་རྟེན་འབྲེལ་ཨང་གྲངས་མགྱོགས་པོར་འདོན་པ།",
+        modeBalancedTitle: "ཆ་སྙོམས་འདེམས་སྒྲུག",
+        modeBalancedDesc: "ཆ་ཡ་དང་མཐོ་དམན་ཆ་སྙོམས་པའི་ཨང་གྲངས་སྒྲིག་པ།",
+        modeManualTitle: "རང་ཉིད་ཀྱིས་འདེམས་པ",
+        modeManualDesc: "དྲ་མིག་ཐོག་ནས་རང་ཉིད་དགའ་བའི་ཨང་གྲངས་འདེམས་པ།",
+        lineCountLabel: "ཐིག་ཕྲེང་གྲངས། (༡–༥)",
+        generateBtn: "ཨང་གྲངས་གསར་པ་འདོན་པ",
+        pickMainLabel: "༡. ཨང་གྲངས་གཙོ་བོ་ ༥ འདེམས་རོགས། (༡–༥༠)",
+        pickStarsLabel: "༢. བཀྲ་ཤིས་སྐར་མ་ ༢ འདེམས་རོགས། (༡–༡༢)",
+        clearBtn: "གཙང་སེལ་བྱེད་པ",
+        autoCompleteBtn: "ལྷག་མ་རང་འགུལ་གྱིས་སྐོང་བ",
+        addManualLineBtn: "འཛིན་བྱང་ནང་འཇུག་པ",
+        generatedResultTitle: "བདམས་ཟིན་པའི་རྟེན་འབྲེལ་ཨང་གྲངས།",
+        copyBtn: "འདྲ་བཤུས",
+        saveAllBtn: "ཚང་མ་ཉར་ཚགས་བྱེད་པ",
+        noteLabel: "ཟིན་བྲིས་སམ་འཐེན་ཚེས།:",
+        notePlaceholder: "དཔེར་ན། གཟའ་པ་སངས་ཀྱི་འཛིན་བྱང་...",
+        linePrefix: "ཐིག་ཕྲེང་",
+        saveLineBtn: "ཉར་བ",
+        checkerTitle: "རྒྱལ་ཁའི་ཨང་གྲངས་བརྟག་དཔྱད་ཆས",
+        checkerDesc: "གཞུང་འབྲེལ་ཐོན་པའི་ཨང་གྲངས་ ༥ དང་སྐར་མ་ ༢ བཅུག་ནས་ཉར་ཚགས་བྱས་པའི་འཛིན་བྱང་ཚང་མར་བརྟག་དཔྱད་བྱོས།",
+        resetCheckerBtn: "བརྟག་དཔྱད་གཙང་སེལ",
+        winMainLabel: "རྒྱལ་ཁའི་ཨང་གྲངས་གཙོ་བོ་ ༥ (༡–༥༠)",
+        winStarLabel: "བཀྲ་ཤིས་སྐར་མ་ ༢ (༡–༡༢)",
+        savedTicketsTitle: "ཉར་ཚགས་བྱས་པའི་ངའི་འཛིན་བྱང་ཁག",
+        deleteAllBtn: "ཚང་མ་སུབ་པ",
+        noSavedTickets: "ད་སྔ་ཉར་ཚགས་བྱས་པའི་འཛིན་བྱང་མི་འདུག ཨང་གྲངས་འདེམས་ཆས་ནས་ཉར་ཚགས་བྱོས།",
+        scheduleHeading: "འཐེན་ཐེངས་དུས་ཚོད་དང་སྒྲིག་གཞི།",
+        schedDaysLabel: "འཐེན་ཐེངས་གཟའ་འཁོར།",
+        schedDaysVal: "གཟའ་མིག་དམར་དང་པ་སངས།",
+        schedDaysSub: "བདུན་ཕྲག་རེར་ཐེངས་གཉིས་རེ་འཐེན་གྱི་ཡོད།",
+        schedCutoffLabel: "སྒོ་རྒྱག་དུས། (Swisslos)",
+        schedCutoffSub: "འཐེན་ཐེངས་དངོས་གཞི་པ་རི་སིར་ 20:45 CET ལ་འཚོགས།",
+        schedRulesLabel: "རྩེད་མོའི་སྒྲིག་གཞི།",
+        schedRulesVal: "༥ (༡–༥༠) + ༢ ★ (༡–༡༢)",
+        schedRulesSub: "སྤྱིར་བཏང་རྒྱལ་ཁ་ཐོབ་པའི་གོ་སྐབས། 1 ནས་ 13 བར་ཡོད།",
+        oddsTableTitle: "བྱ་དགའི་རིམ་པ་ ༡༣ དང་རྒྱལ་ཁའི་གོ་སྐབས།",
+        oddsTableSub: "Swisslos / EuroMillions གཞུང་འབྲེལ་བྱ་དགའི་རིམ་པ་ཁག",
+        colTier: "རིམ་པ།",
+        colMatch: "མཐུན་པའི་ཨང་གྲངས།",
+        colOdds: "རྒྱལ་ཁའི་གོ་སྐབས།",
+        colEstPrize: "ཚོད་དཔག་བྱ་དགའ། (CHF)",
+        footerDisclaimer: "འདི་ནི་རྟེན་འབྲེལ་ཨང་གྲངས་འདེམས་ཆས་དང་འཛིན་བྱང་བརྟག་དཔྱད་ཀྱི་ལག་ཆ་ཙམ་ཡིན། འགན་འཁྲི་ཡོད་པའི་སྒོ་ནས་རྩེད་མོར་ཞུགས་རོགས།",
+        toastSaved: "འཛིན་བྱང་ཉར་ཚགས་བྱས་ཟིན།",
+        toastCopied: "ཨང་གྲངས་འདྲ་བཤུས་བྱས་ཟིན།",
+        toastDeleted: "འཛིན་བྱང་བསུབས་ཟིན།",
+        toastManualIncomplete: "ཨང་གྲངས་གཙོ་བོ་ ༥ དང་སྐར་མ་ ༢ ཚང་བར་འདེམས་རོགས།",
+        tierLabel: "རིམ་པ་",
+        jackpotLabel: "ཨང་དང་པོ་ (Jackpot!)",
+        noWinLabel: "བྱ་དགའ་མ་ཐོབ།",
+        matchedSummary: "ཁྱོན་བསྡོམས་འཛིན་བྱང་ {total} ནང་ནས་ {won} ལ་བྱ་དགའི་རིམ་པ་ཐོབ་འདུག"
+      },
+      en: {
+        appTitle: "EuroMillions Companion",
+        appSubtitle: "Auspicious Number Generator & Ticket Checker",
+        settingsBtn: "Display",
+        fontSizeLabel: "Text Size:",
+        sizeSmall: "Small",
+        sizeMedium: "Medium",
+        sizeLarge: "Large",
+        darkMode: "Night Mode",
+        lightMode: "Day Mode",
+        numeralTib: "Tibetan ༡༢༣",
+        numeralWest: "Western 123",
+        nextDrawTitle: "Next Draw (Tuesday & Friday, 20:45 CET)",
+        nextDrawSub: "Swisslos closing time: 19:30 CET",
+        cdDays: "Days",
+        cdHours: "Hours",
+        cdMins: "Mins",
+        cdSecs: "Secs",
+        tabGenerator: "Generator",
+        tabTickets: "My Tickets & Check",
+        tabOdds: "Schedule & Odds",
+        genHeading: "Smart Number Generator",
+        genSubheading: "Select 5 Main Numbers (1–50) and 2 Lucky Stars (1–12).",
+        modeRandomTitle: "Random Quick Pick",
+        modeRandomDesc: "Pure random auspicious number selection.",
+        modeBalancedTitle: "Balanced Mix",
+        modeBalancedDesc: "Optimized Odd/Even & High/Low distribution.",
+        modeManualTitle: "Manual Pick Grid",
+        modeManualDesc: "Tap your personal lucky numbers on the grid.",
+        lineCountLabel: "Number of Lines (1–5):",
+        generateBtn: "Generate Numbers",
+        pickMainLabel: "1. Pick 5 Main Numbers (1–50)",
+        pickStarsLabel: "2. Pick 2 Lucky Stars (1–12)",
+        clearBtn: "Clear Grid",
+        autoCompleteBtn: "Auto-Fill Remaining",
+        addManualLineBtn: "Add Line to Ticket",
+        generatedResultTitle: "Generated EuroMillions Lines",
+        copyBtn: "Copy All",
+        saveAllBtn: "Save All Lines",
+        noteLabel: "Draw Note / Label:",
+        notePlaceholder: "e.g., Friday Jackpot Ticket...",
+        linePrefix: "Line",
+        saveLineBtn: "Save",
+        checkerTitle: "Official Result Checker",
+        checkerDesc: "Enter the 5 winning main numbers and 2 Lucky Stars to check all your saved tickets.",
+        resetCheckerBtn: "Clear Numbers",
+        winMainLabel: "5 Winning Main Numbers (1–50)",
+        winStarLabel: "2 Lucky Stars (1–12)",
+        savedTicketsTitle: "My Saved Tickets",
+        deleteAllBtn: "Delete All",
+        noSavedTickets: "No saved tickets yet. Generate and save lines from the Generator tab.",
+        scheduleHeading: "Draw Schedule & Swisslos Rules",
+        schedDaysLabel: "Draw Days",
+        schedDaysVal: "Tuesday & Friday",
+        schedDaysSub: "Two draws every week in Paris.",
+        schedCutoffLabel: "Closing Time (Swisslos)",
+        schedCutoffSub: "Official draw takes place at 20:45 CET.",
+        schedRulesLabel: "Game Format",
+        schedRulesVal: "5 (1–50) + 2 ★ (1–12)",
+        schedRulesSub: "Overall odds of winning any prize: 1 in 13",
+        oddsTableTitle: "13 Prize Tiers & Winning Odds",
+        oddsTableSub: "Official EuroMillions / Swisslos prize categories",
+        colTier: "Tier",
+        colMatch: "Matched Numbers",
+        colOdds: "Odds (1 in ...)",
+        colEstPrize: "Est. Prize (CHF)",
+        footerDisclaimer: "Utility tool for number generation and ticket checking only. Please play responsibly.",
+        toastSaved: "Ticket saved successfully!",
+        toastCopied: "Lines copied to clipboard!",
+        toastDeleted: "Ticket removed.",
+        toastManualIncomplete: "Please select 5 main numbers and 2 Lucky Stars.",
+        tierLabel: "Tier",
+        jackpotLabel: "Jackpot!",
+        noWinLabel: "No prize tier",
+        matchedSummary: "{won} out of {total} saved lines matched a prize tier!"
+      },
+      de: {
+        appTitle: "EuroMillions Assistent",
+        appSubtitle: "Zahlengenerator & Quittungsprüfer",
+        settingsBtn: "Anzeige",
+        fontSizeLabel: "Schriftgrösse:",
+        sizeSmall: "Klein",
+        sizeMedium: "Mittel",
+        sizeLarge: "Gross",
+        darkMode: "Nachtmodus",
+        lightMode: "Tagmodus",
+        numeralTib: "Tibetisch ༡༢༣",
+        numeralWest: "Standard 123",
+        nextDrawTitle: "Nächste Ziehung (Dienstag & Freitag, 20:45 MEZ)",
+        nextDrawSub: "Swisslos Annahmeschluss: 19:30 MEZ",
+        cdDays: "Tage",
+        cdHours: "Std",
+        cdMins: "Min",
+        cdSecs: "Sek",
+        tabGenerator: "Generator",
+        tabTickets: "Meine Tipps & Prüfer",
+        tabOdds: "Ziehung & Chancen",
+        genHeading: "Intelligenter Zahlengenerator",
+        genSubheading: "Wählen Sie 5 Hauptzahlen (1–50) und 2 Sterne (1–12).",
+        modeRandomTitle: "Zufalls-Quick-Tipp",
+        modeRandomDesc: "Schnelle zufällige Auswahl Ihrer Glückszahlen.",
+        modeBalancedTitle: "Ausgewogener Mix",
+        modeBalancedDesc: "Ausgeglichenes Verhältnis von Gerade/Ungerade & Hoch/Tief.",
+        modeManualTitle: "Manuelle Auswahl",
+        modeManualDesc: "Tippen Sie Ihre persönlichen Zahlen direkt im Raster an.",
+        lineCountLabel: "Anzahl Tipps (1–5):",
+        generateBtn: "Zahlen generieren",
+        pickMainLabel: "1. Wählen Sie 5 Hauptzahlen (1–50)",
+        pickStarsLabel: "2. Wählen Sie 2 Sterne (1–12)",
+        clearBtn: "Löschen",
+        autoCompleteBtn: "Rest zufällig füllen",
+        addManualLineBtn: "Tipp hinzufügen",
+        generatedResultTitle: "Generierte EuroMillions-Tipps",
+        copyBtn: "Kopieren",
+        saveAllBtn: "Alle speichern",
+        noteLabel: "Notiz / Ziehungsdatum:",
+        notePlaceholder: "z.B. Freitags-Jackpot...",
+        linePrefix: "Tipp",
+        saveLineBtn: "Speichern",
+        checkerTitle: "Gewinnzahlen-Prüfer",
+        checkerDesc: "Geben Sie die 5 Gewinnzahlen und 2 Sterne ein, um Ihre gespeicherten Tipps zu prüfen.",
+        resetCheckerBtn: "Zurücksetzen",
+        winMainLabel: "5 Gewinnzahlen (1–50)",
+        winStarLabel: "2 Sterne (1–12)",
+        savedTicketsTitle: "Meine gespeicherten Tipps",
+        deleteAllBtn: "Alle löschen",
+        noSavedTickets: "Noch keine Tipps gespeichert. Erstellen Sie Zahlen im Generator.",
+        scheduleHeading: "Ziehungszeiten & Swisslos-Regeln",
+        schedDaysLabel: "Ziehungstage",
+        schedDaysVal: "Dienstag & Freitag",
+        schedDaysSub: "Zwei Ziehungen pro Woche in Paris.",
+        schedCutoffLabel: "Annahmeschluss (Swisslos)",
+        schedCutoffSub: "Die offizielle Ziehung findet um 20:45 MEZ statt.",
+        schedRulesLabel: "Spielformel",
+        schedRulesVal: "5 (1–50) + 2 ★ (1–12)",
+        schedRulesSub: "Gesamtgewinnchance auf einen Gewinn: 1 zu 13",
+        oddsTableTitle: "13 Gewinnränge & Gewinnchancen",
+        oddsTableSub: "Offizielle EuroMillions / Swisslos Gewinnklassen",
+        colTier: "Rang",
+        colMatch: "Richtige Zahlen",
+        colOdds: "Chance (1 zu ...)",
+        colEstPrize: "Gesch. Gewinn (CHF)",
+        footerDisclaimer: "Hilfsmittel zur Zahlengenerierung und Gewinnprüfung. Bitte spielen Sie verantwortungsbewusst.",
+        toastSaved: "Tipp erfolgreich gespeichert!",
+        toastCopied: "Zahlen in die Zwischenablage kopiert!",
+        toastDeleted: "Tipp gelöscht.",
+        toastManualIncomplete: "Bitte wählen Sie 5 Hauptzahlen und 2 Sterne aus.",
+        tierLabel: "Rang",
+        jackpotLabel: "Jackpot!",
+        noWinLabel: "Kein Gewinnrang",
+        matchedSummary: "{won} von {total} gespeicherten Tipps haben gewonnen!"
+      }
+    };
+
+    // 2. PRIZE TIERS DATA (13 Official EuroMillions / Swisslos Tiers)
+    const PRIZE_TIERS = [
+      { tier: 1, main: 5, stars: 2, odds: "139'838'160", prize: "17'000'000 – 250'000'000" },
+      { tier: 2, main: 5, stars: 1, odds: "6'991'908", prize: "350'000" },
+      { tier: 3, main: 5, stars: 0, odds: "3'107'515", prize: "45'000" },
+      { tier: 4, main: 4, stars: 2, odds: "621'503", prize: "2'500" },
+      { tier: 5, main: 4, stars: 1, odds: "31'075", prize: "180" },
+      { tier: 6, main: 3, stars: 2, odds: "14'125", prize: "95" },
+      { tier: 7, main: 4, stars: 0, odds: "13'811", prize: "65" },
+      { tier: 8, main: 2, stars: 2, odds: "985", prize: "22" },
+      { tier: 9, main: 3, stars: 1, odds: "706", prize: "16" },
+      { tier: 10, main: 3, stars: 0, odds: "314", prize: "13" },
+      { tier: 11, main: 1, stars: 2, odds: "188", prize: "10" },
+      { tier: 12, main: 2, stars: 1, odds: "49", prize: "8" },
+      { tier: 13, main: 2, stars: 0, odds: "22", prize: "5" }
+    ];
+
+    // 3. APPLICATION STATE
+    const state = {
+      lang: localStorage.getItem('em_lang') || 'bo',
+      theme: localStorage.getItem('em_theme') || 'light',
+      fontSize: localStorage.getItem('em_fontSize') || 'md',
+      useTibetanNumerals: localStorage.getItem('em_tibNum') !== 'false', // default true in Tibetan
+      activeTab: 'generator',
+      genMode: 'random', // 'random' | 'balanced' | 'manual'
+      lineCount: 1,
+      generatedLines: [],
+      manualMain: new Set(),
+      manualStars: new Set(),
+      savedTickets: JSON.parse(localStorage.getItem('em_saved_tickets') || '[]'),
+      winningMain: [],
+      winningStars: []
+    };
+
+    // 4. NUMERAL FORMATTER (Tibetan ༠-༩ vs Western 0-9)
+    const TIBETAN_DIGITS = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
+    function formatNum(num, padZero = false) {
+      let str = padZero ? String(num).padStart(2, '0') : String(num);
+      if (state.lang === 'bo' && state.useTibetanNumerals) {
+        return str.replace(/\d/g, d => TIBETAN_DIGITS[Number(d)]);
+      }
+      return str;
+    }
+
+    // 5. TOAST NOTIFICATION SYSTEM (No alert() used)
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : 'bg-euroNavy-900 dark:bg-euroGold-400 text-white dark:text-euroNavy-900 border border-euroGold-400/40';
+      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '✨'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // 6. SETTINGS & THEME CONTROLS
+    function toggleSettingsDrawer() {
+      const drawer = document.getElementById('settings-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      localStorage.setItem('em_lang', lang);
+      document.documentElement.lang = lang;
+
+      // Update language toggle buttons
+      ['bo', 'en', 'de'].forEach(code => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (code === lang) {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-euroGold-400 text-euroNavy-900 shadow-sm';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-blue-200 hover:text-white';
+        }
+      });
+
+      // Toggle body font styling
+      if (lang === 'bo') {
+        document.body.classList.add('font-bo');
+        document.getElementById('numeral-toggle-btn').classList.remove('hidden');
+      } else {
+        document.body.classList.remove('font-bo');
+        document.getElementById('numeral-toggle-btn').classList.add('hidden');
+      }
+
+      applyTranslations();
+      renderManualGrids();
+      renderGeneratedLines();
+      renderSavedTickets();
+      renderOddsTable();
+      updateLineCountButtons();
+    }
+
+    function applyTranslations() {
+      const dict = I18N[state.lang];
+      document.getElementById('app-title').textContent = dict.appTitle;
+      document.getElementById('app-subtitle').textContent = dict.appSubtitle;
+      document.getElementById('ticket-note-input').placeholder = dict.notePlaceholder;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          if (key === 'schedRulesSub' && state.lang === 'bo') {
+            el.textContent = `སྤྱིར་བཏང་རྒྱལ་ཁ་ཐོབ་པའི་གོ་སྐབས། ${formatNum(1)} ནས་ ${formatNum(13)} བར་ཡོད།`;
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      // Update Theme button text
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      if (state.theme === 'dark') {
+        themeLabel.textContent = dict.lightMode;
+        themeIcon.textContent = '☀️';
+      } else {
+        themeLabel.textContent = dict.darkMode;
+        themeIcon.textContent = '🌙';
+      }
+
+      // Update Numeral toggle label
+      const numLabel = document.getElementById('numeral-label');
+      const numPreview = document.getElementById('numeral-preview');
+      if (state.useTibetanNumerals) {
+        numLabel.textContent = dict.numeralTib;
+        numPreview.textContent = '༡༢༣';
+      } else {
+        numLabel.textContent = dict.numeralWest;
+        numPreview.textContent = '123';
+      }
+    }
+
+    function setFontSize(size) {
+      state.fontSize = size;
+      localStorage.setItem('em_fontSize', size);
+      const root = document.documentElement;
+      if (size === 'sm') root.style.setProperty('--base-font-size', '14px');
+      if (size === 'md') root.style.setProperty('--base-font-size', '16px');
+      if (size === 'lg') root.style.setProperty('--base-font-size', '18.5px');
+
+      ['sm', 'md', 'lg'].forEach(s => {
+        const btn = document.getElementById(`font-${s}`);
+        if (s === size) {
+          btn.className = 'px-2.5 py-1 rounded-lg transition-colors bg-blue-600 text-white font-bold';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg transition-colors text-blue-200 hover:text-white';
+        }
+      });
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('em_theme', state.theme);
+      applyTheme();
+      applyTranslations();
+    }
+
+    function applyTheme() {
+      if (state.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleNumerals() {
+      state.useTibetanNumerals = !state.useTibetanNumerals;
+      localStorage.setItem('em_tibNum', state.useTibetanNumerals);
+      applyTranslations();
+      renderManualGrids();
+      renderGeneratedLines();
+      renderSavedTickets();
+      renderOddsTable();
+      updateLineCountButtons();
+    }
+
+    // 7. TAB NAVIGATION
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['generator', 'tickets', 'odds'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.className = 'tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-white dark:bg-euroNavy-800 text-euroNavy-800 dark:text-white shadow-sm';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+    }
+
+    // 8. NUMBER GENERATION ALGORITHMS
+    function setGenMode(mode) {
+      state.genMode = mode;
+      ['random', 'balanced', 'manual'].forEach(m => {
+        const card = document.getElementById(`mode-${m}`);
+        if (m === mode) {
+          card.className = 'mode-card p-3.5 rounded-2xl border-2 border-euroNavy-700 bg-euroNavy-50/70 dark:bg-euroNavy-900/40 dark:border-euroGold-400 text-left transition-all shadow-sm';
+        } else {
+          card.className = 'mode-card p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700 text-left transition-all';
+        }
+      });
+
+      const autoPanel = document.getElementById('auto-gen-panel');
+      const manualPanel = document.getElementById('manual-gen-panel');
+      if (mode === 'manual') {
+        autoPanel.classList.add('hidden');
+        manualPanel.classList.remove('hidden');
+        renderManualGrids();
+      } else {
+        autoPanel.classList.remove('hidden');
+        manualPanel.classList.add('hidden');
+        generateLines();
+      }
+    }
+
+    function setLineCount(count) {
+      state.lineCount = count;
+      updateLineCountButtons();
+      generateLines();
+    }
+
+    function updateLineCountButtons() {
+      document.querySelectorAll('.line-cnt-btn').forEach(btn => {
+        const val = Number(btn.getAttribute('data-lines'));
+        btn.textContent = formatNum(val);
+        if (val === state.lineCount) {
+          btn.className = 'line-cnt-btn w-9 h-9 rounded-lg text-sm font-bold bg-euroNavy-700 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'line-cnt-btn w-9 h-9 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition-all';
+        }
+      });
+    }
+
+    function generateRandomSingleLine() {
+      const mainSet = new Set();
+      while (mainSet.size < 5) {
+        mainSet.add(Math.floor(Math.random() * 50) + 1);
+      }
+      const starSet = new Set();
+      while (starSet.size < 2) {
+        starSet.add(Math.floor(Math.random() * 12) + 1);
+      }
+      return {
+        main: Array.from(mainSet).sort((a, b) => a - b),
+        stars: Array.from(starSet).sort((a, b) => a - b),
+        mode: 'random'
+      };
+    }
+
+    // Balanced Odd/Even (2:3 or 3:2) & High/Low (1-25 vs 26-50) Generator
+    function generateBalancedSingleLine() {
+      let bestCandidate = null;
+      for (let attempt = 0; attempt < 60; attempt++) {
+        const candidate = generateRandomSingleLine();
+        const oddCount = candidate.main.filter(n => n % 2 !== 0).length;
+        const lowCount = candidate.main.filter(n => n <= 25).length;
+        const starOdd = candidate.stars.filter(s => s % 2 !== 0).length;
+
+        const goodOddEven = oddCount === 2 || oddCount === 3;
+        const goodHighLow = lowCount === 2 || lowCount === 3;
+        const goodStars = starOdd === 1;
+
+        if (goodOddEven && goodHighLow && goodStars) {
+          bestCandidate = candidate;
+          break;
+        }
+        if (goodOddEven && goodHighLow) {
+          bestCandidate = candidate;
+        }
+      }
+      const finalLine = bestCandidate || generateRandomSingleLine();
+      finalLine.mode = 'balanced';
+      return finalLine;
+    }
+
+    function generateLines() {
+      const lines = [];
+      for (let i = 0; i < state.lineCount; i++) {
+        if (state.genMode === 'balanced') {
+          lines.push(generateBalancedSingleLine());
+        } else {
+          lines.push(generateRandomSingleLine());
+        }
+      }
+      state.generatedLines = lines;
+      renderGeneratedLines();
+    }
+
+    // 9. MANUAL PICK GRID LOGIC
+    function renderManualGrids() {
+      const mainGrid = document.getElementById('manual-main-grid');
+      const starGrid = document.getElementById('manual-star-grid');
+      if (!mainGrid || !starGrid) return;
+
+      mainGrid.innerHTML = '';
+      for (let i = 1; i <= 50; i++) {
+        const isSelected = state.manualMain.has(i);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleManualMain(i);
+        btn.textContent = formatNum(i);
+        btn.className = isSelected
+          ? 'h-10 rounded-xl font-bold text-xs sm:text-sm main-ball text-white scale-105 transition-all shadow-md'
+          : 'h-10 rounded-xl font-semibold text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-100 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition-all';
+        mainGrid.appendChild(btn);
+      }
+
+      starGrid.innerHTML = '';
+      for (let s = 1; s <= 12; s++) {
+        const isSelected = state.manualStars.has(s);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleManualStar(s);
+        btn.textContent = `★ ${formatNum(s)}`;
+        btn.className = isSelected
+          ? 'h-10 rounded-xl font-extrabold text-xs sm:text-sm star-badge text-euroNavy-900 scale-105 transition-all shadow-md'
+          : 'h-10 rounded-xl font-semibold text-xs sm:text-sm bg-amber-50/70 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-slate-700 border border-amber-200/80 dark:border-slate-700 transition-all';
+        starGrid.appendChild(btn);
+      }
+
+      document.getElementById('manual-main-counter').textContent = `${formatNum(state.manualMain.size)} / ${formatNum(5)}`;
+      document.getElementById('manual-star-counter').textContent = `${formatNum(state.manualStars.size)} / ${formatNum(2)}`;
+    }
+
+    function toggleManualMain(num) {
+      if (state.manualMain.has(num)) {
+        state.manualMain.delete(num);
+      } else {
+        if (state.manualMain.size >= 5) {
+          // Replace oldest selection for smooth UX
+          const first = state.manualMain.values().next().value;
+          state.manualMain.delete(first);
+        }
+        state.manualMain.add(num);
+      }
+      renderManualGrids();
+    }
+
+    function toggleManualStar(star) {
+      if (state.manualStars.has(star)) {
+        state.manualStars.delete(star);
+      } else {
+        if (state.manualStars.size >= 2) {
+          const first = state.manualStars.values().next().value;
+          state.manualStars.delete(first);
+        }
+        state.manualStars.add(star);
+      }
+      renderManualGrids();
+    }
+
+    function clearManualSelection() {
+      state.manualMain.clear();
+      state.manualStars.clear();
+      renderManualGrids();
+    }
+
+    function fillRemainingManual() {
+      while (state.manualMain.size < 5) {
+        state.manualMain.add(Math.floor(Math.random() * 50) + 1);
+      }
+      while (state.manualStars.size < 2) {
+        state.manualStars.add(Math.floor(Math.random() * 12) + 1);
+      }
+      renderManualGrids();
+    }
+
+    function confirmManualLine() {
+      const dict = I18N[state.lang];
+      if (state.manualMain.size !== 5 || state.manualStars.size !== 2) {
+        showToast(dict.toastManualIncomplete, 'error');
+        return;
+      }
+      const newLine = {
+        main: Array.from(state.manualMain).sort((a, b) => a - b),
+        stars: Array.from(state.manualStars).sort((a, b) => a - b),
+        mode: 'manual'
+      };
+      // Prepend or set as active generated lines
+      if (state.generatedLines.length >= 5) {
+        state.generatedLines.pop();
+      }
+      state.generatedLines.unshift(newLine);
+      renderGeneratedLines();
+      showToast(dict.toastSaved);
+    }
+
+    // 10. RENDER GENERATED LINES WITH ANIMATED BALL REVEAL
+    function renderGeneratedLines() {
+      const container = document.getElementById('generated-lines-container');
+      const dict = I18N[state.lang];
+      container.innerHTML = '';
+
+      const meta = document.getElementById('result-meta-info');
+      if (state.lang === 'bo') {
+        meta.textContent = `ཐིག་ཕྲེང་ ${formatNum(state.generatedLines.length)} གྲ་སྒྲིག་ཟིན།`;
+      } else if (state.lang === 'de') {
+        meta.textContent = `${state.generatedLines.length} Tipp(s) bereit`;
+      } else {
+        meta.textContent = `${state.generatedLines.length} line(s) ready`;
+      }
+
+      state.generatedLines.forEach((line, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+        // Left: Line label + Balls
+        const leftPart = document.createElement('div');
+        leftPart.className = 'flex flex-wrap items-center gap-2 sm:gap-2.5';
+
+        const lineTag = document.createElement('span');
+        lineTag.className = 'text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1 min-w-[56px]';
+        lineTag.textContent = `${dict.linePrefix} ${formatNum(idx + 1)}`;
+        leftPart.appendChild(lineTag);
+
+        // 5 Main Balls
+        line.main.forEach((num, bIdx) => {
+          const ball = document.createElement('div');
+          ball.style.animationDelay = `${(idx * 0.08) + (bIdx * 0.05)}s`;
+          ball.className = 'ball-reveal opacity-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full main-ball text-white font-extrabold text-sm sm:text-base flex items-center justify-center select-none';
+          ball.textContent = formatNum(num, true);
+          leftPart.appendChild(ball);
+        });
+
+        // Separator +
+        const plus = document.createElement('span');
+        plus.className = 'text-slate-400 font-bold mx-0.5';
+        plus.textContent = '+';
+        leftPart.appendChild(plus);
+
+        // 2 Lucky Stars
+        line.stars.forEach((star, sIdx) => {
+          const starBadge = document.createElement('div');
+          starBadge.style.animationDelay = `${(idx * 0.08) + ((5 + sIdx) * 0.05)}s`;
+          starBadge.className = 'ball-reveal opacity-0 w-10 h-10 sm:w-11 sm:h-11 rounded-2xl star-badge text-euroNavy-900 font-extrabold text-sm sm:text-base flex flex-col items-center justify-center leading-none select-none';
+          starBadge.innerHTML = `<span class="text-[9px] opacity-80">★</span><span>${formatNum(star, true)}</span>`;
+          leftPart.appendChild(starBadge);
+        });
+
+        // Right: Individual Save Button
+        const rightPart = document.createElement('div');
+        rightPart.className = 'flex items-center justify-end gap-2';
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.onclick = () => saveSingleLine(line);
+        saveBtn.className = 'px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-colors flex items-center gap-1';
+        saveBtn.innerHTML = `<span>＋</span><span>${dict.saveLineBtn}</span>`;
+        rightPart.appendChild(saveBtn);
+
+        row.appendChild(leftPart);
+        row.appendChild(rightPart);
+        container.appendChild(row);
+      });
+    }
+
+    // 11. CLIPBOARD COPY (Using document.execCommand('copy') for iFrame reliability)
+    function copyCurrentLines() {
+      const dict = I18N[state.lang];
+      const textLines = state.generatedLines.map((l, i) => {
+        const m = l.main.map(n => formatNum(n, true)).join(' - ');
+        const s = l.stars.map(n => `★${formatNum(n, true)}`).join(' ');
+        return `${dict.linePrefix} ${formatNum(i + 1)}: [ ${m} ]  ${s}`;
+      }).join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = `EuroMillions:\n${textLines}`;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(dict.toastCopied);
+      } catch (err) {
+        showToast('Copy failed', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 12. SAVED TICKETS & LOCALSTORAGE MANAGEMENT
+    function persistTickets() {
+      localStorage.setItem('em_saved_tickets', JSON.stringify(state.savedTickets));
+      document.getElementById('saved-count-badge').textContent = formatNum(state.savedTickets.length);
+    }
+
+    function saveSingleLine(line) {
+      const noteInput = document.getElementById('ticket-note-input');
+      const noteText = noteInput.value.trim();
+      const ticket = {
+        id: Date.now() + Math.random().toString(36).slice(2, 6),
+        main: [...line.main],
+        stars: [...line.stars],
+        note: noteText || new Date().toLocaleDateString(),
+        createdAt: new Date().toISOString()
+      };
+      state.savedTickets.unshift(ticket);
+      persistTickets();
+      renderSavedTickets();
+      showToast(I18N[state.lang].toastSaved);
+    }
+
+    function saveAllCurrentLines() {
+      const noteInput = document.getElementById('ticket-note-input');
+      const noteText = noteInput.value.trim();
+      const dateStr = new Date().toLocaleDateString();
+
+      [...state.generatedLines].reverse().forEach(line => {
+        state.savedTickets.unshift({
+          id: Date.now() + Math.random().toString(36).slice(2, 7),
+          main: [...line.main],
+          stars: [...line.stars],
+          note: noteText || dateStr,
+          createdAt: new Date().toISOString()
+        });
+      });
+      persistTickets();
+      renderSavedTickets();
+      showToast(I18N[state.lang].toastSaved);
+    }
+
+    function deleteSavedTicket(id) {
+      state.savedTickets = state.savedTickets.filter(t => t.id !== id);
+      persistTickets();
+      renderSavedTickets();
+      showToast(I18N[state.lang].toastDeleted);
+    }
+
+    function clearAllSavedTickets() {
+      state.savedTickets = [];
+      persistTickets();
+      renderSavedTickets();
+      showToast(I18N[state.lang].toastDeleted);
+    }
+
+    // 13. TICKET CHECKER & PRIZE TIER CALCULATION
+    function onWinningInputChange() {
+      const mains = [];
+      for (let i = 0; i < 5; i++) {
+        const val = parseInt(document.getElementById(`win-m-${i}`).value, 10);
+        if (!isNaN(val) && val >= 1 && val <= 50 && !mains.includes(val)) {
+          mains.push(val);
+        }
+      }
+      const stars = [];
+      for (let j = 0; j < 2; j++) {
+        const val = parseInt(document.getElementById(`win-s-${j}`).value, 10);
+        if (!isNaN(val) && val >= 1 && val <= 12 && !stars.includes(val)) {
+          stars.push(val);
+        }
+      }
+      state.winningMain = mains;
+      state.winningStars = stars;
+      renderSavedTickets();
+    }
+
+    function clearCheckerInputs() {
+      for (let i = 0; i < 5; i++) document.getElementById(`win-m-${i}`).value = '';
+      for (let j = 0; j < 2; j++) document.getElementById(`win-s-${j}`).value = '';
+      state.winningMain = [];
+      state.winningStars = [];
+      renderSavedTickets();
+    }
+
+    function evaluatePrizeTier(mainMatches, starMatches) {
+      return PRIZE_TIERS.find(t => t.main === mainMatches && t.stars === starMatches) || null;
+    }
+
+    function renderSavedTickets() {
+      const container = document.getElementById('saved-tickets-container');
+      const clearAllBtn = document.getElementById('clear-all-saved-btn');
+      const statusBanner = document.getElementById('checker-status-banner');
+      const dict = I18N[state.lang];
+
+      document.getElementById('saved-count-badge').textContent = formatNum(state.savedTickets.length);
+
+      if (state.savedTickets.length === 0) {
+        clearAllBtn.classList.add('hidden');
+        statusBanner.classList.add('hidden');
+        container.innerHTML = `
+          <div class="py-10 text-center text-slate-500 dark:text-slate-400 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 px-4">
+            ${dict.noSavedTickets}
+          </div>
+        `;
+        return;
+      }
+
+      clearAllBtn.classList.remove('hidden');
+      container.innerHTML = '';
+
+      const hasWinningInput = state.winningMain.length > 0 || state.winningStars.length > 0;
+      let winningTicketCount = 0;
+
+      state.savedTickets.forEach(ticket => {
+        const matchedMains = ticket.main.filter(n => state.winningMain.includes(n));
+        const matchedStars = ticket.stars.filter(s => state.winningStars.includes(s));
+        const prizeObj = hasWinningInput ? evaluatePrizeTier(matchedMains.length, matchedStars.length) : null;
+
+        if (prizeObj) winningTicketCount++;
+
+        const card = document.createElement('div');
+        card.className = prizeObj
+          ? 'p-3.5 sm:p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-emerald-400 dark:border-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all'
+          : 'p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+
+        // Left: Note & Balls
+        const leftDiv = document.createElement('div');
+        leftDiv.className = 'space-y-2';
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'flex flex-wrap items-center gap-2';
+        metaRow.innerHTML = `<span class="text-xs font-bold text-slate-600 dark:text-slate-300">📌 ${escapeHtml(ticket.note)}</span>`;
+
+        if (hasWinningInput) {
+          if (prizeObj) {
+            const winBadge = document.createElement('span');
+            winBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white shadow-sm';
+            const tierTitle = prizeObj.tier === 1 ? dict.jackpotLabel : `${dict.tierLabel} ${formatNum(prizeObj.tier)} (${formatNum(prizeObj.main)}+${formatNum(prizeObj.stars)}★) • ~CHF ${prizeObj.prize}`;
+            winBadge.textContent = `🎉 ${tierTitle}`;
+            metaRow.appendChild(winBadge);
+          } else {
+            const matchBadge = document.createElement('span');
+            matchBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+            matchBadge.textContent = `${formatNum(matchedMains.length)} + ${formatNum(matchedStars.length)}★ (${dict.noWinLabel})`;
+            metaRow.appendChild(matchBadge);
+          }
+        }
+        leftDiv.appendChild(metaRow);
+
+        const ballsRow = document.createElement('div');
+        ballsRow.className = 'flex flex-wrap items-center gap-2';
+
+        ticket.main.forEach(num => {
+          const isMatch = state.winningMain.includes(num);
+          const ball = document.createElement('div');
+          ball.className = isMatch
+            ? 'w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-emerald-500 text-white ring-4 ring-emerald-300 dark:ring-emerald-700 font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-md scale-105'
+            : 'w-9 h-9 sm:w-10 sm:h-10 rounded-full main-ball text-white font-bold text-xs sm:text-sm flex items-center justify-center opacity-90';
+          ball.textContent = formatNum(num, true);
+          ballsRow.appendChild(ball);
+        });
+
+        const plus = document.createElement('span');
+        plus.className = 'text-slate-400 font-bold';
+        plus.textContent = '+';
+        ballsRow.appendChild(plus);
+
+        ticket.stars.forEach(star => {
+          const isMatch = state.winningStars.includes(star);
+          const sb = document.createElement('div');
+          sb.className = isMatch
+            ? 'w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-emerald-500 text-white ring-4 ring-amber-300 font-extrabold text-xs sm:text-sm flex flex-col items-center justify-center leading-none shadow-md scale-105'
+            : 'w-9 h-9 sm:w-10 sm:h-10 rounded-2xl star-badge text-euroNavy-900 font-extrabold text-xs sm:text-sm flex flex-col items-center justify-center leading-none';
+          sb.innerHTML = `<span class="text-[8px]">★</span><span>${formatNum(star, true)}</span>`;
+          ballsRow.appendChild(sb);
+        });
+
+        leftDiv.appendChild(ballsRow);
+
+        // Right: Delete button
+        const rightDiv = document.createElement('div');
+        rightDiv.className = 'flex justify-end';
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.onclick = () => deleteSavedTicket(ticket.id);
+        delBtn.ariaLabel = 'Delete Ticket';
+        delBtn.className = 'p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors';
+        delBtn.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+        `;
+        rightDiv.appendChild(delBtn);
+
+        card.appendChild(leftDiv);
+        card.appendChild(rightDiv);
+        container.appendChild(card);
+      });
+
+      // Summary Banner when checking
+      if (hasWinningInput) {
+        statusBanner.classList.remove('hidden');
+        const msg = dict.matchedSummary
+          .replace('{won}', formatNum(winningTicketCount))
+          .replace('{total}', formatNum(state.savedTickets.length));
+        document.getElementById('checker-summary-text').textContent = `📊 ${msg}`;
+      } else {
+        statusBanner.classList.add('hidden');
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // 14. RENDER ODDS & PRIZE TIERS TABLE
+    function renderOddsTable() {
+      const tbody = document.getElementById('odds-table-body');
+      const dict = I18N[state.lang];
+      tbody.innerHTML = '';
+
+      PRIZE_TIERS.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.className = row.tier === 1
+          ? 'bg-amber-50/70 dark:bg-amber-950/20 font-bold'
+          : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors';
+
+        const matchStr = `${formatNum(row.main)} + ${formatNum(row.stars)} ★`;
+        tr.innerHTML = `
+          <td class="py-2.5 px-4 font-bold text-euroNavy-800 dark:text-blue-300">${dict.tierLabel} ${formatNum(row.tier)}</td>
+          <td class="py-2.5 px-4">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-blue-100/80 dark:bg-blue-900/40 text-euroNavy-800 dark:text-blue-200">
+              ${matchStr}
+            </span>
+          </td>
+          <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">1 : ${row.odds}</td>
+          <td class="py-2.5 px-4 text-right font-bold text-emerald-700 dark:text-emerald-400">CHF ${row.prize}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // 15. LIVE COUNTDOWN TO NEXT EUROMILLIONS DRAW (Tuesday & Friday 20:45 CET)
+    function getNextEuroMillionsDraw() {
+      const now = new Date();
+      // Target: Tuesday (2) or Friday (5) at 20:45 local/CET approximation
+      for (let addDays = 0; addDays <= 7; addDays++) {
+        const candidate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + addDays, 20, 45, 0, 0);
+        const day = candidate.getDay();
+        if ((day === 2 || day === 5) && candidate.getTime() > now.getTime()) {
+          return candidate;
+        }
+      }
+      return new Date(now.getTime() + 86400000);
+    }
+
+    function updateCountdown() {
+      const target = getNextEuroMillionsDraw();
+      const now = new Date();
+      const diff = Math.max(0, target.getTime() - now.getTime());
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = formatNum(days, true);
+      document.getElementById('cd-hours').textContent = formatNum(hours, true);
+      document.getElementById('cd-mins').textContent = formatNum(mins, true);
+      document.getElementById('cd-secs').textContent = formatNum(secs, true);
+    }
+
+    // 16. INITIALIZE APPLICATION ON WINDOW LOAD
+    window.onload = function () {
+      applyTheme();
+      setFontSize(state.fontSize);
+      setLanguage(state.lang);
+      generateLines();
+      renderSavedTickets();
+      renderOddsTable();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    };
+  </script>
+</body>
+</html>
