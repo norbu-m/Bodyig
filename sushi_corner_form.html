@@ -8,10 +8,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tibetan:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Inter', 'Noto Sans Tibetan', sans-serif;
+      font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     /* Hide default number input spinners */
@@ -34,7 +34,7 @@
       background: #ffffff;
       color: #0f172a;
       padding: 6mm 7mm;
-      font-family: 'Inter', 'Noto Sans Tibetan', Arial, sans-serif;
+      font-family: 'Inter', Arial, sans-serif;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -195,10 +195,10 @@
   <!-- Confirmation Modal for Reset -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
-      <h3 id="confirmModalTitle" class="text-base font-bold text-slate-900">Alle Eingaben zurücksetzen?</h3>
-      <p id="confirmModalDesc" class="text-sm text-slate-600">Alle eingetragenen Mengen werden auf 0 zurückgesetzt. Möchten Sie fortfahren?</p>
+      <h3 class="text-base font-bold text-slate-900">Alle Eingaben zurücksetzen?</h3>
+      <p class="text-sm text-slate-600">Alle eingetragenen Mengen werden auf 0 zurückgesetzt. Möchten Sie fortfahren?</p>
       <div class="flex items-center justify-end gap-2 pt-2">
-        <button type="button" id="confirmCancelBtn" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
           Abbrechen
         </button>
         <button type="button" id="confirmActionBtn" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition">
@@ -216,7 +216,7 @@
         <div>
           <div class="flex items-center gap-2">
             <span id="summaryBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-orange-500 text-white">Bestellung</span>
-            <span class="text-xs text-slate-300"><span id="summaryDateLabel">Datum:</span> <strong id="summaryDate" class="text-white"></strong></span>
+            <span class="text-xs text-slate-300">Datum: <strong id="summaryDate" class="text-white"></strong></span>
           </div>
           <h2 class="text-base sm:text-lg font-bold leading-tight mt-0.5">Sushi Corner: <span id="summaryLocation" class="text-orange-400">Dreispitz</span></h2>
         </div>
@@ -255,41 +255,29 @@
 
       <!-- Modal Footer Actions: PDF Download, Share, Print, Copy -->
       <div class="px-4 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2">
-          <button id="modalCloseFooterBtn" onclick="closeSummaryModal()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-            Schliessen
-          </button>
-
-          <!-- PDF Language Selector (Default: Deutsch) -->
-          <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="PDF Sprache">
-            <button type="button" id="pdfLangBtnDe" onclick="setPdfLanguage('de')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-xs transition">
-              PDF: DE
-            </button>
-            <button type="button" id="pdfLangBtnBo" onclick="setPdfLanguage('bo')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
-              PDF: བོད་ཡིག
-            </button>
-          </div>
-        </div>
+        <button onclick="closeSummaryModal()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Schliessen
+        </button>
 
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="copySummaryText()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-            <span id="modalCopyBtnText">Text</span>
+            <span>Text</span>
           </button>
 
           <button type="button" onclick="window.print()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-            <span id="modalPrintBtnText">Drucken</span>
+            <span>Drucken</span>
           </button>
 
           <button type="button" id="downloadPdfBtn" onclick="exportA4PDF('download')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 active:scale-[0.99] transition flex items-center gap-2 shadow-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-            <span id="modalDownloadBtnText">PDF herunterladen (A4)</span>
+            <span>PDF herunterladen (A4)</span>
           </button>
 
           <button type="button" id="sharePdfBtn" onclick="exportA4PDF('share')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] transition flex items-center gap-2 shadow-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
-            <span id="modalShareBtnText">PDF teilen</span>
+            <span>PDF teilen</span>
           </button>
         </div>
       </div>
@@ -309,29 +297,19 @@
             M
           </div>
           <div>
-            <h1 id="mainHeaderTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Bestellung / Inventur Migros</h1>
-            <p id="mainHeaderSubtitle" class="text-xs sm:text-sm text-slate-500 font-medium">Sushi Corner – Digitales Erfassungsformular</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Bestellung / Inventur Migros</h1>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium">Sushi Corner – Digitales Erfassungsformular</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 no-print">
-          <!-- Language Switcher (Deutsch / བོད་ཡིག) -->
-          <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Sprache wählen">
-            <button type="button" id="langBtnDe" onclick="setLanguage('de')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition">
-              Deutsch
-            </button>
-            <button type="button" id="langBtnBo" onclick="setLanguage('bo')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
-              བོད་ཡིག
-            </button>
-          </div>
-
-          <button type="button" id="sampleBtn" onclick="loadSampleData()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1.5">
+          <button type="button" onclick="loadSampleData()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1.5">
             <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            <span id="sampleBtnText">Beispieldaten aus Foto laden</span>
+            Beispieldaten aus Foto laden
           </button>
-          <button type="button" id="resetBtn" onclick="askResetAll()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition flex items-center gap-1.5">
+          <button type="button" onclick="askResetAll()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            <span id="resetBtnText">Zurücksetzen</span>
+            Zurücksetzen
           </button>
         </div>
       </div>
@@ -340,24 +318,18 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
         <!-- 1. Sushi Corner Location -->
         <div>
-          <label id="labelLocation" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Sushi Corner (Standort)</label>
-          <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80" role="radiogroup" aria-label="Sushi Corner Standort">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Sushi Corner (Standort)</label>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80" role="radiogroup" aria-label="Sushi Corner Standort">
             <label class="cursor-pointer">
-              <input type="radio" name="location" value="Dreispitz" class="peer sr-only" checked onchange="onLocationChange()" />
-              <div class="py-2.5 px-2 text-center text-sm font-semibold rounded-lg text-slate-600 peer-checked:bg-white peer-checked:text-orange-600 peer-checked:shadow-xs transition select-none">
+              <input type="radio" name="location" value="Dreispitz" class="peer sr-only" checked onchange="updateMeta()" />
+              <div class="py-2.5 px-3 text-center text-sm font-semibold rounded-lg text-slate-600 peer-checked:bg-white peer-checked:text-orange-600 peer-checked:shadow-xs transition select-none">
                 Dreispitz
               </div>
             </label>
             <label class="cursor-pointer">
-              <input type="radio" name="location" value="Drachen" class="peer sr-only" onchange="onLocationChange()" />
-              <div class="py-2.5 px-2 text-center text-sm font-semibold rounded-lg text-slate-600 peer-checked:bg-white peer-checked:text-orange-600 peer-checked:shadow-xs transition select-none">
+              <input type="radio" name="location" value="Drachen" class="peer sr-only" onchange="updateMeta()" />
+              <div class="py-2.5 px-3 text-center text-sm font-semibold rounded-lg text-slate-600 peer-checked:bg-white peer-checked:text-orange-600 peer-checked:shadow-xs transition select-none">
                 Drachen
-              </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="location" value="SBB" class="peer sr-only" onchange="onLocationChange()" />
-              <div class="py-2.5 px-2 text-center text-sm font-semibold rounded-lg text-slate-600 peer-checked:bg-white peer-checked:text-orange-600 peer-checked:shadow-xs transition select-none">
-                SBB
               </div>
             </label>
           </div>
@@ -365,17 +337,17 @@
 
         <!-- 2. Form Type -->
         <div>
-          <label id="labelFormType" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Formulartyp</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Formulartyp</label>
           <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80" role="radiogroup" aria-label="Formulartyp">
             <label class="cursor-pointer">
               <input type="radio" name="formType" value="Bestellung" class="peer sr-only" checked onchange="updateMeta()" />
-              <div id="radioBestellungText" class="py-2.5 px-3 text-center text-sm font-semibold rounded-lg text-slate-600 peer-checked:bg-orange-600 peer-checked:text-white peer-checked:shadow-xs transition select-none">
+              <div class="py-2.5 px-3 text-center text-sm font-semibold rounded-lg text-slate-600 peer-checked:bg-orange-600 peer-checked:text-white peer-checked:shadow-xs transition select-none">
                 Bestellung
               </div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="formType" value="Inventar" class="peer sr-only" onchange="updateMeta()" />
-              <div id="radioInventarText" class="py-2.5 px-3 text-center text-sm font-semibold rounded-lg text-slate-600 peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:shadow-xs transition select-none">
+              <div class="py-2.5 px-3 text-center text-sm font-semibold rounded-lg text-slate-600 peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:shadow-xs transition select-none">
                 Inventar
               </div>
             </label>
@@ -384,7 +356,7 @@
 
         <!-- 3. Order Date (Datum) -->
         <div>
-          <label id="labelDate" for="orderDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Datum</label>
+          <label for="orderDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Datum</label>
           <div class="relative">
             <input
               type="date"
@@ -422,7 +394,7 @@
 
         <!-- Compact Show Only Filled Toggle for Mobile -->
         <label class="shrink-0 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 cursor-pointer select-none transition">
-          <span id="onlyFilledLabel" class="text-xs font-bold text-slate-700">Ausgefüllt</span>
+          <span class="text-xs font-bold text-slate-700">Ausgefüllt</span>
           <div class="relative inline-flex items-center">
             <input type="checkbox" id="onlyFilledToggle" onchange="renderCategories()" class="sr-only peer" />
             <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-orange-600"></div>
@@ -447,9 +419,9 @@
     <div class="w-14 h-14 rounded-2xl bg-slate-200/70 text-slate-500 flex items-center justify-center mx-auto mb-3">
       <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
     </div>
-    <h3 id="emptyFilterTitle" class="text-base font-bold text-slate-800">Keine Artikel gefunden</h3>
-    <p id="emptyFilterDesc" class="text-sm text-slate-500 mt-1">Passen Sie Ihren Suchbegriff an oder deaktivieren Sie den Filter „Nur ausgefüllte Artikel“.</p>
-    <button id="emptyFilterResetBtn" onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-orange-600 text-white text-sm font-semibold hover:bg-orange-700 transition">
+    <h3 class="text-base font-bold text-slate-800">Keine Artikel gefunden</h3>
+    <p class="text-sm text-slate-500 mt-1">Passen Sie Ihren Suchbegriff an oder deaktivieren Sie den Filter „Nur ausgefüllte Artikel“.</p>
+    <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-orange-600 text-white text-sm font-semibold hover:bg-orange-700 transition">
       Filter zurücksetzen
     </button>
   </div>
@@ -469,353 +441,25 @@
       <div class="flex items-center gap-2">
         <button type="button" onclick="openSummaryModal('a4')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
           <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-          <span id="footerPreviewBtnText">A4 Vorschau</span>
-        </button>
-
-        <!-- Quick PDF Language Toggle on Footer Bar -->
-        <button type="button" id="footerPdfLangToggle" onclick="togglePdfLanguage()" title="PDF Sprache wechseln (DE / བོད་ཡིག)" class="px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-extrabold text-xs transition">
-          PDF: DE
+          <span>A4 Vorschau</span>
         </button>
 
         <button type="button" onclick="exportA4PDF('download')" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-          <span id="footerDownloadBtnText">PDF (A4)</span>
+          <span>PDF (A4)</span>
         </button>
 
         <button type="button" onclick="exportA4PDF('share')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
-          <span id="footerShareBtnText" class="hidden sm:inline">Teilen</span>
+          <span class="hidden sm:inline">Teilen</span>
         </button>
       </div>
     </div>
   </div>
 
   <script>
-    // Tibetan Translations for UI, Categories, and Items
-    const UI_TEXT = {
-      de: {
-        headerMigros: "Bestellung / Inventur Migros",
-        headerSBB: "Bestellung / Inventur Gastro SBB",
-        subtitleMigros: "Sushi Corner – Digitales Erfassungsformular",
-        subtitleSBB: "Sushi Corner SBB – Digitales Erfassungsformular",
-        sampleBtn: "Beispieldaten aus Foto laden",
-        resetBtn: "Zurücksetzen",
-        labelLocation: "Sushi Corner (Standort)",
-        labelFormType: "Formulartyp",
-        bestellung: "Bestellung",
-        inventar: "Inventar",
-        labelDate: "Datum",
-        searchPlaceholder: "Suchen (z.B. Lachs, Box 203...)",
-        onlyFilled: "Ausgefüllt",
-        allCat: "Alle",
-        qtyHeader: "Menge",
-        topHeader: "Top",
-        bodenHeader: "Boden",
-        nextTo: "Weiter zu:",
-        emptyTitle: "Keine Artikel gefunden",
-        emptyDesc: "Passen Sie Ihren Suchbegriff an oder deaktivieren Sie den Filter „Nur ausgefüllte Artikel“.",
-        resetFilters: "Filter zurücksetzen",
-        posSingle: "1 Position",
-        posPlural: "{n} Positionen",
-        a4Preview: "A4 Vorschau",
-        pdfA4: "PDF (A4)",
-        share: "Teilen",
-        tabA4: "A4 Vorschau (1 Seite)",
-        tabList: "Nur Ausgefüllte",
-        close: "Schliessen",
-        textBtn: "Text",
-        printBtn: "Drucken",
-        downloadPdfA4: "PDF herunterladen (A4)",
-        sharePdf: "PDF teilen",
-        datePrefix: "Datum:",
-        confirmTitle: "Alle Eingaben zurücksetzen?",
-        confirmDesc: "Alle eingetragenen Mengen werden auf 0 zurückgesetzt. Möchten Sie fortfahren?",
-        cancel: "Abbrechen",
-        noItemsYet: "Noch keine Mengen eingegeben",
-        noItemsYetDesc: "Sie können trotzdem ein leeres A4-Formular herunterladen oder zuerst Mengen erfassen."
-      },
-      bo: {
-        headerMigros: "མངགས་ཐོ་ / མཛོད་ཐོ་ Migros",
-        headerSBB: "མངགས་ཐོ་ / མཛོད་ཐོ་ Gastro SBB",
-        subtitleMigros: "Sushi Corner – དྲ་ཐོག་འགེངས་ཤོག",
-        subtitleSBB: "Sushi Corner SBB – དྲ་ཐོག་འགེངས་ཤོག",
-        sampleBtn: "པར་ནང་གི་དཔེ་གཞི་འཇུག་པ",
-        resetBtn: "བསྐྱར་སྒྲིག",
-        labelLocation: "ས་གནས་ (Sushi Corner)",
-        labelFormType: "འགེངས་ཤོག་རིགས",
-        bestellung: "མངགས་ཐོ་ (Bestellung)",
-        inventar: "མཛོད་ཐོ་ (Inventar)",
-        labelDate: "ཟླ་ཚེས (Datum)",
-        searchPlaceholder: "འཚོལ་བཤེར (དཔེར་ན་ ཉ་ཤ, Box 203...)",
-        onlyFilled: "བཀང་ཟིན་པ",
-        allCat: "ཚང་མ",
-        qtyHeader: "ཁ་གྲངས",
-        topHeader: "སྟེང་ (Top)",
-        bodenHeader: "འོག (Boden)",
-        nextTo: "མུ་མཐུད་འགྲོ་ས།",
-        emptyTitle: "ཅ་དངོས་རྙེད་མ་སོང་",
-        emptyDesc: "འཚོལ་བཤེར་མིང་ཚིག་བརྗེ་བོ་རྒྱག་པའམ་བཀང་ཟིན་པའི་གདམ་ཀ་ཕྱིར་འཐེན་གནང་རོགས།",
-        resetFilters: "འཚོལ་བཤེར་བསྐྱར་སྒྲིག",
-        posSingle: "རྣམ་གྲངས་ 1",
-        posPlural: "རྣམ་གྲངས་ {n}",
-        a4Preview: "A4 སྔོན་ལྟ",
-        pdfA4: "PDF ཕབ་ལེན",
-        share: "མཉམ་སྤྱོད",
-        tabA4: "A4 སྔོན་ལྟ (ཤོག་ལེབ་ ༡)",
-        tabList: "བཀང་ཟིན་པ་ཁོ་ན",
-        close: "སྒོ་རྒྱག",
-        textBtn: "ཡི་གེ",
-        printBtn: "དཔར་འདེབས",
-        downloadPdfA4: "PDF ཕབ་ལེན (A4)",
-        sharePdf: "PDF མཉམ་སྤྱོད",
-        datePrefix: "ཟླ་ཚེས:",
-        confirmTitle: "བཀང་ཟིན་པ་ཚང་མ་གཙང་སེལ་བྱེད་དམ?",
-        confirmDesc: "བཀང་ཟིན་པའི་ཁ་གྲངས་ཚང་མ་ 0 ལ་ཕྱིར་སློག་རྒྱུ་ཡིན། མུ་མཐུད་བྱེད་དམ?",
-        cancel: "མི་བྱེད",
-        noItemsYet: "ད་དུང་ཁ་གྲངས་གང་ཡང་བཀང་མི་འདུག",
-        noItemsYetDesc: "ཁྱེད་ཀྱིས་ A4 འགེངས་ཤོག་སྟོང་པ་ཕབ་ལེན་བྱེད་པའམ་ཐོག་མར་ཁ་གྲངས་འཇུག་ཆོག"
-      }
-    };
-
-    const CAT_BO = {
-      non_food: "ཟས་རིགས་མིན་པ (Non Food)",
-      tiefkuehlware: "འཁྱགས་ཉར་ཅ་དངོས (Tiefkühlware)",
-      saucen: "བྲོ་རྫས་ཁུ་བ (Saucen)",
-      food: "ཟས་རིགས (Food)",
-      food_frisch: "ཟས་རིགས་གསར་པ (Food Frisch)",
-      ettiketen: "ཁ་བྱང་ཤོག་འཛར (Ettiketen)",
-      etiketten: "ཁ་བྱང་ཤོག་འཛར (Etiketten)",
-      banderollen: "ཤོག་དཀྲིས (Banderollen)",
-      ice_tea: "ཇ་གྲང་མོ (Ice Tea)"
-    };
-
-    const ITEM_BO = {
-      // Non Food
-      "Partyplatten 50 stk.": "སྡེར་མ་ཆེན་པོ་ 50 stk.",
-      "Box 203 - 50 stk.": "སྒམ་ཆུང་ Box 203 - 50 stk.",
-      "Box 203 - 150stk.": "སྒམ་ཆུང་ Box 203 - 150stk.",
-      "Box 202 - 50 stk.": "སྒམ་ཆུང་ Box 202 - 50 stk.",
-      "Box 202 - 150stk.": "སྒམ་ཆུང་ Box 202 - 150stk.",
-      "Box 205 - 50 stk.": "སྒམ་ཆུང་ Box 205 - 50 stk.",
-      "Box 205 - 150stk.": "སྒམ་ཆུང་ Box 205 - 150stk.",
-      "DH8 - 50stk.": "སྒམ་ཆུང་ DH8 - 50stk.",
-      "Vegi Sticker 250 stk.": "དཀར་ཟས་རྟགས་འཛར་ 250 stk.",
-      "Yakumizara leer": "སྣོད་ཆུང་སྟོང་པ་ Yakumizara",
-      "Salatschalde 1000ml - 50stk.": "ཚལ་སྣོད་ 1000ml - 50stk.",
-      "Poke 500ml - 50stk.": "ཕོ་ཁེ་སྣོད་ 500ml - 50stk.",
-      "Deckel Saucenschale - 100stk": "ཁུ་སྣོད་ཁ་གཅོད་ 100stk",
-      "Saucenschale - 100stk.": "ཁུ་བའི་སྣོད་ཆུང་ 100stk.",
-      "Stäbchen - 100stk.": "ཟ་ཐུར་ 100stk.",
-      "Frischhaltefolie": "འགྱིག་ཤོག་སྲབ་མོ་ (Folie)",
-      "Handschuhe XL": "ལག་ཤུབས་ XL",
-      "Handschuhe L": "ལག་ཤུབས་ L",
-      "Handschuhe M": "ལག་ཤུབས་ M",
-      "Handschuhe S": "ལག་ཤུབས་ S",
-      "Küchenpapier Ninfea": "ཐབ་ཚང་ཤོག་བུ་ Ninfea",
-      "Tork Rolle": "ལག་ཕྱིས་ཤོག་སྒྲིལ་ Tork",
-      "Wypall Blaues Papier": "ཤོག་ཕྱིས་སྔོན་པོ་ Wypall",
-      "Handdesinfektion": "ལག་པའི་དུག་སེལ་ཆུ་",
-      "Handseife": "ལག་འཁྲུད་འདག་རྫས་",
-      "RelaClean": "གཙང་བཟོའི་ཆུ་ RelaClean",
-      "Rote Etiketten (Datum)": "ཟླ་ཚེས་ཤོག་འཛར་དམར་པོ་",
-      "Metolabel": "རིན་གོང་ཤོག་འཛར་ Metolabel",
-      "Schwarzes Schneidebrett": "གཏུབ་གདན་ནག་པོ་",
-      "Datumpistole": "ཟླ་ཚེས་རྒྱག་བྱེད་མེ་མདའ་",
-      "Tinte für Metopistole": "ཟླ་ཚེས་རྒྱག་བྱེད་སྣག་ཚ་",
-      "Schleifstein": "གྲི་བརྡར་རྡོ་",
-      "Bambusmatte": "སྨྱུག་གདན་ (Sushi སྒྲིལ་བྱེད་)",
-      "Grätenzange": "ཉ་རུས་འཐེན་བྱེད་སྐམ་པ་",
-      // Tiefkühlware
-      "Lachsfilet Norwegen - 10KG": "ནོར་ཝེ་ཉ་ཤ་དམར་པོ་ 10KG",
-      "Tuna Plate - 15KG": "ཐུ་ན་ཉ་ཤ་ 15KG",
-      "Pulled Beef 500g": "གླང་ཤ་བཙོས་མ་ 500g",
-      "Massago": "ཉ་སྒོང་ཆུང་བ་ Massago",
-      "Ebi 2L": "སྡིག་སྲིན་ Ebi 2L",
-      "Crevetten gekocht": "སྡིག་སྲིན་བཙོས་མ་",
-      "Räucherlachs": "ཉ་ཤ་དུད་བཙོས་ (Räucherlachs)",
-      "Lachswürfel gekocht": "ཉ་ཤ་ཤོ་མིག་བཙོས་མ་",
-      "Wakame Gomae": "མཚོ་རྩྭའི་ཚལ་ Wakame",
-      "Edamame in der Schale": "སྲན་ལྗང་ཤུན་ལྡན་",
-      "Edamame geschält": "སྲན་ལྗང་ཤུན་བཤུས་",
-      "Plant based shredded BBQ": "དཀར་ཟས་ཤ་རྫུས་ BBQ",
-      "Ananas Würfel": "ཨ་ན་ནཱ་སི་གཏུབ་མ་",
-      "Yakisoba": "ཡ་ཀི་སོ་བ་ཐུག་པ་",
-      "Poulet Brust": "བྱ་ཤ་བྲང་ཤ་",
-      "Vuna": "དཀར་ཟས་ཐུ་ན་ Vuna",
-      "Mochi Choco": "མོ་ཆི་ཅོག་ལེ་ཊི་",
-      "Mochi Mango": "མོ་ཆི་ཨམ་འབྲས་ (Mango)",
-      "Mochi matcha": "མོ་ཆི་ཇ་ལྗང་ (Matcha)",
-      "Dorayaki Chocolate": "དོ་ར་ཡ་ཀི་ཅོག་ལེ་ཊི་",
-      "Dorayaki Strawberry": "དོ་ར་ཡ་ཀི་འབྲི་ཏ་ས་འཛིན་",
-      "Momo beef": "མོག་མོག་གླང་ཤ་",
-      "momo chicken": "མོག་མོག་བྱ་ཤ་",
-      "momo spinat": "མོག་མོག་ཚལ་ལྗང་",
-      "momo potato": "མོག་མོག་ཞོག་ཁོག་",
-      // Saucen
-      "Spicy Yuzu 750ml": "ཡུ་ཛུ་ཁ་ཚ་ཁུ་བ་ 750ml",
-      "Cocktailsauce 960ml": "ཀོག་ཊེལ་ཁུ་བ་ 960ml",
-      "Beef Tataki 750ml": "གླང་ཤ་ཏ་ཏ་ཀི་ཁུ་བ་ 750ml",
-      "Senfsauce 750ml": "ཡུངས་དཀར་ཁུ་བ་ 750ml",
-      "Gomasuce 750ml": "ཏིལ་ཁུ་ Gomasauce 750ml",
-      "Zukedon 750ml": "ཛུ་ཀེ་ཌོན་ཁུ་བ་ 750ml",
-      "Yamakake 750ml": "ཡ་མ་ཀ་ཀེ་ཁུ་བ་ 750ml",
-      "Teriyaki 750ml": "ཏེ་རི་ཡ་ཀི་ཁུ་བ་ 750ml",
-      "BBQ Sauce 750ml": "BBQ ཁུ་བ་ 750ml",
-      "BBQ Sauce 385stk": "BBQ ཁུ་བ་ 385stk",
-      "Shichimi 750ml": "ཤི་ཆི་མི་ཁུ་བ་ 750ml",
-      "Pinacolada 750ml": "པི་ན་ཀོ་ལ་ཌ་ཁུ་བ་ 750ml",
-      "Piniacolada 750ml": "པི་ན་ཀོ་ལ་ཌ་ཁུ་བ་ 750ml",
-      "Bo-Bun Sauce": "བྷོ་བྷན་ཁུ་བ་ Bo-Bun",
-      "Shrimp Cocktailsauce": "སྡིག་སྲིན་ཀོག་ཊེལ་ཁུ་བ་",
-      "Senf Dill Mayonnaise 385stk": "ཡུངས་དཀར་མ་ཡོ་ནེ་སི་ 385stk",
-      "BBQ für Pulled Beef 750ml": "གླང་ཤའི་ BBQ ཁུ་བ་ 750ml",
-      "Klein Sauce Teriyaki 250ml": "ཏེ་རི་ཡ་ཀི་ཁུ་ཆུང་ 250ml",
-      "Klein Sauce Shichimi 250 ml": "ཤི་ཆི་མི་ཁུ་ཆུང་ 250ml",
-      "Klein sauce Zukedon 250ml": "ཛུ་ཀེ་ཌོན་ཁུ་ཆུང་ 250ml",
-      "Klein sauce Yamakake 250ml": "ཡ་མ་ཀ་ཀེ་ཁུ་ཆུང་ 250ml",
-      // Food
-      "Gehackte Erdnüsse": "བ་དམ་བརྡུངས་མ་",
-      "Cashewnusse": "ཀ་ཤུ་འབྲས་བུ་",
-      "Cashewnüsse": "ཀ་ཤུ་འབྲས་བུ་",
-      "Sesam Weiss": "ཏིལ་དཀར་པོ་",
-      "Sesam Schwarz": "ཏིལ་ནག་པོ་",
-      "Shichimi Togarashi": "སི་པན་ཕྱེ་མ་ Shichimi",
-      "Noriblätter 1/1": "མཚོ་རྩྭ་ཤོག་ལེབ་ཆ་ཚང་ 1/1",
-      "Noriblätter 1/2": "མཚོ་རྩྭ་ཤོག་ལེབ་ཕྱེད་ཀ་ 1/2",
-      "Wasabi - 200stk": "ཝ་ས་བི་ 200stk",
-      "Ingwer eingelegt": "སྒ་སྨུག་བསྙལ་མ་",
-      "Eingelegter Rettich": "ལ་ཕུག་སེར་པོ་བསྙལ་མ་",
-      "Sojasauce - 125stk": "སྲན་ཁུ་ Sojasauce - 125stk",
-      "Yakumizara Komplett": "སྣོད་ཆུང་ཆ་ཚང་ Yakumizara",
-      "Erdnüsse Wasabi - Nori": "བ་དམ་ཝ་ས་བི་དང་མཚོ་རྩྭ་",
-      "Erdnüsse Coco Flavour": "བ་དམ་བེ་ཏའི་བྲོ་བ་",
-      "Siracha Erbsen": "སྲན་མ་ཁ་ཚ་ Sriracha",
-      "Peperoni Kugeln eingelegt": "སི་པན་རིལ་བུ་བསྙལ་མ་",
-      "Peperoni eingelegt ganz": "སི་པན་རིལ་པོ་བསྙལ་མ་",
-      "Peperoni einegelgt Kugeln": "སི་པན་རིལ་བུ་བསྙལ་མ་",
-      "Kimchi Ragi": "ཀིམ་ཆི་ཚལ་ Kimchi",
-      "Nori Furikake": "མཚོ་རྩྭ་ཕྱེ་མ་ Furikake",
-      "Scharlottenflocken": "བཙོང་སྐམ་ཕྱེ་མ་",
-      "Gebratene Paprika": "སི་པན་བརྔོས་མ་",
-      "Algen for Poke": "ཕོ་ཁེ་མཚོ་རྩྭ་",
-      "Tassago Vegi Eier": "དཀར་ཟས་ཉ་སྒོང་རྫུས་མ་",
-      // Food Frisch
-      "Nigiris 36stk,": "ནི་གི་རི་ 36stk",
-      "Sushi Reis 4,5 KG": "སུ་ཤི་འབྲས་ 4,5 KG",
-      "Curry Noodles": "ཀ་རི་ཐུག་པ་ Curry Noodles",
-      "Japchae Noodles": "ཇབ་ཅེ་ཐུག་པ་ Japchae",
-      "Spicy Korean Noodles": "ཀོ་རིའི་ཁ་ཚ་ཐུག་པ།",
-      "Quinoa 1KG": "ཀི་ནོ་ཝ་འབྲུ་རིགས་ 1KG",
-      // Banderollen & Ice Tea
-      "202": "ཤོག་དཀྲིས་ 202",
-      "203": "ཤོག་དཀྲིས་ 203",
-      "205": "ཤོག་དཀྲིས་ 205",
-      "Oolong Tea": "ཨུ་ལོང་ཇ་ Oolong Tea",
-      "Oishi Green Tea": "ཇ་ལྗང་མངར་མོ་ Oishi"
-    };
-
-    let currentLang = "de";
-    let pdfLang = "de"; // Default PDF export language is always German
-
-    function t(key) {
-      return (UI_TEXT[currentLang] && UI_TEXT[currentLang][key]) || UI_TEXT.de[key] || key;
-    }
-
-    function getCatLabel(cat, langOverride = currentLang) {
-      if (langOverride === "bo" && CAT_BO[cat.id]) {
-        return CAT_BO[cat.id];
-      }
-      return cat.title;
-    }
-
-    function getItemLabel(itemName, langOverride = currentLang) {
-      if (langOverride === "bo" && ITEM_BO[itemName]) {
-        return ITEM_BO[itemName];
-      }
-      return itemName;
-    }
-
-    function setPdfLanguage(lang) {
-      pdfLang = lang;
-      const modalDe = document.getElementById("pdfLangBtnDe");
-      const modalBo = document.getElementById("pdfLangBtnBo");
-      const footerToggle = document.getElementById("footerPdfLangToggle");
-
-      if (lang === "bo") {
-        if (modalBo) modalBo.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white shadow-xs transition";
-        if (modalDe) modalDe.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
-        if (footerToggle) {
-          footerToggle.textContent = "PDF: བོད་ཡིག";
-          footerToggle.className = "px-2.5 py-2.5 rounded-xl bg-orange-100 hover:bg-orange-200 border border-orange-300 text-orange-800 font-extrabold text-xs transition";
-        }
-      } else {
-        if (modalDe) modalDe.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-xs transition";
-        if (modalBo) modalBo.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
-        if (footerToggle) {
-          footerToggle.textContent = "PDF: DE";
-          footerToggle.className = "px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-extrabold text-xs transition";
-        }
-      }
-      syncA4Sheet();
-      saveStateToStorage();
-    }
-
-    function togglePdfLanguage() {
-      setPdfLanguage(pdfLang === "de" ? "bo" : "de");
-      showToast(pdfLang === "de" ? "PDF-Sprache: Deutsch (Standard)" : "PDF སྐད་ཡིག: བོད་ཡིག");
-    }
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      const btnDe = document.getElementById("langBtnDe");
-      const btnBo = document.getElementById("langBtnBo");
-      if (lang === "bo") {
-        btnBo.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white shadow-xs transition";
-        btnDe.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
-      } else {
-        btnDe.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition";
-        btnBo.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
-      }
-      applyStaticTranslations();
-      renderCategoryPills();
-      renderCategories();
-      updateMeta();
-      updateFilledCounter();
-      saveStateToStorage();
-    }
-
-    function applyStaticTranslations() {
-      document.getElementById("sampleBtnText").textContent = t("sampleBtn");
-      document.getElementById("resetBtnText").textContent = t("resetBtn");
-      document.getElementById("labelLocation").textContent = t("labelLocation");
-      document.getElementById("labelFormType").textContent = t("labelFormType");
-      document.getElementById("radioBestellungText").textContent = t("bestellung");
-      document.getElementById("radioInventarText").textContent = t("inventar");
-      document.getElementById("labelDate").textContent = t("labelDate");
-      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-      document.getElementById("onlyFilledLabel").textContent = t("onlyFilled");
-      document.getElementById("emptyFilterTitle").textContent = t("emptyTitle");
-      document.getElementById("emptyFilterDesc").textContent = t("emptyDesc");
-      document.getElementById("emptyFilterResetBtn").textContent = t("resetFilters");
-      document.getElementById("footerPreviewBtnText").textContent = t("a4Preview");
-      document.getElementById("footerDownloadBtnText").textContent = t("pdfA4");
-      document.getElementById("footerShareBtnText").textContent = t("share");
-      document.getElementById("tabA4Btn").textContent = t("tabA4");
-      document.getElementById("tabListBtn").textContent = t("tabList");
-      document.getElementById("modalCloseFooterBtn").textContent = t("close");
-      document.getElementById("modalCopyBtnText").textContent = t("textBtn");
-      document.getElementById("modalPrintBtnText").textContent = t("printBtn");
-      document.getElementById("modalDownloadBtnText").textContent = t("downloadPdfA4");
-      document.getElementById("modalShareBtnText").textContent = t("sharePdf");
-      document.getElementById("summaryDateLabel").textContent = t("datePrefix");
-      document.getElementById("confirmModalTitle").textContent = t("confirmTitle");
-      document.getElementById("confirmModalDesc").textContent = t("confirmDesc");
-      document.getElementById("confirmCancelBtn").textContent = t("cancel");
-      document.getElementById("confirmActionBtn").textContent = t("resetBtn");
-    }
-
-    // Catalog for Dreispitz & Drachen (Migros)
-    const CATALOG_MIGROS = [
+    // Complete catalog matching the uploaded Migros Sushi Corner sheet
+    const CATALOG = [
       {
         id: "non_food",
         title: "Non Food",
@@ -939,7 +583,7 @@
           "Sushi Reis 4,5 KG",
           "Curry Noodles",
           "Japchae Noodles",
-          "Spicy Korean Noodles",
+          "Korean Noodles",
           "Quinoa 1KG"
         ]
       },
@@ -983,7 +627,7 @@
           "Poke bowl Salmon Teriyaki",
           "Chicken Curry Noodle",
           "K. Chicken Japchae",
-          "Spicy Korean Noodles",
+          "Korean Spicy Noodle",
           "Yakisoba Veg.",
           "Yakisoba Chicken",
           "DUO Mochi Mango",
@@ -996,188 +640,7 @@
       }
     ];
 
-    // Catalog for SBB (Bestellung/Inventur Gastro SBB)
-    const CATALOG_SBB = [
-      {
-        id: "non_food",
-        title: "Non Food",
-        type: "standard",
-        badgeColor: "bg-slate-700",
-        items: [
-          "Box 203 - 150stk.",
-          "Box 202 - 150stk.",
-          "Box 205 - 150stk.",
-          "DH8 - 50stk.",
-          "Vegi Sticker 250 stk.",
-          "Yakumizara leer",
-          "Salatschalde 1000ml - 50stk.",
-          "Poke 500ml - 50stk.",
-          "Deckel Saucenschale - 100stk",
-          "Saucenschale - 100stk.",
-          "Stäbchen - 100stk.",
-          "Frischhaltefolie",
-          "Handschuhe XL",
-          "Handschuhe L",
-          "Handschuhe M",
-          "Handschuhe S",
-          "Küchenpapier Ninfea",
-          "Tork Rolle",
-          "Wypall Blaues Papier",
-          "Handdesinfektion",
-          "Handseife",
-          "RelaClean",
-          "Rote Etiketten (Datum)",
-          "Metolabel",
-          "Schwarzes Schneidebrett",
-          "Datumpistole",
-          "Tinte für Metopistole",
-          "Schleifstein",
-          "Bambusmatte",
-          "Grätenzange"
-        ]
-      },
-      {
-        id: "tiefkuehlware",
-        title: "Tiefkühlware",
-        type: "standard",
-        badgeColor: "bg-sky-700",
-        items: [
-          "Lachsfilet Norwegen - 10KG",
-          "Tuna Plate - 15KG",
-          "Pulled Beef 500g",
-          "Massago",
-          "Ebi 2L",
-          "Crevetten gekocht",
-          "Räucherlachs",
-          "Wakame Gomae",
-          "Edamame in der Schale",
-          "Edamame geschält",
-          "Plant based shredded BBQ",
-          "Ananas Würfel",
-          "Vuna"
-        ]
-      },
-      {
-        id: "saucen",
-        title: "Saucen",
-        type: "standard",
-        badgeColor: "bg-amber-700",
-        items: [
-          "Cocktailsauce 960ml",
-          "Beef Tataki 750ml",
-          "Senfsauce 750ml",
-          "BBQ Sauce 385stk",
-          "Zukedon 750ml",
-          "Yamakake 750ml",
-          "Teriyaki 750ml",
-          "Senf Dill Mayonnaise 385stk",
-          "Shichimi 750ml",
-          "Piniacolada 750ml",
-          "BBQ für Pulled Beef 750ml"
-        ]
-      },
-      {
-        id: "food",
-        title: "Food",
-        type: "standard",
-        badgeColor: "bg-emerald-700",
-        items: [
-          "Gehackte Erdnüsse",
-          "Cashewnüsse",
-          "Sesam Weiss",
-          "Sesam Schwarz",
-          "Shichimi Togarashi",
-          "Noriblätter 1/1",
-          "Noriblätter 1/2",
-          "Wasabi - 200stk",
-          "Ingwer eingelegt",
-          "Eingelegter Rettich",
-          "Sojasauce - 125stk",
-          "Yakumizara Komplett",
-          "Erdnüsse Wasabi - Nori",
-          "Erdnüsse Coco Flavour",
-          "Siracha Erbsen",
-          "Peperoni eingelegt ganz",
-          "Peperoni einegelgt Kugeln",
-          "Tassago Vegi Eier"
-        ]
-      },
-      {
-        id: "food_frisch",
-        title: "Food Frisch",
-        type: "standard",
-        badgeColor: "bg-teal-700",
-        items: [
-          "Nigiris 36stk,",
-          "Sushi Reis 4,5 KG",
-          "Curry Noodles",
-          "Japchae Noodles",
-          "Spicy Korean Noodles"
-        ]
-      },
-      {
-        id: "etiketten",
-        title: "Etiketten",
-        type: "dual",
-        badgeColor: "bg-purple-700",
-        items: [
-          "Poke Bowl Mix",
-          "Poke Bowl Salmon",
-          "Poke Bowl Smoked Salmon",
-          "Poke Bowl Tuna",
-          "Poke Bowl Vegi",
-          "Poke Pulled Beef",
-          "Piniacolada Crevetten Bowl",
-          "Pulled Beef Salat",
-          "Smoked Salmon Salat",
-          "Aktia",
-          "Narita",
-          "Chiba",
-          "Yokohama",
-          "Tama",
-          "Inzai",
-          "Sakai",
-          "Nara",
-          "Kobe",
-          "Kumuru",
-          "Yatomi",
-          "Seto",
-          "Vutoyama",
-          "Kimitsu",
-          "Spicy Korean Noodles",
-          "Japchae Noodles",
-          "Curry Noodles"
-        ]
-      },
-      {
-        id: "banderollen",
-        title: "Banderollen",
-        type: "standard",
-        badgeColor: "bg-indigo-700",
-        items: [
-          "202",
-          "203",
-          "205"
-        ]
-      },
-      {
-        id: "ice_tea",
-        title: "Ice Tea",
-        type: "standard",
-        badgeColor: "bg-cyan-700",
-        items: [
-          "Oolong Tea",
-          "Oishi Green Tea"
-        ]
-      }
-    ];
-
-    function getActiveCatalog() {
-      const loc = document.querySelector('input[name="location"]:checked')?.value || "Dreispitz";
-      return loc === "SBB" ? CATALOG_SBB : CATALOG_MIGROS;
-    }
-
-    // Handwritten values observed in the uploaded Migros photo for optional quick-fill
+    // Handwritten values observed in the uploaded photo for optional quick-fill
     const PHOTO_SAMPLE_QUANTITIES = {
       "non_food__Yakumizara leer": { qty: 3 },
       "non_food__Saucenschale - 100stk.": { qty: 3 },
@@ -1198,23 +661,9 @@
     };
 
     // State object: key -> { qty } or { top, boden }
-    let quantitiesByGroup = {
-      migros: {},
-      sbb: {}
-    };
+    let quantities = {};
     let activeCategoryFilter = "all"; // "all" or specific cat.id for quick mobile navigation
-    const STORAGE_KEY = "migros_sushi_corner_form_v2";
-
-    function getActiveGroupKey() {
-      const loc = document.querySelector('input[name="location"]:checked')?.value || "Dreispitz";
-      return loc === "SBB" ? "sbb" : "migros";
-    }
-
-    function getQuantities() {
-      const group = getActiveGroupKey();
-      if (!quantitiesByGroup[group]) quantitiesByGroup[group] = {};
-      return quantitiesByGroup[group];
-    }
+    const STORAGE_KEY = "migros_sushi_corner_form_v1";
 
     // Helper to build unique key
     function makeKey(catId, itemName) {
@@ -1225,12 +674,10 @@
       try {
         const meta = getMeta();
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          quantitiesByGroup,
+          quantities,
           location: meta.location,
           formType: meta.formType,
-          rawDate: meta.rawDate,
-          lang: currentLang,
-          pdfLang
+          rawDate: meta.rawDate
         }));
       } catch (e) {}
     }
@@ -1241,7 +688,7 @@
         if (!saved) return;
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === "object") {
-          if (parsed.quantitiesByGroup) quantitiesByGroup = parsed.quantitiesByGroup;
+          if (parsed.quantities) quantities = parsed.quantities;
           if (parsed.location) {
             const locEl = document.querySelector(`input[name="location"][value="${parsed.location}"]`);
             if (locEl) locEl.checked = true;
@@ -1252,12 +699,6 @@
           }
           if (parsed.rawDate) {
             document.getElementById("orderDate").value = parsed.rawDate;
-          }
-          if (parsed.lang === "bo" || parsed.lang === "de") {
-            currentLang = parsed.lang;
-          }
-          if (parsed.pdfLang === "bo" || parsed.pdfLang === "de") {
-            pdfLang = parsed.pdfLang;
           }
         }
       } catch (e) {}
@@ -1270,17 +711,12 @@
       if (!dateInput.value) {
         dateInput.value = "2026-12-04";
       }
-      setPdfLanguage(pdfLang);
-      setLanguage(currentLang);
-    });
-
-    function onLocationChange() {
-      activeCategoryFilter = "all";
       renderCategoryPills();
       renderCategories();
       updateMeta();
       updateFilledCounter();
-    }
+      syncA4Sheet();
+    });
 
     function getMeta() {
       const location = document.querySelector('input[name="location"]:checked')?.value || "Dreispitz";
@@ -1294,15 +730,7 @@
 
     function updateMeta() {
       const { location, formType, formattedDate } = getMeta();
-      const isSBB = location === "SBB";
-      document.getElementById("mainHeaderTitle").textContent = isSBB
-        ? t("headerSBB")
-        : t("headerMigros");
-      document.getElementById("mainHeaderSubtitle").textContent = isSBB
-        ? t("subtitleSBB")
-        : t("subtitleMigros");
-      const displayType = formType === "Bestellung" ? t("bestellung") : t("inventar");
-      document.getElementById("footerMetaInfo").textContent = `${location} • ${displayType} • ${formattedDate}`;
+      document.getElementById("footerMetaInfo").textContent = `${location} • ${formType} • ${formattedDate}`;
       saveStateToStorage();
       syncA4Sheet();
     }
@@ -1317,18 +745,17 @@
     function renderCategoryPills() {
       const container = document.getElementById("categoryPills");
       const allActive = activeCategoryFilter === "all";
-      const catalog = getActiveCatalog();
       const allBtn = `
         <button
           type="button"
           onclick="selectCategoryFilter('all')"
           class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${allActive ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}"
         >
-          <span>${t("allCat")}</span>
+          <span>Alle</span>
         </button>
       `;
 
-      const catBtns = catalog.map(cat => {
+      const catBtns = CATALOG.map(cat => {
         const isActive = activeCategoryFilter === cat.id;
         return `
           <button
@@ -1336,7 +763,7 @@
             onclick="selectCategoryFilter('${cat.id}')"
             class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${isActive ? 'bg-orange-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-orange-100 hover:text-orange-700'}"
           >
-            <span>${getCatLabel(cat)}</span>
+            <span>${cat.title}</span>
             <span id="pill-count-${cat.id}" class="hidden px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white text-orange-600' : 'bg-orange-600 text-white'} text-[10px] font-extrabold">0</span>
           </button>
         `;
@@ -1347,7 +774,6 @@
     }
 
     function isItemFilled(catType, key) {
-      const quantities = getQuantities();
       const entry = quantities[key];
       if (!entry) return false;
       if (catType === "dual") {
@@ -1363,21 +789,17 @@
       clearBtn.classList.toggle("hidden", searchQuery.length === 0);
 
       const container = document.getElementById("categoriesContainer");
-      const catalog = getActiveCatalog();
-      const quantities = getQuantities();
       let totalVisibleItems = 0;
 
       // If user types in search box, search across all categories automatically
       const effectiveCatFilter = searchQuery.length > 0 ? "all" : activeCategoryFilter;
 
-      const html = catalog.map((cat, catIndex) => {
+      const html = CATALOG.map((cat, catIndex) => {
         if (effectiveCatFilter !== "all" && cat.id !== effectiveCatFilter) return "";
 
         const filteredItems = cat.items.filter(itemName => {
           const key = makeKey(cat.id, itemName);
-          const boLabel = getItemLabel(itemName).toLowerCase();
-          const boCat = getCatLabel(cat).toLowerCase();
-          const matchesSearch = !searchQuery || itemName.toLowerCase().includes(searchQuery) || boLabel.includes(searchQuery) || cat.title.toLowerCase().includes(searchQuery) || boCat.includes(searchQuery);
+          const matchesSearch = !searchQuery || itemName.toLowerCase().includes(searchQuery) || cat.title.toLowerCase().includes(searchQuery);
           const matchesFilled = !onlyFilled || isItemFilled(cat.type, key);
           return matchesSearch && matchesFilled;
         });
@@ -1392,16 +814,13 @@
           const safeKey = key.replace(/"/g, '&quot;');
           const entry = quantities[key] || {};
           const filled = isItemFilled(cat.type, key);
-          const displayName = getItemLabel(itemName);
-          const showSubDe = currentLang === "bo" && displayName !== itemName;
 
           if (!isDual) {
             const val = entry.qty > 0 ? entry.qty : "";
             return `
               <div id="row-${safeKey}" class="flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 transition-colors ${filled ? 'bg-orange-50/80' : 'hover:bg-slate-50'}">
                 <div class="flex-1 min-w-0 pr-1" onclick="adjustQty('${safeKey}', 'qty', 1)">
-                  <span class="block text-[15px] sm:text-sm leading-snug ${filled ? 'text-slate-900 font-bold' : 'text-slate-800 font-medium'} break-words">${displayName}</span>
-                  ${showSubDe ? `<span class="block text-[11px] text-slate-400 font-normal">${itemName}</span>` : ''}
+                  <span class="text-[15px] sm:text-sm leading-snug ${filled ? 'text-slate-900 font-bold' : 'text-slate-800 font-medium'} break-words">${itemName}</span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button
@@ -1437,13 +856,12 @@
             return `
               <div id="row-${safeKey}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3.5 transition-colors ${filled ? 'bg-purple-50/70' : 'hover:bg-slate-50'}">
                 <div class="flex-1 min-w-0">
-                  <span class="block text-[15px] sm:text-sm leading-snug ${filled ? 'text-slate-900 font-bold' : 'text-slate-800 font-medium'} break-words">${displayName}</span>
-                  ${showSubDe ? `<span class="block text-[11px] text-slate-400 font-normal">${itemName}</span>` : ''}
+                  <span class="text-[15px] sm:text-sm leading-snug ${filled ? 'text-slate-900 font-bold' : 'text-slate-800 font-medium'} break-words">${itemName}</span>
                 </div>
                 <div class="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 shrink-0">
                   <!-- Top Stepper -->
                   <div class="flex flex-col items-center bg-white/80 p-1.5 rounded-xl border border-slate-200/80 sm:border-none sm:bg-transparent sm:p-0">
-                    <span class="sm:hidden text-[11px] font-extrabold uppercase tracking-wider text-purple-700 mb-1">${t("topHeader")}</span>
+                    <span class="sm:hidden text-[11px] font-extrabold uppercase tracking-wider text-purple-700 mb-1">Top</span>
                     <div class="flex items-center gap-1">
                       <button
                         type="button"
@@ -1473,7 +891,7 @@
 
                   <!-- Boden Stepper -->
                   <div class="flex flex-col items-center bg-white/80 p-1.5 rounded-xl border border-slate-200/80 sm:border-none sm:bg-transparent sm:p-0">
-                    <span class="sm:hidden text-[11px] font-extrabold uppercase tracking-wider text-purple-700 mb-1">${t("bodenHeader")}</span>
+                    <span class="sm:hidden text-[11px] font-extrabold uppercase tracking-wider text-purple-700 mb-1">Boden</span>
                     <div class="flex items-center gap-1">
                       <button
                         type="button"
@@ -1507,11 +925,11 @@
         }).join("");
 
         // Next category button when viewing a single category tab on mobile
-        const nextCat = catalog[catIndex + 1];
+        const nextCat = CATALOG[catIndex + 1];
         const nextBtnHtml = (effectiveCatFilter !== "all" && nextCat) ? `
           <div class="p-3 bg-slate-50 border-t border-slate-200 flex justify-end">
             <button type="button" onclick="selectCategoryFilter('${nextCat.id}')" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 transition">
-              <span>${t("nextTo")} ${getCatLabel(nextCat)}</span>
+              <span>Weiter zu: ${nextCat.title}</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
             </button>
           </div>
@@ -1522,16 +940,16 @@
             <!-- Category Header -->
             <div class="px-4 py-3 ${cat.badgeColor} text-white flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold tracking-wide">${getCatLabel(cat)}</h2>
+                <h2 class="text-base font-bold tracking-wide">${cat.title}</h2>
                 <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full font-medium">${filteredItems.length}</span>
               </div>
               ${isDual ? `
-                <div class="hidden sm:flex items-center gap-20 pr-8 text-xs font-bold uppercase tracking-wider text-white/90">
-                  <span>${t("topHeader")}</span>
-                  <span>${t("bodenHeader")}</span>
+                <div class="hidden sm:flex items-center gap-24 pr-10 text-xs font-bold uppercase tracking-wider text-white/90">
+                  <span>Top</span>
+                  <span>Boden</span>
                 </div>
               ` : `
-                <span class="text-xs font-semibold uppercase tracking-wider text-white/80 pr-4">${t("qtyHeader")}</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-white/80 pr-4">Menge</span>
               `}
             </div>
 
@@ -1549,7 +967,6 @@
     }
 
     function adjustQty(key, field, delta) {
-      const quantities = getQuantities();
       if (!quantities[key]) quantities[key] = {};
       const current = Number(quantities[key][field]) || 0;
       const next = Math.max(0, current + delta);
@@ -1566,7 +983,6 @@
     }
 
     function setQty(key, field, rawVal) {
-      const quantities = getQuantities();
       if (!quantities[key]) quantities[key] = {};
       const parsed = parseInt(rawVal, 10);
       if (isNaN(parsed) || parsed <= 0) {
@@ -1582,7 +998,6 @@
     }
 
     function cleanEmptyEntry(key) {
-      const quantities = getQuantities();
       const entry = quantities[key];
       if (!entry) return;
       const hasQty = Number(entry.qty) > 0;
@@ -1596,8 +1011,7 @@
     function updateRowUI(key, skipInputValueUpdate = false) {
       const row = document.getElementById(`row-${key}`);
       if (!row) return;
-      const quantities = getQuantities();
-      const isDual = key.startsWith("ettiketen__") || key.startsWith("etiketten__");
+      const isDual = key.startsWith("ettiketen__");
       const entry = quantities[key] || {};
       const filled = isItemFilled(isDual ? "dual" : "standard", key);
 
@@ -1636,8 +1050,7 @@
 
     function updateFilledCounter() {
       let totalFilled = 0;
-      const catalog = getActiveCatalog();
-      catalog.forEach(cat => {
+      CATALOG.forEach(cat => {
         let catCount = 0;
         cat.items.forEach(itemName => {
           if (isItemFilled(cat.type, makeKey(cat.id, itemName))) {
@@ -1653,7 +1066,7 @@
       });
 
       const badge = document.getElementById("filledCountBadge");
-      badge.textContent = totalFilled === 1 ? t("posSingle") : t("posPlural").replace("{n}", totalFilled);
+      badge.textContent = totalFilled === 1 ? "1 Position" : `${totalFilled} Positionen`;
     }
 
     function clearSearch() {
@@ -1670,12 +1083,7 @@
     }
 
     function loadSampleData() {
-      const loc = document.querySelector('input[name="location"]:checked')?.value || "Dreispitz";
-      if (loc === "SBB") {
-        showToast("Beispieldaten sind nur für Migros (Dreispitz/Drachen) hinterlegt");
-        return;
-      }
-      quantitiesByGroup.migros = JSON.parse(JSON.stringify(PHOTO_SAMPLE_QUANTITIES));
+      quantities = JSON.parse(JSON.stringify(PHOTO_SAMPLE_QUANTITIES));
       // Ensure Dreispitz, Bestellung, 2026-12-04 are selected as in the photo
       document.querySelector('input[name="location"][value="Dreispitz"]').checked = true;
       document.querySelector('input[name="formType"][value="Bestellung"]').checked = true;
@@ -1693,9 +1101,8 @@
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.getElementById("confirmActionBtn").onclick = () => {
-        const group = getActiveGroupKey();
-        quantitiesByGroup[group] = {};
-        saveStateToStorage();
+        quantities = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         resetFilters();
         updateFilledCounter();
         syncA4Sheet();
@@ -1713,9 +1120,7 @@
     // Collect structured filled items grouped by category
     function getGroupedFilledItems() {
       const grouped = [];
-      const catalog = getActiveCatalog();
-      const quantities = getQuantities();
-      catalog.forEach(cat => {
+      CATALOG.forEach(cat => {
         const filledInCat = [];
         cat.items.forEach(itemName => {
           const key = makeKey(cat.id, itemName);
@@ -1745,47 +1150,42 @@
       return grouped;
     }
 
-    // Build exact 1-Page A4 HTML matching either Migros or SBB 3-column sheet
-    function generateA4SheetHTML(langForPdf = pdfLang) {
+    // Build exact 1-Page A4 HTML matching the Migros Sushi Corner 3-column sheet
+    function generateA4SheetHTML() {
       const { location, formType, formattedDate } = getMeta();
-      const isSBB = location === "SBB";
-      const catalog = getActiveCatalog();
-      const quantities = getQuantities();
 
       const renderStandardCatBlock = (catId) => {
-        const cat = catalog.find(c => c.id === catId);
+        const cat = CATALOG.find(c => c.id === catId);
         if (!cat) return "";
         const rows = cat.items.map(itemName => {
           const key = makeKey(cat.id, itemName);
           const qty = Number(quantities[key]?.qty) || 0;
           const isFilled = qty > 0;
-          const displayName = getItemLabel(itemName, langForPdf);
           return `
             <div class="a4-row ${isFilled ? 'a4-filled-row' : ''}">
-              <div class="a4-item-name" title="${displayName}">${displayName}</div>
+              <div class="a4-item-name" title="${itemName}">${itemName}</div>
               <div class="a4-qty-cell ${isFilled ? 'a4-filled-cell' : ''}">${isFilled ? qty : ''}</div>
             </div>
           `;
         }).join("");
 
         return `
-          <div class="a4-cat-header">${getCatLabel(cat, langForPdf)}</div>
+          <div class="a4-cat-header">${cat.title}</div>
           ${rows}
         `;
       };
 
       const renderDualCatBlock = (catId) => {
-        const cat = catalog.find(c => c.id === catId);
+        const cat = CATALOG.find(c => c.id === catId);
         if (!cat) return "";
         const rows = cat.items.map(itemName => {
           const key = makeKey(cat.id, itemName);
           const top = Number(quantities[key]?.top) || 0;
           const boden = Number(quantities[key]?.boden) || 0;
           const isFilled = top > 0 || boden > 0;
-          const displayName = getItemLabel(itemName, langForPdf);
           return `
             <div class="a4-row-dual ${isFilled ? 'a4-filled-row' : ''}">
-              <div class="a4-item-name" title="${displayName}">${displayName}</div>
+              <div class="a4-item-name" title="${itemName}">${itemName}</div>
               <div class="a4-qty-cell ${top > 0 ? 'a4-filled-cell' : ''}">${top > 0 ? top : ''}</div>
               <div class="a4-qty-cell ${boden > 0 ? 'a4-filled-cell' : ''}">${boden > 0 ? boden : ''}</div>
             </div>
@@ -1794,74 +1194,25 @@
 
         return `
           <div class="a4-cat-header-dual">
-            <div>${getCatLabel(cat, langForPdf)}</div>
-            <div>${langForPdf === "bo" ? "སྟེང་" : "Top"}</div>
-            <div>${langForPdf === "bo" ? "འོག" : "Boden"}</div>
+            <div>${cat.title}</div>
+            <div>Top</div>
+            <div>Boden</div>
           </div>
           ${rows}
         `;
       };
 
       const isBestellung = formType === "Bestellung";
-      const displayFormType = langForPdf === "bo"
-        ? (isBestellung ? "མངགས་ཐོ་ (Bestellung)" : "མཛོད་ཐོ་ (Inventar)")
-        : formType;
-      const dateLabelText = langForPdf === "bo" ? "ཟླ་ཚེས:" : "Datum:";
-      if (isSBB) {
-        return `
-          <div id="a4-sheet">
-            <!-- SBB A4 Document Header -->
-            <div style="margin-bottom: 4px;">
-              <div style="text-align: center; font-size: 13pt; font-weight: 800; letter-spacing: 0.2px; color: #0f172a; margin-bottom: 3px;">
-                <span style="color: ${isBestellung ? '#c2410c' : '#4338ca'};">${displayFormType}</span>
-                <span> Gastro SBB</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5pt; padding: 0 2px;">
-                <div>
-                  <span style="font-weight: 600;">Sushi Corner:</span>
-                  <strong style="font-size: 10.5pt; margin-left: 4px; color: #0f172a;">SBB</strong>
-                </div>
-                <div>
-                  <span style="font-weight: 600;">${dateLabelText}</span>
-                  <strong style="font-size: 10pt; margin-left: 4px; border-bottom: 1px solid #334155; padding: 0 6px;">${formattedDate}</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- SBB 3-Column Master Table (Fits 100% on 1 A4 Page) -->
-            <div class="a4-grid" style="grid-template-columns: 1fr 1fr 1.24fr;">
-              <!-- Column 1: Non Food + Tiefkühlware -->
-              <div class="a4-col">
-                ${renderStandardCatBlock("non_food")}
-                ${renderStandardCatBlock("tiefkuehlware")}
-              </div>
-
-              <!-- Column 2: Saucen + Food + Food Frisch -->
-              <div class="a4-col">
-                ${renderStandardCatBlock("saucen")}
-                ${renderStandardCatBlock("food")}
-                ${renderStandardCatBlock("food_frisch")}
-              </div>
-
-              <!-- Column 3: Etiketten (Top & Boden) + Banderollen + Ice Tea -->
-              <div class="a4-col">
-                ${renderDualCatBlock("etiketten")}
-                <div style="height: 6px; border-bottom: 1px solid #1e293b; background: #f8fafc;"></div>
-                ${renderStandardCatBlock("banderollen")}
-                <div style="height: 6px; border-bottom: 1px solid #1e293b; background: #f8fafc;"></div>
-                ${renderStandardCatBlock("ice_tea")}
-              </div>
-            </div>
-          </div>
-        `;
-      }
+      const isInventar = formType === "Inventar";
 
       return `
         <div id="a4-sheet">
-          <!-- Migros A4 Document Header -->
+          <!-- A4 Document Header -->
           <div style="margin-bottom: 4px;">
             <div style="text-align: center; font-size: 13pt; font-weight: 800; letter-spacing: 0.2px; color: #0f172a; margin-bottom: 3px;">
-              <span style="color: ${isBestellung ? '#c2410c' : '#4338ca'};">${displayFormType}</span>
+              <span style="${isBestellung ? 'text-decoration: underline; text-decoration-thickness: 2px; color: #c2410c;' : 'opacity: 0.45;'}">Bestellung</span>
+              <span style="margin: 0 4px; color: #64748b;">/</span>
+              <span style="${isInventar ? 'text-decoration: underline; text-decoration-thickness: 2px; color: #4338ca;' : 'opacity: 0.45;'}">Inventur</span>
               <span> Migros</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5pt; padding: 0 2px;">
@@ -1870,7 +1221,7 @@
                 <strong style="font-size: 10.5pt; margin-left: 4px; color: #0f172a;">${location}</strong>
               </div>
               <div>
-                <span style="font-weight: 600;">${dateLabelText}</span>
+                <span style="font-weight: 600;">Datum:</span>
                 <strong style="font-size: 10pt; margin-left: 4px; border-bottom: 1px solid #334155; padding: 0 6px;">${formattedDate}</strong>
               </div>
             </div>
@@ -1938,7 +1289,7 @@
       document.getElementById("summaryLocation").textContent = location;
       document.getElementById("summaryDate").textContent = formattedDate;
       const badge = document.getElementById("summaryBadge");
-      badge.textContent = formType === "Bestellung" ? t("bestellung") : t("inventar");
+      badge.textContent = formType;
       badge.className = `inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white ${formType === 'Inventar' ? 'bg-indigo-500' : 'bg-orange-500'}`;
 
       // Mount exact A4 preview
@@ -1949,31 +1300,27 @@
       if (grouped.length === 0) {
         content.innerHTML = `
           <div class="py-10 text-center">
-            <p class="text-base font-bold text-slate-800">${t("noItemsYet")}</p>
-            <p class="text-sm text-slate-500 mt-1">${t("noItemsYetDesc")}</p>
+            <p class="text-base font-bold text-slate-800">Noch keine Mengen eingegeben</p>
+            <p class="text-sm text-slate-500 mt-1">Sie können trotzdem ein leeres A4-Formular herunterladen oder zuerst Mengen erfassen.</p>
           </div>
         `;
       } else {
-        const catalog = getActiveCatalog();
         content.innerHTML = grouped.map(group => {
-          const catObj = catalog.find(c => c.title === group.category);
-          const catDisplay = catObj ? getCatLabel(catObj) : group.category;
           const rows = group.items.map(item => {
-            const itemDisplay = getItemLabel(item.name);
             if (group.type === "dual") {
               const parts = [];
-              if (item.top > 0) parts.push(`${currentLang === "bo" ? "སྟེང་" : "Top"}: <strong>${item.top}</strong>`);
-              if (item.boden > 0) parts.push(`${currentLang === "bo" ? "འོག" : "Boden"}: <strong>${item.boden}</strong>`);
+              if (item.top > 0) parts.push(`Top: <strong>${item.top}</strong>`);
+              if (item.boden > 0) parts.push(`Boden: <strong>${item.boden}</strong>`);
               return `
                 <li class="flex items-center justify-between py-2 px-3 bg-slate-50 rounded-lg">
-                  <span class="font-medium text-slate-800">${itemDisplay}</span>
+                  <span class="font-medium text-slate-800">${item.name}</span>
                   <span class="text-purple-700 text-xs sm:text-sm">${parts.join(" | ")}</span>
                 </li>
               `;
             } else {
               return `
                 <li class="flex items-center justify-between py-2 px-3 bg-slate-50 rounded-lg">
-                  <span class="font-medium text-slate-800">${itemDisplay}</span>
+                  <span class="font-medium text-slate-800">${item.name}</span>
                   <span class="font-bold text-orange-700 bg-orange-100 px-2.5 py-0.5 rounded-md">${item.qty}</span>
                 </li>
               `;
@@ -1982,7 +1329,7 @@
 
           return `
             <div>
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">${catDisplay} (${group.items.length})</h3>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">${group.category} (${group.items.length})</h3>
               <ul class="space-y-1.5">${rows}</ul>
             </div>
           `;
