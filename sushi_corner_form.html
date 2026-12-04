@@ -10,9 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tibetan:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    html, body {
+      touch-action: manipulation;
+    }
     body {
       font-family: 'Inter', 'Noto Sans Tibetan', sans-serif;
       -webkit-tap-highlight-color: transparent;
+    }
+    button, input, label, [onclick] {
+      touch-action: manipulation;
     }
     /* Hide default number input spinners */
     input[type="number"]::-webkit-inner-spin-button,
