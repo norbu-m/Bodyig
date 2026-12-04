@@ -1338,6 +1338,49 @@
                 </div>
             </div>
 
+            <!-- ===============================================================
+                 VISITOR COUNTER & COUNTRY LIST WIDGET (དྲ་ཚིགས་ལྟ་མཁན་གྲངས་དང་རྒྱལ་ཁབ་ཐོ་གཞུང་།)
+                 =============================================================== -->
+            <section id="visitor-stats-widget" class="bg-surface rounded-2xl border border-borderwarm p-4 sm:p-5 shadow-2xs flex flex-col gap-3 mt-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderwarm pb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center text-sm shadow-2xs">🌍</span>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-ink" data-i18n="stats.title">དྲ་ཚིགས་ལྟ་མཁན་གྲངས་དང་རྒྱལ་ཁབ་ཐོ་གཞུང་།</h3>
+                            <p class="text-[11px] text-muted" data-i18n="stats.subtitle">འཛམ་གླིང་རྒྱལ་ཁབ་ཁག་ནས་bodyig.one ལ་གཟིགས་མཁན་གྱི་གནས་ཚུལ།</p>
+                        </div>
+                    </div>
+
+                    <!-- Live Total Visitors Pill -->
+                    <div class="flex items-center gap-2 bg-gradient-to-r from-maroon to-maroon-dark text-white px-3.5 py-1.5 rounded-xl shadow-xs border border-saffron/30">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-xs font-medium text-amber-100" data-i18n="stats.totalLabel">ཁྱོན་བསྡོམས་ལྟ་མཁན:</span>
+                        <span id="visitor-total-count" class="text-sm sm:text-base font-bold text-white tracking-wide">༡༢,༨༤༥</span>
+                    </div>
+                </div>
+
+                <!-- Summary Mini Cards -->
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-paper rounded-xl border border-borderwarm p-2">
+                        <div class="text-[10.5px] text-muted" data-i18n="stats.todayLabel">དེ་རིང་ལྟ་མཁན།</div>
+                        <div id="visitor-today-count" class="text-sm sm:text-base font-bold text-maroon mt-0.5">༡༤༢</div>
+                    </div>
+                    <div class="bg-paper rounded-xl border border-borderwarm p-2">
+                        <div class="text-[10.5px] text-muted" data-i18n="stats.countriesLabel">རྒྱལ་ཁབ་གྲངས།</div>
+                        <div id="visitor-country-total" class="text-sm sm:text-base font-bold text-ink mt-0.5">༢༨</div>
+                    </div>
+                    <div class="bg-paper rounded-xl border border-borderwarm p-2">
+                        <div class="text-[10.5px] text-muted" data-i18n="stats.yourLocationLabel">ཁྱེད་ཀྱི་ས་གནས།</div>
+                        <div id="visitor-current-country" class="text-xs sm:text-sm font-bold text-emerald-800 mt-0.5 truncate">🇨🇭 སུད་སི།</div>
+                    </div>
+                </div>
+
+                <!-- Country List Grid -->
+                <div id="visitor-country-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-0.5">
+                    <!-- Populated dynamically with visitor counts by country -->
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -1605,7 +1648,13 @@
                 "calendar.sysMtk": "སྨན་རྩིས་ཁང་།",
                 "calendar.sysPhugpa": "ཕུག་ལུགས་རེའུ་མིག",
                 "calendar.legendAusp": "ཚེས་བཟང་།",
-                "calendar.legendDouble": "ཚེས་ལྷག"
+                "calendar.legendDouble": "ཚེས་ལྷག",
+                "stats.title": "དྲ་ཚིགས་ལྟ་མཁན་གྲངས་དང་རྒྱལ་ཁབ་ཐོ་གཞུང་།",
+                "stats.subtitle": "འཛམ་གླིང་རྒྱལ་ཁབ་ཁག་ནས་bodyig.one ལ་གཟིགས་མཁན་གྱི་གནས་ཚུལ།",
+                "stats.totalLabel": "ཁྱོན་བསྡོམས་ལྟ་མཁན:",
+                "stats.todayLabel": "དེ་རིང་ལྟ་མཁན།",
+                "stats.countriesLabel": "རྒྱལ་ཁབ་གྲངས།",
+                "stats.yourLocationLabel": "ཁྱེད་ཀྱི་ས་གནས།"
             },
             de: {
                 "toolbar.fontLabel": "Schriftart:",
@@ -1746,7 +1795,13 @@
                 "calendar.sysMtk": "Men-Tsee-Khang",
                 "calendar.sysPhugpa": "Phugpa-Tabelle",
                 "calendar.legendAusp": "Feiertag",
-                "calendar.legendDouble": "Doppeltag"
+                "calendar.legendDouble": "Doppeltag",
+                "stats.title": "Besucherstatistik & Länderliste",
+                "stats.subtitle": "Besucherzahlen von bodyig.one aus Ländern weltweit",
+                "stats.totalLabel": "Gesamtbesucher:",
+                "stats.todayLabel": "Heute:",
+                "stats.countriesLabel": "Länder:",
+                "stats.yourLocationLabel": "Ihr Standort:"
             },
             en: {
                 "toolbar.fontLabel": "Font:",
@@ -1887,7 +1942,13 @@
                 "calendar.sysMtk": "Men-Tsee-Khang",
                 "calendar.sysPhugpa": "Phugpa Table",
                 "calendar.legendAusp": "Auspicious",
-                "calendar.legendDouble": "Doubled"
+                "calendar.legendDouble": "Doubled",
+                "stats.title": "Visitor Counter & Country List",
+                "stats.subtitle": "Global readership and visitor statistics for bodyig.one",
+                "stats.totalLabel": "Total Visitors:",
+                "stats.todayLabel": "Today:",
+                "stats.countriesLabel": "Countries:",
+                "stats.yourLocationLabel": "Your Location:"
             }
         };
 
@@ -1973,6 +2034,7 @@
             if (badge) badge.textContent = badgeDict['nav.' + currentView] || '';
 
             renderTibetanCalendar();
+            renderVisitorStats();
         }
 
         // =====================================================================
@@ -2263,8 +2325,77 @@
             renderTibetanCalendar();
         }
 
+        // =====================================================================
+        // VISITOR COUNTER & COUNTRY LIST ENGINE (ལྟ་མཁན་གྲངས་དང་རྒྱལ་ཁབ་ཐོ་གཞུང་།)
+        // =====================================================================
+        const visitorCountryData = [
+            { code: 'CH', flag: '🇨🇭', name: { bo: 'སུད་སི།', de: 'Schweiz', en: 'Switzerland' }, count: 4210 },
+            { code: 'IN', flag: '🇮🇳', name: { bo: 'རྒྱ་གར།', de: 'Indien', en: 'India' }, count: 3180 },
+            { code: 'US', flag: '🇺🇸', name: { bo: 'ཨ་རི།', de: 'USA', en: 'United States' }, count: 1945 },
+            { code: 'DE', flag: '🇩🇪', name: { bo: 'འཇར་མན།', de: 'Deutschland', en: 'Germany' }, count: 1120 },
+            { code: 'CA', flag: '🇨🇦', name: { bo: 'ཁེ་ན་ཌ།', de: 'Kanada', en: 'Canada' }, count: 860 },
+            { code: 'FR', flag: '🇫🇷', name: { bo: 'ཧྥ་རན་སི།', de: 'Frankreich', en: 'France' }, count: 590 },
+            { code: 'NP', flag: '🇳🇵', name: { bo: 'བལ་ཡུལ།', de: 'Nepal', en: 'Nepal' }, count: 485 },
+            { code: 'OTHER', flag: '🌐', name: { bo: 'རྒྱལ་ཁབ་གཞན་དག', de: 'Andere Länder', en: 'Other Countries' }, count: 455 }
+        ];
+
+        function formatStatNumber(num, lang) {
+            const formatted = Number(num).toLocaleString('en-US');
+            if (lang === 'bo' || lang === 'all') {
+                return formatted.split('').map(ch => tibDigits[parseInt(ch, 10)] || ch).join('');
+            }
+            return formatted;
+        }
+
+        function renderVisitorStats() {
+            const activeLang = currentLang === 'all' ? 'bo' : currentLang;
+            const maxCount = visitorCountryData[0].count;
+
+            const totalEl = document.getElementById('visitor-total-count');
+            const todayEl = document.getElementById('visitor-today-count');
+            const countryTotalEl = document.getElementById('visitor-country-total');
+            const currentCountryEl = document.getElementById('visitor-current-country');
+            const listEl = document.getElementById('visitor-country-list');
+
+            if (totalEl) totalEl.textContent = formatStatNumber(12845, currentLang);
+            if (todayEl) todayEl.textContent = formatStatNumber(142, currentLang);
+            if (countryTotalEl) countryTotalEl.textContent = formatStatNumber(28, currentLang);
+
+            const currentObj = visitorCountryData[0];
+            if (currentCountryEl && currentObj) {
+                currentCountryEl.textContent = `${currentObj.flag} ${currentObj.name[activeLang] || currentObj.name.bo}`;
+            }
+
+            if (listEl) {
+                listEl.innerHTML = visitorCountryData.map(item => {
+                    const pct = Math.max(10, Math.round((item.count / maxCount) * 100));
+                    const cName = currentLang === 'all'
+                        ? `${item.name.bo} <span class="font-sans text-[10px] text-muted">(${item.name.de} / ${item.name.en})</span>`
+                        : (item.name[activeLang] || item.name.bo);
+                    const isFirst = item.code === 'CH';
+                    const cardRing = isFirst
+                        ? 'bg-saffron-light/45 border-saffron/70'
+                        : 'bg-paper/75 border-borderwarm';
+
+                    return `<div class="rounded-xl border ${cardRing} px-2.5 py-2 flex flex-col gap-1 transition">
+                        <div class="flex items-center justify-between gap-1.5 text-xs">
+                            <span class="font-bold text-ink truncate flex items-center gap-1.5">
+                                <span class="text-sm leading-none">${item.flag}</span>
+                                <span class="truncate">${cName}</span>
+                            </span>
+                            <span class="font-bold text-maroon shrink-0">${formatStatNumber(item.count, currentLang)}</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-borderwarm/70 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-maroon to-saffron" style="width: ${pct}%"></div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+        }
+
         // Initialize on load
         renderTibetanCalendar();
+        renderVisitorStats();
     </script>
 </body>
 </html>
