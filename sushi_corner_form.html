@@ -245,11 +245,25 @@
       </div>
 
       <!-- Modal Content -->
-      <div class="flex-1 overflow-auto bg-slate-200/80 p-3 sm:p-5">
-        <!-- Tab 1: Exact Single-Page A4 Preview -->
-        <div id="a4PreviewContainer" class="flex justify-center">
-          <div class="shadow-xl border border-slate-300 bg-white overflow-x-auto max-w-full">
-            <div id="a4-preview-mount"></div>
+      <div class="flex-1 overflow-auto bg-slate-200/80 p-3 sm:p-5 flex flex-col">
+        <!-- Tab 1: Exact Single-Page A4 Preview with Fit & Zoom Controls -->
+        <div id="a4PreviewContainer" class="flex flex-col items-center w-full">
+          <!-- Zoom & Fit Toolbar -->
+          <div class="sticky top-0 z-10 mb-3 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-xs px-2.5 py-1.5 rounded-xl shadow-md border border-slate-300/90 text-xs font-bold text-slate-700">
+            <button type="button" id="a4FitBtn" onclick="fitA4PreviewToScreen()" class="px-2.5 py-1 rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+              <span id="a4FitBtnText">Ganze Seite</span>
+            </button>
+            <div class="h-4 w-[1px] bg-slate-200 mx-0.5"></div>
+            <button type="button" onclick="adjustA4Zoom(-0.15)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm flex items-center justify-center transition" aria-label="Verkleinern">−</button>
+            <span id="a4ZoomPercent" class="min-w-[44px] text-center font-extrabold text-slate-800">100%</span>
+            <button type="button" onclick="adjustA4Zoom(0.15)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm flex items-center justify-center transition" aria-label="Vergrössern">+</button>
+            <button type="button" onclick="setA4Zoom(1)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">100%</button>
+          </div>
+
+          <!-- Scaled Wrapper so scrollbars match the zoomed A4 dimensions -->
+          <div id="a4-scale-outer" class="overflow-hidden shadow-xl border border-slate-300 bg-white transition-all duration-150">
+            <div id="a4-preview-mount" style="transform-origin: top left;"></div>
           </div>
         </div>
 
@@ -589,7 +603,8 @@
         confirmDesc: "Alle eingetragenen Mengen werden auf 0 zurückgesetzt. Möchten Sie fortfahren?",
         cancel: "Abbrechen",
         noItemsYet: "Noch keine Mengen eingegeben",
-        noItemsYetDesc: "Sie können trotzdem ein leeres A4-Formular herunterladen oder zuerst Mengen erfassen."
+        noItemsYetDesc: "Sie können trotzdem ein leeres A4-Formular herunterladen oder zuerst Mengen erfassen.",
+        fitPageBtn: "Ganze Seite"
       },
       bo: {
         settingsBtn: "སྒྲིག་འགོད",
@@ -627,7 +642,8 @@
         confirmDesc: "བཀང་ཟིན་པའི་ཁ་གྲངས་ཚང་མ་ 0 ལ་ཕྱིར་སློག་རྒྱུ་ཡིན། མུ་མཐུད་བྱེད་དམ?",
         cancel: "མི་བྱེད",
         noItemsYet: "ད་དུང་ཁ་གྲངས་གང་ཡང་བཀང་མི་འདུག",
-        noItemsYetDesc: "ཁྱེད་ཀྱིས་ A4 འགེངས་ཤོག་སྟོང་པ་ཕབ་ལེན་བྱེད་པའམ་ཐོག་མར་ཁ་གྲངས་འཇུག་ཆོག"
+        noItemsYetDesc: "ཁྱེད་ཀྱིས་ A4 འགེངས་ཤོག་སྟོང་པ་ཕབ་ལེན་བྱེད་པའམ་ཐོག་མར་ཁ་གྲངས་འཇུག་ཆོག",
+        fitPageBtn: "ཤོག་ངོས་ཆ་ཚང་"
       }
     };
 
@@ -879,6 +895,8 @@
       document.getElementById("confirmModalDesc").textContent = t("confirmDesc");
       document.getElementById("confirmCancelBtn").textContent = t("cancel");
       document.getElementById("confirmActionBtn").textContent = t("resetBtn");
+      const fitText = document.getElementById("a4FitBtnText");
+      if (fitText) fitText.textContent = t("fitPageBtn");
     }
 
     // Catalog for Dreispitz & Drachen (Migros)
@@ -1831,14 +1849,39 @@
         ? (isBestellung ? "མངགས་ཐོ་ (Bestellung)" : "མཛོད་ཐོ་ (Inventar)")
         : formType;
       const dateLabelText = langForPdf === "bo" ? "ཟླ་ཚེས:" : "Datum:";
+      const pdfSushiManiaLogo = `
+        <svg style="height: 15px; width: auto; display: inline-block; vertical-align: middle;" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#0f172a">
+            <path d="M16 4 H21 V11 H39 V16 H18 C13 16 10 18 10 21 C10 24 13 25 18 25 H28 C36 25 41 29 41 35 C41 42 34 46 22 46 H5 V41 H22 C30 41 35 38 35 34 C35 31 32 30 27 30 H17 C9 30 4 26 4 21 C4 15 9 11 16 11 V4 Z" />
+            <path d="M51 9 H57 V38 H66 V45 H72 V38 H81 V9 H87 V43 H51 V9 Z" />
+            <path d="M111 4 H116 V11 H134 V16 H113 C108 16 105 18 105 21 C105 24 108 25 113 25 H123 C131 25 136 29 136 35 C136 42 129 46 117 46 H100 V41 H117 C125 41 130 38 130 34 C130 31 127 30 122 30 H112 C104 30 99 26 99 21 C99 15 104 11 111 11 V4 Z" />
+            <path d="M148 9 H154 V24 H174 V9 H180 V36 C180 41 182 44 185 45 L181 48 C176 46 174 42 174 36 V29 H154 V46 H148 V9 Z" />
+            <circle cx="198" cy="8" r="5.5" />
+            <path d="M195 18 H201 V27 H212 C218 27 222 25 225 21 L229 24 C225 30 220 32 212 32 H201 V46 H195 V18 Z" />
+          </g>
+          <g fill="#FF0000">
+            <path d="M266 5 C268 5 269 6.5 269 9 H282 C288 9 292 13 292 20 V46 H286 V20 C286 16 284 14 280 14 H269 V46 H263 V14 H252 V35 C252 41 250 45 246 47 L242 43 C245 41 246 39 246 35 V9 H263 C263 6.5 264 5 266 5 Z" />
+            <path d="M306 7 L323 15 C328 17 330 21 330 26 V46 H324 V31 H311 V36 C311 41 309 45 305 47 L301 43 C304 41 305 39 305 35 V7 H306 Z M311 15 V26 H324 V24 C324 21 323 20 320 18 L311 15 Z" />
+            <path d="M342 11 H363 C369 11 372 14 372 20 V46 H366 V20 C366 17 365 16 362 16 H348 V46 H342 V11 Z" />
+            <circle cx="387" cy="8" r="5.5" />
+            <path d="M384 18 H390 V27 H401 C407 27 411 25 414 21 L418 24 C414 30 409 32 401 32 H390 V46 H384 V18 Z" />
+            <path d="M412 7 L427 15 C431 17 433 20 433 24 L436 22 L438 26 C436 28 434 29 432 29 V46 H426 V31 H416 V36 C416 41 414 45 410 47 L406 43 C409 41 410 39 410 35 V7 H412 Z M416 15 V26 H426 V24 C426 21 425 20 422 18 L416 15 Z" />
+          </g>
+        </svg>
+      `;
+
       if (isSBB) {
         return `
           <div id="a4-sheet">
             <!-- SBB A4 Document Header -->
             <div style="margin-bottom: 4px;">
-              <div style="text-align: center; font-size: 13pt; font-weight: 800; letter-spacing: 0.2px; color: #0f172a; margin-bottom: 3px;">
-                <span style="color: ${isBestellung ? '#c2410c' : '#4338ca'};">${displayFormType}</span>
-                <span> Gastro SBB</span>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                <div>${pdfSushiManiaLogo}</div>
+                <div style="font-size: 13pt; font-weight: 800; letter-spacing: 0.2px; color: #0f172a;">
+                  <span style="color: ${isBestellung ? '#c2410c' : '#4338ca'};">${displayFormType}</span>
+                  <span> Gastro SBB</span>
+                </div>
+                <div style="width: 110px;"></div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5pt; padding: 0 2px;">
                 <div>
@@ -1882,11 +1925,14 @@
 
       return `
         <div id="a4-sheet">
-          <!-- Migros A4 Document Header -->
+          <!-- A4 Document Header -->
           <div style="margin-bottom: 4px;">
-            <div style="text-align: center; font-size: 13pt; font-weight: 800; letter-spacing: 0.2px; color: #0f172a; margin-bottom: 3px;">
-              <span style="color: ${isBestellung ? '#c2410c' : '#4338ca'};">${displayFormType}</span>
-              <span> Migros</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+              <div>${pdfSushiManiaLogo}</div>
+              <div style="font-size: 13pt; font-weight: 800; letter-spacing: 0.2px; color: #0f172a;">
+                <span style="color: ${isBestellung ? '#c2410c' : '#4338ca'};">${displayFormType}</span>
+              </div>
+              <div style="width: 110px;"></div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5pt; padding: 0 2px;">
               <div>
@@ -1933,8 +1979,71 @@
       const previewMount = document.getElementById("a4-preview-mount");
       if (previewMount && !document.getElementById("summaryModal").classList.contains("hidden")) {
         previewMount.innerHTML = sheetHTML;
+        applyA4Zoom();
       }
     }
+
+    let a4ZoomScale = 1;
+    let isA4FitMode = true;
+
+    function applyA4Zoom() {
+      const mount = document.getElementById("a4-preview-mount");
+      const outer = document.getElementById("a4-scale-outer");
+      const sheet = mount ? mount.querySelector("#a4-sheet") : null;
+      const pctLabel = document.getElementById("a4ZoomPercent");
+      const fitBtn = document.getElementById("a4FitBtn");
+      if (!mount || !outer || !sheet) return;
+
+      const baseWidth = sheet.offsetWidth || 794;
+      const baseHeight = sheet.offsetHeight || 1119;
+
+      mount.style.width = `${baseWidth}px`;
+      mount.style.height = `${baseHeight}px`;
+      mount.style.transform = `scale(${a4ZoomScale})`;
+
+      outer.style.width = `${Math.round(baseWidth * a4ZoomScale)}px`;
+      outer.style.height = `${Math.round(baseHeight * a4ZoomScale)}px`;
+
+      if (pctLabel) {
+        pctLabel.textContent = `${Math.round(a4ZoomScale * 100)}%`;
+      }
+      if (fitBtn) {
+        fitBtn.className = isA4FitMode
+          ? "px-2.5 py-1 rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition flex items-center gap-1"
+          : "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1";
+      }
+    }
+
+    function setA4Zoom(scale) {
+      isA4FitMode = false;
+      a4ZoomScale = Math.min(2.0, Math.max(0.3, scale));
+      applyA4Zoom();
+    }
+
+    function adjustA4Zoom(delta) {
+      isA4FitMode = false;
+      a4ZoomScale = Math.min(2.0, Math.max(0.3, +(a4ZoomScale + delta).toFixed(2)));
+      applyA4Zoom();
+    }
+
+    function fitA4PreviewToScreen() {
+      const container = document.getElementById("a4PreviewContainer");
+      const mount = document.getElementById("a4-preview-mount");
+      const sheet = mount ? mount.querySelector("#a4-sheet") : null;
+      if (!container || !sheet) return;
+
+      const availableWidth = Math.max(260, container.clientWidth - 8);
+      const baseWidth = sheet.offsetWidth || 794;
+      isA4FitMode = true;
+      a4ZoomScale = Math.min(1.1, Math.max(0.3, availableWidth / baseWidth));
+      applyA4Zoom();
+    }
+
+    window.addEventListener("resize", () => {
+      if (isA4FitMode && !document.getElementById("summaryModal").classList.contains("hidden")) {
+        fitA4PreviewToScreen();
+      }
+    });
 
     function switchSummaryTab(tab) {
       const a4TabBtn = document.getElementById("tabA4Btn");
@@ -1947,6 +2056,10 @@
         listTabBtn.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
         a4Container.classList.remove("hidden");
         listContainer.classList.add("hidden");
+        requestAnimationFrame(() => {
+          if (isA4FitMode) fitA4PreviewToScreen();
+          else applyA4Zoom();
+        });
       } else {
         listTabBtn.className = "px-3 py-1.5 rounded-lg bg-orange-600 text-white transition";
         a4TabBtn.className = "px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition";
@@ -2017,6 +2130,9 @@
       const modal = document.getElementById("summaryModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      if (defaultTab === "a4") {
+        requestAnimationFrame(() => fitA4PreviewToScreen());
+      }
     }
 
     function closeSummaryModal() {
@@ -2025,99 +2141,93 @@
       modal.classList.remove("flex");
     }
 
-    // Generate single-page A4 PDF and either download or invoke Web Share API
+    // Generate single-page A4 PDF and either download or share via Web Share API
     async function exportA4PDF(mode = "download") {
-      if (typeof html2pdf === "undefined") {
-        showToast("PDF-Modul wird geladen, bitte kurz warten...");
-        return;
-      }
+      const { location, formType, rawDate } = getMeta();
+      const filename = `${formType}_${location}_${rawDate}.pdf`;
 
-      const { location, formType, rawDate, formattedDate } = getMeta();
-      const fileName = `${formType}_${location}_${rawDate}.pdf`;
+      showToast(mode === "share" ? "A4 PDF wird zum Teilen vorbereitet..." : "A4 PDF wird erstellt...");
 
-      showToast(mode === "share" ? "A4-PDF wird zum Teilen vorbereitet..." : "A4-PDF wird erstellt...");
-
-      // Create clean temporary host inside viewport at opacity 0 so html2canvas renders accurately
+      // Create off-screen full-scale A4 container (no CSS zoom transform) so html2pdf captures crisp 210mm x 296mm
       const tempHost = document.createElement("div");
       tempHost.style.position = "fixed";
-      tempHost.style.left = "0";
+      tempHost.style.left = "-9999px";
       tempHost.style.top = "0";
       tempHost.style.width = "210mm";
-      tempHost.style.height = "296mm";
-      tempHost.style.zIndex = "-9999";
-      tempHost.style.opacity = "0";
-      tempHost.style.pointerEvents = "none";
-      tempHost.innerHTML = generateA4SheetHTML();
+      tempHost.style.background = "#ffffff";
+      tempHost.innerHTML = generateA4SheetHTML(pdfLang);
       document.body.appendChild(tempHost);
 
-      const element = tempHost.querySelector("#a4-sheet");
+      const sheetElement = tempHost.querySelector("#a4-sheet");
 
       const opt = {
         margin: 0,
-        filename: fileName,
+        filename,
         image: { type: "jpeg", quality: 0.98 },
         html2canvas: {
           scale: 2,
           useCORS: true,
           letterRendering: true,
-          scrollY: 0,
-          scrollX: 0
+          width: sheetElement.offsetWidth,
+          height: sheetElement.offsetHeight
         },
         jsPDF: {
           unit: "mm",
           format: "a4",
           orientation: "portrait"
-        }
+        },
+        pagebreak: { mode: ["avoid-all"] }
       };
 
       try {
-        if (mode === "download") {
-          await html2pdf().set(opt).from(element).save();
-          showToast(`PDF heruntergeladen: ${fileName}`);
-        } else if (mode === "share") {
-          const pdfBlob = await html2pdf().set(opt).from(element).outputPdf("blob");
-          const pdfFile = new File([pdfBlob], fileName, { type: "application/pdf" });
+        if (typeof html2pdf === "undefined") {
+          document.body.removeChild(tempHost);
+          syncA4Sheet();
+          window.print();
+          return;
+        }
 
-          // Check if browser supports native file sharing (mobile WhatsApp, Mail, AirDrop, etc.)
-          if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        const worker = html2pdf().set(opt).from(sheetElement);
+
+        if (mode === "share") {
+          const pdfBlob = await worker.outputPdf("blob");
+          const pdfFile = new File([pdfBlob], filename, { type: "application/pdf" });
+
+          if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
             await navigator.share({
-              files: [pdfFile],
-              title: `${formType} Migros – Sushi Corner ${location}`,
-              text: `${formType} Migros – Sushi Corner ${location} (${formattedDate})`
+              title: `${formType} Sushi Corner (${location})`,
+              text: `${formType} Sushi Corner ${location} – ${rawDate}`,
+              files: [pdfFile]
             });
-            showToast("PDF erfolgreich geteilt!");
+            showToast("A4 PDF erfolgreich geteilt!");
           } else {
-            // Fallback for desktop/iframe where file sharing is restricted: download PDF + copy text
+            // Desktop fallback: download PDF & copy summary text
             const url = URL.createObjectURL(pdfBlob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = fileName;
+            a.download = filename;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-
-            const summaryText = buildFormattedText();
-            if (summaryText) {
-              const ta = document.createElement("textarea");
-              ta.value = summaryText;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              try { document.execCommand("copy"); } catch (e) {}
-              document.body.removeChild(ta);
-            }
-            showToast("PDF heruntergeladen & Text kopiert (bereit zum Senden)");
+            copySummaryText();
+            showToast("PDF heruntergeladen & Text kopiert");
           }
+        } else {
+          await worker.save();
+          showToast(`A4 PDF gespeichert (${filename})`);
         }
       } catch (err) {
         if (err && err.name !== "AbortError") {
           console.error("PDF Export Fehler:", err);
-          showToast("Fehler beim Erstellen des PDFs");
+          showToast("Fehler beim PDF-Export – Druckansicht wird geöffnet");
+          syncA4Sheet();
+          window.print();
         }
       } finally {
-        document.body.removeChild(tempHost);
+        if (tempHost.parentNode) {
+          document.body.removeChild(tempHost);
+        }
       }
     }
 
