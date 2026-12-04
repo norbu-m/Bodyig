@@ -39,7 +39,7 @@
       box-sizing: border-box;
       background: #ffffff;
       color: #0f172a;
-      padding: 7mm 8.5mm;
+      padding: 7.5mm 8.5mm 10.5mm 8.5mm;
       font-family: 'Inter', 'Noto Sans Tibetan', Arial, sans-serif;
       display: flex;
       flex-direction: column;
@@ -93,16 +93,12 @@
 
     .a4-table td {
       border-bottom: 1px solid #64748b;
-      height: 18px;
+      height: 19.6px;
       padding: 0 4px;
       vertical-align: middle;
     }
 
     .a4-table tr:last-child td {
-      border-bottom: 1.5px solid #0f172a;
-    }
-
-    .a4-col .a4-table:last-child tr:last-child td {
       border-bottom: 1.5px solid #0f172a;
     }
 
@@ -177,6 +173,95 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Dark Mode Overrides (Keeps A4 PDF Sheet strictly crisp white) */
+    html.dark body {
+      background-color: #020617 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark header {
+      background-color: rgba(15, 23, 42, 0.94) !important;
+      border-color: #1e293b !important;
+    }
+    html.dark #settingsDrawer {
+      background-color: rgba(15, 23, 42, 0.98) !important;
+      border-color: #1e293b !important;
+    }
+    html.dark #settingsDrawer .bg-white,
+    html.dark section.bg-white,
+    html.dark #summaryModal > div,
+    html.dark #confirmModal > div,
+    html.dark main .bg-white {
+      background-color: #0f172a !important;
+      border-color: #1e293b !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/95 {
+      background-color: #0b1120 !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .bg-slate-100,
+    html.dark .bg-slate-100\/70,
+    html.dark .bg-slate-200\/80 {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80 {
+      border-color: #1e293b !important;
+    }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #1e293b !important;
+    }
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html.dark input[type="text"],
+    html.dark input[type="date"] {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+      color-scheme: dark;
+    }
+    html.dark input[type="number"] {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    html.dark input[type="number"].border-orange-500 {
+      background-color: rgba(234, 88, 12, 0.22) !important;
+      border-color: #f97316 !important;
+      color: #fdba74 !important;
+    }
+    html.dark .bg-orange-50\/75 {
+      background-color: rgba(234, 88, 12, 0.14) !important;
+    }
+    html.dark .hover\:bg-slate-50\/70:hover {
+      background-color: rgba(30, 41, 59, 0.6) !important;
+    }
+    html.dark .bg-orange-100 {
+      background-color: rgba(234, 88, 12, 0.25) !important;
+      color: #fdba74 !important;
+    }
+    html.dark .fixed.bottom-0 {
+      background-color: rgba(15, 23, 42, 0.95) !important;
+      border-color: #1e293b !important;
+    }
+    html.dark #brandLogoSvg .logo-sushi-stroke {
+      stroke: #f8fafc !important;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen pb-28">
@@ -189,7 +274,7 @@
         <div class="flex items-center flex-wrap gap-1">
           <!-- Custom Japanese-Style SUSHI MANIA SVG Logo -->
           <svg id="brandLogoSvg" class="h-6 sm:h-7 w-auto shrink-0" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sushi Mania">
-            <g stroke="#0f172a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+            <g class="logo-sushi-stroke" stroke="#0f172a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M 22 9 L 22 14" />
               <path d="M 38 14 L 18 14 C 10 14, 10 27, 19 27 L 31 27 C 40 27, 40 43, 28 43 L 10 43" />
               <path d="M 52 13 L 52 38 C 52 41, 54 43, 57 43 L 75 43 C 78 43, 80 41, 80 38 L 80 13" />
@@ -202,7 +287,7 @@
               <path d="M 178 24 L 178 43" />
               <path d="M 178 28 L 195 28 C 201 28, 205 24, 206 18" />
             </g>
-            <circle cx="178" cy="12" r="4.8" stroke="#0f172a" stroke-width="2.6" fill="none" />
+            <circle class="logo-sushi-stroke" cx="178" cy="12" r="4.8" stroke="#0f172a" stroke-width="2.6" fill="none" />
             <g stroke="#FF0000" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M 233 43 L 233 15 L 265 15 C 269 15, 271 17, 271 21 L 271 43" />
               <path d="M 252 11 L 252 43" />
@@ -217,20 +302,33 @@
             <circle cx="371" cy="12" r="5.2" fill="#FF0000" />
           </svg>
         </div>
-        <!-- Active Location, Form Type & Date Summary Pill -->
-        <button type="button" onclick="toggleSettingsDrawer()" class="mt-0.5 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-slate-500 hover:text-slate-800 truncate max-w-full">
+        <button type="button" onclick="toggleSettingsDrawer()" class="mt-0.5 flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-slate-500 hover:text-orange-600 transition text-left truncate max-w-full">
           <span id="compactSubtitle" class="truncate">Dreispitz • Bestellung • 04.12.2026</span>
-          <svg class="w-3 h-3 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          <svg class="w-3 h-3 shrink-0 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
       </div>
 
-      <!-- Compact Action Icons: Quick Language Toggle & Settings Gear -->
+      <!-- Compact Action Icons: Theme Toggle, Quick Language Toggle & Settings Gear -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Quick 1-Tap Language Pill -->
-        <button type="button" id="quickLangBtn" onclick="toggleQuickLang()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-bold text-slate-700 transition border border-slate-200/80" title="Sprache / སྐད་ཡིག">
-          བོད་ཡིག
+        <!-- Day / Night Theme Toggle Button -->
+        <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition border border-slate-200/80" title="Tag / Nacht (ཉིན་མཚན་ཁ་དོག)" aria-label="Tag / Nacht">
+          <!-- Moon Icon (Shown in Day Mode) -->
+          <svg id="themeIconMoon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+          <!-- Sun Icon (Shown in Night Mode) -->
+          <svg id="themeIconSun" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+        </button>
+
+        <!-- Quick 1-Tap Language Pill with Tibetan & Swiss Flag SVG -->
+        <button type="button" id="quickLangBtn" onclick="toggleQuickLang()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-bold text-slate-700 transition border border-slate-200/80" title="Sprache / སྐད་ཡིག">
+          <!-- Default displays Tibetan Flag + བོད་ཡིག when UI is German -->
+          <span id="quickLangFlag" class="inline-flex items-center shrink-0"></span>
+          <span id="quickLangText">བོད་ཡིག</span>
         </button>
 
         <!-- Settings Drawer Toggle Button -->
@@ -247,15 +345,44 @@
     <div id="settingsDrawer" class="hidden border-t border-slate-200 bg-slate-50/95 backdrop-blur">
       <div class="max-w-4xl mx-auto px-4 py-3.5 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <!-- Language Toggle (Deutsch / བོད་ཡིག) -->
+          <!-- Language Toggle (Deutsch / བོད་ཡིག) with Swiss & Tibetan Flags -->
           <div>
             <label id="lblLanguage" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Sprache / སྐད་ཡིག</label>
             <div class="grid grid-cols-2 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
-              <button type="button" id="btnLangDe" onclick="setLanguage('de')" class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs">
-                Deutsch
+              <button type="button" id="btnLangDe" onclick="setLanguage('de')" class="inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs">
+                <svg class="w-4 h-4 rounded-[3px] shrink-0 shadow-2xs" viewBox="0 0 32 32" aria-hidden="true">
+                  <rect width="32" height="32" rx="4" fill="#DA291C"/>
+                  <rect x="13" y="6" width="6" height="20" fill="#FFFFFF"/>
+                  <rect x="6" y="13" width="20" height="6" fill="#FFFFFF"/>
+                </svg>
+                <span>Deutsch</span>
               </button>
-              <button type="button" id="btnLangBo" onclick="setLanguage('bo')" class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
-                བོད་ཡིག
+              <button type="button" id="btnLangBo" onclick="setLanguage('bo')" class="inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                <svg class="w-5 h-3.5 rounded-[2px] shrink-0 shadow-2xs border border-slate-300/60" viewBox="0 0 60 40" aria-hidden="true">
+                  <rect width="60" height="40" fill="#FFFFFF"/>
+                  <!-- Blue & Red Rays -->
+                  <polygon points="30,22 0,0 12,0" fill="#0038A8"/>
+                  <polygon points="30,22 24,0 36,0" fill="#0038A8"/>
+                  <polygon points="30,22 48,0 60,0" fill="#0038A8"/>
+                  <polygon points="30,22 60,10 60,22" fill="#0038A8"/>
+                  <polygon points="30,22 0,10 0,22" fill="#0038A8"/>
+                  <polygon points="30,22 12,0 24,0" fill="#D52B1E"/>
+                  <polygon points="30,22 36,0 48,0" fill="#D52B1E"/>
+                  <polygon points="30,22 0,0 0,10" fill="#D52B1E"/>
+                  <polygon points="30,22 60,0 60,10" fill="#D52B1E"/>
+                  <polygon points="30,22 0,22 0,32" fill="#D52B1E"/>
+                  <polygon points="30,22 60,22 60,32" fill="#D52B1E"/>
+                  <!-- Snow Mountain -->
+                  <polygon points="0,40 30,20 60,40" fill="#FFFFFF"/>
+                  <!-- Rising Sun -->
+                  <circle cx="30" cy="18" r="5.5" fill="#FCD116"/>
+                  <!-- Yin-Yang Symbol -->
+                  <circle cx="30" cy="27" r="4" fill="#0038A8"/>
+                  <path d="M30,23 A4,4 0 0,1 30,31 A2,2 0 0,1 30,27 A2,2 0 0,0 30,23 Z" fill="#D52B1E"/>
+                  <!-- Yellow Border (Left, Top, Right) -->
+                  <path d="M1.5,40 L1.5,1.5 L58.5,1.5 L58.5,40" fill="none" stroke="#FCD116" stroke-width="3"/>
+                </svg>
+                <span>བོད་ཡིག</span>
               </button>
             </div>
           </div>
@@ -391,13 +518,37 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <!-- PDF Language Selector (Default: Deutsch, Optional: བོད་ཡིག) -->
+          <!-- PDF Language Selector (Default: Deutsch with Swiss Flag, Optional: བོད་ཡིག with Tibetan Flag) -->
           <div class="flex items-center bg-slate-200/80 p-0.5 rounded-xl text-[11px] font-bold">
-            <button type="button" id="pdfLangDeBtn" onclick="setPdfLang('de')" class="px-2 py-1 rounded-lg bg-slate-900 text-white shadow-xs transition">
-              PDF: DE
+            <button type="button" id="pdfLangDeBtn" onclick="setPdfLang('de')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 text-white shadow-xs transition">
+              <svg class="w-3.5 h-3.5 rounded-[2px] shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+                <rect width="32" height="32" rx="4" fill="#DA291C"/>
+                <rect x="13" y="6" width="6" height="20" fill="#FFFFFF"/>
+                <rect x="6" y="13" width="20" height="6" fill="#FFFFFF"/>
+              </svg>
+              <span>PDF: DE</span>
             </button>
-            <button type="button" id="pdfLangBoBtn" onclick="setPdfLang('bo')" class="px-2 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition">
-              PDF: བོད་ཡིག
+            <button type="button" id="pdfLangBoBtn" onclick="setPdfLang('bo')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition">
+              <svg class="w-4 h-3 rounded-[2px] shrink-0 border border-slate-300/60" viewBox="0 0 60 40" aria-hidden="true">
+                <rect width="60" height="40" fill="#FFFFFF"/>
+                <polygon points="30,22 0,0 12,0" fill="#0038A8"/>
+                <polygon points="30,22 24,0 36,0" fill="#0038A8"/>
+                <polygon points="30,22 48,0 60,0" fill="#0038A8"/>
+                <polygon points="30,22 60,10 60,22" fill="#0038A8"/>
+                <polygon points="30,22 0,10 0,22" fill="#0038A8"/>
+                <polygon points="30,22 12,0 24,0" fill="#D52B1E"/>
+                <polygon points="30,22 36,0 48,0" fill="#D52B1E"/>
+                <polygon points="30,22 0,0 0,10" fill="#D52B1E"/>
+                <polygon points="30,22 60,0 60,10" fill="#D52B1E"/>
+                <polygon points="30,22 0,22 0,32" fill="#D52B1E"/>
+                <polygon points="30,22 60,22 60,32" fill="#D52B1E"/>
+                <polygon points="0,40 30,20 60,40" fill="#FFFFFF"/>
+                <circle cx="30" cy="18" r="5.5" fill="#FCD116"/>
+                <circle cx="30" cy="27" r="4" fill="#0038A8"/>
+                <path d="M30,23 A4,4 0 0,1 30,31 A2,2 0 0,1 30,27 A2,2 0 0,0 30,23 Z" fill="#D52B1E"/>
+                <path d="M1.5,40 L1.5,1.5 L58.5,1.5 L58.5,40" fill="none" stroke="#FCD116" stroke-width="3"/>
+              </svg>
+              <span>PDF: བོད་ཡིག</span>
             </button>
           </div>
 
@@ -1119,6 +1270,7 @@
     // App State
     const STORAGE_KEY = "sushi_corner_form_v4";
     let currentLang = "de";
+    let currentTheme = "light"; // 'light' (ཉིན་མོ།) or 'dark' (མཚན་མོ།)
     let pdfLang = "de"; // PDF defaults strictly to German unless user explicitly switches to Tibetan
     let currentLocation = "Dreispitz";
     let currentFormType = "Bestellung";
@@ -1127,6 +1279,28 @@
     let currentModalTab = "list";
     let a4ZoomMode = "fit"; // 'fit' or numeric scale (e.g., 1.0, 1.2)
     let settingsOpen = false;
+
+    function applyTheme(theme, skipSave = false) {
+      currentTheme = theme === "dark" ? "dark" : "light";
+      const htmlEl = document.documentElement;
+      const moonIcon = document.getElementById("themeIconMoon");
+      const sunIcon = document.getElementById("themeIconSun");
+
+      if (currentTheme === "dark") {
+        htmlEl.classList.add("dark");
+        if (moonIcon) moonIcon.classList.add("hidden");
+        if (sunIcon) sunIcon.classList.remove("hidden");
+      } else {
+        htmlEl.classList.remove("dark");
+        if (moonIcon) moonIcon.classList.remove("hidden");
+        if (sunIcon) sunIcon.classList.add("hidden");
+      }
+      if (!skipSave) saveStateToLocal();
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    }
 
     function getActiveCatalog() {
       return currentLocation === "SBB" ? CATALOGS.SBB : CATALOGS.MIGROS;
@@ -1169,6 +1343,7 @@
       try {
         const payload = {
           lang: currentLang,
+          theme: currentTheme,
           location: currentLocation,
           formType: currentFormType,
           date: document.getElementById("orderDate").value,
@@ -1188,6 +1363,9 @@
         if (parsed.lang === "de" || parsed.lang === "bo") {
           currentLang = parsed.lang;
         }
+        if (parsed.theme === "light" || parsed.theme === "dark") {
+          currentTheme = parsed.theme;
+        }
         if (parsed.location === "Dreispitz" || parsed.location === "Drachen" || parsed.location === "SBB") {
           currentLocation = parsed.location;
         }
@@ -1206,20 +1384,25 @@
       }
     }
 
+    const SWISS_FLAG_SVG = `<svg class="w-4 h-4 rounded-[3px] shrink-0 shadow-2xs" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#DA291C"/><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"/><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"/></svg>`;
+    const TIBET_FLAG_SVG = `<svg class="w-5 h-3.5 rounded-[2px] shrink-0 shadow-2xs border border-slate-300/60" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#FFFFFF"/><polygon points="30,22 0,0 12,0" fill="#0038A8"/><polygon points="30,22 24,0 36,0" fill="#0038A8"/><polygon points="30,22 48,0 60,0" fill="#0038A8"/><polygon points="30,22 60,10 60,22" fill="#0038A8"/><polygon points="30,22 0,10 0,22" fill="#0038A8"/><polygon points="30,22 12,0 24,0" fill="#D52B1E"/><polygon points="30,22 36,0 48,0" fill="#D52B1E"/><polygon points="30,22 0,0 0,10" fill="#D52B1E"/><polygon points="30,22 60,0 60,10" fill="#D52B1E"/><polygon points="30,22 0,22 0,32" fill="#D52B1E"/><polygon points="30,22 60,22 60,32" fill="#D52B1E"/><polygon points="0,40 30,20 60,40" fill="#FFFFFF"/><circle cx="30" cy="18" r="5.5" fill="#FCD116"/><circle cx="30" cy="27" r="4" fill="#0038A8"/><path d="M30,23 A4,4 0 0,1 30,31 A2,2 0 0,1 30,27 A2,2 0 0,0 30,23 Z" fill="#D52B1E"/><path d="M1.5,40 L1.5,1.5 L58.5,1.5 L58.5,40" fill="none" stroke="#FCD116" stroke-width="3"/></svg>`;
+
     function setLanguage(lang, skipSave = false) {
       currentLang = lang;
       const btnDe = document.getElementById("btnLangDe");
       const btnBo = document.getElementById("btnLangBo");
 
       if (lang === "de") {
-        btnDe.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs";
-        btnBo.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+        btnDe.className = "inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs";
+        btnBo.className = "inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+        document.getElementById("quickLangFlag").innerHTML = TIBET_FLAG_SVG;
       } else {
-        btnBo.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs";
-        btnDe.className = "py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+        btnBo.className = "inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-xs";
+        btnDe.className = "inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
+        document.getElementById("quickLangFlag").innerHTML = SWISS_FLAG_SVG;
       }
 
-      document.getElementById("quickLangBtn").textContent = t("quickLangSwitch");
+      document.getElementById("quickLangText").textContent = t("quickLangSwitch");
       document.getElementById("lblLanguage").textContent = t("langLabel");
       document.getElementById("lblLocation").textContent = t("locationLabel");
       document.getElementById("lblFormType").textContent = t("formTypeLabel");
@@ -1257,11 +1440,11 @@
       const btnDe = document.getElementById("pdfLangDeBtn");
       const btnBo = document.getElementById("pdfLangBoBtn");
       if (lang === "de") {
-        btnDe.className = "px-2 py-1 rounded-lg bg-slate-900 text-white shadow-xs transition";
-        btnBo.className = "px-2 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition";
+        btnDe.className = "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 text-white shadow-xs transition";
+        btnBo.className = "inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition";
       } else {
-        btnBo.className = "px-2 py-1 rounded-lg bg-slate-900 text-white shadow-xs transition";
-        btnDe.className = "px-2 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition";
+        btnBo.className = "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 text-white shadow-xs transition";
+        btnDe.className = "inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition";
       }
 
       if (!document.getElementById("summaryModal").classList.contains("hidden")) {
@@ -1770,7 +1953,7 @@
       };
 
       const sushiManiaLogoHtml = `
-        <svg class="a4-logo-svg" style="height:24px;width:auto;display:block;" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="a4-logo-svg" style="height:34px;width:auto;display:block;" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g stroke="#0f172a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M 22 9 L 22 14" />
             <path d="M 38 14 L 18 14 C 10 14, 10 27, 19 27 L 31 27 C 40 27, 40 43, 28 43 L 10 43" />
@@ -1803,17 +1986,17 @@
       return `
         <div id="a4-sheet">
           <!-- Sheet Header -->
-          <div style="margin-bottom: 5px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom: 4px;">
+          <div style="margin-bottom: 9px; padding-bottom: 6px; border-bottom: 2px solid #0f172a;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom: 6px;">
               ${sushiManiaLogoHtml}
-              <div style="text-align:center; font-size:14pt; font-weight:800; letter-spacing:0.01em; color:#0f172a; flex:1;">
+              <div style="text-align:center; font-size:17pt; font-weight:800; letter-spacing:0.01em; color:#0f172a; flex:1;">
                 ${sheetHeading}
               </div>
-              <div style="width:90px;"></div>
+              <div style="width:110px;"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-end; font-size:10pt; font-weight:600; padding:0 2px;">
-              <div>Sushi Corner: <strong style="font-weight:800;">${currentLocation}</strong></div>
-              <div>${tp("a4DatePrefix")} <span style="display:inline-block; min-width:110px; border-bottom:1.5px solid #0f172a; text-align:center; font-weight:800; color:#1e3a8a;">${dateStr}</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; font-size:11pt; font-weight:700; padding:0 2px;">
+              <div>Sushi Corner: <strong style="font-weight:800; font-size:11.5pt;">${currentLocation}</strong></div>
+              <div>${tp("a4DatePrefix")} <span style="display:inline-block; min-width:120px; border-bottom:1.5px solid #0f172a; text-align:center; font-weight:800; font-size:11.5pt; color:#1e3a8a;">${dateStr}</span></div>
             </div>
           </div>
 
@@ -2011,7 +2194,7 @@
 
               const pngImg = document.createElement("img");
               pngImg.src = canvas.toDataURL("image/png");
-              pngImg.style.height = svg.style.height || "24px";
+              pngImg.style.height = svg.style.height || "34px";
               pngImg.style.width = "auto";
               pngImg.style.display = "block";
               if (svg.parentNode) {
@@ -2205,7 +2388,11 @@
 
     // Initialize App on Load (Starts clean with 0 or saved user data)
     window.onload = function () {
-      loadStateFromLocal();
+      const hasSaved = loadStateFromLocal();
+      if (!hasSaved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        currentTheme = "dark";
+      }
+      applyTheme(currentTheme, true);
       setLocation(currentLocation, true);
       setFormType(currentFormType, true);
       setLanguage(currentLang, true);
