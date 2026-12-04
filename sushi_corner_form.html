@@ -1850,24 +1850,7 @@
         : formType;
       const dateLabelText = langForPdf === "bo" ? "ཟླ་ཚེས:" : "Datum:";
       const pdfSushiManiaLogo = `
-        <svg style="height: 15px; width: auto; display: inline-block; vertical-align: middle;" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g fill="#0f172a">
-            <path d="M16 4 H21 V11 H39 V16 H18 C13 16 10 18 10 21 C10 24 13 25 18 25 H28 C36 25 41 29 41 35 C41 42 34 46 22 46 H5 V41 H22 C30 41 35 38 35 34 C35 31 32 30 27 30 H17 C9 30 4 26 4 21 C4 15 9 11 16 11 V4 Z" />
-            <path d="M51 9 H57 V38 H66 V45 H72 V38 H81 V9 H87 V43 H51 V9 Z" />
-            <path d="M111 4 H116 V11 H134 V16 H113 C108 16 105 18 105 21 C105 24 108 25 113 25 H123 C131 25 136 29 136 35 C136 42 129 46 117 46 H100 V41 H117 C125 41 130 38 130 34 C130 31 127 30 122 30 H112 C104 30 99 26 99 21 C99 15 104 11 111 11 V4 Z" />
-            <path d="M148 9 H154 V24 H174 V9 H180 V36 C180 41 182 44 185 45 L181 48 C176 46 174 42 174 36 V29 H154 V46 H148 V9 Z" />
-            <circle cx="198" cy="8" r="5.5" />
-            <path d="M195 18 H201 V27 H212 C218 27 222 25 225 21 L229 24 C225 30 220 32 212 32 H201 V46 H195 V18 Z" />
-          </g>
-          <g fill="#FF0000">
-            <path d="M266 5 C268 5 269 6.5 269 9 H282 C288 9 292 13 292 20 V46 H286 V20 C286 16 284 14 280 14 H269 V46 H263 V14 H252 V35 C252 41 250 45 246 47 L242 43 C245 41 246 39 246 35 V9 H263 C263 6.5 264 5 266 5 Z" />
-            <path d="M306 7 L323 15 C328 17 330 21 330 26 V46 H324 V31 H311 V36 C311 41 309 45 305 47 L301 43 C304 41 305 39 305 35 V7 H306 Z M311 15 V26 H324 V24 C324 21 323 20 320 18 L311 15 Z" />
-            <path d="M342 11 H363 C369 11 372 14 372 20 V46 H366 V20 C366 17 365 16 362 16 H348 V46 H342 V11 Z" />
-            <circle cx="387" cy="8" r="5.5" />
-            <path d="M384 18 H390 V27 H401 C407 27 411 25 414 21 L418 24 C414 30 409 32 401 32 H390 V46 H384 V18 Z" />
-            <path d="M412 7 L427 15 C431 17 433 20 433 24 L436 22 L438 26 C436 28 434 29 432 29 V46 H426 V31 H416 V36 C416 41 414 45 410 47 L406 43 C409 41 410 39 410 35 V7 H412 Z M416 15 V26 H426 V24 C426 21 425 20 422 18 L416 15 Z" />
-          </g>
-        </svg>
+        <img class="pdf-logo-img" src="data:image/svg+xml;utf8,${encodeURIComponent(`<svg width="436" height="52" viewBox="0 0 436 52" fill="none" xmlns="http://www.w3.org/2000/svg"><g fill="#0f172a"><path d="M16 4 H21 V11 H39 V16 H18 C13 16 10 18 10 21 C10 24 13 25 18 25 H28 C36 25 41 29 41 35 C41 42 34 46 22 46 H5 V41 H22 C30 41 35 38 35 34 C35 31 32 30 27 30 H17 C9 30 4 26 4 21 C4 15 9 11 16 11 V4 Z"/><path d="M51 9 H57 V38 H66 V45 H72 V38 H81 V9 H87 V43 H51 V9 Z"/><path d="M111 4 H116 V11 H134 V16 H113 C108 16 105 18 105 21 C105 24 108 25 113 25 H123 C131 25 136 29 136 35 C136 42 129 46 117 46 H100 V41 H117 C125 41 130 38 130 34 C130 31 127 30 122 30 H112 C104 30 99 26 99 21 C99 15 104 11 111 11 V4 Z"/><path d="M148 9 H154 V24 H174 V9 H180 V36 C180 41 182 44 185 45 L181 48 C176 46 174 42 174 36 V29 H154 V46 H148 V9 Z"/><circle cx="198" cy="8" r="5.5"/><path d="M195 18 H201 V27 H212 C218 27 222 25 225 21 L229 24 C225 30 220 32 212 32 H201 V46 H195 V18 Z"/></g><g fill="#FF0000"><path d="M266 5 C268 5 269 6.5 269 9 H282 C288 9 292 13 292 20 V46 H286 V20 C286 16 284 14 280 14 H269 V46 H263 V14 H252 V35 C252 41 250 45 246 47 L242 43 C245 41 246 39 246 35 V9 H263 C263 6.5 264 5 266 5 Z"/><path d="M306 7 L323 15 C328 17 330 21 330 26 V46 H324 V31 H311 V36 C311 41 309 45 305 47 L301 43 C304 41 305 39 305 35 V7 H306 Z M311 15 V26 H324 V24 C324 21 323 20 320 18 L311 15 Z"/><path d="M342 11 H363 C369 11 372 14 372 20 V46 H366 V20 C366 17 365 16 362 16 H348 V46 H342 V11 Z"/><circle cx="387" cy="8" r="5.5"/><path d="M384 18 H390 V27 H401 C407 27 411 25 414 21 L418 24 C414 30 409 32 401 32 H390 V46 H384 V18 Z"/><path d="M412 7 L427 15 C431 17 433 20 433 24 L436 22 L438 26 C436 28 434 29 432 29 V46 H426 V31 H416 V36 C416 41 414 45 410 47 L406 43 C409 41 410 39 410 35 V7 H412 Z M416 15 V26 H426 V24 C426 21 425 20 422 18 L416 15 Z"/></g></svg>`)}" alt="SUSHI MANIA" style="height: 16px; width: 134px; display: block;" />
       `;
 
       if (isSBB) {
@@ -2141,6 +2124,28 @@
       modal.classList.remove("flex");
     }
 
+    // Rasterize SVG logo onto a crisp high-DPI Canvas PNG so html2pdf never drops SVG paths
+    function rasterizeLogoForPdf(imgEl) {
+      return new Promise((resolve) => {
+        if (!imgEl || !imgEl.src) return resolve();
+        const loader = new Image();
+        loader.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = 872;
+            canvas.height = 104;
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(loader, 0, 0, canvas.width, canvas.height);
+            imgEl.src = canvas.toDataURL("image/png");
+          } catch (e) {}
+          resolve();
+        };
+        loader.onerror = () => resolve();
+        loader.src = imgEl.src;
+      });
+    }
+
     // Generate single-page A4 PDF and either download or share via Web Share API
     async function exportA4PDF(mode = "download") {
       const { location, formType, rawDate } = getMeta();
@@ -2159,6 +2164,8 @@
       document.body.appendChild(tempHost);
 
       const sheetElement = tempHost.querySelector("#a4-sheet");
+      const logoImg = sheetElement.querySelector(".pdf-logo-img");
+      await rasterizeLogoForPdf(logoImg);
 
       const opt = {
         margin: 0,
