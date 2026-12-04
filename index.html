@@ -329,7 +329,7 @@
                 <button type="button" onclick="switchView('software')" id="nav-btn-software"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
                     <span class="flex items-center gap-2.5"><span>💻</span><span data-i18n="nav.software">མཉེན་ཆས།</span></span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">9</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">10</span>
                 </button>
                 <button type="button" onclick="switchView('games')" id="nav-btn-games"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
@@ -838,147 +838,28 @@
                             </a>
                         </div>
                     </article>
-                </div>
-            </section>
 
-            <!-- VIEW 3: GAMES (རྩེད་རིགས།) -->
-            <section id="view-games" class="hidden flex-col gap-4">
-                <div class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs">
-                    <h2 class="text-lg sm:text-xl font-bold text-maroon flex items-center gap-2">
-                        <span>🎮</span>
-                        <span data-i18n="nav.games">རྩེད་རིགས།</span>
-                    </h2>
-                    <p class="text-xs sm:text-sm text-muted mt-1" data-i18n="games.subtitle">
-                        བོད་ཡིག་སློབ་སྦྱོང་དང་རིག་རྩལ་སྦྱོང་བརྡར་གྱི་རྩེད་རིགས་ཁག
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <!-- Game 1 (First): Tibetan Learning Game -->
+                    <!-- Software 10: Tibetan Cook Book -->
                     <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
                         <div>
                             <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg shrink-0">📚</div>
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🍲</div>
                                 <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="game2.badge">
+                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft10.badge">
                                         པར་གཞི་ ༡ · རིན་མེད།
                                     </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="game2.title">བོད་ཡིག་སློབ་སྦྱོང་རྩེད་ཆས།</h3>
+                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft10.title">བོད་ཀྱི་བཞེས་ལག་ལག་དེབ།</h3>
                                 </div>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="game2.desc">
-                                རྩེད་མོ་འདི་རྒན་གཞོན་བར་གསུམ་སོ་སོར་རན་པའི་བོད་ཡིག་སྦྱོར་ཀློག་དང་ཐ་སྙད་སློབ་སྦྱོང་བྱེད་སའི་རྩེད་ཆས་ཤིག་ཡིན།
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft10.desc">
+                                བོད་ཀྱི་སྲོལ་རྒྱུན་ཞལ་ཟས་དང་བཞེས་ལག་སྣ་ཚོགས་གཡོས་སྦྱོར་བྱེད་ཐབས་གསལ་པོར་བཀོད་པའི་དྲ་ཐོག་ལག་དེབ་མཉེན་ཆས་ཤིག་ཡིན།
                             </p>
                         </div>
                         <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="game2.ctaNote">བོད་ཡིག་སྦྱོར་ཀློག་རྩེད་ཆས་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/learntibetan.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Game 2: Consonant Jewels Matching -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">💎</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="game1.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="game1.title">གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="game1.desc">
-                                བོད་ཡིག་གསལ་བྱེད་སུམ་ཅུ་དང་དབྱངས་བཞི་རྣམས་ནོར་བུ་མཉམ་སྒྲིག་གི་རྩེད་མོའི་ལམ་ནས་ངོས་འཛིན་དང་བྱང་ཆ་ཡོང་བའི་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="game1.ctaNote">གསལ་བྱེད་སུམ་ཅུའི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/tibetan_jewels.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Game 3: Making Momos -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-lg shrink-0">🥟</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameMomo.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameMomo.title">མོག་མོག་བཟོ་བ།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameMomo.desc">
-                                རྩེད་མོ་འདི་ཟ་ཁང་དུ་སྐུ་མགྲོན་གྱིས་གང་མངགས་པའི་མོག་མོག་བཟོས་ནས་སྐུ་མགྲོན་ལ་མ་ནོར་བར་སྤྲོད་དགོས་པའི་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameMomo.ctaNote">མོག་མོག་བཟོ་བའི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/momo_maker.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Game 4: Memory Strengthening Game -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-lg shrink-0">🧠</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="game3.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="game3.title">དྲན་པ་བརྟན་པོ་བཟོ་བའི་རྩེད་ཆས།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="game3.desc">
-                                རྩེད་རིགས་མི་འདྲ་བ་བཅུ་བཞི་གདམ་ཁ་ཡོད་པའི་དྲན་ཤེས་དང་རིག་པ་རྣོ་རུ་གཏོང་བའི་བློ་རིག་སྦྱོང་བརྡར་གྱི་རྩེད་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="game3.ctaNote">དྲན་པ་བརྟན་པོ་བཟོ་བའི་རྩེད་ཆས་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/tibetan_memory_trainer-2.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Game 5 (Bottom): Sushi Master Chef -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-lg shrink-0">🍣</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameSushi.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameSushi.title">སུ་ཤི་མ་བྱན།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameSushi.desc">
-                                རྩེད་མོ་འདི་ཟ་ཁང་དུ་སྐུ་མགྲོན་གྱིས་མངགས་པའི་སུ་ཤི་ཞལ་ཟས་རིགས་སྣ་ཚོགས་མགྱོགས་མྱུར་དང་མ་ནོར་བར་བཟོས་ནས་སྤྲོད་དགོས་པའི་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameSushi.ctaNote">སུ་ཤི་མ་བྱན་གྱི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/sushimaster.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
+                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft10.footerNote">བོད་ཀྱི་བཞེས་ལག་ལག་དེབ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <a href="https://bodyig.one/app/tibetan_cook_book.html" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
+                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                                 <span>↗</span>
                             </a>
                         </div>
@@ -1565,6 +1446,10 @@
                 "soft9.title": "ཉིན་རེའི་རྒྱུན་སྤྱོད་ཐ་སྙད་ཚིག་མཛོད།",
                 "soft9.desc": "ཉིན་རེའི་འཚོ་བའི་ནང་རྒྱུན་དུ་བེད་སྤྱོད་གཏོང་བའི་བོད་ཡིག་གི་ཐ་སྙད་དང་ཚིག་གྲུབ་ཁག་སྟབས་བདེར་འཚོལ་ཞིབ་དང་སྦྱོང་ཐུབ་པའི་ཚིག་མཛོད་མཉེན་ཆས་ཤིག་ཡིན།",
                 "soft9.footerNote": "ཉིན་རེའི་རྒྱུན་སྤྱོད་ཐ་སྙད་ཚིག་མཛོད་སྤྱོད་འདོད་ན་འདིར་གནོན།",
+                "soft10.badge": "པར་གཞི་ ༡ · རིན་མེད།",
+                "soft10.title": "བོད་ཀྱི་བཞེས་ལག་ལག་དེབ།",
+                "soft10.desc": "བོད་ཀྱི་སྲོལ་རྒྱུན་ཞལ་ཟས་དང་བཞེས་ལག་སྣ་ཚོགས་གཡོས་སྦྱོར་བྱེད་ཐབས་གསལ་པོར་བཀོད་པའི་དྲ་ཐོག་ལག་དེབ་མཉེན་ཆས་ཤིག་ཡིན།",
+                "soft10.footerNote": "བོད་ཀྱི་བཞེས་ལག་ལག་དེབ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།",
                 "games.subtitle": "བོད་ཡིག་སློབ་སྦྱོང་དང་རིག་རྩལ་སྦྱོང་བརྡར་གྱི་རྩེད་རིགས་ཁག",
                 "game1.badge": "པར་གཞི་ ༡ · རིན་མེད།",
                 "game1.title": "གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག",
@@ -1712,6 +1597,10 @@
                 "soft9.title": "Alltagswortschatz-Wörterbuch",
                 "soft9.desc": "Praktisches Wörterbuch zum Nachschlagen und Lernen häufig verwendeter tibetischer Wörter und Ausdrücke im Alltag.",
                 "soft9.footerNote": "Klicken Sie hier, um das Alltagswortschatz-Wörterbuch zu öffnen:",
+                "soft10.badge": "Version 1 · Kostenlos",
+                "soft10.title": "Tibetisches Kochbuch",
+                "soft10.desc": "Ein digitales Kochbuch mit verständlichen Anleitungen zur Zubereitung traditioneller tibetischer Gerichte.",
+                "soft10.footerNote": "Klicken Sie hier, um das tibetische Kochbuch zu öffnen:",
                 "games.subtitle": "Lernspiele für tibetische Schrift, Gedächtnis und Geschicklichkeit",
                 "game1.badge": "Version 1 · Kostenlos",
                 "game1.title": "Konsonanten-Juwelen Matching",
@@ -1859,6 +1748,10 @@
                 "soft9.title": "Daily Vocabulary Dictionary",
                 "soft9.desc": "A practical dictionary app to easily look up and learn commonly used Tibetan words and phrases for everyday life.",
                 "soft9.footerNote": "Click here to open the Daily Vocabulary Dictionary:",
+                "soft10.badge": "Version 1 · Free",
+                "soft10.title": "Tibetan Cook Book",
+                "soft10.desc": "An interactive recipe guide featuring step-by-step instructions for preparing traditional Tibetan dishes.",
+                "soft10.footerNote": "Click here to open the Tibetan Cook Book app:",
                 "games.subtitle": "Educational and skill-building games for Tibetan learners",
                 "game1.badge": "Version 1 · Free",
                 "game1.title": "Consonant Jewels Matching",
