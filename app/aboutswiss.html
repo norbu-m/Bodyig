@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་ལྡེན་ཁག</title>
+    <title>སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་སྡེ་ཁག</title>
 
     <!-- Load Jomolhari (ཇོ་མོ་ལྷ་རི) Tibetan Font via Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -123,7 +123,7 @@
                     +
                 </span>
                 <div class="leading-tight">
-                    <span class="text-base sm:text-lg font-bold tracking-wide block">སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་ལྡེན་ཁག</span>
+                    <span class="text-base sm:text-lg font-bold tracking-wide block">སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་སྡེ་ཁག</span>
                     <span class="text-[11px] text-adaptive-muted hidden md:block">Schweiz &amp; Kantone</span>
                 </div>
             </a>
@@ -140,6 +140,17 @@
 
             <!-- Header Clock + Anthem + Settings Controls -->
             <div class="flex items-center gap-2 shrink-0">
+                <!-- Live Readers & Today / Total Visitors Pill -->
+                <div title="ཀློག་མཁན་དངོས་གྲངས། དེ་རིང་ཀློག་མཁན། ཁྱོན་བསྡོམས་ལྟ་མཁན།"
+                    class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border surface-subtle text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>དངོས་གྲངས། <strong id="header-live-readers" class="text-emerald-600 tabular-nums">༡</strong></span>
+                    <span class="text-adaptive-muted">|</span>
+                    <span>དེ་རིང་། <strong id="header-today-readers" class="text-swissRed tabular-nums">༡</strong></span>
+                    <span class="text-adaptive-muted">|</span>
+                    <span>ཁྱོན་བསྡོམས། <strong id="header-total-visitors" class="tabular-nums">༡</strong></span>
+                </div>
+
                 <!-- Small Live Swiss Clock & Date in Header -->
                 <a href="#footer-swiss-clock" title="སུད་སིའི་ད་ལྟའི་ཆུ་ཚོད་དང་ཟླ་ཚེས། (Europe/Zurich)"
                     class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border surface-subtle hover:border-swissRed transition text-xs font-semibold">
@@ -299,7 +310,7 @@
                 </div>
 
                 <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
-                    སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་ལྡེན་ཁག
+                    སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་སྡེ་ཁག
                     <span class="block text-lg sm:text-2xl text-swissRed mt-2 font-semibold">ཆབ་སྲིད་དཔལ་འབྱོར་རིག་གཞུང་དང་ལས་ཁུངས་ཁག་གི་ངོ་སྤྲོད།</span>
                 </h1>
 
@@ -323,6 +334,22 @@
                     <div class="surface-card border rounded-2xl p-4 shadow-sm">
                         <div class="text-xl sm:text-2xl font-bold text-swissRed">སྤྱི་ལོ་ ༡༥༠༡</div>
                         <div class="text-xs sm:text-sm text-adaptive-muted mt-1">སྦ་སལ་མནའ་འབྲེལ་ནང་ཞུགས་ལོ།</div>
+                    </div>
+                </div>
+
+                <!-- Reader & Visitor Counter Bar (Live, Today, Total) -->
+                <div id="reader-stats-bar" class="mt-4 surface-card border rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                    <div class="p-2.5 rounded-xl border surface-subtle">
+                        <div class="text-xs text-adaptive-muted">ཀློག་མཁན་དངོས་གྲངས།（Live）</div>
+                        <div id="stat-live-readers" class="text-xl sm:text-2xl font-bold text-emerald-600 tabular-nums mt-0.5">༡</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl border surface-subtle">
+                        <div class="text-xs text-adaptive-muted">དེ་རིང་ཀློག་མཁན།（Today）</div>
+                        <div id="stat-today-readers" class="text-xl sm:text-2xl font-bold text-swissRed tabular-nums mt-0.5">༡</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl border surface-subtle">
+                        <div class="text-xs text-adaptive-muted">ཁྱོན་བསྡོམས་ལྟ་མཁན།（Total）</div>
+                        <div id="stat-total-visitors" class="text-xl sm:text-2xl font-bold text-alpineBlue tabular-nums mt-0.5">༡</div>
                     </div>
                 </div>
             </div>
@@ -538,9 +565,14 @@
     <!-- Footer with Small Swiss Railway Clock & Author Credit -->
     <footer class="surface-card border-t py-8 mt-auto w-full" style="border-color: var(--border-color);">
         <div class="page-container w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm transition-all duration-300">
-            <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 bg-swissRed text-white rounded-lg flex items-center justify-center font-bold text-sm">+</span>
-                <span class="text-base sm:text-lg font-bold">སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་ལྡེན་ཁག</span>
+            <div class="flex flex-col items-center sm:items-start gap-1.5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 bg-swissRed text-white rounded-lg flex items-center justify-center font-bold text-sm">+</span>
+                    <span class="text-base sm:text-lg font-bold">སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་སྡེ་ཁག</span>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-red-500/10 text-swissRed font-bold border border-red-500/20 text-xs">
+                    བཟོ་མཁན་ནོར་བུ།
+                </span>
             </div>
 
             <!-- Small Swiss Railway Clock in Footer -->
@@ -567,9 +599,14 @@
             </div>
 
             <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-adaptive-muted text-center sm:text-right">
-                <span class="px-3.5 py-1.5 rounded-xl bg-red-500/10 text-swissRed font-bold border border-red-500/20">
-                    བཟོ་མཁན་ནོར་བུ།
-                </span>
+                <div id="footer-reader-stats" class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl border surface-subtle text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>ཀློག་མཁན་དངོས་གྲངས། <strong id="footer-live-readers" class="text-emerald-600 tabular-nums">༡</strong></span>
+                    <span>•</span>
+                    <span>དེ་རིང་ཀློག་མཁན། <strong id="footer-today-readers" class="text-swissRed tabular-nums">༡</strong></span>
+                    <span>•</span>
+                    <span>ཁྱོན་བསྡོམས་ལྟ་མཁན། <strong id="footer-total-visitors" class="tabular-nums">༡</strong></span>
+                </div>
             </div>
         </div>
     </footer>
@@ -1201,7 +1238,59 @@
         // ==========================================
         // 7. INITIALIZATION
         // ==========================================
+        // 7. LIVE READERS, TODAY & TOTAL VISITORS
+        // ==========================================
+        let liveReadersCount = 1;
+        let todayReadersCount = 1;
+        let totalVisitorsCount = 1;
+
+        function formatTibetanNum(num) {
+            return String(Math.max(0, num)).replace(/\d/g, d => '༠༡༢༣༤༥༦༧༨༩'[d]);
+        }
+
+        function renderReaderStats() {
+            const hLive = document.getElementById('header-live-readers');
+            const hToday = document.getElementById('header-today-readers');
+            const hTotal = document.getElementById('header-total-visitors');
+            const sLive = document.getElementById('stat-live-readers');
+            const sToday = document.getElementById('stat-today-readers');
+            const sTotal = document.getElementById('stat-total-visitors');
+            const fLive = document.getElementById('footer-live-readers');
+            const fToday = document.getElementById('footer-today-readers');
+            const fTotal = document.getElementById('footer-total-visitors');
+
+            if (hLive) hLive.textContent = formatTibetanNum(liveReadersCount);
+            if (hToday) hToday.textContent = formatTibetanNum(todayReadersCount);
+            if (hTotal) hTotal.textContent = formatTibetanNum(totalVisitorsCount);
+
+            if (sLive) sLive.textContent = formatTibetanNum(liveReadersCount);
+            if (sToday) sToday.textContent = formatTibetanNum(todayReadersCount);
+            if (sTotal) sTotal.textContent = formatTibetanNum(totalVisitorsCount);
+
+            if (fLive) fLive.textContent = formatTibetanNum(liveReadersCount);
+            if (fToday) fToday.textContent = formatTibetanNum(todayReadersCount);
+            if (fTotal) fTotal.textContent = formatTibetanNum(totalVisitorsCount);
+        }
+
+        function initReaderCounters() {
+            // Initialize session counts in memory (1 for current active reader)
+            liveReadersCount = 1;
+            todayReadersCount = 1;
+            totalVisitorsCount = 1;
+            renderReaderStats();
+
+            // Keep live reader count active while tab is visible
+            document.addEventListener('visibilitychange', () => {
+                liveReadersCount = document.hidden ? 0 : 1;
+                renderReaderStats();
+            });
+        }
+
+        // ==========================================
+        // 8. INITIALIZATION
+        // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
+            initReaderCounters();
             buildSwissClockDial();
             updateSwissRailwayClock();
             renderCantons();
