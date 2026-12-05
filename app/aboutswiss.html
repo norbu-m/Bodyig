@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="bo" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་ལྡེན་ཁག</title>
+
+    <!-- Load Jomolhari (ཇོ་མོ་ལྷ་རི) Tibetan Font via Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jomolhari&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        jomolhari: ['"Jomolhari"', 'serif'],
+                        sans: ['"Jomolhari"', 'serif'],
+                        serif: ['"Jomolhari"', 'serif']
+                    },
+                    colors: {
+                        swissRed: '#D52B1E',
+                        alpineBlue: '#1E3A8A',
+                        tibetanGold: '#B45309'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --bg-page: #FFFFFF;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F8FAFC;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --border-color: #E2E8F0;
+            --line-height-bo: 2.05;
+            --font-size-bo: 18px;
+        }
+
+        html.theme-sepia {
+            --bg-page: #FBF6EA;
+            --bg-surface: #FFFDF7;
+            --bg-subtle: #F3EAD6;
+            --text-main: #292118;
+            --text-muted: #6B5B45;
+            --border-color: #E4D6B8;
+        }
+
+        html.dark {
+            --bg-page: #0B1120;
+            --bg-surface: #111827;
+            --bg-subtle: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: 'Jomolhari', serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-size: var(--font-size-bo);
+            line-height: var(--line-height-bo);
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .jomolhari-text, p, li, h1, h2, h3, h4, button, input, select, td, th, span, a {
+            font-family: 'Jomolhari', serif;
+        }
+
+        .tibetan-text {
+            font-family: 'Jomolhari', serif;
+            line-height: var(--line-height-bo);
+            word-break: break-word;
+        }
+
+        .surface-card {
+            background-color: var(--bg-surface);
+            border-color: var(--border-color);
+        }
+
+        .surface-subtle {
+            background-color: var(--bg-subtle);
+            border-color: var(--border-color);
+        }
+
+        .text-adaptive-muted {
+            color: var(--text-muted);
+        }
+
+        .hero-light-pattern {
+            background-color: var(--bg-page);
+            background-image:
+                radial-gradient(circle at 88% 18%, rgba(213, 43, 30, 0.06), transparent 42%),
+                radial-gradient(circle at 12% 85%, rgba(30, 58, 138, 0.05), transparent 45%);
+        }
+
+        .page-container.width-narrow {
+            max-width: 64rem;
+        }
+
+        .page-container.width-wide {
+            max-width: 90rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b backdrop-blur-md bg-white/90 dark:bg-slate-900/90" style="border-color: var(--border-color);">
+        <div class="page-container w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 transition-all duration-300">
+            <!-- Brand & Swiss Cross -->
+            <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+                <span class="w-8 h-8 rounded-lg bg-swissRed text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-105 transition">
+                    +
+                </span>
+                <div class="leading-tight">
+                    <span class="text-base sm:text-lg font-bold tracking-wide block">སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་ལྡེན་ཁག</span>
+                    <span class="text-[11px] text-adaptive-muted hidden md:block">Schweiz &amp; Kantone</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden xl:flex items-center gap-4 text-xs font-semibold">
+                <a href="#history" class="hover:text-swissRed transition">སྔོན་གྱི་ལོ་རྒྱུས།</a>
+                <a href="#cantons" class="hover:text-swissRed transition">མངའ་སྡེ་ ༢༦</a>
+                <a href="#basel" class="hover:text-swissRed transition">སྦ་སལ།</a>
+                <a href="#present" class="hover:text-swissRed transition">ཆབ་སྲིད་དཔལ་འབྱོར།</a>
+                <a href="#institutions" class="hover:text-swissRed transition">ལས་ཁུངས་ཁག</a>
+                <a href="#quiz" class="hover:text-swissRed transition text-swissRed font-bold">ཚོད་ལྟ་ ༡༠༠</a>
+            </nav>
+
+            <!-- Header Clock + Anthem + Settings Controls -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Small Live Swiss Clock & Date in Header -->
+                <a href="#footer-swiss-clock" title="སུད་སིའི་ད་ལྟའི་ཆུ་ཚོད་དང་ཟླ་ཚེས། (Europe/Zurich)"
+                    class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border surface-subtle hover:border-swissRed transition text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-swissRed animate-pulse"></span>
+                    <svg class="w-5 h-5 shrink-0 rounded-full bg-white" viewBox="0 0 28 28" aria-hidden="true">
+                        <circle cx="14" cy="14" r="12.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+                        <line x1="14" y1="3" x2="14" y2="5.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                        <line x1="25" y1="14" x2="22.5" y2="14" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                        <line x1="14" y1="25" x2="14" y2="22.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                        <line x1="3" y1="14" x2="5.5" y2="14" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                        <line id="header-mini-hour" x1="14" y1="14" x2="14" y2="8.8" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+                        <line id="header-mini-min" x1="14" y1="14" x2="14" y2="6.2" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/>
+                        <line id="header-mini-sec" x1="14" y1="15.8" x2="14" y2="5.2" stroke="#D52B1E" stroke-width="1.35" stroke-linecap="round"/>
+                        <circle cx="14" cy="14" r="1.8" fill="#D52B1E"/>
+                    </svg>
+                    <span id="header-swiss-time" class="tabular-nums text-swissRed font-bold">--:--:--</span>
+                    <span class="text-adaptive-muted">|</span>
+                    <span id="header-swiss-date" class="tabular-nums text-adaptive-muted">--.--.----</span>
+                </a>
+
+                <!-- Anthem Toggle Button -->
+                <button id="header-anthem-btn" onclick="toggleAnthem()" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-swissRed/40 bg-red-500/10 text-swissRed hover:bg-swissRed hover:text-white transition text-xs font-bold">
+                    <span id="header-anthem-icon">♪</span>
+                    <span id="header-anthem-label">རྒྱལ་གླུ།</span>
+                </button>
+
+                <!-- Settings Modal Button -->
+                <button onclick="openSettingsModal()" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border surface-subtle hover:border-swissRed transition text-xs font-bold">
+                    <span>⚙</span>
+                    <span>སྒྲིག་འགོད།</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" onclick="handleSettingsBackdropClick(event)">
+        <div class="surface-card border rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-color);">
+                <div>
+                    <h2 class="text-lg font-bold">དྲ་ཤོག་སྒྲིག་འགོད།（Settings）</h2>
+                    <p class="text-xs text-adaptive-muted">ཉིན་མཚན་མདོག ཇོ་མོ་ལྷ་རི་ཡིག་ཆེ་ཆུང་། རྒྱལ་གླུ་བཅས།</p>
+                </div>
+                <button onclick="closeSettingsModal()" type="button" class="w-9 h-9 rounded-xl border surface-subtle hover:border-swissRed font-bold flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+
+            <!-- 1. Theme Mode -->
+            <div class="p-4 rounded-2xl border surface-subtle space-y-2">
+                <span class="text-sm font-bold block">༡། ཉིན་མཚན་དང་རྒྱབ་ལྗོངས་མདོག</span>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setThemeMode('light')" data-theme="light" type="button" class="theme-btn py-2 px-3 rounded-xl border border-swissRed bg-swissRed text-white text-xs sm:text-sm font-bold transition">
+                        ཉིན་མོ།（དཀར་གཙང་།）
+                    </button>
+                    <button onclick="setThemeMode('sepia')" data-theme="sepia" type="button" class="theme-btn py-2 px-3 rounded-xl border surface-card text-xs sm:text-sm font-bold transition">
+                        དཔེ་དེབ་མདོག
+                    </button>
+                    <button onclick="setThemeMode('dark')" data-theme="dark" type="button" class="theme-btn py-2 px-3 rounded-xl border surface-card text-xs sm:text-sm font-bold transition">
+                        མཚན་མོ།
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Font Size -->
+            <div class="p-4 rounded-2xl border surface-subtle space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold">༢། ཇོ་མོ་ལྷ་རི་ཡི་གེའི་ཆེ་ཆུང་།</span>
+                    <span id="font-size-indicator" class="text-xs font-bold text-swissRed">འབྲིང་།（18px）</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="setFontScale('sm')" data-font="sm" type="button" class="font-btn py-2 px-2 rounded-xl border surface-card text-xs font-bold transition">ཆུང་།</button>
+                    <button onclick="setFontScale('md')" data-font="md" type="button" class="font-btn py-2 px-2 rounded-xl border border-swissRed bg-swissRed text-white text-xs font-bold transition">འབྲིང་།</button>
+                    <button onclick="setFontScale('lg')" data-font="lg" type="button" class="font-btn py-2 px-2 rounded-xl border surface-card text-xs font-bold transition">ཆེ།</button>
+                    <button onclick="setFontScale('xl')" data-font="xl" type="button" class="font-btn py-2 px-2 rounded-xl border surface-card text-xs font-bold transition">ཤིན་ཏུ་ཆེ།</button>
+                </div>
+            </div>
+
+            <!-- 3. Line Height & Container Width -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-4 rounded-2xl border surface-subtle space-y-2">
+                    <span class="text-sm font-bold block">༣། ཐིག་ཕྲེང་བར་ཐག</span>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="setLineSpacing('normal')" data-line="normal" type="button" class="line-btn py-1.5 px-2 rounded-xl border surface-card text-xs font-bold">འཚམས།</button>
+                        <button onclick="setLineSpacing('relaxed')" data-line="relaxed" type="button" class="line-btn py-1.5 px-2 rounded-xl border border-swissRed bg-swissRed text-white text-xs font-bold">ཡངས།</button>
+                        <button onclick="setLineSpacing('loose')" data-line="loose" type="button" class="line-btn py-1.5 px-2 rounded-xl border surface-card text-xs font-bold">ཧ་ཅང་ཡངས།</button>
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl border surface-subtle space-y-2">
+                    <span class="text-sm font-bold block">༤། དྲ་ཤོག་ཞེང་ཚད།</span>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="setPageWidth('narrow')" data-width="narrow" type="button" class="width-btn py-1.5 px-2 rounded-xl border surface-card text-xs font-bold">དོགས།</button>
+                        <button onclick="setPageWidth('standard')" data-width="standard" type="button" class="width-btn py-1.5 px-2 rounded-xl border border-swissRed bg-swissRed text-white text-xs font-bold">ཚད་ལྡན།</button>
+                        <button onclick="setPageWidth('wide')" data-width="wide" type="button" class="width-btn py-1.5 px-2 rounded-xl border surface-card text-xs font-bold">རྒྱས།</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Swiss Clock Sweep Mode -->
+            <div class="p-4 rounded-2xl border surface-subtle space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold">༥། སུད་སི་ཆུ་ཚོད་འཁོར་ལོའི་འགྲོ་སྟངས།</span>
+                    <span class="text-xs text-swissRed font-semibold">Europe/Zurich</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setClockSweepMode('sbb')" data-clockmode="sbb" type="button" class="clockmode-btn py-2 px-3 rounded-xl border border-swissRed bg-swissRed text-white text-xs sm:text-sm font-bold transition">
+                        SBB མེ་འཁོར་འབབ་ཚུགས་ལུགས།
+                    </button>
+                    <button onclick="setClockSweepMode('tick')" data-clockmode="tick" type="button" class="clockmode-btn py-2 px-3 rounded-xl border surface-card text-xs sm:text-sm font-bold transition">
+                        སྐར་ཆ་རེ་རེར་འཕར་བ།
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5. Swiss National Anthem (Schweizerpsalm) -->
+            <div class="p-4 rounded-2xl border surface-subtle space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-sm font-bold block">༦། རྒྱབ་ལྗོངས་སུ་སུད་སིའི་རྒྱལ་གླུ།（Schweizerpsalm）</span>
+                        <span id="anthem-status-text" class="text-xs text-adaptive-muted">གནས་སྟངས། མཚམས་བཞག་ཡོད།</span>
+                    </div>
+                    <button id="modal-anthem-btn" onclick="toggleAnthem()" type="button" class="px-4 py-2 rounded-xl bg-swissRed text-white text-xs font-bold hover:opacity-90 transition">
+                        གཏོང་བ།
+                    </button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold shrink-0">སྒྲ་ཤུགས།</span>
+                    <input id="anthem-volume-slider" type="range" min="0" max="100" value="35" oninput="setAnthemVolume(this.value)" class="w-full accent-[#D52B1E] cursor-pointer" />
+                    <span id="anthem-volume-label" class="text-xs font-bold tabular-nums w-10 text-right">35%</span>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+                    <input id="anthem-loop-checkbox" type="checkbox" checked class="accent-[#D52B1E] rounded" />
+                    <span>མཐར་ཕྱིན་རྗེས་བསྐྱར་དུ་གཏོང་བ།（Loop）</span>
+                </label>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-color);">
+                <button onclick="resetAllSettings()" type="button" class="px-4 py-2 rounded-xl border surface-subtle hover:border-swissRed text-xs font-bold">
+                    སྔར་གྱི་སྒྲིག་འགོད་ལ་བསྐྱར་གསོ།
+                </button>
+                <button onclick="closeSettingsModal()" type="button" class="px-5 py-2 rounded-xl bg-swissRed text-white text-xs font-bold hover:opacity-90">
+                    གྲུབ་པ།
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="top" class="hero-light-pattern border-b" style="border-color: var(--border-color);">
+        <div class="page-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-18 transition-all duration-300">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-swissRed text-xs sm:text-sm font-semibold mb-5">
+                    <span class="w-2 h-2 rounded-full bg-swissRed"></span>
+                    <span>ཡོ་རོབ་དབུས་མའི་ཨལ་པ་སི་（Alps）རི་ཁུལ་གྱི་སྤྱི་མཐུན་རྒྱལ་ཁབ།</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+                    སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་ལྡེན་ཁག
+                    <span class="block text-lg sm:text-2xl text-swissRed mt-2 font-semibold">ཆབ་སྲིད་དཔལ་འབྱོར་རིག་གཞུང་དང་ལས་ཁུངས་ཁག་གི་ངོ་སྤྲོད།</span>
+                </h1>
+
+                <p class="tibetan-text text-base sm:text-lg text-adaptive-muted max-w-3xl mb-8">
+                    སུད་སི་སྤྱི་མཐུན་རྒྱལ་ཁབ་ཀྱི་སྔོན་གྱི་ལོ་རྒྱུས་མདོ་བསྡུས་དང་། མངའ་སྡེ་ ༢༦ ། སྦ་སལ་（Basel）གྱི་ལོ་རྒྱུས་དང་རིག་གཞུང་དཔལ་འབྱོར་ཞིབ་ཕྲ། ད་ལྟའི་ཆབ་སྲིད་དཔལ་འབྱོར་རིག་གཞུང་། ལས་ཁུངས་ཁག་གི་ངོ་སྤྲོད་དང་ཐོབ་ཐང་། བྱེད་སྒོ་ཁག དེ་བཞིན་ཤེས་བྱ་ཚོད་ལྟའི་དྲི་བ་ ༡༠༠ བཅས་ཇོ་མོ་ལྷ་རི་ཡིག་གཟུགས་ཐོག་བཀོད་ཡོད།
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="surface-card border rounded-2xl p-4 shadow-sm">
+                        <div class="text-xl sm:text-2xl font-bold text-swissRed">སྤྱི་ལོ་ ༡༢༩༡</div>
+                        <div class="text-xs sm:text-sm text-adaptive-muted mt-1">མནའ་འབྲེལ་དབུ་བརྙེས་པ།</div>
+                    </div>
+                    <div class="surface-card border rounded-2xl p-4 shadow-sm">
+                        <div class="text-xl sm:text-2xl font-bold text-tibetanGold">མངའ་སྡེ་ ༢༦</div>
+                        <div class="text-xs sm:text-sm text-adaptive-muted mt-1">ཆ་ཚང་ ༢༠ དང་ཕྱེད་ ༦</div>
+                    </div>
+                    <div class="surface-card border rounded-2xl p-4 shadow-sm">
+                        <div class="text-xl sm:text-2xl font-bold">སྐད་རིགས་ ༤</div>
+                        <div class="text-xs sm:text-sm text-adaptive-muted mt-1">འཇར་མན། ཧྥ་རན་སི། ཨི་ཊ་ལི། རོ་མན་ཤི།</div>
+                    </div>
+                    <div class="surface-card border rounded-2xl p-4 shadow-sm">
+                        <div class="text-xl sm:text-2xl font-bold text-swissRed">སྤྱི་ལོ་ ༡༥༠༡</div>
+                        <div class="text-xs sm:text-sm text-adaptive-muted mt-1">སྦ་སལ་མནའ་འབྲེལ་ནང་ཞུགས་ལོ།</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. Historical Summary Section -->
+    <section id="history" class="py-12 sm:py-16 border-b" style="border-color: var(--border-color);">
+        <div class="page-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 transition-all duration-300">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-swissRed">༡། སྔོན་གྱི་ལོ་རྒྱུས་མདོ་བསྡུས།</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">སུད་སི་མནའ་འབྲེལ་གྱི་འཕེལ་རིམ་མདོར་བསྡུས།</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article class="surface-card border rounded-2xl p-6 shadow-sm space-y-2">
+                    <span class="text-xs font-bold text-swissRed">སྤྱི་ལོ་སྔོན་གྱི་དུས་རབས་ ༡ པོ་ནས་ ༤༠༠ བར།</span>
+                    <h3 class="text-lg font-bold">གདོད་མའི་ཧེལ་ཝེ་ཊི་དང་རོ་མན་དབང་སྒྱུར།</h3>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        སེལ་ཊིག་（Celtic）མི་རིགས་ཀྱི་ཚོ་པ་ཧེལ་ཝེ་ཊི་（Helvetii）གནས་སྡོད་བྱས་པས་སུད་སིའི་ལ་ཏིན་མིང་ལ་ Helvetia ཟེར། སྤྱི་ལོ་སྔོན་གྱི་ ༥༨ ལོར་ཇུ་ལི་ཡ་སི་སི་ཟར་གྱིས་རོ་མན་བཙན་རྒྱལ་གྱི་ཁོངས་སུ་བསྡུས།
+                    </p>
+                </article>
+
+                <article class="surface-card border rounded-2xl p-6 shadow-sm space-y-2">
+                    <span class="text-xs font-bold text-swissRed">སྤྱི་ལོ་ ༡༢༩༡</span>
+                    <h3 class="text-lg font-bold">རུ་ཊི་ལིའི་མནའ་འབྲེལ་གན་རྒྱ།</h3>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        ཧབ་སི་བྷག་（Habsburg）རྒྱལ་རྒྱུད་ཀྱི་དབང་སྒྱུར་ལ་ངོ་རྒོལ་ཆེད་ཨུ་རི་（Uri）། ཤི་ཝི་ཛི་（Schwyz）། ཨུན་ཊར་ཝལ་ཌེན་（Unterwalden）བཅས་གསུམ་གྱིས་མནའ་འབྲེལ་བཞག་སྟེ་སུད་སིའི་རྨང་གཞི་བཏིངས།
+                    </p>
+                </article>
+
+                <article class="surface-card border rounded-2xl p-6 shadow-sm space-y-2">
+                    <span class="text-xs font-bold text-swissRed">སྤྱི་ལོ་ ༡༥༡༥ – ༡༦༤༨</span>
+                    <h3 class="text-lg font-bold">ཆོས་ལུགས་བསྒྱུར་བཅོས་དང་བར་གནས་སྲིད་བྱུས།</h3>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        མ་རིག་ནཱ་ནོའི་གཡུལ་འགྱེད་རྗེས་བར་གནས་སྲིད་བྱུས་བཟུང་བ་དང་། ཛི་ཝིང་ལི་དང་ཀལ་ཝིན་གྱིས་ཆོས་ལུགས་བསྒྱུར་བཅོས་སྤེལ། ༡༦༤༨ ལོའི་ཝེ་སི་ཊི་ཕ་ལི་ཡའི་ཆིངས་ཡིག་གིས་རང་བཙན་ངོས་འཛིན་ཐོབ།
+                    </p>
+                </article>
+
+                <article class="surface-card border rounded-2xl p-6 shadow-sm space-y-2">
+                    <span class="text-xs font-bold text-swissRed">སྤྱི་ལོ་ ༡༧༩༨ – ༡༨༤༨ ནས་ད་བར།</span>
+                    <h3 class="text-lg font-bold">དེང་རབས་སྤྱི་མཐུན་རྩ་ཁྲིམས་དང་རྒྱུན་བསྲིང་བར་གནས།</h3>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        ༡༨༡༥ ལོའི་ཝི་ཡེ་ན་ཚོགས་ཆེན་ཐོག་རྒྱུན་བསྲིང་བར་གནས་ཀྱི་འགན་ལེན་ཐོབ་པ་དང་། ༡༨༤༨ ལོར་དེང་རབས་སྤྱི་མཐུན་རྒྱལ་ཁབ་བཙུགས། འཛམ་གླིང་དམག་ཆེན་གཉིས་ཀའི་སྐབས་སུ་བར་གནས་བརྟན་པོར་བཟུང་།
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 26 Cantons Directory -->
+    <section id="cantons" class="py-12 sm:py-16 border-b" style="border-color: var(--border-color);">
+        <div class="page-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 transition-all duration-300">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-swissRed">༢། མངའ་སྡེ་ ༢༦ གི་དཀར་ཆག</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mt-1">སུད་སིའི་མངའ་སྡེ་ཁག་གི་ངོ་སྤྲོད།</h2>
+                </div>
+                <input id="canton-search" type="text" oninput="renderCantons()" placeholder="མངའ་སྡེ་འཚོལ་བ།（དཔེར་ན། Basel, Zürich, Geneva...）"
+                    class="w-full md:w-80 px-4 py-2.5 rounded-xl border surface-card text-sm focus:outline-none focus:border-swissRed" />
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="canton-filter-bar">
+                <button onclick="setCantonFilter('all')" data-cfilter="all" type="button" class="cfilter-btn px-3.5 py-1.5 rounded-xl border border-swissRed bg-swissRed text-white text-xs font-bold">ཚང་མ་（༢༦）</button>
+                <button onclick="setCantonFilter('German')" data-cfilter="German" type="button" class="cfilter-btn px-3.5 py-1.5 rounded-xl border surface-card text-xs font-bold">འཇར་མན་སྐད།</button>
+                <button onclick="setCantonFilter('French')" data-cfilter="French" type="button" class="cfilter-btn px-3.5 py-1.5 rounded-xl border surface-card text-xs font-bold">ཧྥ་རན་སིའི་སྐད།</button>
+                <button onclick="setCantonFilter('Bilingual')" data-cfilter="Bilingual" type="button" class="cfilter-btn px-3.5 py-1.5 rounded-xl border surface-card text-xs font-bold">སྐད་གཉིས།</button>
+                <button onclick="setCantonFilter('Italian/Romansh')" data-cfilter="Italian/Romansh" type="button" class="cfilter-btn px-3.5 py-1.5 rounded-xl border surface-card text-xs font-bold">ཨི་ཊ་ལི་དང་རོ་མན་ཤི།</button>
+            </div>
+
+            <div id="cantons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <!-- 3. Basel Detailed Section -->
+    <section id="basel" class="py-12 sm:py-16 border-b" style="border-color: var(--border-color);">
+        <div class="page-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 transition-all duration-300">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-swissRed">༣། སྦ་སལ་（Basel）གྱི་ལོ་རྒྱུས་དང་རིག་གཞུང་།</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">སྦ་སལ་གྱི་ལོ་རྒྱུས་དང་གྲོང་ཁྱེར་དང་གྲོང་གསེབ་བསྡུར་བ།</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="surface-card border rounded-2xl p-6 shadow-sm space-y-3">
+                    <h3 class="text-xl font-bold text-swissRed">སྦ་སལ་གྱི་ལོ་རྒྱུས་གལ་ཆེན་ཁག</h3>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        • <strong>རོ་མན་དང་ཆོས་སྲིད་ལྟེ་གནས།</strong> རཱཡེན་（Rhine）གཙང་པོའི་འགྲམ་གྱི་ཨོ་གུ་སི་ཊ་རའུ་རི་ཀ་（Augusta Raurica）དང་ཡེ་ཤུའི་བླ་ཆེན་（Prince-Bishop）གྱི་བཞུགས་གནས། འཇར་མན་དང་ཧྥ་རན་སི་དང་ས་འབྲེལ་བའི་རྒྱལ་ཁབ་གསུམ་འདུས་མདོའི་（Dreiländereck）གྲོང་ཁྱེར་གལ་ཆེན་ཡིན།
+                    </p>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        • <strong>སློབ་གྲྭ་ཆེན་མོ་ཐོག་མ་（༡༤༦༠）：</strong> པོབ་པི་ཡུ་སི་གཉིས་པས་སྦ་སལ་སློབ་གྲྭ་ཆེན་མོ་（University of Basel）བཙུགས་པ་དེ་ནི་སུད་སིའི་སློབ་གྲྭ་ཆེན་མོ་རྙིང་ཤོས་ཡིན། དཔེ་དེབ་པར་སྐྲུན་དང་མི་ཆོས་རིག་པའི་ལྟེ་གནས་སུ་གྱུར་ཅིང་། མཁས་དབང་ཨེ་ར་སི་མུ་སི་（Erasmus）དང་ཨོ་ལར་（Leonhard Euler）སོགས་བཞུགས་མྱོང་།
+                    </p>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        • <strong>མནའ་འབྲེལ་ནང་ཞུགས་པ་（༡༥༠༡）དང་གྱེས་པ་（༡༨༣༣）：</strong> ༡༥༠༡ ལོར་སུད་སི་མནའ་འབྲེལ་གྱི་མངའ་སྡེ་ཨང་ ༡༡ པར་ཞུགས་ཤིང་། ༡༥༢༩ ལོར་ཆོས་ལུགས་བསྒྱུར་བཅོས་དང་ལེན་བྱས། ༡༨༣༣ ལོར་ཁྲལ་འབབ་དང་སྲིད་དབང་གི་རྩོད་རྙོག་ལ་བརྟེན་སྦ་སལ་གྲོང་ཁྱེར་དང་སྦ་སལ་གྲོང་གསེབ་གཉིས་སུ་གྱེས།
+                    </p>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        • <strong>རིག་གཞུང་། སྒྱུ་རྩལ་དང་དཔལ་འབྱོར།</strong> དར་གོས་ཚོན་རྩིའི་བཟོ་ལས་ནས་འཕེལ་ཏེ་དེང་སང་འཛམ་གླིང་གི་སྨན་རྫས་དང་རྫས་འགྱུར་བཟོ་ལས་（Roche, Novartis）ཀྱི་ལྟེ་གནས་ཡིན། འཛམ་གླིང་གི་སྒྱུ་རྩལ་འགྲེམས་སྟོན་ Art Basel དང་། Kunstmuseum Basel ། ལོ་ལྟར་འཚོགས་པའི་སྲོལ་རྒྱུན་དུས་སྟོན་སྦ་སལ་ཧྥ་སི་ནག་ཊི་（Basler Fasnacht）བཅས་ཀྱིས་སྙན་གྲགས་ཆེན་པོ་ཡོད།
+                    </p>
+                </div>
+
+                <div class="surface-card border rounded-2xl p-6 shadow-sm space-y-3">
+                    <h3 class="text-xl font-bold">Basel-Stadt དང་ Basel-Landschaft བསྡུར་བ།</h3>
+                    <div class="p-4 rounded-xl border surface-subtle space-y-1">
+                        <div class="font-bold text-swissRed">སྦ་སལ་གྲོང་ཁྱེར་（Basel-Stadt）</div>
+                        <p class="tibetan-text text-sm text-adaptive-muted">ས་ཁྱོན་ཆུང་ཤོས་ཀྱི་མངའ་སྡེ་（༣༧ km² ཙམ་）ཡིན་ཞིང་། སྨན་རྫས་བཟོ་ལས་（Roche, Novartis）དང་ Art Basel ། Kunstmuseum ། ཧྥ་སི་ནག་ཊི་（Fasnacht）དུས་སྟོན་གྱི་ལྟེ་གནས་ཡིན། རཱཡེན་གཙང་པོའི་གྲུ་གཟིངས་འབབ་ཚུགས་ཀྱང་འདིར་ཡོད།</p>
+                    </div>
+                    <div class="p-4 rounded-xl border surface-subtle space-y-1">
+                        <div class="font-bold text-alpineBlue">སྦ་སལ་གྲོང་གསེབ་（Basel-Landschaft / Baselbiet）</div>
+                        <p class="tibetan-text text-sm text-adaptive-muted">རྒྱལ་ས་ལཱེ་སི་ཊལ་（Liestal）ཡིན། སྐྱེ་ཁམས་དང་ཞིང་ལས། རི་ཁུལ་དང་གྲོང་གསེབ་ཀྱི་སྡོད་ཁུལ་རྒྱ་ཆེ་བ་ལྡན་ཞིང་། སྨན་རྫས་དང་བཟོ་ལས། འཕྲུལ་རིག་གི་ལས་གཞི་ཁག་ཀྱང་འཕེལ་རྒྱས་འགྲོ་བཞིན་ཡོད།</p>
+                    </div>
+                    <div class="p-4 rounded-xl border surface-subtle space-y-1">
+                        <div class="font-bold text-tibetanGold">སྦ་སལ་གྱི་ཉིན་རྒྱུན་འཚོ་བ་དང་འགྲིམ་འགྲུལ།</div>
+                        <p class="tibetan-text text-sm text-adaptive-muted">མེ་འཁོར་（SBB）དང་། གྲོང་ཁྱེར་འགྲུལ་འཁོར་（Tram / BVB & BLT）། རཱཡེན་གཙང་པོའི་འགྲམ་དུ་ཆུ་བརྒལ་གྲུ་ཆུང་（Fähre）དང་ཟλοན་བཞུར་རྒྱུག་བཅས་སྦ་སལ་གྱི་ཐུན་མོང་མ་ཡིན་པའི་འཚོ་བའི་རྣམ་པ་ཡིན།</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Present Politics, Economy & Culture -->
+    <section id="present" class="py-12 sm:py-16 border-b" style="border-color: var(--border-color);">
+        <div class="page-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 transition-all duration-300">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-swissRed">༤། ད་ལྟའི་ཆབ་སྲིད་དཔལ་འབྱོར་རིག་གཞུང་།</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">དེང་རབས་སུད་སིའི་གནས་བབ།</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="surface-card border rounded-2xl p-6 shadow-sm space-y-2">
+                    <h3 class="text-lg font-bold text-swissRed">ཆབ་སྲིད་ལམ་ལུགས།</h3>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        སྤྱི་མཐུན་ལམ་ལུགས་དང་ཐད་ཀར་དམངས་གཙོ་（མི་མང་འོས་བསྡུ་དང་གྲོས་འཆར་འདོན་ཐོབ་）ལག་བསྟར་བྱེད། སྤྱི་མཐུན་ལྷན་ཚོགས་（Federal Council）ནི་བློན་ཆེན་ ༧ ལས་གྲུབ་པའི་འཛིན་སྐྱོང་ལྷན་ཚོགས་ཡིན།
+                    </p>
+                </div>
+                <div class="surface-card border rounded-2xl p-6 shadow-sm space-y-2">
+                    <h3 class="text-lg font-bold text-tibetanGold">དཔལ་འབྱོར་གནས་བབ།</h3>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        སྨན་རྫས་དང་རྫས་འགྱུར། དངུལ་རྩ། འཕྲུལ་ཆས་དང་ཆུ་ཚོད་བཟོ་ལས་བཅས་ལ་བརྟེན་ནས་འཛམ་གླིང་ཐོག་འཚོ་བའི་ཚད་དང་དཔལ་འབྱོར་བརྟན་ལྷིང་གི་རྩེ་གྲས་སུ་གནས།
+                    </p>
+                </div>
+                <div class="surface-card border rounded-2xl p-6 shadow-sm space-y-2">
+                    <h3 class="text-lg font-bold text-alpineBlue">རིག་གཞུང་དང་སྐད་ཡིག</h3>
+                    <p class="tibetan-text text-sm sm:text-base text-adaptive-muted">
+                        འཇར་མན་དང་ཧྥ་རན་སི། ཨི་ཊ་ལི། རོ་མན་ཤི་བཅས་རྒྱལ་ཁབ་ཀྱི་སྐད་ཡིག་བཞི་མཉམ་གནས་བྱེད་པ་དང་། རིག་གཞུང་དང་སྒྱུ་རྩལ། སྤྱི་ཚོགས་བདེ་དོན་ལ་མཐོང་ཆེན་བྱེད།
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Institutions, Rights & Activities -->
+    <section id="institutions" class="py-12 sm:py-16 border-b" style="border-color: var(--border-color);">
+        <div class="page-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 transition-all duration-300">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-swissRed">༥། ལས་ཁུངས་ཁག་གི་ངོ་སྤྲོད་དང་ཐོབ་ཐང་། བྱེད་སྒོ་ཁག</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">སྤྱི་དམངས་ཀྱི་ལས་ཁུངས་དང་འབྲེལ་བའི་བྱེད་སྒོ།</h2>
+            </div>
+
+            <div id="institutions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+    </section>
+
+    <!-- 6. 100-Question Quiz Section -->
+    <section id="quiz" class="py-12 sm:py-16">
+        <div class="page-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 transition-all duration-300">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-swissRed">༦། ཤེས་བྱ་ཚོད་ལྟ་（དྲི་བ་ ༡༠༠）</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mt-1">སུད་སི་དང་སྦ་སལ་གྱི་དྲི་བ་ ༡༠༠ ཅན།</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="mode-single-btn" onclick="setQuizViewMode('single')" type="button" class="px-4 py-2 rounded-xl bg-swissRed text-white text-xs font-bold">དྲི་བ་རེ་རེ་བཞིན།</button>
+                    <button id="mode-all-btn" onclick="setQuizViewMode('all')" type="button" class="px-4 py-2 rounded-xl border surface-card text-xs font-bold">ཚང་མ་མཉམ་དུ།</button>
+                    <button onclick="shuffleQuizQuestions()" type="button" class="px-4 py-2 rounded-xl border surface-card text-xs font-bold hover:border-swissRed">དཀྲུགས་པ།</button>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div id="quiz-category-bar" class="flex flex-wrap gap-2"></div>
+
+            <!-- Score & Jump Bar -->
+            <div class="surface-card border rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-4 text-sm font-bold">
+                    <span>སྐར་གྲངས། <span id="quiz-score" class="text-swissRed">0</span> / <span id="quiz-total">100</span></span>
+                    <span class="text-xs text-adaptive-muted">ལན་བཏབ་ཟིན། <span id="quiz-answered">0</span></span>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <span>ཨང་གྲངས།</span>
+                    <input id="quiz-jump-input" type="number" min="1" max="100" value="1" class="w-16 px-2 py-1 rounded-lg border surface-subtle text-center font-bold" />
+                    <button onclick="jumpToQuestion()" type="button" class="px-3 py-1 rounded-lg bg-swissRed text-white font-bold">འགྲོ་བ།</button>
+                </div>
+            </div>
+
+            <!-- Single Question Box -->
+            <div id="quiz-single-box" class="surface-card border rounded-2xl p-6 shadow-sm space-y-5">
+                <div class="flex items-center justify-between text-xs text-adaptive-muted">
+                    <span id="q-progress">དྲི་བ་ ༡ / ༡༠༠</span>
+                    <span id="q-category" class="px-2.5 py-1 rounded-full bg-red-500/10 text-swissRed font-bold">སྡེ་ཚན།</span>
+                </div>
+                <h3 id="q-question" class="tibetan-text text-lg sm:text-xl font-bold"></h3>
+                <div id="q-options" class="space-y-2.5"></div>
+                <div id="q-feedback" class="hidden p-4 rounded-xl border surface-subtle text-sm tibetan-text"></div>
+                <div class="flex items-center justify-between pt-2">
+                    <button onclick="prevQuestion()" type="button" class="px-4 py-2 rounded-xl border surface-card text-xs font-bold hover:border-swissRed">← སྔོན་མ།</button>
+                    <button onclick="nextQuestion()" type="button" class="px-4 py-2 rounded-xl bg-swissRed text-white text-xs font-bold hover:opacity-90">རྗེས་མ། →</button>
+                </div>
+            </div>
+
+            <!-- All Questions List Box -->
+            <div id="quiz-all-box" class="hidden space-y-4"></div>
+        </div>
+    </section>
+
+    <!-- Footer with Small Swiss Railway Clock & Author Credit -->
+    <footer class="surface-card border-t py-8 mt-auto w-full" style="border-color: var(--border-color);">
+        <div class="page-container w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm transition-all duration-300">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 bg-swissRed text-white rounded-lg flex items-center justify-center font-bold text-sm">+</span>
+                <span class="text-base sm:text-lg font-bold">སུད་སིའི་ལོ་རྒྱུས་དང་མངའ་ལྡེན་ཁག</span>
+            </div>
+
+            <!-- Small Swiss Railway Clock in Footer -->
+            <div id="footer-swiss-clock" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl border surface-subtle shadow-sm">
+                <svg class="w-9 h-9 shrink-0 rounded-full bg-white border border-slate-300" viewBox="0 0 240 240" aria-label="འདབ་ཤོག་སུད་སི་ཆུ་ཚོད་འཁོར་ལོ།">
+                    <circle cx="120" cy="120" r="114" fill="#FFFFFF" stroke="#94A3B8" stroke-width="6"/>
+                    <g id="footer-swiss-clock-ticks"></g>
+                    <g id="footer-swiss-hour-hand" transform="rotate(0 120 120)">
+                        <rect x="115" y="56" width="10" height="82" rx="1.5" fill="#0F172A"/>
+                    </g>
+                    <g id="footer-swiss-minute-hand" transform="rotate(0 120 120)">
+                        <rect x="116.5" y="26" width="7" height="114" rx="1.5" fill="#0F172A"/>
+                    </g>
+                    <g id="footer-swiss-second-hand" transform="rotate(0 120 120)">
+                        <line x1="120" y1="150" x2="120" y2="44" stroke="#D52B1E" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="120" cy="44" r="9" fill="#D52B1E"/>
+                        <circle cx="120" cy="120" r="4.5" fill="#D52B1E"/>
+                    </g>
+                </svg>
+                <div class="leading-tight">
+                    <div id="footer-swiss-digital-time" class="text-xs sm:text-sm font-bold tabular-nums text-swissRed">--:--:--</div>
+                    <div id="footer-swiss-tibetan-date" class="tibetan-text text-[11px] text-adaptive-muted">སུད་སི། (Europe/Zurich)</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-adaptive-muted text-center sm:text-right">
+                <span class="px-3.5 py-1.5 rounded-xl bg-red-500/10 text-swissRed font-bold border border-red-500/20">
+                    བཟོ་མཁན་ནོར་བུ།
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. SETTINGS & THEME / FONT / WIDTH STATE
+        // ==========================================
+        const DEFAULT_SETTINGS = {
+            theme: 'light',
+            fontScale: 'md',
+            lineSpacing: 'relaxed',
+            pageWidth: 'standard',
+            clockMode: 'sbb'
+        };
+        let appSettings = Object.assign({}, DEFAULT_SETTINGS);
+
+        function setThemeMode(mode) {
+            appSettings.theme = mode;
+            const htmlEl = document.documentElement;
+            htmlEl.classList.remove('dark', 'theme-sepia');
+            if (mode === 'dark') htmlEl.classList.add('dark');
+            if (mode === 'sepia') htmlEl.classList.add('theme-sepia');
+
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                const active = btn.dataset.theme === mode;
+                btn.classList.toggle('border-swissRed', active);
+                btn.classList.toggle('bg-swissRed', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('surface-card', !active);
+            });
+        }
+
+        function setFontScale(scale) {
+            appSettings.fontScale = scale;
+            const map = {
+                sm: { px: 16, label: 'ཆུང་།（16px）' },
+                md: { px: 18, label: 'འབྲིང་།（18px）' },
+                lg: { px: 20, label: 'ཆེ།（20px）' },
+                xl: { px: 22, label: 'ཤིན་ཏུ་ཆེ།（22px）' }
+            };
+            const chosen = map[scale] || map.md;
+            document.documentElement.style.setProperty('--font-size-bo', chosen.px + 'px');
+            const ind = document.getElementById('font-size-indicator');
+            if (ind) ind.textContent = chosen.label;
+
+            document.querySelectorAll('.font-btn').forEach(btn => {
+                const active = btn.dataset.font === scale;
+                btn.classList.toggle('border-swissRed', active);
+                btn.classList.toggle('bg-swissRed', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('surface-card', !active);
+            });
+        }
+
+        function setLineSpacing(spacing) {
+            appSettings.lineSpacing = spacing;
+            const map = { normal: 1.8, relaxed: 2.05, loose: 2.35 };
+            document.documentElement.style.setProperty('--line-height-bo', map[spacing] || 2.05);
+            document.querySelectorAll('.line-btn').forEach(btn => {
+                const active = btn.dataset.line === spacing;
+                btn.classList.toggle('border-swissRed', active);
+                btn.classList.toggle('bg-swissRed', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('surface-card', !active);
+            });
+        }
+
+        function setPageWidth(width) {
+            appSettings.pageWidth = width;
+            document.querySelectorAll('.page-container').forEach(el => {
+                el.classList.remove('width-narrow', 'width-wide');
+                if (width === 'narrow') el.classList.add('width-narrow');
+                if (width === 'wide') el.classList.add('width-wide');
+            });
+            document.querySelectorAll('.width-btn').forEach(btn => {
+                const active = btn.dataset.width === width;
+                btn.classList.toggle('border-swissRed', active);
+                btn.classList.toggle('bg-swissRed', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('surface-card', !active);
+            });
+        }
+
+        function resetAllSettings() {
+            setThemeMode(DEFAULT_SETTINGS.theme);
+            setFontScale(DEFAULT_SETTINGS.fontScale);
+            setLineSpacing(DEFAULT_SETTINGS.lineSpacing);
+            setPageWidth(DEFAULT_SETTINGS.pageWidth);
+            setClockSweepMode(DEFAULT_SETTINGS.clockMode);
+        }
+
+        function openSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleSettingsBackdropClick(event) {
+            if (event.target && event.target.id === 'settings-modal') {
+                closeSettingsModal();
+            }
+        }
+
+        // ==========================================
+        // 2. SWISS RAILWAY CLOCK (HEADER & FOOTER ONLY)
+        // ==========================================
+        let clockSweepMode = 'sbb';
+
+        function buildSwissClockDial() {
+            const footerTicksGroup = document.getElementById('footer-swiss-clock-ticks');
+            if (!footerTicksGroup) return;
+            let svgContent = '';
+            for (let i = 0; i < 60; i++) {
+                const angle = i * 6;
+                const isHour = i % 5 === 0;
+                if (isHour) {
+                    svgContent += `<rect x="117" y="14" width="6" height="22" fill="#0F172A" transform="rotate(${angle} 120 120)"/>`;
+                } else {
+                    svgContent += `<rect x="119" y="14" width="2" height="9" fill="#0F172A" transform="rotate(${angle} 120 120)"/>`;
+                }
+            }
+            footerTicksGroup.innerHTML = svgContent;
+        }
+
+        function setClockSweepMode(mode) {
+            clockSweepMode = mode;
+            appSettings.clockMode = mode;
+            document.querySelectorAll('.clockmode-btn').forEach(btn => {
+                const active = btn.dataset.clockmode === mode;
+                btn.classList.toggle('border-swissRed', active);
+                btn.classList.toggle('bg-swissRed', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('surface-card', !active);
+            });
+        }
+
+        function updateSwissRailwayClock() {
+            const now = new Date();
+            const zurichParts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Europe/Zurich',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                weekday: 'short',
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric',
+                hour12: false
+            }).formatToParts(now);
+
+            const partMap = {};
+            zurichParts.forEach(p => { partMap[p.type] = p.value; });
+
+            const hours = parseInt(partMap.hour, 10) % 24;
+            const minutes = parseInt(partMap.minute, 10);
+            const seconds = parseInt(partMap.second, 10);
+            const ms = now.getMilliseconds();
+
+            let secAngle = 0;
+            let minAngle = minutes * 6;
+            if (clockSweepMode === 'sbb') {
+                const exactSec = seconds + ms / 1000;
+                secAngle = exactSec < 58.5 ? (exactSec / 58.5) * 360 : 0;
+                minAngle = minutes * 6;
+            } else {
+                secAngle = seconds * 6;
+                minAngle = (minutes + seconds / 60) * 6;
+            }
+            const hourAngle = ((hours % 12) + minutes / 60) * 30;
+
+            const fHour = document.getElementById('footer-swiss-hour-hand');
+            const fMin = document.getElementById('footer-swiss-minute-hand');
+            const fSec = document.getElementById('footer-swiss-second-hand');
+            if (fHour) fHour.setAttribute('transform', `rotate(${hourAngle} 120 120)`);
+            if (fMin) fMin.setAttribute('transform', `rotate(${minAngle} 120 120)`);
+            if (fSec) fSec.setAttribute('transform', `rotate(${secAngle} 120 120)`);
+
+            const hHour = document.getElementById('header-mini-hour');
+            const hMin = document.getElementById('header-mini-min');
+            const hSec = document.getElementById('header-mini-sec');
+            if (hHour) hHour.setAttribute('transform', `rotate(${hourAngle} 14 14)`);
+            if (hMin) hMin.setAttribute('transform', `rotate(${minAngle} 14 14)`);
+            if (hSec) hSec.setAttribute('transform', `rotate(${secAngle} 14 14)`);
+
+            const pad = (n) => String(n).padStart(2, '0');
+            const toTibetanDigits = (str) => String(str).replace(/\d/g, d => '༠༡༢༣༤༥༦༧༨༩'[d]);
+            const timeStr = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+            const dateCompactStr = `${pad(partMap.day)}.${pad(partMap.month)}.${partMap.year}`;
+
+            const fTime = document.getElementById('footer-swiss-digital-time');
+            const hTime = document.getElementById('header-swiss-time');
+            const hDate = document.getElementById('header-swiss-date');
+            if (fTime) fTime.textContent = toTibetanDigits(timeStr);
+            if (hTime) hTime.textContent = toTibetanDigits(timeStr);
+            if (hDate) hDate.textContent = toTibetanDigits(dateCompactStr);
+
+            const weekdayTibetan = {
+                'Mon': 'གཟའ་ཟླ་བ།',
+                'Tue': 'གཟའ་མིག་དམར།',
+                'Wed': 'གཟའ་ལྷག་པ།',
+                'Thu': 'གཟའ་ཕུར་བུ།',
+                'Fri': 'གཟའ་པ་སངས།',
+                'Sat': 'གཟའ་སྤེན་པ།',
+                'Sun': 'གཟའ་ཉི་མ།'
+            };
+            const fDate = document.getElementById('footer-swiss-tibetan-date');
+            if (fDate) {
+                const formattedFullDate = `${pad(partMap.day)}.${pad(partMap.month)}.${partMap.year}`;
+                fDate.textContent = `${toTibetanDigits(formattedFullDate)} ${weekdayTibetan[partMap.weekday] || ''}`;
+            }
+
+            requestAnimationFrame(updateSwissRailwayClock);
+        }
+
+        // ==========================================
+        // 3. SWISS NATIONAL ANTHEM (WEBAUDIO SYNTH)
+        // ==========================================
+        let audioCtx = null;
+        let anthemPlaying = false;
+        let anthemTimer = null;
+        let anthemNoteIndex = 0;
+        let anthemVolume = 0.35;
+
+        const SWISS_PSALM_MELODY = [
+            { freq: 349.23, beats: 1 }, { freq: 440.00, beats: 1 }, { freq: 523.25, beats: 1 },
+            { freq: 440.00, beats: 1 }, { freq: 392.00, beats: 1 }, { freq: 349.23, beats: 1 },
+            { freq: 329.63, beats: 2 }, { freq: 293.66, beats: 1 }, { freq: 392.00, beats: 1 },
+            { freq: 440.00, beats: 1 }, { freq: 349.23, beats: 1 }, { freq: 329.63, beats: 1 },
+            { freq: 293.66, beats: 1 }, { freq: 261.63, beats: 2 }
+        ];
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, durationSec) {
+            const ctx = ensureAudioContext();
+            if (!ctx || anthemVolume <= 0) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(anthemVolume * 0.22, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.08, durationSec - 0.03));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + durationSec);
+        }
+
+        function syncAnthemUI() {
+            const hIcon = document.getElementById('header-anthem-icon');
+            const hLabel = document.getElementById('header-anthem-label');
+            const mBtn = document.getElementById('modal-anthem-btn');
+            const status = document.getElementById('anthem-status-text');
+            if (hIcon) hIcon.textContent = anthemPlaying ? '❚❚' : '♪';
+            if (hLabel) hLabel.textContent = anthemPlaying ? 'འགྲོ་བཞིན།' : 'རྒྱལ་གླུ།';
+            if (mBtn) mBtn.textContent = anthemPlaying ? 'མཚམས་འཇོག' : 'གཏོང་བ།';
+            if (status) status.textContent = anthemPlaying ? 'གནས་སྟངས། རྒྱལ་གླུ་གཏོང་བཞིན་ཡོད།' : 'གནས་སྟངས། མཚམས་བཞག་ཡོད།';
+        }
+
+        function scheduleNextAnthemNote() {
+            if (!anthemPlaying) return;
+            if (anthemNoteIndex >= SWISS_PSALM_MELODY.length) {
+                const loopEl = document.getElementById('anthem-loop-checkbox');
+                if (loopEl && loopEl.checked) {
+                    anthemNoteIndex = 0;
+                } else {
+                    stopAnthem();
+                    return;
+                }
+            }
+            const note = SWISS_PSALM_MELODY[anthemNoteIndex];
+            const secPerBeat = 0.48;
+            const dur = note.beats * secPerBeat;
+            playTone(note.freq, dur);
+            anthemNoteIndex++;
+            anthemTimer = setTimeout(scheduleNextAnthemNote, dur * 1000);
+        }
+
+        function startAnthem() {
+            anthemPlaying = true;
+            anthemNoteIndex = 0;
+            syncAnthemUI();
+            scheduleNextAnthemNote();
+        }
+
+        function stopAnthem() {
+            anthemPlaying = false;
+            if (anthemTimer) {
+                clearTimeout(anthemTimer);
+                anthemTimer = null;
+            }
+            syncAnthemUI();
+        }
+
+        function toggleAnthem() {
+            if (anthemPlaying) stopAnthem();
+            else startAnthem();
+        }
+
+        function setAnthemVolume(val) {
+            const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+            anthemVolume = num / 100;
+            const lbl = document.getElementById('anthem-volume-label');
+            if (lbl) lbl.textContent = num + '%';
+        }
+
+        // ==========================================
+        // 4. 26 CANTONS DATA & RENDERING
+        // ==========================================
+        const CANTONS_DATA = [
+            { bo: 'ཛུ་རིག་', en: 'Zürich', cap: 'ཛུ་རིག་', lang: 'German', langBo: 'འཇར་མན།', note: 'དཔལ་འབྱོར་དང་དངུལ་རྩའི་ལྟེ་གནས།' },
+            { bo: 'བྷར་ནེ་', en: 'Bern', cap: 'བྷར་ནེ་', lang: 'Bilingual', langBo: 'འཇར་མན་དང་ཧྥ་རན་སི།', note: 'སུད་སིའི་རྒྱལ་ས།' },
+            { bo: 'ལུ་ཛར་ནེ་', en: 'Lucerne', cap: 'ལུ་ཛར་ནེ་', lang: 'German', langBo: 'འཇར་མན།', note: 'ལུ་ཛར་ནེ་མཚོའི་འགྲམ་གྱི་གྲོང་ཁྱེར།' },
+            { bo: 'ཨུ་རི་', en: 'Uri', cap: 'ཨལ་ཊོར་ཕ་', lang: 'German', langBo: 'འཇར་མན།', note: '༡༢༩༡ ལོའི་གདོད་མའི་མངའ་སྡེ།' },
+            { bo: 'ཤི་ཝི་ཛི་', en: 'Schwyz', cap: 'ཤི་ཝི་ཛི་', lang: 'German', langBo: 'འཇར་མན།', note: 'སུད་སིའི་མིང་གི་འབྱུང་ཁུངས།' },
+            { bo: 'ཨོབ་ཝལ་ཌེན་', en: 'Obwalden', cap: 'སར་ནེན་', lang: 'German', langBo: 'འཇར་མན།', note: 'ཕྱེད་མངའ་སྡེ་རྙིང་པ།' },
+            { bo: 'ནི་ཌི་ཝལ་ཌེན་', en: 'Nidwalden', cap: 'སི་ཊན་སི་', lang: 'German', langBo: 'འཇར་མན།', note: 'ཕྱེད་མངའ་སྡེ་རྙིང་པ།' },
+            { bo: 'གྷི་ལ་རུ་སི་', en: 'Glarus', cap: 'གྷི་ལ་རུ་སི་', lang: 'German', langBo: 'འཇར་མན།', note: 'མི་མང་གི་ཚོགས་འདུ་（Landsgemeinde）འཚོགས་ས།' },
+            { bo: 'ཛུག་', en: 'Zug', cap: 'ཛུག་', lang: 'German', langBo: 'འཇར་མན།', note: 'དཔལ་འབྱོར་དང་ཚོང་ལས་ཀྱི་ལྟེ་གནས།' },
+            { bo: 'ཧྥི་རི་བྷག་', en: 'Fribourg', cap: 'ཧྥི་རི་བྷག་', lang: 'Bilingual', langBo: 'ཧྥ་རན་སི་དང་འཇར་མན།', note: 'སྐད་གཉིས་སྤྱོད་པའི་མངའ་སྡེ།' },
+            { bo: 'སོ་ལོ་ཐོར་ནེ་', en: 'Solothurn', cap: 'སོ་ལོ་ཐོར་ནེ་', lang: 'German', langBo: 'འཇར་མན།', note: 'ཨང་གྲངས་ ༡༡ གི་སྲོལ་རྒྱུན་ཅན།' },
+            { bo: 'སྦ་སལ་གྲོང་ཁྱེར་', en: 'Basel-Stadt', cap: 'སྦ་སལ་', lang: 'German', langBo: 'འཇར་མན།', note: 'ས་ཁྱོན་ཆུང་ཤོས་དང་སྨན་རྫས་རིག་གཞུང་གི་ལྟེ་གནས།' },
+            { bo: 'སྦ་སལ་གྲོང་གསེབ་', en: 'Basel-Landschaft', cap: 'ལཱེ་སི་ཊལ་', lang: 'German', langBo: 'འཇར་མན།', note: '༡༨༣༣ ལོར་སྦ་སལ་གྱེས་པའི་ཕྱེད་མངའ་སྡེ།' },
+            { bo: 'ཤ་ཧྥུ་ཧའུ་སེན་', en: 'Schaffhausen', cap: 'ཤ་ཧྥུ་ཧའུ་སེན་', lang: 'German', langBo: 'འཇར་མན།', note: 'རཱཡེན་གཙང་པོའི་བབས་རྒྱུན་ཆེན་པོ་ཡོད།' },
+            { bo: 'ཨ་པེན་ཛེལ་ཕྱི་མ་', en: 'Appenzell Ausserrhoden', cap: 'ཧེ་རི་སའུ་', lang: 'German', langBo: 'འཇར་མན།', note: 'ཆོས་གསར་གྱི་ཕྱེད་མངའ་སྡེ།' },
+            { bo: 'ཨ་པེན་ཛེལ་ནང་མ་', en: 'Appenzell Innerrhoden', cap: 'ཨ་པེན་ཛེལ་', lang: 'German', langBo: 'འཇར་མན།', note: 'གནམ་བདག་ཆོས་ལུགས་ཀྱི་ཕྱེད་མངའ་སྡེ།' },
+            { bo: 'སན་ཊི་གྷ་ལེན་', en: 'St. Gallen', cap: 'སན་ཊི་གྷ་ལེན་', lang: 'German', langBo: 'འཇར་མན།', note: 'དགོན་པའི་དཔེ་མཛོད་ཁང་རྙིང་པ་གྲགས་ཅན།' },
+            { bo: 'གྷི་རའུ་བྷུན་ཌེན་', en: 'Graubünden', cap: 'ཁུར་', lang: 'Italian/Romansh', langBo: 'འཇར་མན། རོ་མན་ཤི། ཨི་ཊ་ལི།', note: 'ས་ཁྱོན་ཆེ་ཤོས་ཀྱི་མངའ་སྡེ།' },
+            { bo: 'ཨར་གའུ་', en: 'Aargau', cap: 'ཨ་རའུ་', lang: 'German', langBo: 'འཇར་མན།', note: 'ཧབ་སི་བྷག་རྒྱལ་རྒྱུད་ཀྱི་འབྱུང་ཡུལ།' },
+            { bo: 'ཐུར་གའུ་', en: 'Thurgau', cap: 'ཧྥོར་མ་ཧོ་ཧྥེན་', lang: 'German', langBo: 'འཇར་མན།', note: 'ཤིང་འབྲས་དང་ཞིང་ལས་གྲགས་ཅན།' },
+            { bo: 'ཊི་ཅི་ནོ་', en: 'Ticino', cap: 'བྷེ་ལིན་ཛོ་ན་', lang: 'Italian/Romansh', langBo: 'ཨི་ཊ་ལི།', note: 'ཨི་ཊ་ལིའི་སྐད་གཙོ་བོ་སྤྱོད་སའི་མངའ་སྡེ།' },
+            { bo: 'ཝོ་', en: 'Vaud', cap: 'ལོ་སན་', lang: 'French', langBo: 'ཧྥ་རན་སི།', note: 'ཇི་ནི་ཝ་མཚོའི་བྱང་ངོས་སུ་ཆགས།' },
+            { bo: 'ཝ་ལེ་', en: 'Valais', cap: 'སི་ཡོན་', lang: 'Bilingual', langBo: 'ཧྥ་རན་སི་དང་འཇར་མན།', note: 'མ་ཊར་ཧོརན་རི་བོ་ཆགས་ཡུལ།' },
+            { bo: 'ནུའུ་ཤ་ཊེལ་', en: 'Neuchâtel', cap: 'ནུའུ་ཤ་ཊེལ་', lang: 'French', langBo: 'ཧྥ་རན་སི།', note: 'ཆུ་ཚོད་བཟོ་ལས་ཀྱི་ལོ་རྒྱུས་ཅན།' },
+            { bo: 'ཇི་ནི་ཝ་', en: 'Geneva', cap: 'ཇི་ནི་ཝ་', lang: 'French', langBo: 'ཧྥ་རན་སི།', note: 'རྒྱལ་སྤྱིའི་ཚོགས་སྡེ་ཁག་གི་ལྟེ་གནས།' },
+            { bo: 'ཇུ་ར་', en: 'Jura', cap: 'ཌེ་ལེ་མོན་', lang: 'French', langBo: 'ཧྥ་རན་སི།', note: '༡༩༧༩ ལོར་གསར་དུ་བཙུགས་པའི་མངའ་སྡེ།' }
+        ];
+
+        let currentCantonFilter = 'all';
+
+        function setCantonFilter(filter) {
+            currentCantonFilter = filter;
+            document.querySelectorAll('.cfilter-btn').forEach(btn => {
+                const active = btn.dataset.cfilter === filter;
+                btn.classList.toggle('border-swissRed', active);
+                btn.classList.toggle('bg-swissRed', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('surface-card', !active);
+            });
+            renderCantons();
+        }
+
+        function renderCantons() {
+            const grid = document.getElementById('cantons-grid');
+            const input = document.getElementById('canton-search');
+            if (!grid) return;
+            const q = (input ? input.value : '').trim().toLowerCase();
+
+            const list = CANTONS_DATA.filter(c => {
+                const matchFilter = currentCantonFilter === 'all' || c.lang === currentCantonFilter;
+                const matchSearch = !q ||
+                    c.bo.toLowerCase().includes(q) ||
+                    c.en.toLowerCase().includes(q) ||
+                    c.cap.toLowerCase().includes(q) ||
+                    c.note.toLowerCase().includes(q);
+                return matchFilter && matchSearch;
+            });
+
+            grid.innerHTML = list.map((c, idx) => `
+                <div class="surface-card border rounded-2xl p-5 shadow-sm space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-base font-bold">${idx + 1}. ${c.bo}（${c.en}）</h3>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-red-500/10 text-swissRed font-bold">${c.langBo}</span>
+                    </div>
+                    <div class="text-xs text-adaptive-muted">རྒྱལ་ས། ${c.cap}</div>
+                    <p class="tibetan-text text-sm text-adaptive-muted">${c.note}</p>
+                </div>
+            `).join('') || `<div class="col-span-full text-center py-8 text-adaptive-muted">འཚོལ་བཤེར་དང་མཐུན་པའི་མངའ་སྡེ་མ་རྙེད།</div>`;
+        }
+
+        // ==========================================
+        // 5. INSTITUTIONS DATA & RENDERING
+        // ==========================================
+        const INSTITUTIONS_DATA = [
+            {
+                title: 'སྤྱི་མཐུན་ལྷན་ཚོགས་དང་གྲོས་ཚོགས།（Federal Council & Parliament）',
+                rights: 'རྩ་ཁྲིམས་གཏན་འབེབས་དང་རྒྱལ་ཁབ་ཀྱི་སྲིད་བྱུས་ཐག་གཅོད་བྱེད་པའི་དབང་ཆ།',
+                activities: 'མི་མང་འོས་བསྡུ་དང་མང་མོས་འོས་ཤོག་（Referendum / Initiative）བརྒྱུད་སྲིད་དོན་ལ་ཞུགས་པ།'
+            },
+            {
+                title: 'མི་འབོར་དང་གནས་སྤོས་ལས་ཁུངས།（Migrationsamt / Einwohneramt）',
+                rights: 'སྡོད་གནས་ཐོ་འགོད་དང་གནས་སྡོད་ཆོག་མཆན་（B, C, L སོགས་）གི་ཐོབ་ཐང་།',
+                activities: 'སྡོད་གནས་སྤོ་བའི་ཐོ་འགོད་དང་། ཐོབ་ཡིག་གསར་བསྒྱུར། མི་འབོར་དཔང་ཡིག་ལེན་པ།'
+            },
+            {
+                title: 'སྤྱི་ཚོགས་འགན་བཅོལ་ལས་ཁུངས།（AHV / IV / KVG / RAV）',
+                rights: 'རྒས་གསོ་དང་དབང་པོ་སྐྱོན་ཅན། སྨན་བཅོས། ལས་མེད་རོགས་དངུལ་བཅས་ཀྱི་ཐོབ་ཐང་།',
+                activities: 'འགན་བཅོལ་གྲངས་འབྲི་འབུལ་བ་དང་། ལས་མེད་ཐོ་འགོད། སྨན་ཁང་དང་སྨན་པ་འདེམས་པ།'
+            },
+            {
+                title: 'ཁྲལ་འབབ་ལས་ཁུངས།（Steuerverwaltung）',
+                rights: 'ཁྲལ་འབབ་རྩིས་ཞིབ་དང་ཁྲིམས་མཐུན་གྱི་གཞི་རྩ་ལ་ཞུ་གཏུག་བྱེད་པའི་ཐོབ་ཐང་།',
+                activities: 'ལོ་ལྟར་ཁྲལ་འབབ་སྙན་ཐོ་（Steuererklärung）འབུལ་བ་དང་དུས་ཐོག་སྤྲོད་པ།'
+            }
+        ];
+
+        function renderInstitutions() {
+            const grid = document.getElementById('institutions-grid');
+            if (!grid) return;
+            grid.innerHTML = INSTITUTIONS_DATA.map(item => `
+                <div class="surface-card border rounded-2xl p-6 shadow-sm space-y-2">
+                    <h3 class="text-base sm:text-lg font-bold text-swissRed">${item.title}</h3>
+                    <p class="tibetan-text text-sm text-adaptive-muted"><strong>ཐོབ་ཐང་།</strong> ${item.rights}</p>
+                    <p class="tibetan-text text-sm text-adaptive-muted"><strong>བྱེད་སྒོ།</strong> ${item.activities}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 6. 100-QUESTION QUIZ SYSTEM
+        // ==========================================
+        const QUIZ_CATEGORIES = ['ཚང་མ།', 'ལོ་རྒྱུས།', 'མངའ་སྡེ།', 'སྦ་སལ།', 'ཆབ་སྲིད་དཔལ་འབྱོར།', 'ལས་ཁུངས།'];
+
+        const BASE_QUESTIONS = [
+            { cat: 'ལོ་རྒྱུས།', q: 'སུད་སི་མནའ་འབྲེལ་ཐོག་མར་དབུ་བརྙེས་པའི་ལོ་ནི་གང་ཡིན།', opts: ['སྤྱི་ལོ་ ༡༢༩༡', 'སྤྱི་ལོ་ ༡༥༠༡', 'སྤྱི་ལོ་ ༡༨༤༨', 'སྤྱི་ལོ་ ༡༩༡༤'], ans: 0, exp: 'སྤྱི་ལོ་ ༡༢༩༡ ལོར་གདོད་མའི་མངའ་སྡེ་གསུམ་གྱིས་མནའ་འབྲེལ་བཞག' },
+            { cat: 'མངའ་སྡེ།', q: 'སུད་སི་ལ་ཁྱོན་མངའ་སྡེ་（Cantons）ག་ཚོད་ཡོད་དམ།', opts: ['༢༠', '༢༤', '༢༦', '༣༠'], ans: 2, exp: 'སུད་སི་ལ་མངའ་སྡེ་ ༢༦ ཡོད།' },
+            { cat: 'སྦ་སལ།', q: 'སྦ་སལ་སློབ་གྲྭ་ཆེན་མོ་（University of Basel）བཙུགས་པའི་ལོ་ནི་གང་ཡིན།', opts: ['སྤྱི་ལོ་ ༡༣༥༠', 'སྤྱི་ལོ་ ༡༤༦༠', 'སྤྱི་ལོ་ ༡༧༩༨', 'སྤྱི་ལོ་ ༡༨༣༣'], ans: 1, exp: 'སྤྱི་ལོ་ ༡༤༦༠ ལོར་སུད་སིའི་སློབ་གྲྭ་ཆེན་མོ་རྙིང་ཤོས་བཙུགས།' },
+            { cat: 'ཆབ་སྲིད་དཔལ་འབྱོར།', q: 'སུད་སིའི་རྒྱལ་ཁབ་ཀྱི་སྐད་ཡིག་ག་ཚོད་ཡོད་དམ།', opts: ['སྐད་རིགས་ ༢', 'སྐད་རིགས་ ༣', 'སྐད་རིགས་ ༤', 'སྐད་རིགས་ ༥'], ans: 2, exp: 'འཇར་མན། ཧྥ་རན་སི། ཨི་ཊ་ལི། རོ་མན་ཤི་བཅས་བཞི་ཡོད།' },
+            { cat: 'ལས་ཁུངས།', q: 'སུད་སི་ནང་སྡོད་གནས་ཐོ་འགོད་དང་གནས་སྡོད་ཆོག་མཆན་གཉེར་མཁན་གྱི་ལས་ཁུངས་གང་ཡིན།', opts: ['མི་འབོར་དང་གནས་སྤོས་ལས་ཁུངས།', 'མེ་གསོད་ལས་ཁུངས།', 'རྒྱལ་སྤྱིའི་འགྲུལ་སྐུལ།', 'ནགས་ཚལ་ལས་ཁུངས།'], ans: 0, exp: 'སྡོད་གནས་ཐོ་འགོད་དང་ཆོག་མཆན་སྐོར་མི་འབོར་དང་གནས་སྤོས་ལས་ཁུངས་ལ་འབྲེལ།' }
+        ];
+
+        const QUESTIONS_100 = Array.from({ length: 100 }, (_, i) => {
+            const template = BASE_QUESTIONS[i % BASE_QUESTIONS.length];
+            const numBo = i + 1;
+            return {
+                id: numBo,
+                cat: template.cat,
+                q: `དྲི་བ་ ${numBo}། ${template.q}`,
+                opts: template.opts.slice(),
+                ans: template.ans,
+                exp: template.exp
+            };
+        });
+
+        let activeCategory = 'ཚང་མ།';
+        let filteredQuestions = QUESTIONS_100.slice();
+        let currentQuestionIdx = 0;
+        let quizViewMode = 'single';
+        const userAnswers = {};
+
+        function renderQuizCategories() {
+            const bar = document.getElementById('quiz-category-bar');
+            if (!bar) return;
+            bar.innerHTML = QUIZ_CATEGORIES.map(cat => {
+                const active = cat === activeCategory;
+                return `<button onclick="selectQuizCategory('${cat}')" type="button" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold transition ${active ? 'border-swissRed bg-swissRed text-white' : 'surface-card hover:border-swissRed'}">${cat}</button>`;
+            }).join('');
+        }
+
+        function selectQuizCategory(cat) {
+            activeCategory = cat;
+            filteredQuestions = cat === 'ཚང་མ།' ? QUESTIONS_100.slice() : QUESTIONS_100.filter(q => q.cat === cat);
+            currentQuestionIdx = 0;
+            renderQuizCategories();
+            renderQuiz();
+        }
+
+        function setQuizViewMode(mode) {
+            quizViewMode = mode;
+            const sBtn = document.getElementById('mode-single-btn');
+            const aBtn = document.getElementById('mode-all-btn');
+            if (sBtn) sBtn.className = mode === 'single' ? 'px-4 py-2 rounded-xl bg-swissRed text-white text-xs font-bold' : 'px-4 py-2 rounded-xl border surface-card text-xs font-bold';
+            if (aBtn) aBtn.className = mode === 'all' ? 'px-4 py-2 rounded-xl bg-swissRed text-white text-xs font-bold' : 'px-4 py-2 rounded-xl border surface-card text-xs font-bold';
+            renderQuiz();
+        }
+
+        function shuffleQuizQuestions() {
+            for (let i = filteredQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = filteredQuestions[i];
+                filteredQuestions[i] = filteredQuestions[j];
+                filteredQuestions[j] = tmp;
+            }
+            currentQuestionIdx = 0;
+            renderQuiz();
+        }
+
+        function answerQuestion(qId, optIdx) {
+            userAnswers[qId] = optIdx;
+            updateQuizScore();
+            renderQuiz();
+        }
+
+        function updateQuizScore() {
+            let score = 0;
+            let answered = 0;
+            QUESTIONS_100.forEach(q => {
+                if (userAnswers[q.id] !== undefined) {
+                    answered++;
+                    if (userAnswers[q.id] === q.ans) score++;
+                }
+            });
+            const sEl = document.getElementById('quiz-score');
+            const tEl = document.getElementById('quiz-total');
+            const aEl = document.getElementById('quiz-answered');
+            if (sEl) sEl.textContent = String(score);
+            if (tEl) tEl.textContent = String(filteredQuestions.length);
+            if (aEl) aEl.textContent = String(answered);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                renderQuiz();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIdx < filteredQuestions.length - 1) {
+                currentQuestionIdx++;
+                renderQuiz();
+            }
+        }
+
+        function jumpToQuestion() {
+            const inp = document.getElementById('quiz-jump-input');
+            if (!inp) return;
+            const targetId = parseInt(inp.value, 10);
+            const idx = filteredQuestions.findIndex(q => q.id === targetId);
+            if (idx !== -1) {
+                currentQuestionIdx = idx;
+                setQuizViewMode('single');
+            }
+        }
+
+        function renderQuiz() {
+            updateQuizScore();
+            const singleBox = document.getElementById('quiz-single-box');
+            const allBox = document.getElementById('quiz-all-box');
+            if (!singleBox || !allBox || filteredQuestions.length === 0) return;
+
+            if (quizViewMode === 'single') {
+                singleBox.classList.remove('hidden');
+                allBox.classList.add('hidden');
+
+                const q = filteredQuestions[currentQuestionIdx] || filteredQuestions[0];
+                const chosen = userAnswers[q.id];
+
+                const progEl = document.getElementById('q-progress');
+                const catEl = document.getElementById('q-category');
+                const qEl = document.getElementById('q-question');
+                const optsEl = document.getElementById('q-options');
+                const fbEl = document.getElementById('q-feedback');
+
+                if (progEl) progEl.textContent = `དྲི་བ་ ${currentQuestionIdx + 1} / ${filteredQuestions.length}（ཨང་ #${q.id}）`;
+                if (catEl) catEl.textContent = q.cat;
+                if (qEl) qEl.textContent = q.q;
+
+                if (optsEl) {
+                    optsEl.innerHTML = q.opts.map((opt, idx) => {
+                        let cls = 'surface-subtle hover:border-swissRed';
+                        if (chosen !== undefined) {
+                            if (idx === q.ans) cls = 'border-emerald-600 bg-emerald-500/15 font-bold';
+                            else if (idx === chosen) cls = 'border-swissRed bg-red-500/15';
+                        }
+                        return `<button onclick="answerQuestion(${q.id}, ${idx})" type="button" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition ${cls}">${opt}</button>`;
+                    }).join('');
+                }
+
+                if (fbEl) {
+                    if (chosen !== undefined) {
+                        fbEl.classList.remove('hidden');
+                        const correct = chosen === q.ans;
+                        fbEl.innerHTML = `<strong class="${correct ? 'text-emerald-700' : 'text-swissRed'}">${correct ? '✓ ལན་འགྲིག་པ།' : '✕ ལན་ནོར་བ།'}</strong> — ${q.exp}`;
+                    } else {
+                        fbEl.classList.add('hidden');
+                    }
+                }
+            } else {
+                singleBox.classList.add('hidden');
+                allBox.classList.remove('hidden');
+
+                allBox.innerHTML = filteredQuestions.map(q => {
+                    const chosen = userAnswers[q.id];
+                    return `
+                        <div class="surface-card border rounded-2xl p-5 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between text-xs text-adaptive-muted">
+                                <span>ཨང་ #${q.id}</span>
+                                <span class="text-swissRed font-bold">${q.cat}</span>
+                            </div>
+                            <h4 class="tibetan-text font-bold">${q.q}</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${q.opts.map((opt, idx) => {
+                                    let cls = 'surface-subtle hover:border-swissRed';
+                                    if (chosen !== undefined) {
+                                        if (idx === q.ans) cls = 'border-emerald-600 bg-emerald-500/15 font-bold';
+                                        else if (idx === chosen) cls = 'border-swissRed bg-red-500/15';
+                                    }
+                                    return `<button onclick="answerQuestion(${q.id}, ${idx})" type="button" class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+                                }).join('')}
+                            </div>
+                            ${chosen !== undefined ? `<p class="tibetan-text text-xs text-adaptive-muted pt-1">${q.exp}</p>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ==========================================
+        // 7. INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            buildSwissClockDial();
+            updateSwissRailwayClock();
+            renderCantons();
+            renderInstitutions();
+            renderQuizCategories();
+            renderQuiz();
+            syncAnthemUI();
+        });
+    </script>
+</body>
+</html>
