@@ -414,7 +414,7 @@
                 <button type="button" onclick="switchView('games')" id="nav-btn-games"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
                     <span class="flex items-center gap-2.5"><span>🎮</span><span data-i18n="nav.games">རྩེད་རིགས།</span></span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">5</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">6</span>
                 </button>
                 <button type="button" onclick="switchView('links')" id="nav-btn-links"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
@@ -1095,6 +1095,32 @@
                         <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
                             <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameSushi.ctaNote">སུ་ཤི་མ་བྱན་གྱི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
                             <a href="https://bodyig.one/game/sushi_chef.html" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
+                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Game 6: 3-6-9 Tibetan Sudoku -->
+                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🔢</div>
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameSudoku.badge">
+                                        པར་གཞི་ ༡ · རིན་མེད།
+                                    </span>
+                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameSudoku.title">གསུམ་དྲུག་དགུ།</h3>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameSudoku.desc">
+                                རྩེད་མོ་འདི་སུ་ཌོ་ཀུ་ (Sudoku) ལ་དཔེར་བླངས་ནས་བོད་ཡིག་ཨང་ཀི་དང་གསལ་བྱེད་རྣམས་གྲལ་ཐིག་དང་སྒྲོམ་གཞིའི་ནང་མ་འདྲེས་པར་སྒྲིག་དགོས་པའི་བློ་རིག་རྩེད་ཆས་ཤིག་ཡིན།
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameSudoku.ctaNote">གསུམ་དྲུག་དགུ་རྩེད་ཆས་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
+                            <a href="https://bodyig.one/game/sudoku.html" target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
                                 <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
                                 <span>↗</span>
@@ -1793,6 +1819,10 @@
                 "game3.title": "དྲན་པ་བརྟན་པོ་བཟོ་བའི་རྩེད་ཆས།",
                 "game3.desc": "རྩེད་རིགས་མི་འདྲ་བ་བཅུ་བཞི་གདམ་ཁ་ཡོད་པའི་དྲན་ཤེས་དང་རིག་པ་རྣོ་རུ་གཏོང་བའི་བློ་རིག་སྦྱོང་བརྡར་གྱི་རྩེད་ཆས་ཤིག་ཡིན།",
                 "game3.ctaNote": "དྲན་པ་བརྟན་པོ་བཟོ་བའི་རྩེད་ཆས་འདི་རྩེ་འདོད་ན་འདིར་གནོན།",
+                "gameSudoku.badge": "པར་གཞི་ ༡ · རིན་མེད།",
+                "gameSudoku.title": "གསུམ་དྲུག་དགུ།",
+                "gameSudoku.desc": "རྩེད་མོ་འདི་སུ་ཌོ་ཀུ་ (Sudoku) ལ་དཔེར་བླངས་ནས་བོད་ཡིག་ཨང་ཀི་དང་གསལ་བྱེད་རྣམས་གྲལ་ཐིག་དང་སྒྲོམ་གཞིའི་ནང་མ་འདྲེས་པར་སྒྲིག་དགོས་པའི་བློ་རིག་རྩེད་ཆས་ཤིག་ཡིན།",
+                "gameSudoku.ctaNote": "གསུམ་དྲུག་དགུ་རྩེད་ཆས་འདི་རྩེ་འདོད་ན་འདིར་གནོན།",
                 "links.subtitle": "བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་། ཚིག་མཛོད་བཅས་ཀྱི་འབྲེལ་ཡོད་དྲ་ཚིགས་ཁག",
                 "links.item1Title": "གོང་ས་མཆོག་གི་བོད་ཡིག་དྲ་ཚིགས།",
                 "links.item1Desc": "༸གོང་ས་༸སྐྱབས་མགོན་ཆེན་པོ་མཆོག་གི་གཞུང་འབྲེལ་བོད་ཡིག་དྲ་ཚིགས།",
@@ -1950,6 +1980,10 @@
                 "game3.title": "Gedächtnistraining-Spiel",
                 "game3.desc": "Ein interaktives Gedächtnis- und Konzentrationstraining mit 14 verschiedenen Spielmodi zur Auswahl.",
                 "game3.ctaNote": "Klicken Sie hier, um das Gedächtnistraining zu spielen:",
+                "gameSudoku.badge": "Version 1 · Kostenlos",
+                "gameSudoku.title": "3-6-9 Tibetisches Sudoku",
+                "gameSudoku.desc": "Ein Denkspiel nach dem Sudoku-Prinzip zum logischen Anordnen tibetischer Zahlen und Konsonanten.",
+                "gameSudoku.ctaNote": "Klicken Sie hier, um 3-6-9 Sudoku zu spielen:",
                 "links.subtitle": "Nützliche Ressourcen für tibetische Sprache, Wörterbücher und Kultur",
                 "links.item1Title": "Offizielle tibetische Website S.H. des Dalai Lama",
                 "links.item1Desc": "Offizielle tibetischsprachige Website Seiner Heiligkeit des Dalai Lama.",
@@ -2107,6 +2141,10 @@
                 "game3.title": "Memory Strengthening Game",
                 "game3.desc": "An interactive memory and focus training game featuring 14 different game modes to choose from.",
                 "game3.ctaNote": "Click here to play the Memory Strengthening game:",
+                "gameSudoku.badge": "Version 1 · Free",
+                "gameSudoku.title": "3-6-9 Tibetan Sudoku",
+                "gameSudoku.desc": "A Sudoku-inspired logic puzzle game where you arrange Tibetan numerals and consonants without duplicates.",
+                "gameSudoku.ctaNote": "Click here to play 3-6-9 Tibetan Sudoku:",
                 "links.subtitle": "Useful resources for Tibetan language, dictionaries, and heritage",
                 "links.item1Title": "Official Tibetan Website of H.H. the Dalai Lama",
                 "links.item1Desc": "Official Tibetan-language website of His Holiness the Dalai Lama.",
