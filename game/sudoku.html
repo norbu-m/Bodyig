@@ -230,6 +230,32 @@
                     </div>
                 </div>
 
+                <!-- Floating Consonant Popup for 30x30 Expert Mode -->
+                <div id="expert-cell-popup" class="hidden fixed inset-0 z-40 bg-maroon-950/35 backdrop-blur-[1px] flex items-center justify-center p-3" onclick="if(event.target === this) closeExpertCellPopup()">
+                    <div class="bg-parchment-50 border-2 border-maroon-800 rounded-2xl shadow-2xl max-w-md w-full p-3.5 sm:p-4 animate-in fade-in zoom-in-95 duration-150">
+                        <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-parchment-300">
+                            <div class="flex items-center gap-2">
+                                <span id="expert-popup-coords" class="text-xs sm:text-sm font-extrabold text-maroon-900 tibetan-text">གསལ་བྱེད་འདེམས་སྒྲོམ།</span>
+                                <span id="expert-popup-notes-indicator" class="hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-maroon-700 text-parchment-50 tibetan-text">ཟིན་བྲིས།</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="toggleNotesMode(); updateExpertPopupHeader();" class="px-2 py-1 rounded-lg bg-parchment-200 hover:bg-parchment-300 text-maroon-900 text-[11px] font-bold tibetan-text">
+                                    ཟིན་བྲིས།
+                                </button>
+                                <button type="button" onclick="eraseCell(); closeExpertCellPopup();" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 text-[11px] font-bold tibetan-text">
+                                    བསུབ་པ།
+                                </button>
+                                <button type="button" onclick="closeExpertCellPopup()" class="w-7 h-7 rounded-lg bg-parchment-200 hover:bg-parchment-300 text-maroon-900 font-bold text-sm flex items-center justify-center">
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+                        <div id="expert-popup-grid" class="grid grid-cols-6 gap-1.5">
+                            <!-- 30 consonants generated via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Adjacent Number / Alphabet Keypad docked right next to the board -->
                 <div id="keypad-wrapper" class="tibetan-card rounded-2xl p-3 w-full max-w-[460px] sm:w-auto sm:min-w-[118px] lg:sticky lg:top-4 shrink-0 transition-all">
                     <div class="flex sm:flex-col items-center justify-between sm:justify-center mb-2 text-center">
@@ -1066,7 +1092,74 @@
                 lastHintCell = null;
             }
             renderBoard();
+
+            // In 30x30 Expert mode, clicking an editable cell opens the floating consonant selector popup
+            if (gridSize === 30 && initialGrid[r] && initialGrid[r][c] === 0) {
+                openExpertCellPopup(r, c);
+            }
         }
+
+        function updateExpertPopupHeader() {
+            const indicator = document.getElementById('expert-popup-notes-indicator');
+            if (!indicator) return;
+            if (notesMode) indicator.classList.remove('hidden');
+            else indicator.classList.add('hidden');
+        }
+
+        function openExpertCellPopup(r, c) {
+            const popup = document.getElementById('expert-cell-popup');
+            const grid = document.getElementById('expert-popup-grid');
+            const coordsEl = document.getElementById('expert-popup-coords');
+            if (!popup || !grid) return;
+
+            if (coordsEl) {
+                coordsEl.textContent = `ཐིག་ཕྲེང་ ${toTibetanNum(r + 1)} · གཞུང་ཕྲེང་ ${toTibetanNum(c + 1)} འདེམས་སྒྲོམ།`;
+            }
+            updateExpertPopupHeader();
+
+            // Count remaining occurrences for each symbol
+            const counts = Array(gridSize + 1).fill(0);
+            for (let row = 0; row < gridSize; row++) {
+                for (let col = 0; col < gridSize; col++) {
+                    const v = currentGrid[row] ? currentGrid[row][col] : 0;
+                    if (v >= 1 && v <= gridSize) counts[v]++;
+                }
+            }
+
+            grid.innerHTML = '';
+            for (let num = 1; num <= 30; num++) {
+                const rem = Math.max(0, 30 - counts[num]);
+                const grpIdx = getConsonantGroupIndex(num);
+                const style = CONSONANT_GROUP_STYLES[grpIdx];
+                const isNoteSelected = notesGrid[r] && notesGrid[r][c] && notesGrid[r][c].has(num);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `flex flex-col items-center justify-center py-1.5 px-1 rounded-xl border ${style.btnBg} ${
+                    isNoteSelected ? 'ring-2 ring-maroon-800' : ''
+                } active:scale-95 transition-all ${rem === 0 ? 'opacity-40' : ''}`;
+                btn.innerHTML = `
+                    <span class="text-base sm:text-lg font-bold ${style.text} tibetan-text leading-tight">${formatSymbol(num)}</span>
+                    <span class="text-[9px] text-stone-600 tibetan-text">${toTibetanNum(rem)}</span>
+                `;
+                btn.onclick = () => {
+                    handleNumberInput(num);
+                    if (!notesMode) {
+                        closeExpertCellPopup();
+                    } else {
+                        openExpertCellPopup(r, c);
+                    }
+                };
+                grid.appendChild(btn);
+            }
+
+            popup.classList.remove('hidden');
+        }
+
+        window.closeExpertCellPopup = function() {
+            const popup = document.getElementById('expert-cell-popup');
+            if (popup) popup.classList.add('hidden');
+        };
 
         function buildNumberPad() {
             const pad = document.getElementById('number-pad');
