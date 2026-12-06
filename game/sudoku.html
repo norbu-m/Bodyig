@@ -230,6 +230,50 @@
                     </div>
                 </div>
 
+                <!-- Floating Draggable Vertical Tool Drawer on Right Edge (for 30x30 Expert Mode) -->
+                <div id="expert-edge-drawer" style="top: 50%; transform: translateY(-50%);" class="hidden fixed right-0 z-30 flex items-center select-none touch-none">
+                    <!-- Collapsible Vertical Tool Stack -->
+                    <div id="expert-edge-tools" class="hidden flex-col gap-1.5 bg-parchment-50/95 backdrop-blur-md border-2 border-r-0 border-maroon-800 rounded-l-2xl p-2 shadow-2xl mr-0.5">
+                        <button type="button" onclick="eraseCell()" class="flex flex-col items-center justify-center gap-0.5 py-2 px-2.5 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all">
+                            <svg class="w-4 h-4 text-maroon-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                            <span class="text-[11px] font-bold tibetan-text">བསུབ་པ།</span>
+                        </button>
+
+                        <button type="button" onclick="toggleNotesMode()" id="btn-edge-notes" class="relative flex flex-col items-center justify-center gap-0.5 py-2 px-2.5 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all">
+                            <span id="edge-notes-badge" class="text-[9px] font-bold px-1 rounded-full bg-parchment-300 text-maroon-900 tibetan-text">མེད།</span>
+                            <span class="text-[11px] font-bold tibetan-text">ཟིན་བྲིས།</span>
+                        </button>
+
+                        <button type="button" onclick="useHint()" class="relative flex flex-col items-center justify-center gap-0.5 py-2 px-2.5 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all">
+                            <span id="edge-hint-count" class="text-[9px] font-bold px-1.5 rounded-full bg-saffron-400 text-maroon-950 tibetan-text">༡༥</span>
+                            <span id="edge-hint-label" class="text-[11px] font-bold tibetan-text">ལམ་སྟོན།</span>
+                        </button>
+
+                        <button type="button" onclick="validateBoard()" class="flex flex-col items-center justify-center gap-0.5 py-2 px-2.5 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all">
+                            <svg class="w-4 h-4 text-turquoise-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="text-[11px] font-bold tibetan-text">ཞིབ་བཤེར།</span>
+                        </button>
+
+                        <button type="button" onclick="togglePauseFromDrawer()" id="btn-edge-pause" class="flex flex-col items-center justify-center gap-0.5 py-2 px-2.5 bg-amber-100 hover:bg-amber-200 border border-amber-400 rounded-xl text-maroon-950 active:scale-95 transition-all">
+                            <svg class="w-4 h-4 text-maroon-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span id="edge-pause-label" class="text-[11px] font-bold tibetan-text">བར་མཚམས་བཞག</span>
+                        </button>
+                    </div>
+
+                    <!-- Draggable Tab Handle Button -->
+                    <button type="button" id="btn-edge-drawer-toggle" title="ཡར་མར་དྲུད་ནས་སྤོ་ཆོག མནན་ན་ཁ་ཕྱེ་ཐུབ།" class="flex flex-col items-center justify-center gap-1 py-3 px-2 bg-gradient-to-b from-maroon-700 to-maroon-900 hover:from-maroon-600 hover:to-maroon-800 text-parchment-50 border-2 border-r-0 border-saffron-400 rounded-l-2xl shadow-xl cursor-grab active:cursor-grabbing transition-colors">
+                        <span class="text-[10px] text-saffron-400 leading-none">⋮⋮</span>
+                        <span id="edge-drawer-arrow" class="text-xs font-bold text-saffron-400 leading-none">◀</span>
+                        <span class="text-xs font-extrabold tibetan-text [writing-mode:vertical-rl] tracking-wider py-0.5">ལག་ཆ།</span>
+                    </button>
+                </div>
+
                 <!-- Floating Consonant Popup for 30x30 Expert Mode -->
                 <div id="expert-cell-popup" class="hidden fixed inset-0 z-40 bg-maroon-950/35 backdrop-blur-[1px] flex items-center justify-center p-3" onclick="if(event.target === this) closeExpertCellPopup()">
                     <div class="bg-parchment-50 border-2 border-maroon-800 rounded-2xl shadow-2xl max-w-md w-full p-3.5 sm:p-4 animate-in fade-in zoom-in-95 duration-150">
@@ -592,6 +636,8 @@
         function updateHintDisplay() {
             const countEl = document.getElementById('hint-count');
             const labelEl = document.getElementById('hint-btn-label');
+            const edgeCountEl = document.getElementById('edge-hint-count');
+            const edgeLabelEl = document.getElementById('edge-hint-label');
             const maxBuy = DIFFICULTY_MAX_BUY_HINTS[difficulty] || 0;
 
             if (hintsRemaining > 0) {
@@ -600,18 +646,33 @@
                     countEl.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-saffron-400 text-maroon-950 tibetan-text';
                 }
                 if (labelEl) labelEl.textContent = 'ལམ་སྟོན།';
+                if (edgeCountEl) {
+                    edgeCountEl.textContent = toTibetanNum(hintsRemaining);
+                    edgeCountEl.className = 'text-[9px] font-bold px-1.5 rounded-full bg-saffron-400 text-maroon-950 tibetan-text';
+                }
+                if (edgeLabelEl) edgeLabelEl.textContent = 'ལམ་སྟོན།';
             } else if (maxBuy > 0) {
                 if (countEl) {
                     countEl.textContent = '+';
                     countEl.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-maroon-700 text-parchment-50 tibetan-text';
                 }
                 if (labelEl) labelEl.textContent = 'ལམ་སྟོན་ཉོ་བ།';
+                if (edgeCountEl) {
+                    edgeCountEl.textContent = '+';
+                    edgeCountEl.className = 'text-[9px] font-bold px-1.5 rounded-full bg-maroon-700 text-parchment-50 tibetan-text';
+                }
+                if (edgeLabelEl) edgeLabelEl.textContent = 'ལམ་སྟོན་ཉོ་བ།';
             } else {
                 if (countEl) {
                     countEl.textContent = '༠';
                     countEl.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-stone-300 text-stone-700 tibetan-text';
                 }
                 if (labelEl) labelEl.textContent = 'ལམ་སྟོན།';
+                if (edgeCountEl) {
+                    edgeCountEl.textContent = '༠';
+                    edgeCountEl.className = 'text-[9px] font-bold px-1.5 rounded-full bg-stone-300 text-stone-700 tibetan-text';
+                }
+                if (edgeLabelEl) edgeLabelEl.textContent = 'ལམ་སྟོན།';
             }
         }
 
@@ -620,6 +681,7 @@
             const btn = document.getElementById('btn-timer-mode');
             const pauseBtn = document.getElementById('btn-pause-timer');
             const pauseOverlay = document.getElementById('pause-overlay');
+            const edgePauseLabel = document.getElementById('edge-pause-label');
             if (!disp || !btn) return;
             if (!timerLimited) {
                 disp.textContent = 'ཚད་མེད།';
@@ -627,6 +689,7 @@
                 btn.textContent = 'ཚད་ཡོད་སྒྲིག་པ།';
                 if (pauseBtn) pauseBtn.classList.add('hidden');
                 if (pauseOverlay) pauseOverlay.classList.add('hidden');
+                if (edgePauseLabel) edgePauseLabel.textContent = 'བར་མཚམས་བཞག';
             } else {
                 disp.textContent = formatTimeDisplay(secondsRemaining);
                 disp.className = secondsRemaining <= 60
@@ -639,6 +702,9 @@
                     pauseBtn.className = isPaused
                         ? 'px-2 py-0.5 text-[10px] font-bold bg-turquoise-600 hover:bg-turquoise-700 text-white rounded-md transition-all tibetan-text'
                         : 'px-2 py-0.5 text-[10px] font-bold bg-amber-200 hover:bg-amber-300 text-maroon-950 border border-amber-400 rounded-md transition-all tibetan-text';
+                }
+                if (edgePauseLabel) {
+                    edgePauseLabel.textContent = isPaused ? 'མུ་མཐུད་རྩེ་བ།' : 'བར་མཚམས་བཞག';
                 }
                 if (pauseOverlay) {
                     if (isPaused) pauseOverlay.classList.remove('hidden');
@@ -672,6 +738,107 @@
             } else {
                 hideBanner();
             }
+        };
+
+        window.togglePauseFromDrawer = function() {
+            if (!gameActive) return;
+            if (!timerLimited) {
+                timerLimited = true;
+                secondsRemaining = DIFFICULTY_TIME_LIMITS[difficulty] || 3600;
+                isPaused = true;
+                startTimerLoop();
+                showBanner('དུས་ཚོད་ཚད་ཡོད་བཟོས་ནས་བར་མཚམས་བཞག་ཡོད།', 'info');
+            } else {
+                togglePauseGame();
+            }
+        };
+
+        let edgeDrawerOpen = false;
+        window.toggleExpertEdgeDrawer = function() {
+            edgeDrawerOpen = !edgeDrawerOpen;
+            const tools = document.getElementById('expert-edge-tools');
+            const arrow = document.getElementById('edge-drawer-arrow');
+            if (!tools || !arrow) return;
+            if (edgeDrawerOpen) {
+                tools.classList.remove('hidden');
+                tools.classList.add('flex');
+                arrow.textContent = '▶';
+            } else {
+                tools.classList.add('hidden');
+                tools.classList.remove('flex');
+                arrow.textContent = '◀';
+            }
+        };
+
+        function initDraggableEdgeDrawer() {
+            const drawer = document.getElementById('expert-edge-drawer');
+            const handle = document.getElementById('btn-edge-drawer-toggle');
+            if (!drawer || !handle) return;
+
+            let isDragging = false;
+            let hasMoved = false;
+            let startY = 0;
+            let startTop = 0;
+
+            function onPointerDown(e) {
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                isDragging = true;
+                hasMoved = false;
+                startY = clientY;
+                const rect = drawer.getBoundingClientRect();
+                startTop = rect.top + rect.height / 2;
+                drawer.style.transition = 'none';
+            }
+
+            function onPointerMove(e) {
+                if (!isDragging) return;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const deltaY = clientY - startY;
+                if (Math.abs(deltaY) > 6) {
+                    hasMoved = true;
+                }
+                if (hasMoved) {
+                    if (e.cancelable) e.preventDefault();
+                    const drawerH = drawer.offsetHeight || 120;
+                    const minCenter = Math.max(60, drawerH / 2 + 10);
+                    const maxCenter = Math.min(window.innerHeight - 60, window.innerHeight - drawerH / 2 - 10);
+                    const nextCenter = Math.max(minCenter, Math.min(maxCenter, startTop + deltaY));
+                    drawer.style.top = `${nextCenter}px`;
+                    drawer.style.transform = 'translateY(-50%)';
+                }
+            }
+
+            function onPointerUp() {
+                if (!isDragging) return;
+                isDragging = false;
+                drawer.style.transition = '';
+                if (!hasMoved) {
+                    toggleExpertEdgeDrawer();
+                }
+            }
+
+            handle.addEventListener('mousedown', onPointerDown);
+            window.addEventListener('mousemove', onPointerMove);
+            window.addEventListener('mouseup', onPointerUp);
+
+            handle.addEventListener('touchstart', onPointerDown, { passive: false });
+            window.addEventListener('touchmove', onPointerMove, { passive: false });
+            window.addEventListener('touchend', onPointerUp);
+        }
+
+        window.toggleExpertDockPanel = function() {
+            const panel = document.getElementById('expert-dock-panel');
+            const icon = document.getElementById('expert-dock-toggle-icon');
+            if (!panel) return;
+            const isHidden = panel.classList.toggle('hidden');
+            if (icon) {
+                if (isHidden) icon.classList.remove('rotate-180');
+                else icon.classList.add('rotate-180');
+            }
+        };
+
+        window.toggleExpertDockPause = function() {
+            togglePauseGame();
         };
 
         window.toggleTimerMode = function() {
@@ -835,12 +1002,14 @@
             const boardCol = document.getElementById('board-column');
             const controlsCol = document.getElementById('controls-column');
             const keypadWrapper = document.getElementById('keypad-wrapper');
+            const edgeDrawer = document.getElementById('expert-edge-drawer');
 
             if (diff === 'expert') {
                 gridSize = 30;
                 boxRows = 5;
                 boxCols = 6;
                 if (numSection) numSection.classList.add('hidden');
+                if (edgeDrawer) edgeDrawer.classList.remove('hidden');
                 if (subtitle) subtitle.textContent = 'གསལ་བྱེད་ ཀ་ ནས་ ཨ་ བར་སུམ་ཅུ་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།';
                 if (boardWrapper) boardWrapper.className = 'relative w-full max-w-[920px] overflow-x-auto transition-all duration-300';
                 if (workspaceGrid) workspaceGrid.className = 'grid grid-cols-1 gap-5 items-start';
@@ -852,6 +1021,7 @@
                 boxRows = 3;
                 boxCols = 3;
                 if (numSection) numSection.classList.remove('hidden');
+                if (edgeDrawer) edgeDrawer.classList.add('hidden');
                 if (subtitle) {
                     subtitle.textContent = numeralMode === 'consonants'
                         ? 'གསལ་བྱེད་ ཀ་ ནས་ ཏ་ བར་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།'
@@ -1276,15 +1446,29 @@
         function updateNotesUI() {
             const btn = document.getElementById('btn-notes');
             const badge = document.getElementById('notes-badge');
-            if (!btn || !badge) return;
-            if (notesMode) {
-                btn.className = 'relative flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-maroon-700 border border-maroon-800 rounded-xl text-parchment-50 active:scale-95 transition-all';
-                badge.textContent = 'ཡོད།';
-                badge.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-saffron-400 text-maroon-950 tibetan-text';
-            } else {
-                btn.className = 'relative flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all';
-                badge.textContent = 'མེད།';
-                badge.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-parchment-300 text-maroon-900 tibetan-text';
+            const edgeBtn = document.getElementById('btn-edge-notes');
+            const edgeBadge = document.getElementById('edge-notes-badge');
+            if (btn && badge) {
+                if (notesMode) {
+                    btn.className = 'relative flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-maroon-700 border border-maroon-800 rounded-xl text-parchment-50 active:scale-95 transition-all';
+                    badge.textContent = 'ཡོད།';
+                    badge.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-saffron-400 text-maroon-950 tibetan-text';
+                } else {
+                    btn.className = 'relative flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all';
+                    badge.textContent = 'མེད།';
+                    badge.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-parchment-300 text-maroon-900 tibetan-text';
+                }
+            }
+            if (edgeBtn && edgeBadge) {
+                if (notesMode) {
+                    edgeBtn.className = 'relative flex flex-col items-center justify-center gap-0.5 py-2 px-2.5 bg-maroon-700 border border-maroon-800 rounded-xl text-parchment-50 active:scale-95 transition-all';
+                    edgeBadge.textContent = 'ཡོད།';
+                    edgeBadge.className = 'text-[9px] font-bold px-1 rounded-full bg-saffron-400 text-maroon-950 tibetan-text';
+                } else {
+                    edgeBtn.className = 'relative flex flex-col items-center justify-center gap-0.5 py-2 px-2.5 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all';
+                    edgeBadge.textContent = 'མེད།';
+                    edgeBadge.className = 'text-[9px] font-bold px-1 rounded-full bg-parchment-300 text-maroon-900 tibetan-text';
+                }
             }
         }
 
@@ -1643,6 +1827,7 @@
 
         // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
+            initDraggableEdgeDrawer();
             setDifficulty('easy');
         });
     </script>
