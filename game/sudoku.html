@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>གསུམ་དྲུག་དགུ - བོད་ཡིག་སུ་དོ་ཀུ།</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jomolhari&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#F7F1E3',
+                            200: '#EFE3C8',
+                            300: '#E2CEA4',
+                            400: '#D1B37A',
+                        },
+                        maroon: {
+                            600: '#8A2327',
+                            700: '#6E181B',
+                            800: '#551114',
+                            900: '#3D0A0C',
+                            950: '#260506',
+                        },
+                        saffron: {
+                            400: '#F4B942',
+                            500: '#E59F1B',
+                            600: '#C8820D',
+                        },
+                        turquoise: {
+                            600: '#1D7874',
+                            700: '#145855',
+                        }
+                    },
+                    fontFamily: {
+                        tibetan: ['"Jomolhari"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Jomolhari', 'Inter', serif;
+            background-color: #F3EAD8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(110, 24, 27, 0.06) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(229, 159, 27, 0.08) 0px, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238a2327' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: #260506;
+            min-height: 100vh;
+        }
+
+        .tibetan-text {
+            font-family: 'Jomolhari', serif;
+            line-height: 1.5;
+        }
+
+        /* Traditional Tibetan Brocade Border Card */
+        .tibetan-card {
+            background: rgba(253, 251, 247, 0.94);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E2CEA4;
+            box-shadow: 0 10px 25px -5px rgba(61, 10, 12, 0.08), 0 4px 10px -3px rgba(61, 10, 12, 0.04);
+        }
+
+        /* Sudoku Grid */
+        .sudoku-grid {
+            display: grid;
+            grid-template-columns: repeat(9, minmax(0, 1fr));
+            border: 3px solid #551114;
+            background-color: #551114;
+            gap: 1px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 16px 35px -8px rgba(61, 10, 12, 0.25), 0 0 0 4px #E2CEA4;
+        }
+
+        .sudoku-cell {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.12s ease;
+        }
+
+        .border-right-thick {
+            border-right: 2.5px solid #551114 !important;
+        }
+        .border-bottom-thick {
+            border-bottom: 2.5px solid #551114 !important;
+        }
+
+        /* 30x30 Expert Keypad responsive grid */
+        .expert-keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 0.35rem;
+        }
+        @media (min-width: 640px) {
+            .expert-keypad-grid {
+                grid-template-columns: repeat(10, minmax(0, 1fr));
+                gap: 0.4rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .expert-keypad-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.35rem;
+            }
+        }
+
+        .notes-grid {
+            display: grid;
+            width: 100%;
+            height: 100%;
+            padding: 1px;
+        }
+
+        .note-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            color: #6B5B53;
+            font-weight: 500;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+        .error-shake {
+            animation: shake 0.25s ease-in-out;
+        }
+
+        @keyframes hintPop {
+            0% { transform: scale(1.35); box-shadow: 0 0 0 4px #E59F1B; }
+            60% { transform: scale(1.08); box-shadow: 0 0 14px 3px rgba(229, 159, 27, 0.75); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 159, 27, 0); }
+        }
+        .hint-highlight-cell {
+            animation: hintPop 0.9s ease-out;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="py-4 px-3 sm:px-6 lg:px-8 flex flex-col items-center justify-between">
+
+    <div class="w-full max-w-6xl mx-auto flex flex-col gap-5">
+        
+        <!-- Ornate Top Header Bar -->
+        <header class="tibetan-card rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-b-2 border-b-saffron-500">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div>
+                    <div class="flex items-center justify-center sm:justify-start gap-2">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-maroon-900 tracking-wide tibetan-text">གསུམ་དྲུག་དགུ</h1>
+                        <span class="px-2 py-0.5 text-[11px] font-bold bg-saffron-400/25 text-maroon-800 border border-saffron-500/40 rounded-full tibetan-text">བོད་ཡིག་སུ་དོ་ཀུ།</span>
+                    </div>
+                    <p id="header-subtitle" class="text-xs sm:text-sm text-stone-600 tibetan-text mt-0.5">
+                        ཨང་ཀི་ ༡ ནས་ ༩ བར་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Game Stats Pill -->
+            <div class="flex items-center gap-3 sm:gap-5 bg-parchment-100/90 border border-parchment-300 px-4 py-2 rounded-xl shadow-inner">
+                <div class="flex flex-col items-center">
+                    <span class="text-[11px] text-stone-500 tibetan-text">བསགས་སྐར།</span>
+                    <span id="points-display" class="text-sm sm:text-base font-extrabold text-saffron-600 tibetan-text">༠</span>
+                </div>
+                <div class="h-7 w-px bg-parchment-300"></div>
+                <div class="flex flex-col items-center">
+                    <span class="text-[11px] text-stone-500 tibetan-text">ནོར་འཁྲུལ།</span>
+                    <span id="mistakes-display" class="text-sm sm:text-base font-bold text-maroon-800 tibetan-text">༠</span>
+                </div>
+                <div class="h-7 w-px bg-parchment-300"></div>
+                <div class="flex flex-col items-center">
+                    <span class="text-[11px] text-stone-500 tibetan-text">དུས་ཚོད།</span>
+                    <div class="flex items-center gap-1.5">
+                        <span id="timer-display" class="text-sm sm:text-base font-bold text-turquoise-700 tibetan-text">ཚད་མེད།</span>
+                        <button onclick="togglePauseGame()" id="btn-pause-timer" class="hidden px-2 py-0.5 text-[10px] font-bold bg-amber-200 hover:bg-amber-300 text-maroon-950 border border-amber-400 rounded-md transition-all tibetan-text" title="དུས་ཚོད་བར་མཚམས་འཇོག་པ།">
+                            བར་མཚམས་བཞག
+                        </button>
+                        <button onclick="toggleTimerMode()" id="btn-timer-mode" class="px-1.5 py-0.5 text-[10px] font-bold bg-parchment-200 hover:bg-saffron-400/40 text-maroon-900 border border-parchment-300 rounded-md transition-all tibetan-text" title="དུས་ཚོད་ཚད་ཡོད་དང་མེད་བརྗེ་སྒྱུར།">
+                            ཚད་ཡོད་སྒྲིག་པ།
+                        </button>
+                    </div>
+                </div>
+                <div class="h-7 w-px bg-parchment-300"></div>
+                <button onclick="startNewGame()" class="px-3 py-1.5 bg-gradient-to-r from-maroon-700 to-maroon-800 hover:from-maroon-600 hover:to-maroon-700 text-parchment-50 text-xs sm:text-sm font-semibold rounded-lg shadow-sm active:scale-95 transition-all tibetan-text flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-saffron-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>རྩེད་མོ་གསར་པ།</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Status Alert Banner -->
+        <div id="status-banner" class="hidden px-4 py-2.5 rounded-xl border text-center text-xs sm:text-sm font-semibold shadow-sm transition-all tibetan-text"></div>
+
+        <!-- Main Split Workspace: Left Board + Adjacent Keypad, Right Control Studio -->
+        <main id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            
+            <!-- Left / Center: Sudoku Board + Adjacent Keypad -->
+            <div id="board-column" class="lg:col-span-8 flex flex-col sm:flex-row items-center sm:items-start justify-center gap-3 sm:gap-4 w-full">
+                <div id="board-wrapper" class="relative w-full max-w-[460px] sm:max-w-[500px] transition-all duration-300">
+                    <div id="sudoku-board" class="sudoku-grid" role="grid" aria-label="སུ་དོ་ཀུ་རེའུ་མིག">
+                        <!-- Cells generated via JavaScript -->
+                    </div>
+                    <!-- Pause Overlay -->
+                    <div id="pause-overlay" class="hidden absolute inset-0 z-20 rounded-xl bg-parchment-100/95 backdrop-blur-md border-2 border-maroon-800 flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                        <div class="text-4xl mb-2">⏸️</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-maroon-900 mb-1.5 tibetan-text">ངལ་གསོ་བཞིན་པ།</h3>
+                        <p class="text-xs sm:text-sm text-stone-700 mb-4 tibetan-text">དུས་ཚོད་བར་མཚམས་བཞག་ཡོད། གྲ་སྒྲིག་ཚར་དུས་མུ་མཐུད་རྩེ་རོགས།</p>
+                        <button onclick="togglePauseGame()" class="px-5 py-2.5 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-parchment-50 font-bold text-sm shadow-md active:scale-95 transition-all tibetan-text">
+                            མུ་མཐུད་རྩེ་བ།
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Adjacent Number / Alphabet Keypad docked right next to the board -->
+                <div id="keypad-wrapper" class="tibetan-card rounded-2xl p-3 w-full max-w-[460px] sm:w-auto sm:min-w-[118px] lg:sticky lg:top-4 shrink-0 transition-all">
+                    <div class="flex sm:flex-col items-center justify-between sm:justify-center mb-2 text-center">
+                        <span class="text-xs font-bold text-maroon-800 tibetan-text">ཨང་ཀིའམ་གསལ་བྱེད།</span>
+                        <span class="text-[10px] text-stone-500 tibetan-text">འོག་གྲངས་ནི་ལྷག་མ།</span>
+                    </div>
+                    <div id="number-pad" class="grid grid-cols-9 sm:grid-cols-2 gap-1.5">
+                        <!-- Buttons generated via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Control Studio (Difficulty, Script Mode, Tools, Rules) -->
+            <div id="controls-column" class="lg:col-span-4 flex flex-col gap-4 w-full max-w-[520px] mx-auto lg:max-w-none">
+                
+                <!-- Card 1: Mode & Difficulty Settings -->
+                <div class="tibetan-card rounded-2xl p-4 flex flex-col gap-3.5">
+                    <div>
+                        <span class="text-xs font-bold text-maroon-800 uppercase tracking-wider block mb-1.5 tibetan-text">༡. དཀའ་ཚད་རིམ་པ་འདེམས་ས།</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-parchment-200/70 p-1.5 rounded-xl" role="group" aria-label="དཀའ་ཚད་འདེམས་ས།">
+                            <button onclick="setDifficulty('easy')" id="btn-diff-easy" class="diff-btn px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all tibetan-text">
+                                སླ་པོ།
+                            </button>
+                            <button onclick="setDifficulty('medium')" id="btn-diff-medium" class="diff-btn px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all tibetan-text">
+                                འབྲིང་བ།
+                            </button>
+                            <button onclick="setDifficulty('hard')" id="btn-diff-hard" class="diff-btn px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all tibetan-text">
+                                དཀའ་པོ།
+                            </button>
+                            <button onclick="setDifficulty('expert')" id="btn-diff-expert" class="diff-btn px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all tibetan-text">
+                                དཀའ་ཁག་ཅན།
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="numeral-toggle-section">
+                        <span class="text-xs font-bold text-maroon-800 uppercase tracking-wider block mb-1.5 tibetan-text">༢. ཡིག་འབྲུའི་རྣམ་པ་འདེམས་ས།</span>
+                        <div id="numeral-toggle-group" class="grid grid-cols-3 gap-1.5 bg-parchment-200/70 p-1.5 rounded-xl" role="group" aria-label="ཨང་ཀིའི་གདམ་ཀ">
+                            <button onclick="setNumeralMode('tibetan')" id="btn-num-tibetan" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-maroon-700 text-parchment-50 shadow-xs transition-all tibetan-text">
+                                བོད་ཨང་ (༡-༩)
+                            </button>
+                            <button onclick="setNumeralMode('english')" id="btn-num-english" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-parchment-300/60 transition-all tibetan-text">
+                                དབྱིན་ཨང་ (1-9)
+                            </button>
+                            <button onclick="setNumeralMode('consonants')" id="btn-num-consonants" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-parchment-300/60 transition-all tibetan-text">
+                                གསལ་བྱེད། (ཀ-ཏ)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Action Tools -->
+                <div class="tibetan-card rounded-2xl p-3.5">
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="eraseCell()" class="flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all">
+                            <svg class="w-5 h-5 text-maroon-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                            <span class="text-xs font-semibold tibetan-text">བསུབ་པ།</span>
+                        </button>
+
+                        <button onclick="toggleNotesMode()" id="btn-notes" class="relative flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all">
+                            <span id="notes-badge" class="absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-parchment-300 text-maroon-900 tibetan-text">མེད།</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                            </svg>
+                            <span class="text-xs font-semibold tibetan-text">ཟིན་བྲིས།</span>
+                        </button>
+
+                        <button onclick="useHint()" class="relative flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all">
+                            <span id="hint-count" class="absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-saffron-400 text-maroon-950 tibetan-text">༣</span>
+                            <svg class="w-5 h-5 text-saffron-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            </svg>
+                            <span id="hint-btn-label" class="text-xs font-semibold tibetan-text">ལམ་སྟོན།</span>
+                        </button>
+
+                        <button onclick="validateBoard()" class="flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all">
+                            <svg class="w-5 h-5 text-turquoise-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="text-xs font-semibold tibetan-text">ཞིབ་བཤེར།</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Number / Alphabet Keypad -->
+                <div id="keypad-wrapper" class="tibetan-card rounded-2xl p-3.5 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-maroon-800 tibetan-text">༣. ཨང་ཀིའམ་གསལ་བྱེད་འདེམས་ས།</span>
+                        <span class="text-[11px] text-stone-500 tibetan-text">འོག་གི་གྲངས་ཀ་ནི་ལྷག་མའི་གྲངས་ཡིན།</span>
+                    </div>
+                    <div id="number-pad" class="grid grid-cols-9 gap-1.5 sm:gap-2">
+                        <!-- Buttons generated via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Card 3: Collapsible Rules / Guide -->
+                <div class="tibetan-card rounded-2xl p-3.5">
+                    <button onclick="toggleRules()" class="w-full flex items-center justify-between text-left text-xs sm:text-sm font-bold text-maroon-900 tibetan-text">
+                        <span>༣. རྩེད་མོའི་སྒྲིག་གཞི་དང་ལམ་སྟོན།</span>
+                        <svg id="rules-chevron" class="w-4 h-4 text-maroon-700 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div id="rules-content" class="hidden mt-2.5 pt-2.5 border-t border-parchment-200 text-xs text-stone-700 space-y-1.5 tibetan-text">
+                        <p>• འཕྲེད་ཐིག་དང་། གཞུང་ཐིག སྡེ་ཚན་ཆུང་བ་རེ་རེའི་ནང་ཨང་ཀིའམ་གསལ་བྱེད་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།</p>
+                        <p>• སླ་པོ་རྩེས་ཚར་ན་སྐར་གྲངས་ ༡༠ དང་། འབྲིང་བར་ ༢༠། དཀའ་པོར་ ༣༠། དཀའ་ཁག་ཅན་ལ་ ༥༠ བཅས་གསོག་ཐུབ།</p>
+                        <p>• ཐོག་མའི་ལམ་སྟོན་རྫོགས་ཚེ་རང་གི་བསགས་སྐར་སྤྱད་དེ་ལམ་སྟོན་ཉོ་ཆོག (ལམ་སྟོན་ ༡ ལ་སྐར་གྲངས་ ༡)</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Victory / Game Over Modal -->
+    <div id="game-modal" class="hidden fixed inset-0 z-50 bg-maroon-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-parchment-50 border-2 border-saffron-500 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl transform transition-all">
+            <div id="modal-icon" class="text-5xl mb-3">🎉</div>
+            <h2 id="modal-title" class="text-2xl font-extrabold text-maroon-900 mb-2 tibetan-text">བཀྲ་ཤིས་བདེ་ལེགས།</h2>
+            <p id="modal-desc" class="text-xs sm:text-sm text-stone-700 mb-5 tibetan-text"></p>
+            <div class="flex flex-col gap-2">
+                <button onclick="closeGameModal(); startNewGame();" class="w-full py-2.5 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-parchment-50 font-bold text-sm shadow-md active:scale-95 transition-all tibetan-text">
+                    རྩེད་མོ་གསར་པ་རྩེ་བ།
+                </button>
+                <button onclick="closeGameModal()" class="w-full py-2 rounded-xl border border-parchment-300 bg-parchment-100 hover:bg-parchment-200 text-maroon-900 font-semibold text-xs tibetan-text">
+                    སྒོ་རྒྱག་པ།
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy Hints Modal (བསགས་སྐར་སྤྱད་དེ་ལམ་སྟོན་ཉོ་ས།) -->
+    <div id="buy-hints-modal" class="hidden fixed inset-0 z-50 bg-maroon-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-parchment-50 border-2 border-saffron-500 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl transform transition-all">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-saffron-400/20 border border-saffron-500/40 flex items-center justify-center text-3xl">
+                💡
+            </div>
+            <h3 class="text-xl font-extrabold text-maroon-900 mb-1 tibetan-text">བསགས་སྐར་སྤྱད་དེ་ལམ་སྟོན་ཉོ་བ།</h3>
+            <p id="buy-hints-modal-desc" class="text-xs sm:text-sm text-stone-700 mb-3 tibetan-text">
+                ཐོག་མའི་ལམ་སྟོན་རྫོགས་འདུག རང་གི་བསགས་པའི་སྐར་གྲངས་སྤྱད་དེ་ལམ་སྟོན་ཉོ་རོགས།
+            </p>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-4 rounded-full bg-saffron-400/25 border border-saffron-500/50 text-maroon-900 text-xs sm:text-sm font-bold tibetan-text">
+                <span>ད་ལྟའི་བསགས་སྐར།:</span>
+                <span id="modal-points-balance" class="text-base font-extrabold text-maroon-950">༠</span>
+            </div>
+
+            <!-- Interactive Slider & Selector for 1 to Max (5 / 8 / 15) -->
+            <div class="bg-parchment-100 border border-parchment-300 rounded-2xl p-4 mb-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs sm:text-sm font-bold text-maroon-900 tibetan-text">ལམ་སྟོན་གྲངས་འབོར་འདེམས་ས།</span>
+                    <span id="buy-hint-selected-label" class="text-sm sm:text-base font-extrabold text-maroon-800 tibetan-text">ལམ་སྟོན་ ༡ ཐེངས། (སྐར་གྲངས་ ༡)</span>
+                </div>
+                <div class="flex items-center gap-3 my-3">
+                    <button type="button" onclick="adjustBuyHintCount(-1)" class="w-9 h-9 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-maroon-900 font-bold text-lg flex items-center justify-center active:scale-95 transition-all">−</button>
+                    <input type="range" id="buy-hint-slider" min="1" max="5" value="1" oninput="onBuyHintSliderChange(this.value)" class="w-full accent-maroon-700 cursor-pointer">
+                    <button type="button" onclick="adjustBuyHintCount(1)" class="w-9 h-9 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-maroon-900 font-bold text-lg flex items-center justify-center active:scale-95 transition-all">+</button>
+                </div>
+                <div id="buy-hint-quick-pills" class="flex flex-wrap justify-center gap-1.5 mt-2">
+                    <!-- Quick pill buttons generated dynamically based on difficulty max -->
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <button onclick="confirmBuySelectedHints()" class="w-full py-3 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-parchment-50 font-bold text-sm sm:text-base shadow-md active:scale-98 transition-all tibetan-text">
+                    ཉོ་བ།
+                </button>
+                <button onclick="closeBuyHintsModal()" class="w-full px-4 py-2 rounded-xl border border-parchment-300 bg-parchment-100 hover:bg-parchment-200 text-maroon-900 text-xs sm:text-sm font-semibold transition-all tibetan-text">
+                    སྒོ་རྒྱག་པ། (རྩེད་མོ་རྩེས་ནས་སྐར་གྲངས་གསོག་པ།)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Insufficient / Zero Points Prompt Modal -->
+    <div id="insufficient-points-modal" class="hidden fixed inset-0 z-50 bg-maroon-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-parchment-50 border-2 border-saffron-500 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl transform transition-all">
+            <div id="insufficient-modal-icon" class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-3xl">
+                🙏
+            </div>
+            <h3 id="insufficient-modal-title" class="text-xl font-extrabold text-maroon-900 mb-2 tibetan-text">བསགས་སྐར་མི་འདང་བ།</h3>
+            <p id="insufficient-modal-desc" class="text-sm sm:text-base text-stone-800 leading-relaxed mb-5 tibetan-text"></p>
+            <div id="insufficient-modal-actions" class="flex flex-col gap-2.5">
+                <!-- Action buttons generated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tibetan & English digits and consonants
+        const TIBETAN_DIGITS = ['༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
+        const ENGLISH_DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        const TIBETAN_9_CONSONANTS = ['ཀ', 'ཁ', 'ག', 'ང', 'ཅ', 'ཆ', 'ཇ', 'ཉ', 'ཏ'];
+        const TIBETAN_30_CONSONANTS = [
+            'ཀ', 'ཁ', 'ག', 'ང', 'ཅ', 'ཆ', 'ཇ', 'ཉ', 'ཏ', 'ཐ',
+            'ད', 'ན', 'པ', 'ཕ', 'བ', 'མ', 'ཙ', 'ཚ', 'ཛ', 'ཝ',
+            'ཞ', 'ཟ', 'འ', 'ཡ', 'ར', 'ལ', 'ཤ', 'ས', 'ཧ', 'ཨ'
+        ];
+
+        const DIFFICULTY_LABELS = {
+            easy: 'སླ་པོ།',
+            medium: 'འབྲིང་བ།',
+            hard: 'དཀའ་པོ།',
+            expert: 'དཀའ་ཁག་ཅན།'
+        };
+
+        const DIFFICULTY_HOLES = {
+            easy: 34,
+            medium: 44,
+            hard: 53,
+            expert: 360
+        };
+
+        const DIFFICULTY_TIME_LIMITS = {
+            easy: 600,
+            medium: 900,
+            hard: 1200,
+            expert: 3600
+        };
+
+        const DIFFICULTY_REWARDS = {
+            easy: 10,
+            medium: 20,
+            hard: 30,
+            expert: 50
+        };
+
+        const DIFFICULTY_INITIAL_HINTS = {
+            easy: 3,
+            medium: 5,
+            hard: 8,
+            expert: 15
+        };
+
+        const DIFFICULTY_MAX_BUY_HINTS = {
+            easy: 0,
+            medium: 5,
+            hard: 8,
+            expert: 15
+        };
+
+        // Pastel color palettes for 30x30 Expert mode consonant groups
+        const CONSONANT_GROUP_STYLES = [
+            { bg: 'bg-rose-50', text: 'text-rose-900', btnBg: 'bg-rose-100/80 hover:bg-rose-200/80 border-rose-300' },     // ཀ ཁ ག ང
+            { bg: 'bg-amber-50', text: 'text-amber-900', btnBg: 'bg-amber-100/80 hover:bg-amber-200/80 border-amber-300' }, // ཅ ཆ ཇ ཉ
+            { bg: 'bg-emerald-50', text: 'text-emerald-900', btnBg: 'bg-emerald-100/80 hover:bg-emerald-200/80 border-emerald-300' }, // ཏ ཐ ད ན
+            { bg: 'bg-sky-50', text: 'text-sky-900', btnBg: 'bg-sky-100/80 hover:bg-sky-200/80 border-sky-300' },         // པ ཕ བ མ
+            { bg: 'bg-violet-50', text: 'text-violet-900', btnBg: 'bg-violet-100/80 hover:bg-violet-200/80 border-violet-300' }, // ཙ ཚ ཛ ཝ
+            { bg: 'bg-orange-50', text: 'text-orange-900', btnBg: 'bg-orange-100/80 hover:bg-orange-200/80 border-orange-300' }, // ཞ ཟ འ ཡ
+            { bg: 'bg-teal-50', text: 'text-teal-900', btnBg: 'bg-teal-100/80 hover:bg-teal-200/80 border-teal-300' },     // ར ལ ཤ ས
+            { bg: 'bg-fuchsia-50', text: 'text-fuchsia-900', btnBg: 'bg-fuchsia-100/80 hover:bg-fuchsia-200/80 border-fuchsia-300' } // ཧ ཨ
+        ];
+
+        function getConsonantGroupIndex(val) {
+            if (val <= 4) return 0;
+            if (val <= 8) return 1;
+            if (val <= 12) return 2;
+            if (val <= 16) return 3;
+            if (val <= 20) return 4;
+            if (val <= 24) return 5;
+            if (val <= 28) return 6;
+            return 7;
+        }
+
+        // Game state
+        let difficulty = 'easy';
+        let numeralMode = 'tibetan'; // 'tibetan' | 'english' | 'consonants'
+        let gridSize = 9;
+        let boxRows = 3;
+        let boxCols = 3;
+
+        let solutionGrid = [];
+        let initialGrid = [];
+        let currentGrid = [];
+        let notesGrid = [];
+
+        let selectedCell = null; // { r, c }
+        let lastHintCell = null; // { r, c } tracks the newly hinted cell for prominent visual highlight
+        let notesMode = false;
+        let mistakesCount = 0;
+        let hintsRemaining = 3;
+        let accumulatedPoints = 0;
+        let selectedBuyHintCount = 1;
+        let gameActive = true;
+
+        // Per-difficulty saved progress & points earned while away
+        const savedGamesByDifficulty = {};
+        let earnedPointsWhileAway = false;
+        let lastEarnedPointsAmount = 0;
+
+        // Timer state
+        let timerLimited = false;
+        let isPaused = false;
+        let secondsRemaining = 600;
+        let timerInterval = null;
+
+        // Helpers
+        function toTibetanNum(num) {
+            const map = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
+            return String(num).split('').map(ch => (ch >= '0' && ch <= '9') ? map[parseInt(ch, 10)] : ch).join('');
+        }
+
+        function formatSymbol(val) {
+            if (!val || val < 1) return '';
+            if (gridSize === 30) {
+                return TIBETAN_30_CONSONANTS[val - 1] || '';
+            }
+            if (numeralMode === 'english') return ENGLISH_DIGITS[val - 1] || '';
+            if (numeralMode === 'consonants') return TIBETAN_9_CONSONANTS[val - 1] || '';
+            return TIBETAN_DIGITS[val - 1] || '';
+        }
+
+        function formatTimeDisplay(sec) {
+            const s = Math.max(0, sec);
+            const mins = Math.floor(s / 60);
+            const secs = s % 60;
+            const mm = String(mins).padStart(2, '0');
+            const ss = String(secs).padStart(2, '0');
+            return `${toTibetanNum(mm)}:${toTibetanNum(ss)}`;
+        }
+
+        function updatePointsDisplay() {
+            const el = document.getElementById('points-display');
+            if (el) el.textContent = toTibetanNum(accumulatedPoints);
+            const modalBal = document.getElementById('modal-points-balance');
+            if (modalBal) modalBal.textContent = toTibetanNum(accumulatedPoints);
+        }
+
+        function updateMistakeDisplay() {
+            const el = document.getElementById('mistakes-display');
+            if (el) el.textContent = toTibetanNum(mistakesCount);
+        }
+
+        function updateHintDisplay() {
+            const countEl = document.getElementById('hint-count');
+            const labelEl = document.getElementById('hint-btn-label');
+            const maxBuy = DIFFICULTY_MAX_BUY_HINTS[difficulty] || 0;
+
+            if (hintsRemaining > 0) {
+                if (countEl) {
+                    countEl.textContent = toTibetanNum(hintsRemaining);
+                    countEl.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-saffron-400 text-maroon-950 tibetan-text';
+                }
+                if (labelEl) labelEl.textContent = 'ལམ་སྟོན།';
+            } else if (maxBuy > 0) {
+                if (countEl) {
+                    countEl.textContent = '+';
+                    countEl.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-maroon-700 text-parchment-50 tibetan-text';
+                }
+                if (labelEl) labelEl.textContent = 'ལམ་སྟོན་ཉོ་བ།';
+            } else {
+                if (countEl) {
+                    countEl.textContent = '༠';
+                    countEl.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-stone-300 text-stone-700 tibetan-text';
+                }
+                if (labelEl) labelEl.textContent = 'ལམ་སྟོན།';
+            }
+        }
+
+        function updateTimerDisplay() {
+            const disp = document.getElementById('timer-display');
+            const btn = document.getElementById('btn-timer-mode');
+            const pauseBtn = document.getElementById('btn-pause-timer');
+            const pauseOverlay = document.getElementById('pause-overlay');
+            if (!disp || !btn) return;
+            if (!timerLimited) {
+                disp.textContent = 'ཚད་མེད།';
+                disp.className = 'text-sm sm:text-base font-bold text-turquoise-700 tibetan-text';
+                btn.textContent = 'ཚད་ཡོད་སྒྲིག་པ།';
+                if (pauseBtn) pauseBtn.classList.add('hidden');
+                if (pauseOverlay) pauseOverlay.classList.add('hidden');
+            } else {
+                disp.textContent = formatTimeDisplay(secondsRemaining);
+                disp.className = secondsRemaining <= 60
+                    ? 'text-sm sm:text-base font-bold text-red-700 animate-pulse tibetan-text'
+                    : 'text-sm sm:text-base font-bold text-maroon-800 tibetan-text';
+                btn.textContent = 'ཚད་མེད་སྒྲིག་པ།';
+                if (pauseBtn) {
+                    pauseBtn.classList.remove('hidden');
+                    pauseBtn.textContent = isPaused ? 'མུ་མཐུད་རྩེ་བ།' : 'བར་མཚམས་བཞག';
+                    pauseBtn.className = isPaused
+                        ? 'px-2 py-0.5 text-[10px] font-bold bg-turquoise-600 hover:bg-turquoise-700 text-white rounded-md transition-all tibetan-text'
+                        : 'px-2 py-0.5 text-[10px] font-bold bg-amber-200 hover:bg-amber-300 text-maroon-950 border border-amber-400 rounded-md transition-all tibetan-text';
+                }
+                if (pauseOverlay) {
+                    if (isPaused) pauseOverlay.classList.remove('hidden');
+                    else pauseOverlay.classList.add('hidden');
+                }
+            }
+        }
+
+        function startTimerLoop() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            if (!timerLimited) return;
+            timerInterval = setInterval(() => {
+                if (!gameActive || !timerLimited || isPaused) return;
+                secondsRemaining--;
+                updateTimerDisplay();
+                if (secondsRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    gameActive = false;
+                    showGameModal('⏰', 'དུས་ཚོད་རྫོགས་སོང་།', 'དུས་ཚོད་ཀྱི་ཚད་བཀག་རྫོགས་ཟིན་པས་རྩེད་མོ་གསར་པ་ཞིག་འགོ་འཛུགས་རོགས།');
+                }
+            }, 1000);
+        }
+
+        window.togglePauseGame = function() {
+            if (!timerLimited || !gameActive) return;
+            isPaused = !isPaused;
+            updateTimerDisplay();
+            if (isPaused) {
+                showBanner('དུས་ཚོད་བར་མཚམས་བཞག་ཡོད།', 'info');
+            } else {
+                hideBanner();
+            }
+        };
+
+        window.toggleTimerMode = function() {
+            timerLimited = !timerLimited;
+            isPaused = false;
+            if (timerLimited) {
+                secondsRemaining = DIFFICULTY_TIME_LIMITS[difficulty] || 600;
+                startTimerLoop();
+                showBanner('དུས་ཚོད་ཚད་ཡོད་ལ་བསྒྱུར་ཟིན།', 'info');
+            } else {
+                if (timerInterval) clearInterval(timerInterval);
+                updateTimerDisplay();
+                showBanner('དུས་ཚོད་ཚད་མེད་ལ་བསྒྱུར་ཟིན།', 'info');
+            }
+        };
+
+        // Sudoku Puzzle Generation (9x9 & 30x30)
+        function shuffleArray(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function generateSolved9x9() {
+            const board = Array.from({ length: 9 }, () => Array(9).fill(0));
+            function isValid(r, c, num) {
+                for (let i = 0; i < 9; i++) {
+                    if (board[r][i] === num || board[i][c] === num) return false;
+                }
+                const br = Math.floor(r / 3) * 3;
+                const bc = Math.floor(c / 3) * 3;
+                for (let i = 0; i < 3; i++) {
+                    for (let j = 0; j < 3; j++) {
+                        if (board[br + i][bc + j] === num) return false;
+                    }
+                }
+                return true;
+            }
+            function solve(pos) {
+                if (pos === 81) return true;
+                const r = Math.floor(pos / 9);
+                const c = pos % 9;
+                const nums = shuffleArray([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+                for (const num of nums) {
+                    if (isValid(r, c, num)) {
+                        board[r][c] = num;
+                        if (solve(pos + 1)) return true;
+                        board[r][c] = 0;
+                    }
+                }
+                return false;
+            }
+            solve(0);
+            return board;
+        }
+
+        function generateSolved30x30() {
+            // 30x30 grid with 5x6 boxes (6 bands of 5 rows, 5 stacks of 6 cols)
+            const N = 30;
+            const R = 5; // boxRows
+            const C = 6; // boxCols
+            const symbols = shuffleArray(Array.from({ length: N }, (_, i) => i + 1));
+
+            // Canonical shift formula: (r * C + Math.floor(r / R) + c) % N
+            let grid = Array.from({ length: N }, (_, r) =>
+                Array.from({ length: N }, (_, c) => symbols[(r * C + Math.floor(r / R) + c) % N])
+            );
+
+            // Permute rows within each 5-row band
+            const rowPerm = [];
+            for (let b = 0; b < C; b++) {
+                const rows = shuffleArray([0, 1, 2, 3, 4].map(i => b * R + i));
+                rowPerm.push(...rows);
+            }
+            // Permute bands
+            const bandOrder = shuffleArray([0, 1, 2, 3, 4, 5]);
+            const finalRowOrder = [];
+            for (const b of bandOrder) {
+                for (let i = 0; i < R; i++) {
+                    finalRowOrder.push(rowPerm[b * R + i]);
+                }
+            }
+
+            // Permute cols within each 6-col stack
+            const colPerm = [];
+            for (let s = 0; s < R; s++) {
+                const cols = shuffleArray([0, 1, 2, 3, 4, 5].map(i => s * C + i));
+                colPerm.push(...cols);
+            }
+            const stackOrder = shuffleArray([0, 1, 2, 3, 4]);
+            const finalColOrder = [];
+            for (const s of stackOrder) {
+                for (let i = 0; i < C; i++) {
+                    finalColOrder.push(colPerm[s * C + i]);
+                }
+            }
+
+            const shuffledGrid = Array.from({ length: N }, (_, r) =>
+                Array.from({ length: N }, (_, c) => grid[finalRowOrder[r]][finalColOrder[c]])
+            );
+            return shuffledGrid;
+        }
+
+        function createPuzzleFromSolution(sol, holes) {
+            const N = sol.length;
+            const puzzle = sol.map(row => row.slice());
+            const coords = [];
+            for (let r = 0; r < N; r++) {
+                for (let c = 0; c < N; c++) {
+                    coords.push([r, c]);
+                }
+            }
+            const shuffled = shuffleArray(coords);
+            const count = Math.min(holes, shuffled.length - N);
+            for (let i = 0; i < count; i++) {
+                const [r, c] = shuffled[i];
+                puzzle[r][c] = 0;
+            }
+            return puzzle;
+        }
+
+        // Difficulty & Mode Controls
+        function saveCurrentGameState() {
+            if (!gameActive || !currentGrid || currentGrid.length !== gridSize) return;
+            savedGamesByDifficulty[difficulty] = {
+                solutionGrid: solutionGrid.map(r => r.slice()),
+                initialGrid: initialGrid.map(r => r.slice()),
+                currentGrid: currentGrid.map(r => r.slice()),
+                notesGrid: notesGrid.map(row => row.map(s => new Set(s))),
+                selectedCell: selectedCell ? { ...selectedCell } : null,
+                lastHintCell: lastHintCell ? { ...lastHintCell } : null,
+                notesMode,
+                mistakesCount,
+                hintsRemaining,
+                gameActive,
+                timerLimited,
+                secondsRemaining,
+                autoPausedOnSwitch: timerLimited ? true : false
+            };
+        }
+
+        function applyDifficultyLayout(diff) {
+            // Update difficulty button styles
+            ['easy', 'medium', 'hard', 'expert'].forEach(d => {
+                const btn = document.getElementById(`btn-diff-${d}`);
+                if (!btn) return;
+                if (d === diff) {
+                    btn.className = 'diff-btn px-2 py-2 rounded-lg text-xs sm:text-sm font-bold bg-maroon-700 text-parchment-50 shadow-xs transition-all tibetan-text';
+                } else {
+                    btn.className = 'diff-btn px-2 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-parchment-300/60 transition-all tibetan-text';
+                }
+            });
+
+            const numSection = document.getElementById('numeral-toggle-section');
+            const subtitle = document.getElementById('header-subtitle');
+            const boardWrapper = document.getElementById('board-wrapper');
+            const workspaceGrid = document.getElementById('workspace-grid');
+            const boardCol = document.getElementById('board-column');
+            const controlsCol = document.getElementById('controls-column');
+            const keypadWrapper = document.getElementById('keypad-wrapper');
+
+            if (diff === 'expert') {
+                gridSize = 30;
+                boxRows = 5;
+                boxCols = 6;
+                if (numSection) numSection.classList.add('hidden');
+                if (subtitle) subtitle.textContent = 'གསལ་བྱེད་ ཀ་ ནས་ ཨ་ བར་སུམ་ཅུ་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།';
+                if (boardWrapper) boardWrapper.className = 'relative w-full max-w-[920px] overflow-x-auto transition-all duration-300';
+                if (workspaceGrid) workspaceGrid.className = 'grid grid-cols-1 gap-5 items-start';
+                if (boardCol) boardCol.className = 'w-full flex flex-col lg:flex-row items-center lg:items-start justify-center gap-3 sm:gap-4';
+                if (keypadWrapper) keypadWrapper.className = 'tibetan-card rounded-2xl p-3 w-full max-w-[920px] lg:w-auto lg:min-w-[168px] lg:sticky lg:top-4 shrink-0 transition-all';
+                if (controlsCol) controlsCol.className = 'w-full max-w-[920px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-4';
+            } else {
+                gridSize = 9;
+                boxRows = 3;
+                boxCols = 3;
+                if (numSection) numSection.classList.remove('hidden');
+                if (subtitle) {
+                    subtitle.textContent = numeralMode === 'consonants'
+                        ? 'གསལ་བྱེད་ ཀ་ ནས་ ཏ་ བར་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།'
+                        : 'ཨང་ཀི་ ༡ ནས་ ༩ བར་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།';
+                }
+                if (boardWrapper) boardWrapper.className = 'relative w-full max-w-[460px] sm:max-w-[500px] transition-all duration-300';
+                if (workspaceGrid) workspaceGrid.className = 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-start';
+                if (boardCol) boardCol.className = 'lg:col-span-8 flex flex-col sm:flex-row items-center sm:items-start justify-center gap-3 sm:gap-4 w-full';
+                if (keypadWrapper) keypadWrapper.className = 'tibetan-card rounded-2xl p-3 w-full max-w-[460px] sm:w-auto sm:min-w-[118px] lg:sticky lg:top-4 shrink-0 transition-all';
+                if (controlsCol) controlsCol.className = 'lg:col-span-4 flex flex-col gap-4 w-full max-w-[520px] mx-auto lg:max-w-none';
+            }
+        }
+
+        window.setDifficulty = function(diff) {
+            if (!DIFFICULTY_HOLES[diff]) return;
+            const prevDiff = difficulty;
+
+            // Automatically save & pause current game if switching to another difficulty while active
+            if (prevDiff && prevDiff !== diff && gameActive) {
+                saveCurrentGameState();
+                if (timerInterval) clearInterval(timerInterval);
+            }
+
+            difficulty = diff;
+            applyDifficultyLayout(diff);
+
+            // Check if there is an unfinished saved game for the target difficulty
+            const saved = savedGamesByDifficulty[diff];
+            if (saved && saved.gameActive) {
+                solutionGrid = saved.solutionGrid.map(r => r.slice());
+                initialGrid = saved.initialGrid.map(r => r.slice());
+                currentGrid = saved.currentGrid.map(r => r.slice());
+                notesGrid = saved.notesGrid.map(row => row.map(s => new Set(s)));
+                selectedCell = saved.selectedCell ? { ...saved.selectedCell } : null;
+                lastHintCell = saved.lastHintCell ? { ...saved.lastHintCell } : null;
+                notesMode = saved.notesMode;
+                mistakesCount = saved.mistakesCount;
+                hintsRemaining = saved.hintsRemaining;
+                gameActive = true;
+                timerLimited = saved.timerLimited;
+                secondsRemaining = saved.secondsRemaining;
+                // Keep paused if timerLimited was active so user can resume cleanly, or resume directly
+                isPaused = false;
+
+                startTimerLoop();
+                updateNotesUI();
+                updateMistakeDisplay();
+                updateHintDisplay();
+                updatePointsDisplay();
+                renderBoard();
+                buildNumberPad();
+
+                if ((diff === 'expert' || diff === 'hard') && earnedPointsWhileAway) {
+                    const earnedText = toTibetanNum(lastEarnedPointsAmount);
+                    const totalText = toTibetanNum(accumulatedPoints);
+                    earnedPointsWhileAway = false;
+                    lastEarnedPointsAmount = 0;
+                    showBanner(
+                        `🎉 བཀྲ་ཤིས་བདེ་ལེགས་དང་དགའ་བསུ་ཞུ། ཁྱེད་ཀྱིས་སྐར་གྲངས་ ${earnedText} བསགས་ནས་「${DIFFICULTY_LABELS[diff]}」ལ་ཕྱིར་ཕེབས་པར་དགའ་བསུ་ཞུ། (བསགས་སྐར་བསྡོམས།: ${totalText}) རྩེད་མོ་མུ་མཐུད་རྩེ་རོགས།`,
+                        'success'
+                    );
+                } else {
+                    showBanner(
+                        `「${DIFFICULTY_LABELS[diff]}」རིམ་པར་ཕྱིར་ཕེབས་པར་དགའ་བསུ་ཞུ། སྔོན་གྱི་རྩེད་མོ་མུ་མཐུད་རྩེ་ཆོག`,
+                        'info'
+                    );
+                }
+                return;
+            }
+
+            startNewGame();
+        };
+
+        window.setNumeralMode = function(mode) {
+            if (gridSize === 30) return;
+            numeralMode = mode;
+            ['tibetan', 'english', 'consonants'].forEach(m => {
+                const btn = document.getElementById(`btn-num-${m}`);
+                if (!btn) return;
+                if (m === mode) {
+                    btn.className = 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-maroon-700 text-parchment-50 shadow-xs transition-all tibetan-text';
+                } else {
+                    btn.className = 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-stone-700 hover:bg-parchment-300/60 transition-all tibetan-text';
+                }
+            });
+            const subtitle = document.getElementById('header-subtitle');
+            if (subtitle) {
+                subtitle.textContent = mode === 'consonants'
+                    ? 'གསལ་བྱེད་ ཀ་ ནས་ ཏ་ བར་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།'
+                    : 'ཨང་ཀི་ ༡ ནས་ ༩ བར་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།';
+            }
+            renderBoard();
+            buildNumberPad();
+        };
+
+        window.startNewGame = function() {
+            hideBanner();
+            closeGameModal();
+            delete savedGamesByDifficulty[difficulty];
+
+            solutionGrid = gridSize === 30 ? generateSolved30x30() : generateSolved9x9();
+            initialGrid = createPuzzleFromSolution(solutionGrid, DIFFICULTY_HOLES[difficulty] || 34);
+            currentGrid = initialGrid.map(row => row.slice());
+            notesGrid = Array.from({ length: gridSize }, () =>
+                Array.from({ length: gridSize }, () => new Set())
+            );
+
+            selectedCell = null;
+            lastHintCell = null;
+            notesMode = false;
+            isPaused = false;
+            mistakesCount = 0;
+            hintsRemaining = DIFFICULTY_INITIAL_HINTS[difficulty] || 3;
+            gameActive = true;
+
+            secondsRemaining = DIFFICULTY_TIME_LIMITS[difficulty] || 600;
+            startTimerLoop();
+
+            updateNotesUI();
+            updateMistakeDisplay();
+            updateHintDisplay();
+            updatePointsDisplay();
+            renderBoard();
+            buildNumberPad();
+        };
+
+        // Board & Keypad Rendering
+        function renderBoard() {
+            const boardEl = document.getElementById('sudoku-board');
+            if (!boardEl || !currentGrid || currentGrid.length !== gridSize) return;
+
+            boardEl.innerHTML = '';
+            boardEl.style.gridTemplateColumns = `repeat(${gridSize}, minmax(0, 1fr))`;
+            if (gridSize === 30) {
+                boardEl.style.minWidth = '880px';
+            } else {
+                boardEl.style.minWidth = '';
+            }
+
+            const selR = selectedCell ? selectedCell.r : -1;
+            const selC = selectedCell ? selectedCell.c : -1;
+            const hintR = lastHintCell ? lastHintCell.r : -1;
+            const hintC = lastHintCell ? lastHintCell.c : -1;
+            const selVal = (selR >= 0 && selC >= 0 && currentGrid[selR]) ? currentGrid[selR][selC] : 0;
+            const selBoxR = selR >= 0 ? Math.floor(selR / boxRows) : -1;
+            const selBoxC = selC >= 0 ? Math.floor(selC / boxCols) : -1;
+
+            for (let r = 0; r < gridSize; r++) {
+                for (let c = 0; c < gridSize; c++) {
+                    const cell = document.createElement('div');
+                    const val = currentGrid[r][c];
+                    const isInitial = initialGrid[r][c] !== 0;
+                    const isSelected = r === selR && c === selC;
+                    const isHinted = r === hintR && c === hintC;
+                    const bR = Math.floor(r / boxRows);
+                    const bC = Math.floor(c / boxCols);
+                    const isSameGroup = selR >= 0 && (r === selR || c === selC || (bR === selBoxR && bC === selBoxC));
+                    const isSameValue = selVal !== 0 && val === selVal;
+
+                    let bgClass = 'bg-parchment-50 hover:bg-parchment-200/70';
+                    if (gridSize === 30) {
+                        // Alternating box shading + consonant family tint
+                        const altBox = (bR + bC) % 2 === 1;
+                        if (val !== 0) {
+                            const grpIdx = getConsonantGroupIndex(val);
+                            bgClass = CONSONANT_GROUP_STYLES[grpIdx].bg;
+                        } else {
+                            bgClass = altBox ? 'bg-parchment-100/95' : 'bg-parchment-50';
+                        }
+                    }
+
+                    if (isHinted) {
+                        bgClass = 'bg-gradient-to-br from-amber-300 via-yellow-200 to-saffron-400 ring-2 ring-inset ring-maroon-800 hint-highlight-cell';
+                    } else if (isSelected && isSameValue) {
+                        bgClass = 'bg-yellow-300 ring-2 ring-inset ring-red-700';
+                    } else if (isSelected) {
+                        bgClass = 'bg-amber-200 ring-2 ring-inset ring-maroon-800';
+                    } else if (isSameValue) {
+                        bgClass = 'bg-yellow-200 ring-1 ring-inset ring-amber-400';
+                    } else if (isSameGroup) {
+                        bgClass = gridSize === 30 ? 'bg-amber-100/80' : 'bg-parchment-200';
+                    }
+
+                    const rightThick = ((c + 1) % boxCols === 0 && c !== gridSize - 1) ? 'border-right-thick' : '';
+                    const bottomThick = ((r + 1) % boxRows === 0 && r !== gridSize - 1) ? 'border-bottom-thick' : '';
+
+                    cell.className = `sudoku-cell ${bgClass} ${rightThick} ${bottomThick}`;
+                    cell.setAttribute('role', 'gridcell');
+                    cell.onclick = () => selectCell(r, c);
+
+                    if (val !== 0) {
+                        const span = document.createElement('span');
+                        span.textContent = formatSymbol(val);
+                        const isWrong = !isInitial && solutionGrid[r] && solutionGrid[r][c] !== val;
+
+                        if (isHinted) {
+                            span.className = gridSize === 30
+                                ? 'text-sm sm:text-base font-black text-red-700 drop-shadow-xs tibetan-text leading-none'
+                                : 'text-lg sm:text-2xl font-black text-red-700 drop-shadow-xs tibetan-text';
+                        } else if (isSameValue) {
+                            span.className = gridSize === 30
+                                ? 'text-sm sm:text-base font-black text-red-600 tibetan-text leading-none'
+                                : 'text-base sm:text-xl font-black text-red-600 tibetan-text';
+                        } else if (gridSize === 30) {
+                            const grpIdx = getConsonantGroupIndex(val);
+                            const grpText = CONSONANT_GROUP_STYLES[grpIdx].text;
+                            span.className = `text-sm sm:text-base font-bold tibetan-text leading-none ${
+                                isWrong ? 'text-red-600 underline' : isInitial ? grpText : 'text-maroon-900'
+                            }`;
+                        } else {
+                            span.className = `text-base sm:text-xl font-bold tibetan-text ${
+                                isWrong ? 'text-red-600' : isInitial ? 'text-stone-900' : 'text-teal-800'
+                            }`;
+                        }
+                        cell.appendChild(span);
+                    } else if (notesGrid[r] && notesGrid[r][c] && notesGrid[r][c].size > 0) {
+                        const notesContainer = document.createElement('div');
+                        notesContainer.className = 'notes-grid';
+                        notesContainer.style.gridTemplateColumns = gridSize === 30 ? 'repeat(6, 1fr)' : 'repeat(3, 1fr)';
+                        for (let n = 1; n <= gridSize; n++) {
+                            const nItem = document.createElement('span');
+                            nItem.className = gridSize === 30 ? 'note-item text-[6px]' : 'note-item text-[8px] sm:text-[9px]';
+                            nItem.textContent = notesGrid[r][c].has(n) ? formatSymbol(n) : '';
+                            notesContainer.appendChild(nItem);
+                        }
+                        cell.appendChild(notesContainer);
+                    }
+
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function selectCell(r, c) {
+            if (!gameActive || isPaused) return;
+            selectedCell = { r, c };
+            if (lastHintCell && (lastHintCell.r !== r || lastHintCell.c !== c)) {
+                lastHintCell = null;
+            }
+            renderBoard();
+        }
+
+        function buildNumberPad() {
+            const pad = document.getElementById('number-pad');
+            if (!pad) return;
+            pad.innerHTML = '';
+
+            if (gridSize === 30) {
+                pad.className = 'expert-keypad-grid';
+            } else {
+                pad.className = 'grid grid-cols-9 sm:grid-cols-2 gap-1.5';
+            }
+
+            // Count remaining occurrences for each symbol
+            const counts = Array(gridSize + 1).fill(0);
+            for (let r = 0; r < gridSize; r++) {
+                for (let c = 0; c < gridSize; c++) {
+                    const v = currentGrid[r] ? currentGrid[r][c] : 0;
+                    if (v >= 1 && v <= gridSize) counts[v]++;
+                }
+            }
+
+            for (let num = 1; num <= gridSize; num++) {
+                const rem = Math.max(0, gridSize - counts[num]);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => handleNumberInput(num);
+
+                if (gridSize === 30) {
+                    const grpIdx = getConsonantGroupIndex(num);
+                    const style = CONSONANT_GROUP_STYLES[grpIdx];
+                    btn.className = `flex flex-col items-center justify-center py-2 px-1 rounded-xl border ${style.btnBg} active:scale-95 transition-all ${rem === 0 ? 'opacity-40' : ''}`;
+                    btn.innerHTML = `
+                        <span class="text-base sm:text-lg font-bold ${style.text} tibetan-text leading-tight">${formatSymbol(num)}</span>
+                        <span class="text-[10px] text-stone-600 tibetan-text">${toTibetanNum(rem)}</span>
+                    `;
+                } else {
+                    btn.className = `flex flex-col items-center justify-center py-2 px-1 rounded-xl border border-parchment-300 bg-parchment-100 hover:bg-saffron-400/30 active:scale-95 transition-all ${rem === 0 ? 'opacity-40' : ''}`;
+                    btn.innerHTML = `
+                        <span class="text-base sm:text-lg font-bold text-maroon-900 tibetan-text leading-tight">${formatSymbol(num)}</span>
+                        <span class="text-[10px] text-stone-500 tibetan-text">${toTibetanNum(rem)}</span>
+                    `;
+                }
+                pad.appendChild(btn);
+            }
+        }
+
+        function handleNumberInput(num) {
+            if (!gameActive || isPaused || !selectedCell) {
+                if (gameActive && !isPaused && !selectedCell) {
+                    showBanner('ཐོག་མར་རེའུ་མིག་ནང་གི་སྟོང་ཆ་ཞིག་འདེམས་རོགས།', 'info');
+                }
+                return;
+            }
+            const { r, c } = selectedCell;
+            if (!currentGrid[r] || initialGrid[r][c] !== 0) {
+                showBanner('གཏན་འཁེལ་ཟིན་པའི་ཨང་གྲངས་ལ་བསྒྱུར་བཅོས་བྱེད་མི་ཐུབ།', 'info');
+                return;
+            }
+
+            if (notesMode) {
+                if (currentGrid[r][c] !== 0) currentGrid[r][c] = 0;
+                if (notesGrid[r][c].has(num)) {
+                    notesGrid[r][c].delete(num);
+                } else {
+                    notesGrid[r][c].add(num);
+                }
+                renderBoard();
+                return;
+            }
+
+            currentGrid[r][c] = num;
+            notesGrid[r][c].clear();
+
+            if (solutionGrid[r][c] !== num) {
+                mistakesCount++;
+                updateMistakeDisplay();
+                showBanner('ནོར་འཁྲུལ་བྱུང་འདུག ཡང་བསྐྱར་བསམ་བློ་ཐོངས་དང་།', 'error');
+            } else {
+                hideBanner();
+                // Remove matching note in same row/col/box
+                const bR = Math.floor(r / boxRows) * boxRows;
+                const bC = Math.floor(c / boxCols) * boxCols;
+                for (let i = 0; i < gridSize; i++) {
+                    notesGrid[r][i].delete(num);
+                    notesGrid[i][c].delete(num);
+                }
+                for (let i = 0; i < boxRows; i++) {
+                    for (let j = 0; j < boxCols; j++) {
+                        notesGrid[bR + i][bC + j].delete(num);
+                    }
+                }
+            }
+
+            renderBoard();
+            buildNumberPad();
+            checkVictory();
+        }
+
+        window.eraseCell = function() {
+            if (!gameActive || isPaused || !selectedCell) return;
+            const { r, c } = selectedCell;
+            if (!currentGrid[r] || initialGrid[r][c] !== 0) return;
+            currentGrid[r][c] = 0;
+            notesGrid[r][c].clear();
+            renderBoard();
+            buildNumberPad();
+        };
+
+        window.toggleNotesMode = function() {
+            notesMode = !notesMode;
+            updateNotesUI();
+        };
+
+        function updateNotesUI() {
+            const btn = document.getElementById('btn-notes');
+            const badge = document.getElementById('notes-badge');
+            if (!btn || !badge) return;
+            if (notesMode) {
+                btn.className = 'relative flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-maroon-700 border border-maroon-800 rounded-xl text-parchment-50 active:scale-95 transition-all';
+                badge.textContent = 'ཡོད།';
+                badge.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-saffron-400 text-maroon-950 tibetan-text';
+            } else {
+                btn.className = 'relative flex flex-col items-center justify-center gap-1 py-2.5 px-2 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all';
+                badge.textContent = 'མེད།';
+                badge.className = 'absolute top-1 right-1.5 text-[10px] font-bold px-1.5 rounded-full bg-parchment-300 text-maroon-900 tibetan-text';
+            }
+        }
+
+        window.useHint = function() {
+            if (!gameActive || isPaused) return;
+
+            if (hintsRemaining <= 0) {
+                const maxBuy = DIFFICULTY_MAX_BUY_HINTS[difficulty] || 0;
+                if (maxBuy > 0) {
+                    openBuyHintsModal();
+                } else {
+                    showBanner('སླ་པོའི་རིམ་པའི་ལམ་སྟོན་རྫོགས་ཟིན།', 'info');
+                }
+                return;
+            }
+
+            // Pick selected cell if empty/wrong, otherwise pick first empty/wrong cell
+            let target = null;
+            if (selectedCell) {
+                const { r, c } = selectedCell;
+                if (currentGrid[r] && currentGrid[r][c] !== solutionGrid[r][c]) {
+                    target = { r, c };
+                }
+            }
+            if (!target) {
+                const candidates = [];
+                for (let r = 0; r < gridSize; r++) {
+                    for (let c = 0; c < gridSize; c++) {
+                        if (currentGrid[r][c] !== solutionGrid[r][c]) {
+                            candidates.push({ r, c });
+                        }
+                    }
+                }
+                if (candidates.length === 0) return;
+                target = candidates[Math.floor(Math.random() * candidates.length)];
+            }
+
+            const { r, c } = target;
+            const hintVal = solutionGrid[r][c];
+            currentGrid[r][c] = hintVal;
+            initialGrid[r][c] = hintVal;
+            notesGrid[r][c].clear();
+            selectedCell = { r, c };
+            lastHintCell = { r, c };
+            hintsRemaining--;
+
+            updateHintDisplay();
+            renderBoard();
+            buildNumberPad();
+            showBanner(`ལམ་སྟོན།: ཐིག་ཕྲེང་ ${toTibetanNum(r + 1)} དང་གཞུང་ཕྲེང་ ${toTibetanNum(c + 1)} ནང་「${formatSymbol(hintVal)}」བཀོད་ཡོད།`, 'success');
+            checkVictory();
+        };
+
+        window.validateBoard = function() {
+            if (!gameActive || !currentGrid || currentGrid.length !== gridSize) return;
+            let wrongCount = 0;
+            let emptyCount = 0;
+            for (let r = 0; r < gridSize; r++) {
+                for (let c = 0; c < gridSize; c++) {
+                    if (currentGrid[r][c] === 0) emptyCount++;
+                    else if (currentGrid[r][c] !== solutionGrid[r][c]) wrongCount++;
+                }
+            }
+            if (wrongCount > 0) {
+                showBanner(`ད་ལྟ་ནོར་འཁྲུལ་ ${toTibetanNum(wrongCount)} འདུག ཡང་བསྐྱར་ཞིབ་བཤེར་གནང་རོགས།`, 'error');
+            } else if (emptyCount > 0) {
+                showBanner(`ད་བར་བྲིས་པ་ཚང་མ་འགྲིག་འདུག སྟོང་ཆ་ ${toTibetanNum(emptyCount)} ལྷག་འདུག`, 'success');
+            } else {
+                checkVictory();
+            }
+        };
+
+        function checkVictory() {
+            if (!currentGrid || currentGrid.length !== gridSize) return;
+            for (let r = 0; r < gridSize; r++) {
+                for (let c = 0; c < gridSize; c++) {
+                    if (currentGrid[r][c] !== solutionGrid[r][c]) return;
+                }
+            }
+            gameActive = false;
+            delete savedGamesByDifficulty[difficulty];
+            if (timerInterval) clearInterval(timerInterval);
+            const reward = DIFFICULTY_REWARDS[difficulty] || 10;
+            accumulatedPoints += reward;
+            if (difficulty !== 'expert') {
+                earnedPointsWhileAway = true;
+                lastEarnedPointsAmount += reward;
+            }
+            updatePointsDisplay();
+            showGameModal(
+                '🎉',
+                'བཀྲ་ཤིས་བདེ་ལེགས།',
+                `ཁྱེད་ཀྱིས་「${DIFFICULTY_LABELS[difficulty]}」རིམ་པའི་གསུམ་དྲུག་དགུ་ལེགས་པར་བསྒྲིགས་ཚར་བས་བསགས་སྐར་ ${toTibetanNum(reward)} ཐོབ་སོང་།`
+            );
+        }
+
+        // Buy Hints Slider & Modal Controls
+        function updateBuyHintSelectionUI() {
+            const maxBuy = DIFFICULTY_MAX_BUY_HINTS[difficulty] || 5;
+            const slider = document.getElementById('buy-hint-slider');
+            const label = document.getElementById('buy-hint-selected-label');
+            if (slider) {
+                slider.min = 1;
+                slider.max = maxBuy;
+                slider.value = selectedBuyHintCount;
+            }
+            if (label) {
+                const tibCount = toTibetanNum(selectedBuyHintCount);
+                label.textContent = `ལམ་སྟོན་ ${tibCount} ཐེངས། (སྐར་གྲངས་ ${tibCount})`;
+            }
+            const pills = document.querySelectorAll('#buy-hint-quick-pills button');
+            pills.forEach(btn => {
+                const v = parseInt(btn.getAttribute('data-val'), 10);
+                if (v === selectedBuyHintCount) {
+                    btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-maroon-700 text-parchment-50 shadow-xs transition-all tibetan-text';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-parchment-200 hover:bg-parchment-300 text-maroon-900 transition-all tibetan-text';
+                }
+            });
+        }
+
+        window.onBuyHintSliderChange = function(val) {
+            selectedBuyHintCount = parseInt(val, 10) || 1;
+            updateBuyHintSelectionUI();
+        };
+
+        window.adjustBuyHintCount = function(delta) {
+            const maxBuy = DIFFICULTY_MAX_BUY_HINTS[difficulty] || 5;
+            selectedBuyHintCount = Math.max(1, Math.min(maxBuy, selectedBuyHintCount + delta));
+            updateBuyHintSelectionUI();
+        };
+
+        window.selectBuyHintPreset = function(val) {
+            const maxBuy = DIFFICULTY_MAX_BUY_HINTS[difficulty] || 5;
+            selectedBuyHintCount = Math.max(1, Math.min(maxBuy, val));
+            updateBuyHintSelectionUI();
+        };
+
+        window.openBuyHintsModal = function() {
+            const maxBuy = DIFFICULTY_MAX_BUY_HINTS[difficulty] || 5;
+            updatePointsDisplay();
+
+            // Check if user has 0 accumulated points
+            if (accumulatedPoints <= 0) {
+                showInsufficientPointsModal(
+                    '🙏',
+                    'བསགས་སྐར་མི་འདུག',
+                    'དགོངས་དག་ཁྱོད་ལ་སྐར་མ་མི་འདུག་པས་སྐར་མ་བསགས་ནས་ཡང་བསྐྱར་ཉོ་བ་ཕེབས་ཤོག',
+                    [
+                        {
+                            label: 'ཕྱིར་ལོག་པ། (སྐར་གྲངས་གསོག་པ།)',
+                            primary: true,
+                            onClick: () => closeInsufficientPointsModal()
+                        }
+                    ]
+                );
+                return;
+            }
+
+            selectedBuyHintCount = 1;
+            const pillsContainer = document.getElementById('buy-hint-quick-pills');
+            if (pillsContainer) {
+                pillsContainer.innerHTML = '';
+                const presets = Array.from({ length: maxBuy }, (_, i) => i + 1);
+                presets.forEach(v => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('data-val', v);
+                    btn.textContent = toTibetanNum(v);
+                    btn.onclick = () => selectBuyHintPreset(v);
+                    pillsContainer.appendChild(btn);
+                });
+            }
+
+            const descEl = document.getElementById('buy-hints-modal-desc');
+            if (descEl) {
+                descEl.textContent = `「${DIFFICULTY_LABELS[difficulty]}」རིམ་པའི་ཐོག་མའི་ལམ་སྟོན་རྫོགས་འདུག རང་གི་བསགས་སྐར་སྤྱད་དེ་ལམ་སྟོན་ ༡ ནས་ ${toTibetanNum(maxBuy)} བར་གང་འདོད་ཉོ་ཆོག (ལམ་སྟོན་ ༡ ལ་སྐར་གྲངས་ ༡)`;
+            }
+
+            updateBuyHintSelectionUI();
+            const modal = document.getElementById('buy-hints-modal');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.closeBuyHintsModal = function() {
+            const modal = document.getElementById('buy-hints-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.confirmBuySelectedHints = function() {
+            const count = selectedBuyHintCount;
+            const cost = count;
+
+            if (accumulatedPoints <= 0) {
+                closeBuyHintsModal();
+                showInsufficientPointsModal(
+                    '🙏',
+                    'བསགས་སྐར་མི་འདུག',
+                    'དགོངས་དག་ཁྱོད་ལ་སྐར་མ་མི་འདུག་པས་སྐར་མ་བསགས་ནས་ཡང་བསྐྱར་ཉོ་བ་ཕེབས་ཤོག',
+                    [
+                        {
+                            label: 'ཕྱིར་ལོག་པ།',
+                            primary: true,
+                            onClick: () => closeInsufficientPointsModal()
+                        }
+                    ]
+                );
+                return;
+            }
+
+            if (accumulatedPoints < cost) {
+                const available = accumulatedPoints;
+                const tibAvail = toTibetanNum(available);
+                closeBuyHintsModal();
+                showInsufficientPointsModal(
+                    '⚖️',
+                    'བསགས་སྐར་མི་འདང་བ།',
+                    `ཁྱོད་ལ་སྐར་གྲངས་ ${tibAvail} ལས་མི་འདུག་པས་སྐར་གྲངས་ ${tibAvail} དེ་ཉོའམ་ཡང་ན་སྐར་གྲངས་གསོག་ག་ཕེབས་ཀྱི་ཡིན།`,
+                    [
+                        {
+                            label: `སྐར་གྲངས་ ${tibAvail} དེ་ཉོ་བ། (ལམ་སྟོན་ ${tibAvail} ཐེངས།)`,
+                            primary: true,
+                            onClick: () => {
+                                closeInsufficientPointsModal();
+                                executeHintPurchase(available);
+                            }
+                        },
+                        {
+                            label: 'སྐར་གྲངས་གསོག་ག་ཕེབས་པ།',
+                            primary: false,
+                            onClick: () => closeInsufficientPointsModal()
+                        }
+                    ]
+                );
+                return;
+            }
+
+            executeHintPurchase(count);
+        };
+
+        function executeHintPurchase(count) {
+            if (count <= 0 || accumulatedPoints < count) return;
+            accumulatedPoints -= count;
+            hintsRemaining += count;
+            updatePointsDisplay();
+            updateHintDisplay();
+            closeBuyHintsModal();
+            showBanner(`བསགས་སྐར་ ${toTibetanNum(count)} སྤྱད་དེ་ལམ་སྟོན་ ${toTibetanNum(count)} ཐེངས་ཉོས་ཟིན།`, 'success');
+        }
+
+        function showInsufficientPointsModal(icon, title, desc, actions) {
+            const modal = document.getElementById('insufficient-points-modal');
+            const iconEl = document.getElementById('insufficient-modal-icon');
+            const titleEl = document.getElementById('insufficient-modal-title');
+            const descEl = document.getElementById('insufficient-modal-desc');
+            const actionsEl = document.getElementById('insufficient-modal-actions');
+
+            if (iconEl) iconEl.textContent = icon;
+            if (titleEl) titleEl.textContent = title;
+            if (descEl) descEl.textContent = desc;
+            if (actionsEl) {
+                actionsEl.innerHTML = '';
+                actions.forEach(act => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = act.label;
+                    btn.className = act.primary
+                        ? 'w-full py-2.5 px-4 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-parchment-50 font-bold text-xs sm:text-sm shadow-md active:scale-95 transition-all tibetan-text'
+                        : 'w-full py-2.5 px-4 rounded-xl border border-parchment-300 bg-parchment-100 hover:bg-parchment-200 text-maroon-900 font-semibold text-xs sm:text-sm active:scale-95 transition-all tibetan-text';
+                    btn.onclick = act.onClick;
+                    actionsEl.appendChild(btn);
+                });
+            }
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        window.closeInsufficientPointsModal = function() {
+            const modal = document.getElementById('insufficient-points-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        let bannerTimeout = null;
+        function showBanner(msg, type = 'info') {
+            const banner = document.getElementById('status-banner');
+            if (!banner) return;
+            banner.textContent = msg;
+            banner.classList.remove('hidden', 'bg-red-50', 'border-red-300', 'text-red-800', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'bg-amber-50', 'border-amber-300', 'text-amber-900');
+            if (type === 'error') {
+                banner.classList.add('bg-red-50', 'border-red-300', 'text-red-800');
+            } else if (type === 'success') {
+                banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+            } else {
+                banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+            }
+            if (bannerTimeout) clearTimeout(bannerTimeout);
+            bannerTimeout = setTimeout(() => hideBanner(), 4500);
+        }
+
+        function hideBanner() {
+            const banner = document.getElementById('status-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function showGameModal(icon, title, desc) {
+            const modal = document.getElementById('game-modal');
+            const iconEl = document.getElementById('modal-icon');
+            const titleEl = document.getElementById('modal-title');
+            const descEl = document.getElementById('modal-desc');
+            if (iconEl) iconEl.textContent = icon;
+            if (titleEl) titleEl.textContent = title;
+            if (descEl) descEl.textContent = desc;
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        window.closeGameModal = function() {
+            const modal = document.getElementById('game-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.toggleRules = function() {
+            const content = document.getElementById('rules-content');
+            const chevron = document.getElementById('rules-chevron');
+            if (!content) return;
+            content.classList.toggle('hidden');
+            if (chevron) chevron.classList.toggle('rotate-180');
+        };
+
+        // Keyboard input support
+        document.addEventListener('keydown', (e) => {
+            if (!gameActive || isPaused || !selectedCell) return;
+            const { r, c } = selectedCell;
+            if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                selectCell((r - 1 + gridSize) % gridSize, c);
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                selectCell((r + 1) % gridSize, c);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                selectCell(r, (c - 1 + gridSize) % gridSize);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                selectCell(r, (c + 1) % gridSize);
+            } else if (e.key === 'Backspace' || e.key === 'Delete') {
+                eraseCell();
+            } else if (e.key >= '1' && e.key <= '9' && gridSize === 9) {
+                handleNumberInput(parseInt(e.key, 10));
+            } else if (TIBETAN_DIGITS.includes(e.key) && gridSize === 9) {
+                handleNumberInput(TIBETAN_DIGITS.indexOf(e.key) + 1);
+            } else if (gridSize === 9 && TIBETAN_9_CONSONANTS.includes(e.key)) {
+                handleNumberInput(TIBETAN_9_CONSONANTS.indexOf(e.key) + 1);
+            } else if (gridSize === 30 && TIBETAN_30_CONSONANTS.includes(e.key)) {
+                handleNumberInput(TIBETAN_30_CONSONANTS.indexOf(e.key) + 1);
+            }
+        });
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            setDifficulty('easy');
+        });
+    </script>
+</body>
+</html>
