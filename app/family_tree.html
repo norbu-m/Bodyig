@@ -1,0 +1,3036 @@
+<!DOCTYPE html>
+<html lang="bo" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ཁྱིམ་རྒྱུད་རི་མོ། • Familienstammbaum • Tibetan Family Tree</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Jomolhari (Tibetan) & Inter (German / English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jomolhari&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        lungta: {
+                            blue: '#1D4ED8',
+                            white: '#F8FAFC',
+                            red: '#B91C1C',
+                            green: '#15803D',
+                            yellow: '#D97706'
+                        },
+                        tibetan: {
+                            maroon: '#7A1C1C',
+                            darkMaroon: '#541111',
+                            gold: '#D97706',
+                            lightGold: '#FEF3C7',
+                            parchment: '#FAF8F5',
+                            cardBg: '#FFFFFF',
+                            slate: '#1E293B',
+                            muted: '#64748B',
+                            border: '#E2DDD5'
+                        }
+                    },
+                    fontFamily: {
+                        jomolhari: ['"Jomolhari"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --font-scale: 1;
+        }
+        body {
+            font-family: 'Jomolhari', 'Inter', serif;
+            line-height: 2.05;
+            background-color: #FAF8F5;
+            color: #1E293B;
+            overflow: hidden;
+            user-select: none;
+            font-size: calc(16px * var(--font-scale));
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        body.dark-mode {
+            background-color: #0F172A;
+            color: #F1F5F9;
+        }
+
+        .font-bo {
+            font-family: 'Jomolhari', serif;
+            line-height: 2.1;
+        }
+
+        .font-latin {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.45;
+        }
+
+        input, textarea, select, button {
+            line-height: 1.9 !important;
+        }
+
+        .parchment-bg {
+            background-color: #FAF8F5;
+            background-image: radial-gradient(#DED8CE 0.85px, transparent 0.85px);
+            background-size: 22px 22px;
+        }
+        body.dark-mode .parchment-bg {
+            background-color: #0F172A;
+            background-image: radial-gradient(#1E293B 1px, transparent 1px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D97706;
+            border-radius: 3px;
+        }
+
+        .tree-node-card {
+            transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, opacity 0.25s ease, border-color 0.22s ease;
+            cursor: pointer;
+        }
+        .tree-node-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -6px rgba(29, 78, 216, 0.16);
+        }
+        .tree-node-selected {
+            border-color: #1D4ED8 !important;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.35), 0 12px 24px -6px rgba(29, 78, 216, 0.2) !important;
+        }
+        .tree-node-me {
+            border-color: #15803D !important;
+            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.35), 0 12px 24px -6px rgba(21, 128, 61, 0.22) !important;
+        }
+        .tree-node-traced {
+            border-color: #D97706 !important;
+            background: linear-gradient(135deg, #FFFDF7 0%, #FEF3C7 100%) !important;
+            box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.5), 0 14px 28px -6px rgba(185, 28, 28, 0.28) !important;
+            z-index: 15;
+        }
+        body.dark-mode .tree-node-traced {
+            background: linear-gradient(135deg, #451A03 0%, #78350F 100%) !important;
+        }
+        .tree-node-traced-origin {
+            border-color: #B91C1C !important;
+            box-shadow: 0 0 0 5px rgba(185, 28, 28, 0.45), 0 16px 32px -6px rgba(185, 28, 28, 0.35) !important;
+            animation: originPulse 2s infinite;
+        }
+        .tree-node-dimmed {
+            opacity: 0.26;
+            filter: grayscale(45%);
+        }
+
+        @keyframes originPulse {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(217, 119, 6, 0.25); }
+        }
+
+        @keyframes pinBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .map-pin-active {
+            animation: pinBounce 1.4s infinite ease-in-out;
+        }
+
+        @media print {
+            body {
+                overflow: visible !important;
+                background: white !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #canvas-container {
+                position: static !important;
+                width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            #tree-transform-layer {
+                transform: scale(0.68) translate(15px, 15px) !important;
+            }
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col">
+
+    <!-- 5 Traditional Tibetan Prayer Flag Colors Top Bar -->
+    <div class="no-print w-full h-2.5 flex shrink-0 z-40 shadow-xs" title="དར་ཆའི་ཚོན་རྟགས་ལྔ། • Fünf Gebetsfahnen-Elemente • Five Prayer Flag Elements">
+        <div class="flex-1 bg-lungta-blue" title="ནམ་མཁའ། (སྔོན་པོ) • Himmel (Blau) • Sky (Blue)"></div>
+        <div class="flex-1 bg-lungta-white border-b border-slate-300" title="རླུང་། (དཀར་པོ) • Wind (Weiss) • Wind (White)"></div>
+        <div class="flex-1 bg-lungta-red" title="མེ། (དམར་པོ) • Feuer (Rot) • Fire (Red)"></div>
+        <div class="flex-1 bg-lungta-green" title="ཆུ། (ལྗང་ཁུ) • Wasser (Grün) • Water (Green)"></div>
+        <div class="flex-1 bg-lungta-yellow" title="ས། (སེར་པོ) • Erde (Gelb) • Earth (Yellow)"></div>
+    </div>
+
+    <!-- Top Navigation & Trilingual Control Header -->
+    <header id="main-header" class="no-print bg-white text-tibetan-slate shadow-sm border-b border-tibetan-border z-30 px-3 py-2 sm:px-5 flex flex-wrap items-center justify-between gap-2 transition-colors">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl overflow-hidden border border-slate-300 shadow-xs flex flex-col shrink-0">
+                <div class="h-1/5 bg-lungta-blue"></div>
+                <div class="h-1/5 bg-lungta-white"></div>
+                <div class="h-1/5 bg-lungta-red"></div>
+                <div class="h-1/5 bg-lungta-green"></div>
+                <div class="h-1/5 bg-lungta-yellow"></div>
+            </div>
+            <div>
+                <h1 id="app-main-title" class="text-base sm:text-lg font-bold text-tibetan-maroon leading-tight">ཁྱིམ་རྒྱུད་རི་མོ།</h1>
+                <p id="app-sub-title" class="text-[11px] text-tibetan-muted hidden xl:block font-latin">Tibetan • Deutsch • English — Lineage & Origin Explorer</p>
+            </div>
+        </div>
+
+        <!-- Trilingual Mode Switcher -->
+        <div class="flex items-center bg-tibetan-parchment p-1 rounded-xl border border-tibetan-border text-xs">
+            <button onclick="setLanguageMode('bo')" id="lang-btn-bo" class="lang-btn px-2 py-0.5 rounded-lg font-bo font-bold transition">བོད་ཡིག</button>
+            <button onclick="setLanguageMode('de')" id="lang-btn-de" class="lang-btn px-2 py-0.5 rounded-lg font-latin font-semibold transition">DE</button>
+            <button onclick="setLanguageMode('en')" id="lang-btn-en" class="lang-btn px-2 py-0.5 rounded-lg font-latin font-semibold transition">EN</button>
+            <button onclick="setLanguageMode('all')" id="lang-btn-all" class="lang-btn px-2 py-0.5 rounded-lg font-bo font-bold transition">གསུམ་ཀ</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative flex-1 max-w-xs mx-1">
+            <div class="relative flex items-center">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 text-tibetan-muted text-xs"></i>
+                <input type="text" id="search-input" placeholder="མིང་དང་བོད་ཀྱི་ས་མིང་འཚོལ། / Ort / Place..." 
+                    class="w-full pl-8 pr-7 py-1 rounded-lg bg-tibetan-parchment text-tibetan-slate text-xs sm:text-sm border border-tibetan-border focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                <button id="clear-search-btn" class="hidden absolute right-2 text-tibetan-muted hover:text-lungta-red text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="search-results" class="hidden absolute left-0 right-0 mt-1 bg-white text-tibetan-slate rounded-xl shadow-xl border border-tibetan-border max-h-72 overflow-y-auto z-50"></div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex items-center gap-1.5">
+            <button onclick="openTibetMapModal()" id="btn-tibet-map"
+                class="bg-lungta-red hover:bg-red-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span id="lbl-tibet-map">བོད་ཀྱི་ས་ཁྲ།</span>
+            </button>
+
+            <button onclick="openAddRootOrQuickModal()" id="btn-add-person"
+                class="bg-lungta-blue hover:bg-blue-800 text-white font-semibold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
+                <i class="fa-solid fa-user-plus"></i>
+                <span id="lbl-add-person" class="hidden md:inline">མི་སྣ་སྣོན་པ།</span>
+            </button>
+
+            <div class="hidden sm:flex items-center bg-tibetan-parchment border border-tibetan-border rounded-lg p-0.5 text-xs">
+                <button onclick="adjustFontScale(-0.08)" title="ཡིག་ཆུང་། / Smaller" class="px-1.5 py-1 hover:bg-slate-200 rounded font-latin font-bold text-tibetan-slate">A-</button>
+                <button onclick="adjustFontScale(0.08)" title="ཡིག་ཆེ། / Larger" class="px-1.5 py-1 hover:bg-slate-200 rounded font-latin font-bold text-tibetan-slate">A+</button>
+                <button onclick="toggleDarkMode()" id="btn-dark-mode" title="མཚན་མོ་དང་ཉིན་མོའི་ཚོན་མདོག / Dark/Light Mode" class="px-2 py-1 hover:bg-slate-200 rounded text-tibetan-maroon">
+                    <i id="dark-mode-icon" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+            <button onclick="exportJSON()" id="btn-export" title="Export JSON"
+                class="bg-tibetan-parchment hover:bg-slate-200 border border-tibetan-border text-tibetan-slate px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-download text-lungta-green"></i>
+                <span id="lbl-export" class="hidden xl:inline">ཉར་ཚགས།</span>
+            </button>
+
+            <label id="btn-import" title="Import JSON"
+                class="cursor-pointer bg-tibetan-parchment hover:bg-slate-200 border border-tibetan-border text-tibetan-slate px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-upload text-lungta-blue"></i>
+                <span id="lbl-import" class="hidden xl:inline">ནང་འཇུག</span>
+                <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)">
+            </label>
+
+            <button onclick="window.print()" id="btn-print" title="Print / PDF"
+                class="bg-tibetan-parchment hover:bg-slate-200 border border-tibetan-border text-tibetan-slate px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-print text-lungta-red"></i>
+            </button>
+
+            <!-- More Menu -->
+            <div class="relative">
+                <button id="more-menu-btn" onclick="toggleMoreMenu()" class="bg-tibetan-parchment hover:bg-slate-200 border border-tibetan-border text-tibetan-slate px-2.5 py-1.5 rounded-lg text-xs">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+                <div id="more-menu" class="hidden absolute right-0 mt-2 w-72 bg-white text-tibetan-slate rounded-xl shadow-xl border border-tibetan-border py-1.5 z-50 text-xs">
+                    <button onclick="toggleDarkMode(); document.getElementById('more-menu').classList.add('hidden');" class="sm:hidden w-full text-left px-4 py-2 hover:bg-tibetan-parchment flex items-center gap-2">
+                        <i class="fa-solid fa-moon w-4 text-tibetan-maroon"></i> <span>མཚན་མོ་/ཉིན་མོའི་ཚོན་མདོག (Dark/Light)</span>
+                    </button>
+                    <button onclick="clearActiveModes(); document.getElementById('more-menu').classList.add('hidden');" id="menu-show-full" class="hidden w-full text-left px-4 py-2 hover:bg-tibetan-parchment flex items-center gap-2 text-lungta-blue font-semibold">
+                        <i class="fa-solid fa-expand w-4"></i> <span id="lbl-show-full">ཁྱིམ་རྒྱུད་ཆ་ཚང་སྟོན་པ།</span>
+                    </button>
+                    <button onclick="loadSampleDataWithConfirm()" class="w-full text-left px-4 py-2 hover:bg-tibetan-parchment flex items-center gap-2 text-tibetan-slate">
+                        <i class="fa-solid fa-rotate-left w-4 text-lungta-yellow"></i> <span id="lbl-reset-sample">དཔེ་མཚོན་ཁྱིམ་རྒྱུད་བསྐྱར་འཇོག</span>
+                    </button>
+                    <button onclick="startFreshTreeWithConfirm()" class="w-full text-left px-4 py-2 hover:bg-red-50 flex items-center gap-2 text-lungta-red font-bold">
+                        <i class="fa-solid fa-sparkles w-4"></i> <span id="lbl-clear-all">གསར་བཟོ། / ཚང་མ་གཙང་སེལ།</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Compact Family Statistics & Quick Jump Bar -->
+    <div class="no-print bg-white/80 dark:bg-slate-900/80 border-b border-tibetan-border dark:border-slate-800 px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs z-30">
+        <div class="flex items-center gap-4 flex-wrap">
+            <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-users text-lungta-blue"></i>
+                <span id="stat-members-label" class="text-slate-500 dark:text-slate-400">མི་སྣ་བསྡོམས།:</span>
+                <strong id="stat-members-count" class="text-slate-900 dark:text-white font-latin">0</strong>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-layer-group text-lungta-yellow"></i>
+                <span id="stat-gen-label" class="text-slate-500 dark:text-slate-400">མི་རབས།:</span>
+                <strong id="stat-gen-count" class="text-slate-900 dark:text-white font-latin">0</strong>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-mountain-sun text-lungta-red"></i>
+                <span id="stat-places-label" class="text-slate-500 dark:text-slate-400">སྐྱེས་ཡུལ།:</span>
+                <strong id="stat-places-count" class="text-slate-900 dark:text-white font-latin">0</strong>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button id="btn-jump-self" onclick="jumpToSelf()" class="hidden bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-lungta-green dark:text-emerald-400 border border-lungta-green/40 px-2.5 py-0.5 rounded-lg font-bold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-user-check"></i>
+                <span id="lbl-jump-self">བདག་ཉིད།</span>
+            </button>
+            <button onclick="openTibetMapModal()" class="text-tibetan-maroon dark:text-amber-400 hover:underline font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-compass"></i>
+                <span id="lbl-explore-origins">ས་ཁྲའི་ཐོག་སྐྱེས་ཁུངས་ལྟ་བ།</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Ancestry Origin Journey Banner -->
+    <div id="active-mode-banner" class="no-print hidden bg-gradient-to-r from-tibetan-maroon via-lungta-red to-amber-700 text-white px-4 py-2 text-xs sm:text-sm shadow-md z-20">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                    <i id="active-mode-icon" class="fa-solid fa-route"></i>
+                </span>
+                <span id="active-mode-text" class="font-bold"></span>
+            </div>
+            <button onclick="clearActiveModes()" class="bg-white text-tibetan-maroon hover:bg-amber-50 font-bold px-3 py-0.5 rounded-lg text-xs shadow-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-xmark"></i> <span id="lbl-exit-trace">ཕྱིར་འཐེན། / Beenden / Exit</span>
+            </button>
+        </div>
+        <div id="origin-journey-steps" class="hidden mt-1.5 pt-1.5 border-t border-white/20 flex items-center gap-2 flex-wrap text-xs"></div>
+    </div>
+
+    <!-- Main Interactive Workspace -->
+    <div class="flex-1 relative flex overflow-hidden">
+        
+        <!-- Interactive Family Tree Canvas -->
+        <main id="canvas-container" class="flex-1 h-full relative parchment-bg overflow-hidden cursor-grab active:cursor-grabbing">
+            <div id="tree-transform-layer" class="origin-top-left absolute top-0 left-0 transition-transform duration-75 ease-out">
+                <svg id="tree-svg-lines" class="absolute top-0 left-0 pointer-events-none overflow-visible"></svg>
+                <div id="tree-nodes-layer" class="relative"></div>
+            </div>
+
+            <!-- Empty State Prompt -->
+            <div id="empty-state" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
+                <div class="bg-white/95 dark:bg-slate-900/95 border-2 border-lungta-yellow rounded-2xl p-8 max-w-md shadow-xl space-y-4">
+                    <div class="w-14 h-14 rounded-full bg-amber-100 text-tibetan-maroon flex items-center justify-center mx-auto text-2xl">
+                        <i class="fa-solid fa-sitemap"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-tibetan-maroon dark:text-amber-400">ཁྱེད་ཀྱི་ཁྱིམ་རྒྱུད་རི་མོ་གསར་དུ་འགོ་འཛུགས་པ།</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">ཐོག་མར་ཁྱེད་རང་ཉིད་（བདག་ཉིད།）སྣོན་ནས་ཕ་མ་དང་སྤོ་བོ་རྨོ་བོ་རྣམས་རིམ་བཞིན་ཁ་སྣོན་བྱེད་ཆོག</p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="openMemberModal('new_root')" class="bg-lungta-blue hover:bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow">
+                            <i class="fa-solid fa-user-plus mr-1"></i> བདག་ཉིད་སྣོན་པ། / Add Yourself
+                        </button>
+                        <button onclick="loadSampleData()" class="bg-tibetan-parchment hover:bg-slate-200 text-tibetan-slate border border-tibetan-border font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm">
+                            དཔེ་མཚོན་འཇོག་པ། / Load Sample
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Left Legend -->
+            <div id="bottom-legend" class="no-print absolute bottom-4 left-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border border-tibetan-border dark:border-slate-700 rounded-xl px-3.5 py-2 shadow-md text-[11px] hidden lg:flex items-center gap-3 z-20">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-lungta-blue inline-block"></span><span id="el-sky">ནམ་མཁའ།</span></span>
+                    <span class="inline-flex items-center gap-1 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-lungta-white border border-slate-400 inline-block"></span><span id="el-wind">རླུང་།</span></span>
+                    <span class="inline-flex items-center gap-1 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-lungta-red inline-block"></span><span id="el-fire">མེ།</span></span>
+                    <span class="inline-flex items-center gap-1 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-lungta-green inline-block"></span><span id="el-water">ཆུ།</span></span>
+                    <span class="inline-flex items-center gap-1 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-lungta-yellow inline-block"></span><span id="el-earth">ས།</span></span>
+                </div>
+                <span class="text-tibetan-border">|</span>
+                <div class="flex items-center gap-1.5 text-lungta-green font-bold">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span id="legend-me">བདག་ཉིད། (Me/Ich)</span>
+                </div>
+                <span class="text-tibetan-border">|</span>
+                <div class="flex items-center gap-1.5 text-lungta-red font-bold">
+                    <i class="fa-solid fa-route"></i>
+                    <span id="legend-trace">སྐྱེས་ཁུངས་ཡར་འདེད།</span>
+                </div>
+            </div>
+
+            <!-- Bottom Right Zoom & Reset Controls -->
+            <div class="no-print absolute bottom-4 right-4 flex flex-col gap-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border border-tibetan-border dark:border-slate-700 rounded-xl p-1.5 shadow-lg z-20">
+                <button onclick="zoomCanvas(0.15)" title="Zoom In" class="w-8 h-8 rounded-lg hover:bg-tibetan-parchment dark:hover:bg-slate-800 text-lungta-blue flex items-center justify-center transition">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div id="zoom-level-label" class="text-[10px] font-latin font-bold text-center text-slate-500 py-0.5">100%</div>
+                <button onclick="zoomCanvas(-0.15)" title="Zoom Out" class="w-8 h-8 rounded-lg hover:bg-tibetan-parchment dark:hover:bg-slate-800 text-lungta-blue flex items-center justify-center transition">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+                <hr class="border-tibetan-border dark:border-slate-700 my-0.5">
+                <button onclick="fitTreeToScreen()" title="Reset View" class="w-8 h-8 rounded-lg hover:bg-tibetan-parchment dark:hover:bg-slate-800 text-lungta-green flex items-center justify-center transition">
+                    <i class="fa-solid fa-maximize"></i>
+                </button>
+            </div>
+        </main>
+
+        <!-- Right Detail & Ancestral Origin Trace Drawer -->
+        <aside id="detail-sidebar" class="no-print hidden fixed md:static inset-x-0 bottom-0 md:inset-auto w-full md:w-[440px] max-h-[86vh] md:max-h-full bg-white dark:bg-slate-900 border-t-2 md:border-t-0 md:border-l border-tibetan-border dark:border-slate-800 shadow-2xl z-30 flex flex-col rounded-t-2xl md:rounded-none">
+            <div class="w-full h-1.5 flex shrink-0">
+                <div class="flex-1 bg-lungta-blue"></div>
+                <div class="flex-1 bg-lungta-white"></div>
+                <div class="flex-1 bg-lungta-red"></div>
+                <div class="flex-1 bg-lungta-green"></div>
+                <div class="flex-1 bg-lungta-yellow"></div>
+            </div>
+            <div class="bg-tibetan-parchment dark:bg-slate-800/80 border-b border-tibetan-border dark:border-slate-700 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2 text-tibetan-maroon dark:text-amber-400 font-bold text-sm">
+                    <i class="fa-solid fa-id-card text-lungta-blue"></i>
+                    <span id="sidebar-header-title">མི་སྣའི་ལོ་རྒྱུས་དང་སྐྱེས་ཁུངས།</span>
+                </div>
+                <button onclick="closeDetailSidebar()" class="w-7 h-7 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="detail-sidebar-content" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+        </aside>
+    </div>
+
+    <!-- ======================================================================== -->
+    <!-- ADD / EDIT MEMBER MODAL                                                  -->
+    <!-- ======================================================================== -->
+    <div id="member-modal" class="no-print hidden fixed inset-0 bg-black/55 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 border-2 border-lungta-blue rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="w-full h-2 flex shrink-0">
+                <div class="flex-1 bg-lungta-blue"></div>
+                <div class="flex-1 bg-lungta-white"></div>
+                <div class="flex-1 bg-lungta-red"></div>
+                <div class="flex-1 bg-lungta-green"></div>
+                <div class="flex-1 bg-lungta-yellow"></div>
+            </div>
+
+            <div class="bg-tibetan-parchment dark:bg-slate-800 px-5 py-3 flex items-center justify-between border-b border-tibetan-border dark:border-slate-700">
+                <h3 id="modal-title" class="text-base sm:text-lg font-bold text-tibetan-maroon dark:text-amber-400">མི་སྣ་གསར་པ་སྣོན་པ།</h3>
+                <button onclick="closeMemberModal()" class="text-slate-500 hover:text-slate-800 dark:hover:text-white w-8 h-8 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="member-form" onsubmit="handleMemberFormSubmit(event)" class="flex-1 overflow-y-auto p-5 space-y-4 text-sm">
+                <input type="hidden" id="form-mode">
+                <input type="hidden" id="form-target-id">
+                <input type="hidden" id="form-photo-data">
+
+                <div id="relation-context-banner" class="hidden bg-amber-50 dark:bg-amber-950/50 border border-lungta-yellow rounded-xl p-3 text-tibetan-maroon dark:text-amber-300 flex items-center gap-2.5 text-xs sm:text-sm">
+                    <i class="fa-solid fa-link text-lungta-red"></i>
+                    <span id="relation-context-text" class="font-bold"></span>
+                </div>
+
+                <!-- Mark as Self Toggle -->
+                <label class="flex items-center justify-between bg-emerald-50/80 dark:bg-emerald-950/40 border border-lungta-green/40 rounded-xl px-3.5 py-2.5 cursor-pointer">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-user-check text-lungta-green text-base"></i>
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm text-emerald-900 dark:text-emerald-300">བདག་ཉིད་ལ་ངོས་འཛིན་པ། • Als Ich festlegen • Set as Me (Self)</div>
+                            <div class="text-[11px] text-emerald-700 dark:text-emerald-400 font-latin">Marks this card as the root starting point for yourself</div>
+                        </div>
+                    </div>
+                    <input type="checkbox" id="form-is-self" class="w-5 h-5 accent-lungta-green rounded cursor-pointer">
+                </label>
+
+                <!-- Avatar Upload -->
+                <div class="flex items-center gap-4 bg-tibetan-parchment dark:bg-slate-800 p-3 rounded-xl border border-tibetan-border dark:border-slate-700">
+                    <div id="form-avatar-preview" class="w-14 h-14 rounded-full bg-lungta-blue text-white flex items-center justify-center text-xl font-bold shrink-0 overflow-hidden border-2 border-lungta-yellow shadow-xs">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="flex-1">
+                        <label class="block font-semibold text-xs mb-1">འདྲ་པར་འཇོག་པ། / Foto / Photo</label>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="cursor-pointer bg-white dark:bg-slate-900 hover:bg-slate-100 border border-tibetan-border dark:border-slate-700 px-3 py-1 rounded-lg text-xs font-medium inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-camera text-lungta-blue"></i> འདྲ་པར་འདེམས།
+                                <input type="file" id="form-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                            </label>
+                            <button type="button" onclick="clearFormPhoto()" id="remove-photo-btn" class="hidden text-xs text-lungta-red hover:underline px-2 py-1">
+                                འདྲ་པར་སུབ་པ།
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trilingual Names -->
+                <div class="space-y-2.5 bg-blue-50/40 dark:bg-blue-950/20 p-3.5 rounded-xl border border-lungta-blue/30">
+                    <div class="text-xs font-bold text-tibetan-maroon dark:text-amber-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-tag text-lungta-blue"></i>
+                        <span>མཚན་བྱང་སྐད་གསུམ་ལྡན། • Name (BO / DE / EN)</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-0.5">མིང་། (བོད་ཡིག) <span class="text-lungta-red">*</span></label>
+                        <input type="text" id="form-name-bo" required placeholder="དཔེར་ན། བསྟན་འཛིན་ནོར་བུ།"
+                            class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 font-bo focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-latin font-semibold mb-0.5">Name (Deutsch)</label>
+                            <input type="text" id="form-name-de" placeholder="z.B. Tenzin Norbu"
+                                class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 font-latin text-sm focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-latin font-semibold mb-0.5">Name (English)</label>
+                            <input type="text" id="form-name-en" placeholder="e.g. Tenzin Norbu"
+                                class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 font-latin text-sm focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trilingual Birthplace / Origin with 142+ Searchable Tibetan Places -->
+                <div class="space-y-2.5 bg-amber-50/50 dark:bg-amber-950/20 p-3.5 rounded-xl border border-lungta-yellow/60">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="text-xs font-bold text-tibetan-maroon dark:text-amber-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-lungta-red"></i>
+                            <span>སྐྱེས་ཡུལ་དང་ཕ་ཡུལ། • Herkunft / Geburtsort • Birthplace</span>
+                        </div>
+                        <button type="button" onclick="openTibetMapModal(true)" class="text-[11px] bg-lungta-red text-white px-2.5 py-0.5 rounded-lg font-bold shadow-2xs hover:bg-red-800 flex items-center gap-1">
+                            <i class="fa-solid fa-map-pin"></i> <span>ས་ཁྲ་ནས་འདེམས་པ།</span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="modal-place-search" placeholder="བོད་ཀྱི་རྫོང་དང་ས་མིང་ ༡༤༢+ འཚོལ་གཤེར། / Ort suchen / Search place..."
+                            class="w-full px-3 py-1.5 rounded-lg border border-lungta-yellow bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-lungta-red">
+                        <div id="modal-place-results" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-tibetan-border dark:border-slate-700 rounded-xl shadow-xl max-h-48 overflow-y-auto z-50"></div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-0.5">སྐྱེས་ཡུལ། (བོད་ཡིག)</label>
+                        <input type="text" id="form-origin-bo" placeholder="དཔེར་ན། ལྷ་ས། སྡེ་དགེ། རེབ་གོང་། སུད་སི་བྷ་སེལ།"
+                            class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 font-bo focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-latin font-semibold mb-0.5">Geburtsort / Herkunft (Deutsch)</label>
+                            <input type="text" id="form-origin-de" placeholder="z.B. Lhasa / Basel, Schweiz"
+                                class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 font-latin text-sm focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-latin font-semibold mb-0.5">Birthplace / Origin (English)</label>
+                            <input type="text" id="form-origin-en" placeholder="e.g. Lhasa / Basel, Switzerland"
+                                class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 font-latin text-sm focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gender & Clan/Lineage -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">ཕོ་མོ། / Geschlecht / Gender</label>
+                        <select id="form-gender" class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                            <option value="male">ཕོ། / Männlich / Male</option>
+                            <option value="female">མོ། / Weiblich / Female</option>
+                            <option value="other">གཞན། / Divers / Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">རུས་རྒྱུད། / Abstammung / Lineage</label>
+                        <input type="text" id="form-clan" list="tibetan-clans" placeholder="ལྡོང་། • Dong"
+                            class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                        <datalist id="tibetan-clans">
+                            <option value="ལྡོང་། • Dong">
+                            <option value="སྦྲ། • Dra">
+                            <option value="འབྲུ། • Dru">
+                            <option value="སྒ། • Ga">
+                            <option value="དབས་རིགས། • Ba">
+                            <option value="མགར་རིགས། • Gar">
+                        </datalist>
+                    </div>
+                </div>
+
+                <!-- Birth Year & Death Year -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">སྐྱེས་ལོ། / Geburtsjahr / Birth Year</label>
+                        <input type="text" id="form-birthyear" placeholder="༡༩༩༨ / 1998"
+                            class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">འདས་ལོ། / Todesjahr / Death Year</label>
+                        <input type="text" id="form-deathyear" placeholder="༢༠༢༠ / 2020"
+                            class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-lungta-blue">
+                    </div>
+                </div>
+
+                <!-- Trilingual Biography -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-semibold">ལོ་རྒྱུས་མདོར་བསྡུས། • Biografie • Biography</label>
+                    <textarea id="form-bio-bo" rows="2" placeholder="བོད་ཡིག་ལོ་རྒྱུས་མདོར་བསྡུས..."
+                        class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 font-bo focus:outline-none focus:ring-2 focus:ring-lungta-blue"></textarea>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <textarea id="form-bio-de" rows="2" placeholder="Notizen auf Deutsch..."
+                            class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 font-latin text-xs focus:outline-none focus:ring-2 focus:ring-lungta-blue"></textarea>
+                        <textarea id="form-bio-en" rows="2" placeholder="Notes in English..."
+                            class="w-full px-3 py-1.5 rounded-lg border border-tibetan-border dark:border-slate-700 bg-white dark:bg-slate-900 font-latin text-xs focus:outline-none focus:ring-2 focus:ring-lungta-blue"></textarea>
+                    </div>
+                </div>
+
+                <!-- Footer Buttons -->
+                <div class="pt-3 border-t border-tibetan-border dark:border-slate-700 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeMemberModal()" class="px-4 py-1.5 rounded-xl border border-tibetan-border dark:border-slate-700 hover:bg-tibetan-parchment dark:hover:bg-slate-800 font-medium text-xs sm:text-sm">
+                        ཕྱིར་འཐེན། / Abbrechen / Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-1.5 rounded-xl bg-lungta-blue hover:bg-blue-800 text-white font-bold shadow flex items-center gap-2 text-xs sm:text-sm">
+                        <i class="fa-solid fa-check"></i> ཉར་ཚགས་བྱེད་པ། / Speichern / Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="no-print hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border-2 border-lungta-red rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-red-50 text-lungta-red flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h4 id="confirm-title" class="text-base font-bold text-tibetan-maroon dark:text-amber-400">ངེས་གཏན་ཡིན་ནམ།</h4>
+            <p id="confirm-message" class="text-xs sm:text-sm text-tibetan-muted"></p>
+            <div class="flex justify-center gap-3 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-1.5 rounded-xl border border-tibetan-border text-tibetan-slate hover:bg-tibetan-parchment text-xs sm:text-sm font-medium">
+                    མིན། / Nein / No
+                </button>
+                <button id="confirm-ok-btn" class="px-5 py-1.5 rounded-xl bg-lungta-red hover:bg-red-800 text-white text-xs sm:text-sm font-bold shadow">
+                    ཡིན། / Ja / Yes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================== -->
+    <!-- INTERACTIVE TIBET MAP & 142+ PLACES EXPLORER MODAL                       -->
+    <!-- ======================================================================== -->
+    <div id="tibet-map-modal" class="no-print hidden fixed inset-0 bg-black/65 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 border-2 border-tibetan-maroon rounded-2xl shadow-2xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden">
+            <div class="w-full h-2 flex shrink-0">
+                <div class="flex-1 bg-lungta-blue"></div>
+                <div class="flex-1 bg-lungta-white"></div>
+                <div class="flex-1 bg-lungta-red"></div>
+                <div class="flex-1 bg-lungta-green"></div>
+                <div class="flex-1 bg-lungta-yellow"></div>
+            </div>
+
+            <!-- Map Modal Header -->
+            <div class="bg-tibetan-parchment dark:bg-slate-800 px-4 py-2.5 border-b border-tibetan-border dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-lungta-red text-white flex items-center justify-center shadow-xs">
+                        <i class="fa-solid fa-earth-asia"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-tibetan-maroon dark:text-amber-400 leading-tight">
+                            བོད་ཀྱི་ས་ཁྲ་དང་བོད་ཡུལ་གྱི་ས་མིང་ཀུན་འཚོལ་གཤེར་མ་ལག • Tibet-Karte • Interactive Tibet Map
+                        </h3>
+                        <p class="text-[11px] text-tibetan-muted font-latin">
+                            142+ Tibetan Regions, Prefectures, Counties & Diaspora Locations (BO / DE / EN)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Map Search Input -->
+                <div class="relative flex-1 max-w-xs">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-tibetan-muted text-xs"></i>
+                    <input type="text" id="map-search-input" placeholder="ས་མིང་འཚོལ་བ། (དཔེར་ན། སྡེ་དགེ། Lhasa, Basel)..."
+                        class="w-full pl-8 pr-3 py-1 rounded-lg border border-tibetan-border bg-white text-tibetan-slate text-xs focus:outline-none focus:ring-2 focus:ring-lungta-red">
+                </div>
+
+                <button onclick="closeTibetMapModal()" class="w-8 h-8 rounded-full hover:bg-slate-200 text-tibetan-slate flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Region Filter Tabs -->
+            <div class="bg-slate-50 dark:bg-slate-800/70 px-4 py-1.5 border-b border-tibetan-border dark:border-slate-700 flex flex-wrap items-center gap-1.5 text-[11px]">
+                <button onclick="filterMapRegion('all')" id="reg-tab-all" class="reg-tab px-2.5 py-0.5 rounded-lg bg-tibetan-maroon text-white font-bold">ཚང་མ། / Alle / All (149)</button>
+                <button onclick="filterMapRegion('utsang')" id="reg-tab-utsang" class="reg-tab px-2.5 py-0.5 rounded-lg bg-yellow-100 text-yellow-950 border border-yellow-400 font-bold flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-xs inline-block border border-black" style="background:#F3F322;"></span> དབུས་གཙང་དང་ཆབ་མདོ། / Ü-Tsang
+                </button>
+                <button onclick="filterMapRegion('amdo')" id="reg-tab-amdo" class="reg-tab px-2.5 py-0.5 rounded-lg bg-pink-100 text-pink-950 border border-pink-400 font-bold flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-xs inline-block border border-black" style="background:#EA1E8E;"></span> ཨ་མདོ་དང་ཡུལ་ཤུལ། / Amdo & Yushu
+                </button>
+                <button onclick="filterMapRegion('gansu')" id="reg-tab-gansu" class="reg-tab px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-950 border border-blue-400 font-bold flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-xs inline-block border border-black" style="background:#1A75BC;"></span> དཔའ་རིས་དང་ཀན་ལྷོ། / Pari & Kanlho
+                </button>
+                <button onclick="filterMapRegion('kham_east')" id="reg-tab-kham_east" class="reg-tab px-2.5 py-0.5 rounded-lg bg-green-100 text-green-950 border border-green-500 font-bold flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-xs inline-block border border-black" style="background:#2A8C3C;"></span> རྔ་བ་དང་དཀར་མཛེས། / Ngaba & Kandze
+                </button>
+                <button onclick="filterMapRegion('dechen')" id="reg-tab-dechen" class="reg-tab px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-950 border border-orange-400 font-bold flex items-center gap-1">
+                    <span class="w-2.5 h-2.5 rounded-xs inline-block border border-black" style="background:#EB5E28;"></span> བདེ་ཆེན། / Dechen
+                </button>
+                <button onclick="filterMapRegion('diaspora')" id="reg-tab-diaspora" class="reg-tab px-2.5 py-0.5 rounded-lg bg-slate-200 text-slate-900 border border-slate-400 font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-globe text-lungta-blue"></i> ཕྱི་རྒྱལ་བོད་མིའི་ས་གནས། / Diaspora
+                </button>
+            </div>
+
+            <!-- Map Workspace -->
+            <div class="flex-1 overflow-hidden flex flex-col lg:flex-row">
+                <!-- Left: Custom Vector Map matching uploaded map.jpg layout, boundaries & colors -->
+                <div class="flex-1 bg-white relative overflow-auto flex flex-col items-center justify-center p-2 border-b lg:border-b-0 lg:border-r border-tibetan-border">
+                    <div class="w-full max-w-3xl relative">
+                        <svg id="tibet-reference-svg" viewBox="0 0 1000 660" class="w-full h-auto rounded-xl border border-slate-300 shadow-inner bg-white select-none">
+                            <defs>
+                                <marker id="lineage-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+                                    <path d="M 0 0 L 7 3.5 L 0 7 z" fill="#B91C1C" />
+                                </marker>
+                                <filter id="pin-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                                    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.45"/>
+                                </filter>
+                            </defs>
+
+                            <rect x="8" y="8" width="984" height="632" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+                            <g font-family="serif" font-size="9" fill="#475569" text-anchor="middle">
+                                <text x="55" y="652">76°</text><line x1="55" y1="640" x2="55" y2="645" stroke="#475569"/>
+                                <text x="118" y="652">78°</text><line x1="118" y1="640" x2="118" y2="645" stroke="#475569"/>
+                                <text x="181" y="652">80°</text><line x1="181" y1="640" x2="181" y2="645" stroke="#475569"/>
+                                <text x="244" y="652">82°</text><line x1="244" y1="640" x2="244" y2="645" stroke="#475569"/>
+                                <text x="307" y="652">84°</text><line x1="307" y1="640" x2="307" y2="645" stroke="#475569"/>
+                                <text x="370" y="652">86°</text><line x1="370" y1="640" x2="370" y2="645" stroke="#475569"/>
+                                <text x="433" y="652">88°</text><line x1="433" y1="640" x2="433" y2="645" stroke="#475569"/>
+                                <text x="496" y="652">90°</text><line x1="496" y1="640" x2="496" y2="645" stroke="#475569"/>
+                                <text x="559" y="652">92°</text><line x1="559" y1="640" x2="559" y2="645" stroke="#475569"/>
+                                <text x="622" y="652">94°</text><line x1="622" y1="640" x2="622" y2="645" stroke="#475569"/>
+                                <text x="685" y="652">96°</text><line x1="685" y1="640" x2="685" y2="645" stroke="#475569"/>
+                                <text x="748" y="652">98°</text><line x1="748" y1="640" x2="748" y2="645" stroke="#475569"/>
+                                <text x="811" y="652">100°</text><line x1="811" y1="640" x2="811" y2="645" stroke="#475569"/>
+                                <text x="874" y="652">102°</text><line x1="874" y1="640" x2="874" y2="645" stroke="#475569"/>
+                                <text x="937" y="652">104°</text><line x1="937" y1="640" x2="937" y2="645" stroke="#475569"/>
+                            </g>
+
+                            <!-- 1. Ü-TSANG & WESTERN KHAM (TAR) — Bright Yellow (#F3F322) -->
+                            <path onclick="filterMapRegion('utsang')" class="cursor-pointer hover:opacity-95 transition"
+                                d="M 88,248 L 106,232 L 128,236 L 146,216 L 166,222 L 188,204 L 222,202 L 244,186 L 278,186 L 308,172 L 344,174 L 372,162 L 406,164 L 418,174 L 444,166 L 456,184 L 446,212 L 456,238 L 442,262 L 456,292 L 486,314 L 516,322 L 548,308 L 578,334 L 614,332 L 636,362 L 664,378 L 688,368 L 708,342 L 732,334 L 748,354 L 758,386 L 774,414 L 788,452 L 796,492 L 786,518 L 774,496 L 762,516 L 752,538 L 734,536 L 716,518 L 686,512 L 656,522 L 626,536 L 592,532 L 564,518 L 538,528 L 512,522 L 494,536 L 468,532 L 446,522 L 424,538 L 418,554 L 392,548 L 368,536 L 342,536 L 314,522 L 282,506 L 252,486 L 222,462 L 194,436 L 168,408 L 138,396 L 116,386 L 96,368 L 74,368 L 56,352 L 54,334 L 68,322 L 58,304 L 72,288 L 74,264 Z"
+                                fill="#F3F322" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+
+                            <!-- 2. QINGHAI / AMDO & JEKUNDO (YUSHU) — Vibrant Magenta (#EA1E8E) -->
+                            <path onclick="filterMapRegion('amdo')" class="cursor-pointer hover:opacity-95 transition"
+                                d="M 406,164 L 424,142 L 448,128 L 462,102 L 494,88 L 528,74 L 564,52 L 604,34 L 648,28 L 692,34 L 734,46 L 768,62 L 804,76 L 836,88 L 816,118 L 832,142 L 866,144 L 896,154 L 916,174 L 910,198 L 888,214 L 874,242 L 854,268 L 832,272 L 842,292 L 868,306 L 852,324 L 826,336 L 798,324 L 774,306 L 748,292 L 724,302 L 732,334 L 708,342 L 688,368 L 664,378 L 636,362 L 614,332 L 578,334 L 548,308 L 516,322 L 486,314 L 456,292 L 442,262 L 456,238 L 446,212 L 456,184 L 444,166 L 418,174 Z"
+                                fill="#EA1E8E" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+
+                            <!-- Internal Prefecture Sub-Division Lines inside Amdo / Qinghai -->
+                            <path d="M 452,188 L 514,196 L 568,188 L 622,198 L 682,202 L 726,216" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+                            <path d="M 716,42 L 728,82 L 758,108 L 784,138 L 816,118" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+                            <path d="M 758,108 L 748,148 L 726,216 L 748,256 L 796,248 L 832,272" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+                            <path d="M 796,154 L 826,184 L 822,248" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+                            <path d="M 826,184 L 888,214" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+
+                            <!-- 3A. PARI (TIANZHU) — Gansu North Blue (#1A75BC) -->
+                            <path onclick="filterMapRegion('gansu')" class="cursor-pointer hover:opacity-95 transition"
+                                d="M 836,88 L 866,94 L 892,108 L 916,124 L 912,144 L 896,154 L 866,144 L 832,142 L 816,118 Z"
+                                fill="#1A75BC" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+
+                            <!-- 3B. KANLHO (GANNAN) — Gansu South Blue (#1A75BC) -->
+                            <path onclick="filterMapRegion('gansu')" class="cursor-pointer hover:opacity-95 transition"
+                                d="M 888,214 L 918,218 L 938,242 L 964,268 L 976,294 L 962,302 L 942,286 L 918,292 L 896,286 L 882,312 L 868,306 L 842,292 L 832,272 L 854,268 L 874,242 Z"
+                                fill="#1A75BC" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+
+                            <!-- 4. KHAM EAST & NGABA (SICHUAN) — Forest Green (#2A8C3C) -->
+                            <path onclick="filterMapRegion('kham_east')" class="cursor-pointer hover:opacity-95 transition"
+                                d="M 732,334 L 724,302 L 748,292 L 774,306 L 798,324 L 826,336 L 852,324 L 868,306 L 882,312 L 896,286 L 918,292 L 942,286 L 948,314 L 936,342 L 948,376 L 936,412 L 938,448 L 926,482 L 932,516 L 926,548 L 908,572 L 896,558 L 876,562 L 862,538 L 842,518 L 822,494 L 806,512 L 796,492 L 788,452 L 774,414 L 758,386 L 748,354 Z"
+                                fill="#2A8C3C" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+
+                            <path d="M 818,334 L 846,368 L 892,374 L 936,376" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+                            <path d="M 842,518 L 862,494 L 896,486 L 926,498" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+
+                            <!-- 5. DECHEN (DIQING, YUNNAN) — Orange-Red (#EB5E28) -->
+                            <path onclick="filterMapRegion('dechen')" class="cursor-pointer hover:opacity-95 transition"
+                                d="M 786,518 L 796,492 L 806,512 L 822,494 L 842,518 L 862,538 L 876,562 L 896,558 L 902,578 L 884,598 L 862,604 L 844,592 L 824,606 L 804,602 L 792,584 L 784,558 L 768,542 L 774,522 Z"
+                                fill="#EB5E28" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+
+                            <!-- REGION & PREFECTURE LABELS -->
+                            <g pointer-events="none" text-anchor="middle">
+                                <text x="355" y="382" font-family="'Jomolhari', serif" font-size="18" font-weight="bold" fill="#525200" opacity="0.82">དབུས་གཙང་།</text>
+                                <text x="355" y="406" font-family="serif" font-size="22" font-weight="bold" letter-spacing="5" fill="#6B6B00" opacity="0.72">Ü - TSANG</text>
+                                <text x="355" y="426" font-family="serif" font-size="13" letter-spacing="2" fill="#6B6B00" opacity="0.65">TIBET AUTONOMOUS REGION</text>
+
+                                <text x="735" y="392" font-family="'Jomolhari', serif" font-size="16" font-weight="bold" fill="#3B3B00" opacity="0.82">ཁམས།</text>
+                                <text x="752" y="414" font-family="serif" font-size="20" font-weight="bold" letter-spacing="4" fill="#475569" opacity="0.72">K H A M</text>
+                            </g>
+
+                            <g pointer-events="none" text-anchor="middle">
+                                <text x="585" y="128" font-family="'Jomolhari', serif" font-size="15" font-weight="bold" fill="#0F172A">མཚོ་ནུབ།</text>
+                                <text x="585" y="146" font-family="serif" font-size="14" font-weight="bold" letter-spacing="2" fill="#0F172A">T S O N U B</text>
+
+                                <text x="615" y="182" font-family="'Jomolhari', serif" font-size="16" font-weight="bold" fill="#3B0722" opacity="0.85">ཨ་མདོ།</text>
+                                <text x="615" y="204" font-family="serif" font-size="21" font-weight="bold" letter-spacing="4" fill="#3B0722" opacity="0.65">A M D O</text>
+                                <text x="615" y="224" font-family="serif" font-size="17" font-weight="bold" letter-spacing="3" fill="#3B0722" opacity="0.55">Q I N G H A I</text>
+
+                                <text x="565" y="268" font-family="'Jomolhari', serif" font-size="14" font-weight="bold" fill="#0F172A">སྐྱེ་རྒུ་མདོ། (ཡུལ་ཤུལ)</text>
+                                <text x="565" y="286" font-family="serif" font-size="13" font-weight="bold" fill="#0F172A">JYEKUNDO (YUSHU)</text>
+
+                                <text x="765" y="64" font-family="'Jomolhari', serif" font-size="11" font-weight="bold" fill="#0F172A">མཚོ་བྱང་།</text>
+                                <text x="765" y="76" font-family="serif" font-size="9.5" font-weight="bold" fill="#0F172A">TSOCHANG</text>
+
+                                <text x="786" y="172" font-family="'Jomolhari', serif" font-size="11" font-weight="bold" fill="#0F172A">མཚོ་ལྷོ།</text>
+                                <text x="786" y="184" font-family="serif" font-size="9.5" font-weight="bold" fill="#0F172A">TSOLHO</text>
+
+                                <text x="862" y="168" font-family="'Jomolhari', serif" font-size="10.5" font-weight="bold" fill="#0F172A">མཚོ་ཤར།</text>
+                                <text x="862" y="180" font-family="serif" font-size="9" font-weight="bold" fill="#0F172A">TSOSHAR</text>
+
+                                <text x="852" y="222" font-family="'Jomolhari', serif" font-size="10.5" font-weight="bold" fill="#0F172A">རྨ་ལྷོ།</text>
+                                <text x="852" y="233" font-family="serif" font-size="8.5" font-weight="bold" fill="#0F172A">MALHO</text>
+
+                                <text x="782" y="274" font-family="'Jomolhari', serif" font-size="13" font-weight="bold" fill="#0F172A">མགོ་ལོག</text>
+                                <text x="782" y="290" font-family="serif" font-size="12" font-weight="bold" fill="#0F172A">GOLOG</text>
+                            </g>
+
+                            <g pointer-events="none" text-anchor="middle">
+                                <text x="874" y="118" font-family="'Jomolhari', serif" font-size="11" font-weight="bold" fill="#FFFFFF">དཔའ་རིས།</text>
+                                <text x="874" y="131" font-family="serif" font-size="9.5" font-weight="bold" fill="#FFFFFF">PARI</text>
+
+                                <text x="908" y="256" font-family="'Jomolhari', serif" font-size="11.5" font-weight="bold" fill="#FFFFFF">ཀན་ལྷོ།</text>
+                                <text x="908" y="270" font-family="serif" font-size="10" font-weight="bold" fill="#FFFFFF">KANLHO</text>
+                            </g>
+
+                            <g pointer-events="none" text-anchor="middle">
+                                <text x="886" y="344" font-family="'Jomolhari', serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">རྔ་བ།</text>
+                                <text x="886" y="359" font-family="serif" font-size="11" font-weight="bold" fill="#FFFFFF">NGABA</text>
+
+                                <text x="858" y="432" font-family="'Jomolhari', serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">དཀར་མཛེས།</text>
+                                <text x="858" y="448" font-family="serif" font-size="12" font-weight="bold" fill="#FFFFFF">KANDZE</text>
+
+                                <text x="888" y="522" font-family="'Jomolhari', serif" font-size="11.5" font-weight="bold" fill="#FFFFFF">མུ་ལི།</text>
+                                <text x="888" y="536" font-family="serif" font-size="10" font-weight="bold" fill="#FFFFFF">MILI</text>
+                            </g>
+
+                            <g pointer-events="none" text-anchor="middle">
+                                <text x="836" y="562" font-family="'Jomolhari', serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">བདེ་ཆེན།</text>
+                                <text x="836" y="578" font-family="serif" font-size="11" font-weight="bold" fill="#FFFFFF">DECHEN</text>
+                            </g>
+
+                            <g pointer-events="none" font-family="serif" fill="#1E293B" font-weight="bold">
+                                <text x="235" y="528" font-size="13" letter-spacing="3" transform="rotate(34 235,528)">NEPAL</text>
+                                <text x="475" y="562" font-size="13" letter-spacing="3">BHUTAN</text>
+                                <text x="375" y="618" font-size="15" letter-spacing="4">I N D I A</text>
+                                <text x="718" y="618" font-size="14" letter-spacing="3">B U R M A</text>
+                                <text x="895" y="628" font-size="22" fill="#94A3B8" letter-spacing="2">YUNNAN</text>
+                                <text x="975" y="445" font-size="22" fill="#94A3B8" letter-spacing="3" transform="rotate(90 975,445)">SICHUAN</text>
+                                <text x="935" y="95" font-size="20" fill="#94A3B8" letter-spacing="3" transform="rotate(42 935,95)">KANSU</text>
+                                <text x="915" y="42" font-size="12" letter-spacing="3">C H I N A</text>
+                            </g>
+
+                            <!-- Title Legend Box -->
+                            <g pointer-events="none">
+                                <rect x="14" y="14" width="380" height="72" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+                                <text x="204" y="34" text-anchor="middle" font-family="'Jomolhari', serif" font-size="13.5" font-weight="bold" fill="#7A1C1C">བོད་ཆོལ་ཁ་གསུམ་གྱི་ས་ཁྲ། • TIBET</text>
+                                <text x="204" y="53" text-anchor="middle" font-family="serif" font-size="10.5" font-weight="bold" fill="#1E293B">Ü-TSANG • AMDO • KHAM (TERRITORIAL SUB-DIVISIONS)</text>
+                                <text x="204" y="72" text-anchor="middle" font-family="'Jomolhari', serif" font-size="11" fill="#475569">ས་གནས་གང་རུང་ལ་མནན་ནས་སྐྱེས་ཡུལ་འདེམས་པའམ་འཚོལ་གཤེར་བྱེད་ཐུབ།</text>
+                            </g>
+
+                            <!-- Diaspora / Switzerland Inset Box -->
+                            <g onclick="filterMapRegion('diaspora')" class="cursor-pointer">
+                                <rect x="18" y="545" width="195" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+                                <text x="115" y="566" text-anchor="middle" font-family="'Jomolhari', serif" font-size="11.5" font-weight="bold" fill="#1D4ED8">ཕྱི་རྒྱལ་བོད་མིའི་ས་གནས།</text>
+                                <text x="115" y="582" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Schweiz (Basel, Zürich, Bern, Rikon)</text>
+                                <text x="115" y="597" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#475569">Dharamsala • Bylakuppe • Nepal • Ladakh</text>
+                                <text x="115" y="616" text-anchor="middle" font-family="'Jomolhari', serif" font-size="10" fill="#B91C1C">མེས་པོའི་འགྲུལ་ལམ་ས་ཁྲར་སྟོན་ས།</text>
+                            </g>
+
+                            <g id="map-lineage-overlay"></g>
+                            <g id="map-places-dots"></g>
+                        </svg>
+                    </div>
+
+                    <div class="w-full max-w-3xl mt-2 flex flex-wrap items-center justify-between gap-2 text-xs px-1">
+                        <div class="flex items-center gap-2 text-lungta-red font-bold">
+                            <i class="fa-solid fa-route"></i>
+                            <span>མདའ་རྟགས་དམར་པོ་ནི་ཁྱིམ་རྒྱུད་མི་རབས་སོ་སོའི་སྐྱེས་ཁུངས་འགྲུལ་ལམ་ཡིན། (Lineage Migration Path)</span>
+                        </div>
+                        <div id="map-selected-place-badge" class="hidden bg-amber-100 border border-lungta-yellow text-tibetan-maroon px-3 py-1 rounded-lg font-bold"></div>
+                    </div>
+                </div>
+
+                <!-- Right: Searchable Directory of 142+ Tibetan Places -->
+                <div class="w-full lg:w-96 flex flex-col bg-tibetan-parchment dark:bg-slate-900 max-h-[42vh] lg:max-h-full">
+                    <div class="px-3.5 py-2 bg-white dark:bg-slate-800 border-b border-tibetan-border dark:border-slate-700 flex items-center justify-between text-xs">
+                        <span class="font-bold text-tibetan-maroon dark:text-amber-400">བོད་ཀྱི་ས་མིང་ཐོ་གཞུང་། (<span id="map-places-count">142</span>)</span>
+                        <span class="text-[11px] text-tibetan-muted">BO • DE • EN</span>
+                    </div>
+                    <div id="map-places-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-notification" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white border border-lungta-yellow px-5 py-2 rounded-full shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        <i class="fa-solid fa-circle-check text-lungta-yellow"></i>
+        <span id="toast-text">ཉར་ཚགས་བྱས་ཟིན།</span>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * ཁྱིམ་རྒྱུད་རི་མོ། • TIBETAN • GERMAN • ENGLISH FAMILY TREE & MAP ENGINE
+         * ============================================================================
+         */
+
+        const STORAGE_KEY = 'tibetan_de_en_family_tree_v4';
+
+        const LUNGTA_GENERATION_COLORS = [
+            { hex: '#1D4ED8', bg: 'bg-lungta-blue', text: 'text-white', border: 'border-lungta-blue' },
+            { hex: '#64748B', bg: 'bg-lungta-white', text: 'text-slate-800', border: 'border-slate-300' },
+            { hex: '#B91C1C', bg: 'bg-lungta-red', text: 'text-white', border: 'border-lungta-red' },
+            { hex: '#15803D', bg: 'bg-lungta-green', text: 'text-white', border: 'border-lungta-green' },
+            { hex: '#D97706', bg: 'bg-lungta-yellow', text: 'text-white', border: 'border-lungta-yellow' }
+        ];
+
+        const TIBET_PLACES_DB = [
+            // --- 1. Ü-TSANG & WESTERN KHAM (Yellow Region: TAR) ---
+            { bo: 'ལྷ་ས།', de: 'Lhasa (Ü-Tsang)', en: 'Lhasa (Ü-Tsang)', region: 'utsang', x: 515, y: 445 },
+            { bo: 'འཕན་པོ་ལྷུན་གྲུབ།', de: 'Lhündrup, Lhasa', en: 'Lhundrup, Lhasa', region: 'utsang', x: 525, y: 428 },
+            { bo: 'སྟོད་ལུང་བདེ་ཆེན།', de: 'Tölung Dechen, Lhasa', en: 'Tolung Dechen, Lhasa', region: 'utsang', x: 502, y: 442 },
+            { bo: 'ཆུ་ཤུར།', de: 'Chushur, Lhasa', en: 'Chushur, Lhasa', region: 'utsang', x: 500, y: 458 },
+            { bo: 'སྙེ་མོ།', de: 'Nyemo, Lhasa', en: 'Nyemo, Lhasa', region: 'utsang', x: 482, y: 454 },
+            { bo: 'འདམ་གཞུང་།', de: 'Damshung, Lhasa', en: 'Damshung, Lhasa', region: 'utsang', x: 512, y: 408 },
+            { bo: 'མལ་གྲོ་གུང་དཀར།', de: 'Meldro Gongkar, Lhasa', en: 'Meldro Gongkar, Lhasa', region: 'utsang', x: 538, y: 442 },
+            { bo: 'སྟག་རྩེ།', de: 'Taktse, Lhasa', en: 'Taktse, Lhasa', region: 'utsang', x: 524, y: 446 },
+            { bo: 'གཞིས་ཀ་རྩེ།', de: 'Shigatse (Tsang)', en: 'Shigatse (Tsang)', region: 'utsang', x: 448, y: 468 },
+            { bo: 'རྒྱལ་རྩེ།', de: 'Gyantse, Shigatse', en: 'Gyantse, Shigatse', region: 'utsang', x: 468, y: 484 },
+            { bo: 'ས་སྐྱ།', de: 'Sakya, Shigatse', en: 'Sakya, Shigatse', region: 'utsang', x: 422, y: 482 },
+            { bo: 'ལྷ་རྩེ།', de: 'Lhatse, Shigatse', en: 'Lhatse, Shigatse', region: 'utsang', x: 405, y: 472 },
+            { bo: 'དིང་རི།', de: 'Tingri, Shigatse', en: 'Tingri, Shigatse', region: 'utsang', x: 382, y: 504 },
+            { bo: 'གཉའ་ནང་།', de: 'Nyalam, Shigatse', en: 'Nyalam, Shigatse', region: 'utsang', x: 350, y: 512 },
+            { bo: 'སྐྱིད་གྲོང་།', de: 'Kyirong, Shigatse', en: 'Kyirong, Shigatse', region: 'utsang', x: 325, y: 496 },
+            { bo: 'ངམ་རིང་།', de: 'Ngamring, Shigatse', en: 'Ngamring, Shigatse', region: 'utsang', x: 392, y: 454 },
+            { bo: 'བཞད་མཐོང་སྨོན།', de: 'Zhetongmön, Shigatse', en: 'Zhetongmon, Shigatse', region: 'utsang', x: 442, y: 452 },
+            { bo: 'རྣམ་གླིང་།', de: 'Namling, Shigatse', en: 'Namling, Shigatse', region: 'utsang', x: 464, y: 454 },
+            { bo: 'པ་སྣམ།', de: 'Panam, Shigatse', en: 'Panam, Shigatse', region: 'utsang', x: 458, y: 476 },
+            { bo: 'རིན་སྤུངས།', de: 'Rinpung, Shigatse', en: 'Rinpung, Shigatse', region: 'utsang', x: 482, y: 468 },
+            { bo: 'ཁང་དམར།', de: 'Khangmar, Shigatse', en: 'Khangmar, Shigatse', region: 'utsang', x: 468, y: 502 },
+            { bo: 'གྲོ་མོ།', de: 'Dromo (Yadong)', en: 'Dromo (Yadong)', region: 'utsang', x: 450, y: 516 },
+            { bo: 'གཏིང་སྐྱེས།', de: 'Dingkye, Shigatse', en: 'Dingkye, Shigatse', region: 'utsang', x: 410, y: 514 },
+            { bo: 'གམ་པ།', de: 'Kampa, Shigatse', en: 'Kampa, Shigatse', region: 'utsang', x: 432, y: 516 },
+            { bo: 'ས་དགའ།', de: 'Saga, Shigatse', en: 'Saga, Shigatse', region: 'utsang', x: 315, y: 464 },
+            { bo: 'འབྲོང་པ།', de: 'Drongpa, Shigatse', en: 'Drongpa, Shigatse', region: 'utsang', x: 278, y: 452 },
+            { bo: 'ལྷོ་ཁ་རྩེད་ཐང་།', de: 'Tsethang (Lhoka)', en: 'Tsethang (Lhoka)', region: 'utsang', x: 534, y: 472 },
+            { bo: 'བསམ་ཡས། (གྲ་ནང་)', de: 'Samye / Dranang, Lhoka', en: 'Samye / Dranang, Lhoka', region: 'utsang', x: 522, y: 468 },
+            { bo: 'གོང་དཀར།', de: 'Gongkar, Lhoka', en: 'Gongkar, Lhoka', region: 'utsang', x: 512, y: 472 },
+            { bo: 'སྣེ་གདོང་།', de: 'Nedong, Lhoka', en: 'Nedong, Lhoka', region: 'utsang', x: 538, y: 476 },
+            { bo: 'འཕྱོངས་རྒྱས།', de: 'Chonggye, Lhoka', en: 'Chonggye, Lhoka', region: 'utsang', x: 532, y: 486 },
+            { bo: 'ཟངས་རི།', de: 'Sangri, Lhoka', en: 'Sangri, Lhoka', region: 'utsang', x: 552, y: 474 },
+            { bo: 'རྒྱ་ཚ།', de: 'Gyatsa, Lhoka', en: 'Gyatsa, Lhoka', region: 'utsang', x: 572, y: 476 },
+            { bo: 'སྣང་དཀར་རྩེ།', de: 'Nankartse, Lhoka', en: 'Nankartse, Lhoka', region: 'utsang', x: 494, y: 484 },
+            { bo: 'ལྷོ་བྲག', de: 'Lhodrak, Lhoka', en: 'Lhodrak, Lhoka', region: 'utsang', x: 516, y: 508 },
+            { bo: 'མཚོ་སྣ།', de: 'Tsona, Lhoka', en: 'Tsona, Lhoka', region: 'utsang', x: 544, y: 512 },
+            { bo: 'ལྷུན་རྩེ།', de: 'Lhüntse, Lhoka', en: 'Lhuntse, Lhoka', region: 'utsang', x: 562, y: 502 },
+            { bo: 'ཆུ་གསུམ།', de: 'Chusum, Lhoka', en: 'Chusum, Lhoka', region: 'utsang', x: 552, y: 488 },
+            { bo: 'མཚོ་སྨད།', de: 'Tsome, Lhoka', en: 'Tsome, Lhoka', region: 'utsang', x: 534, y: 500 },
+            { bo: 'ཀོང་པོ་ཉིང་ཁྲི།', de: 'Nyingtri (Kongpo)', en: 'Nyingtri (Kongpo)', region: 'utsang', x: 625, y: 462 },
+            { bo: 'ཀོང་པོ་རྒྱ་མདའ།', de: 'Kongpo Gyamda', en: 'Kongpo Gyamda', region: 'utsang', x: 582, y: 452 },
+            { bo: 'སྨན་གླིང་།', de: 'Mainling, Kongpo', en: 'Mainling, Kongpo', region: 'utsang', x: 615, y: 478 },
+            { bo: 'སྤོ་བོ།', de: 'Powo (Bomi)', en: 'Powo (Bomi)', region: 'utsang', x: 662, y: 462 },
+            { bo: 'རྫ་ཡུལ།', de: 'Zayul, Kongpo', en: 'Zayul, Kongpo', region: 'utsang', x: 718, y: 492 },
+            { bo: 'མེ་ཏོག', de: 'Metok, Kongpo', en: 'Metok, Kongpo', region: 'utsang', x: 652, y: 494 },
+            { bo: 'སྣང་རྫོང་།', de: 'Nangdzong, Kongpo', en: 'Nangdzong, Kongpo', region: 'utsang', x: 595, y: 482 },
+            { bo: 'མངའ་རིས་སྒར།', de: 'Gar (Ngari)', en: 'Gar (Ngari)', region: 'utsang', x: 135, y: 365 },
+            { bo: 'སྤུ་ཧྲེང་།', de: 'Purang, Ngari', en: 'Purang, Ngari', region: 'utsang', x: 175, y: 412 },
+            { bo: 'རྩ་མདའ།', de: 'Tsada, Ngari', en: 'Tsada, Ngari', region: 'utsang', x: 112, y: 378 },
+            { bo: 'རུ་ཐོག', de: 'Ruthok, Ngari', en: 'Ruthok, Ngari', region: 'utsang', x: 118, y: 315 },
+            { bo: 'དགེ་རྒྱས།', de: 'Gegye, Ngari', en: 'Gegye, Ngari', region: 'utsang', x: 192, y: 358 },
+            { bo: 'སྒེར་རྩེ།', de: 'Gertse, Ngari', en: 'Gertse, Ngari', region: 'utsang', x: 252, y: 342 },
+            { bo: 'མཚོ་ཆེན།', de: 'Tsochen, Ngari', en: 'Tsochen, Ngari', region: 'utsang', x: 278, y: 405 },
+            { bo: 'ནག་ཆུ།', de: 'Nagchu', en: 'Nagchu', region: 'utsang', x: 535, y: 355 },
+            { bo: 'ཨ་མདོ་རྫོང་།', de: 'Amdo County, Nagchu', en: 'Amdo County, Nagchu', region: 'utsang', x: 505, y: 325 },
+            { bo: 'གཉན་རོང་།', de: 'Nyenrong, Nagchu', en: 'Nyenrong, Nagchu', region: 'utsang', x: 558, y: 345 },
+            { bo: 'སོག་རྫོང་།', de: 'Sog County, Nagchu', en: 'Sog County, Nagchu', region: 'utsang', x: 605, y: 368 },
+            { bo: 'འབྲི་རུ།', de: 'Driru, Nagchu', en: 'Driru, Nagchu', region: 'utsang', x: 585, y: 392 },
+            { bo: 'ལྷ་རི།', de: 'Lhari, Nagchu', en: 'Lhari, Nagchu', region: 'utsang', x: 575, y: 418 },
+            { bo: 'དཔལ་མགོན།', de: 'Palgon (Baingoin)', en: 'Palgon (Baingoin)', region: 'utsang', x: 465, y: 365 },
+            { bo: 'ཤན་རྩ།', de: 'Shentsa, Nagchu', en: 'Shentsa, Nagchu', region: 'utsang', x: 425, y: 382 },
+            { bo: 'ཉི་མ།', de: 'Nyima, Nagchu', en: 'Nyima, Nagchu', region: 'utsang', x: 355, y: 348 },
+            { bo: 'མཚོ་གཉིས།', de: 'Tsonyi, Nagchu', en: 'Tsonyi, Nagchu', region: 'utsang', x: 395, y: 285 },
+            { bo: 'སྦྲ་ཆེན།', de: 'Drachen, Nagchu', en: 'Drachen, Nagchu', region: 'utsang', x: 635, y: 378 },
+            { bo: 'ཆབ་མདོ། (ཁམས)', de: 'Chamdo, Kham', en: 'Chamdo, Kham', region: 'utsang', x: 705, y: 395 },
+            { bo: 'འཇོ་མདའ།', de: 'Jomda, Chamdo', en: 'Jomda, Chamdo', region: 'utsang', x: 742, y: 388 },
+            { bo: 'གོ་འཇོ།', de: 'Gonjo, Chamdo', en: 'Gonjo, Chamdo', region: 'utsang', x: 748, y: 418 },
+            { bo: 'སྨར་ཁམས།', de: 'Markham, Chamdo', en: 'Markham, Chamdo', region: 'utsang', x: 755, y: 455 },
+            { bo: 'མཛོ་སྒང་།', de: 'Dzogang, Chamdo', en: 'Dzogang, Chamdo', region: 'utsang', x: 728, y: 452 },
+            { bo: 'དཔའ་ཤོད།', de: 'Pashö (Baxoi), Chamdo', en: 'Pasho (Baxoi), Chamdo', region: 'utsang', x: 698, y: 438 },
+            { bo: 'བྲག་གཡབ།', de: 'Dragyab, Chamdo', en: 'Dragyab, Chamdo', region: 'utsang', x: 722, y: 418 },
+            { bo: 'རི་བོ་ཆེ།', de: 'Riwoche, Chamdo', en: 'Riwoche, Chamdo', region: 'utsang', x: 672, y: 382 },
+            { bo: 'སྟེང་ཆེན།', de: 'Tengchen, Chamdo', en: 'Tengchen, Chamdo', region: 'utsang', x: 652, y: 396 },
+            { bo: 'ལྷོ་རོང་།', de: 'Lhorong, Chamdo', en: 'Lhorong, Chamdo', region: 'utsang', x: 675, y: 415 },
+            { bo: 'དཔལ་འབར།', de: 'Palbar, Chamdo', en: 'Palbar, Chamdo', region: 'utsang', x: 638, y: 422 },
+
+            // --- 2. QINGHAI / AMDO & JEKUNDO (Magenta Region) ---
+            { bo: 'སྐྱེ་རྒུ་མདོ། (ཡུལ་ཤུལ)', de: 'Jyekundo / Yushu', en: 'Jyekundo / Yushu', region: 'amdo', x: 668, y: 325 },
+            { bo: 'ནང་ཆེན།', de: 'Nangchen, Yushu', en: 'Nangchen, Yushu', region: 'amdo', x: 662, y: 352 },
+            { bo: 'ཁྲི་འདུ།', de: 'Trindu (Chindu), Yushu', en: 'Trindu (Chindu), Yushu', region: 'amdo', x: 688, y: 312 },
+            { bo: 'རྫ་སྟོད།', de: 'Dzatö (Zadoi), Yushu', en: 'Dzato (Zadoi), Yushu', region: 'amdo', x: 615, y: 312 },
+            { bo: 'འབྲི་སྟོད།', de: 'Dritö (Zhidoi), Yushu', en: 'Drito (Zhidoi), Yushu', region: 'amdo', x: 565, y: 262 },
+            { bo: 'ཆུ་དམར་ལེབ།', de: 'Chumarleb, Yushu', en: 'Chumarleb, Yushu', region: 'amdo', x: 612, y: 242 },
+            { bo: 'རེབ་གོང་། (རྨ་ལྷོ)', de: 'Rebgong / Tongren (Malho)', en: 'Rebgong / Tongren (Malho)', region: 'amdo', x: 856, y: 204 },
+            { bo: 'གཅན་ཚ།', de: 'Chentsa (Jainca), Malho', en: 'Chentsa (Jainca), Malho', region: 'amdo', x: 852, y: 188 },
+            { bo: 'རྩེ་ཁོག', de: 'Tsekhog, Malho', en: 'Tsekhog, Malho', region: 'amdo', x: 842, y: 224 },
+            { bo: 'སོག་པོ། (རྨ་ལྷོ)', de: 'Henan Mongol (Malho)', en: 'Henan Mongol (Malho)', region: 'amdo', x: 844, y: 248 },
+            { bo: 'ཆབ་ཆ། (མཚོ་ལྷོ)', de: 'Chabcha / Gonghe (Tsolho)', en: 'Chabcha / Gonghe (Tsolho)', region: 'amdo', x: 792, y: 158 },
+            { bo: 'ཁྲི་ཀ', de: 'Trika (Guide), Tsolho', en: 'Trika (Guide), Tsolho', region: 'amdo', x: 822, y: 172 },
+            { bo: 'མང་རྫོང་།', de: 'Mangra (Guinan), Tsolho', en: 'Mangra (Guinan), Tsolho', region: 'amdo', x: 814, y: 196 },
+            { bo: 'འབའ་རྫོང་།', de: 'Bdzong (Tongde), Tsolho', en: 'Bdzong (Tongde), Tsolho', region: 'amdo', x: 798, y: 218 },
+            { bo: 'བྲག་དཀར།', de: 'Dragkar (Xinghai), Tsolho', en: 'Dragkar (Xinghai), Tsolho', region: 'amdo', x: 768, y: 192 },
+            { bo: 'མགོ་ལོག་རྟ་བོ།', de: 'Golog / Maqên', en: 'Golog / Maqen', region: 'amdo', x: 796, y: 268 },
+            { bo: 'པདྨ་རྫོང་།', de: 'Pema (Baima), Golog', en: 'Pema (Baima), Golog', region: 'amdo', x: 828, y: 312 },
+            { bo: 'དར་ལག', de: 'Darlag, Golog', en: 'Darlag, Golog', region: 'amdo', x: 778, y: 292 },
+            { bo: 'གཅིག་སྒྲིལ།', de: 'Chigdril (Jigzhi), Golog', en: 'Chigdril (Jigzhi), Golog', region: 'amdo', x: 838, y: 295 },
+            { bo: 'རྨ་སྟོད།', de: 'Matö (Madoi), Golog', en: 'Mato (Madoi), Golog', region: 'amdo', x: 728, y: 245 },
+            { bo: 'དགའ་བདེ།', de: 'Gade, Golog', en: 'Gade, Golog', region: 'amdo', x: 785, y: 256 },
+            { bo: 'མཚོ་སྔོན་པོ། (མཚོ་བྱང་)', de: 'Kokonor / Haiyan (Tsojang)', en: 'Kokonor / Haiyan (Tsojang)', region: 'amdo', x: 792, y: 112 },
+            { bo: 'རྐང་ཚ།', de: 'Kangtsa (Gangca), Tsojang', en: 'Kangtsa (Gangca), Tsojang', region: 'amdo', x: 768, y: 98 },
+            { bo: 'མདའ་བཞི།', de: 'Dazhi (Qilian), Tsojang', en: 'Dazhi (Qilian), Tsojang', region: 'amdo', x: 745, y: 65 },
+            { bo: 'འཇུ་ལག', de: 'Julag (Menyuan), Tsojang', en: 'Julag (Menyuan), Tsojang', region: 'amdo', x: 814, y: 96 },
+            { bo: 'ཟི་ལིང་།', de: 'Xining / Siling', en: 'Xining / Siling', region: 'amdo', x: 842, y: 148 },
+            { bo: 'སྐུ་འབུམ། (ཙོང་ཁ)', de: 'Kumbum / Tsongkha', en: 'Kumbum / Tsongkha', region: 'amdo', x: 836, y: 158 },
+            { bo: 'དཔའ་ལུང་།', de: 'Pälung (Hualong), Tsoshar', en: 'Palung (Hualong), Tsoshar', region: 'amdo', x: 868, y: 172 },
+            { bo: 'ཞུན་ཧྭ། (ཡ་རྫི)', de: 'Yadzi (Xunhua), Tsoshar', en: 'Yadzi (Xunhua), Tsoshar', region: 'amdo', x: 882, y: 184 },
+            { bo: 'གཏེར་ལེན་ཁ། (མཚོ་ནུབ)', de: 'Delingha (Tsonub)', en: 'Delingha (Tsonub)', region: 'amdo', x: 665, y: 112 },
+            { bo: 'ན་གོར་མོ།', de: 'Golmud (Tsonub)', en: 'Golmud (Tsonub)', region: 'amdo', x: 585, y: 168 },
+            { bo: 'ཝུ་ལན།', de: 'Wulan (Tsonub)', en: 'Wulan (Tsonub)', region: 'amdo', x: 718, y: 138 },
+            { bo: 'ཐེམ་ཆེན།', de: 'Themchen (Tianjun), Tsonub', en: 'Themchen (Tianjun), Tsonub', region: 'amdo', x: 728, y: 105 },
+            { bo: 'ཏུའུ་ལན།', de: 'Dulan (Tsonub)', en: 'Dulan (Tsonub)', region: 'amdo', x: 712, y: 168 },
+
+            // --- 3. GANSU TIBETAN AREAS: PARI & KANLHO (Blue Regions) ---
+            { bo: 'དཔའ་རིས། (ཐེན་ཀྲུའུ)', de: 'Pari / Tianzhu (Gansu)', en: 'Pari / Tianzhu (Gansu)', region: 'gansu', x: 874, y: 122 },
+            { bo: 'བླ་བྲང་བཀྲ་ཤིས་འཁྱིལ།', de: 'Labrang / Xiahe (Kanlho)', en: 'Labrang / Xiahe (Kanlho)', region: 'gansu', x: 882, y: 232 },
+            { bo: 'གཙོས། (ཀན་ལྷོ)', de: 'Tsö / Hezuo (Kanlho)', en: 'Tso / Hezuo (Kanlho)', region: 'gansu', x: 902, y: 242 },
+            { bo: 'རྨ་ཆུ།', de: 'Machu / Maqu (Kanlho)', en: 'Machu / Maqu (Kanlho)', region: 'gansu', x: 874, y: 282 },
+            { bo: 'ཀླུ་ཆུ།', de: 'Luchu / Luqu (Kanlho)', en: 'Luchu / Luqu (Kanlho)', region: 'gansu', x: 892, y: 268 },
+            { bo: 'ཅོ་ནེ།', de: 'Chone / Jonê (Kanlho)', en: 'Chone / Jone (Kanlho)', region: 'gansu', x: 924, y: 262 },
+            { bo: 'ཐེ་བོ།', de: 'Thewo / Diebu (Kanlho)', en: 'Thewo / Diebu (Kanlho)', region: 'gansu', x: 938, y: 282 },
+            { bo: 'འབྲུག་ཆུ།', de: 'Drugchu / Zhouqu (Kanlho)', en: 'Drugchu / Zhouqu (Kanlho)', region: 'gansu', x: 958, y: 288 },
+            { bo: 'བསང་ཁོག', de: 'Sangkhog, Labrang', en: 'Sangkhog, Labrang', region: 'gansu', x: 876, y: 244 },
+
+            // --- 4. SICHUAN TIBETAN AREAS: NGABA, KANDZE & MILI (Forest Green Region) ---
+            { bo: 'རྔ་བ།', de: 'Ngaba / Aba', en: 'Ngaba / Aba', region: 'kham_east', x: 858, y: 332 },
+            { bo: 'མཛོད་དགེ།', de: 'Dzöge / Zoigê (Ngaba)', en: 'Dzoge / Zoige (Ngaba)', region: 'kham_east', x: 892, y: 308 },
+            { bo: 'ཁྱུང་མཆུ།', de: 'Khyungchu / Hongyuan (Ngaba)', en: 'Khyungchu / Hongyuan (Ngaba)', region: 'kham_east', x: 882, y: 332 },
+            { bo: 'འབར་ཁམས།', de: 'Barkham (Ngaba)', en: 'Barkham (Ngaba)', region: 'kham_east', x: 874, y: 362 },
+            { bo: 'འཛམ་ཐང་།', de: 'Dzamthang (Ngaba)', en: 'Dzamthang (Ngaba)', region: 'kham_east', x: 842, y: 348 },
+            { bo: 'ཆུ་ཆེན།', de: 'Chuchen / Jinchuan (Ngaba)', en: 'Chuchen / Jinchuan (Ngaba)', region: 'kham_east', x: 862, y: 372 },
+            { bo: 'བཙན་ལྷ།', de: 'Tsenlha / Xiaojin (Ngaba)', en: 'Tsenlha / Xiaojin (Ngaba)', region: 'kham_east', x: 892, y: 376 },
+            { bo: 'ཟུང་ཆུ། (ཤར་ཁོག)', de: 'Sungchu / Songpan (Ngaba)', en: 'Sungchu / Songpan (Ngaba)', region: 'kham_east', x: 918, y: 332 },
+            { bo: 'གཟི་ཚ་སྡེ་དགུ།', de: 'Jiuzhaigou / Namphel', en: 'Jiuzhaigou / Namphel', region: 'kham_east', x: 928, y: 312 },
+            { bo: 'ལི་རྫོང་།', de: 'Li County / Trashiling', en: 'Li County / Trashiling', region: 'kham_east', x: 912, y: 362 },
+            { bo: 'དཀར་མཛེས།', de: 'Kandze / Garzê (Kham)', en: 'Kandze / Garze (Kham)', region: 'kham_east', x: 818, y: 392 },
+            { bo: 'སྡེ་དགེ། (ཁམས)', de: 'Derge, Kham', en: 'Derge, Kham', region: 'kham_east', x: 774, y: 382 },
+            { bo: 'དཔལ་ཡུལ།', de: 'Palyul, Kham', en: 'Palyul, Kham', region: 'kham_east', x: 778, y: 408 },
+            { bo: 'སེར་ཤུལ།', de: 'Sershul (Shiqu), Kham', en: 'Sershul (Shiqu), Kham', region: 'kham_east', x: 745, y: 348 },
+            { bo: 'བྲག་འགོ།', de: 'Draggo (Luhuo), Kham', en: 'Draggo (Luhuo), Kham', region: 'kham_east', x: 838, y: 398 },
+            { bo: 'རྟའུ།', de: 'Dawu (Daofu), Kham', en: 'Dawu (Daofu), Kham', region: 'kham_east', x: 856, y: 414 },
+            { bo: 'དར་རྩེ་མདོ།', de: 'Dartsedo / Kangding (Kham)', en: 'Dartsedo / Kangding (Kham)', region: 'kham_east', x: 888, y: 438 },
+            { bo: 'ལྕགས་ཟམ།', de: 'Chagzam / Luding (Kham)', en: 'Chagzam / Luding (Kham)', region: 'kham_east', x: 904, y: 448 },
+            { bo: 'རོང་བྲག', de: 'Rongdrak / Danba (Kham)', en: 'Rongdrak / Danba (Kham)', region: 'kham_east', x: 882, y: 404 },
+            { bo: 'གསེར་རྟ།', de: 'Sertar (Sêrtar), Kham', en: 'Sertar (Sertar), Kham', region: 'kham_east', x: 822, y: 365 },
+            { bo: 'ཉག་རོང་།', de: 'Nyarong (Xinlong), Kham', en: 'Nyarong (Xinlong), Kham', region: 'kham_east', x: 816, y: 418 },
+            { bo: 'ཉག་ཆུ་ཁ།', de: 'Nyagchukha (Yajiang)', en: 'Nyagchukha (Yajiang)', region: 'kham_east', x: 854, y: 446 },
+            { bo: 'ལི་ཐང་།', de: 'Lithang, Kham', en: 'Lithang, Kham', region: 'kham_east', x: 818, y: 452 },
+            { bo: 'འབའ་ཐང་།', de: 'Bathang, Kham', en: 'Bathang, Kham', region: 'kham_east', x: 778, y: 448 },
+            { bo: 'ཕྱག་ཕྲེང་།', de: 'Chagtreng (Xiangcheng)', en: 'Chagtreng (Xiangcheng)', region: 'kham_east', x: 802, y: 484 },
+            { bo: 'འདབ་པ།', de: 'Dabba (Daocheng), Kham', en: 'Dabba (Daocheng), Kham', region: 'kham_east', x: 824, y: 484 },
+            { bo: 'བརྒྱད་ཟུར།', de: 'Gyazur (Jiulong), Kham', en: 'Gyazur (Jiulong), Kham', region: 'kham_east', x: 878, y: 472 },
+            { bo: 'མུ་ལི།', de: 'Muli / Mili (Kham)', en: 'Muli / Mili (Kham)', region: 'kham_east', x: 886, y: 525 },
+            { bo: 'བེ་རི། (དཀར་མཛེས)', de: 'Beri, Kandze (Kham)', en: 'Beri, Kandze (Kham)', region: 'kham_east', x: 814, y: 396 },
+            { bo: 'གསེར་མཁར། (ཁམས)', de: 'Serkhar, Kham', en: 'Serkhar, Kham', region: 'kham_east', x: 806, y: 388 },
+            { bo: 'རོང་པ་ཚ། (ཁམས)', de: 'Rongpatsa, Kandze (Kham)', en: 'Rongpatsa, Kandze (Kham)', region: 'kham_east', x: 808, y: 382 },
+            { bo: 'གོ་ལོག་ནང་། (ཁམས)', de: 'Golok Nang, Kham', en: 'Golok Nang, Kham', region: 'kham_east', x: 824, y: 398 },
+            { bo: 'བྱ་ར་ཁ། (ཁམས)', de: 'Jarakha, Kham', en: 'Jarakha, Kham', region: 'kham_east', x: 786, y: 392 },
+            { bo: 'ཆུ་འཁོར། (ཁམས)', de: 'Chukhor, Kham', en: 'Chukhor, Kham', region: 'kham_east', x: 794, y: 404 },
+            { bo: 'མོ་བཟང་ནང་། (ཁམས)', de: 'Mozang Nang, Kham', en: 'Mozang Nang, Kham', region: 'kham_east', x: 782, y: 386 },
+
+            // --- 5. YUNNAN TIBETAN AREA: DECHEN (Orange-Red Region) ---
+            { bo: 'བདེ་ཆེན། (རྒྱལ་ཐང་)', de: 'Dechen / Gyalthang (Shangri-La)', en: 'Dechen / Gyalthang (Shangri-La)', region: 'dechen', x: 838, y: 558 },
+            { bo: 'འཇོལ། (བདེ་ཆེན)', de: 'Jol / Deqin (Dechen)', en: 'Jol / Deqin (Dechen)', region: 'dechen', x: 798, y: 528 },
+            { bo: 'འབའ་ལུང་།', de: 'Balung / Weixi (Dechen)', en: 'Balung / Weixi (Dechen)', region: 'dechen', x: 814, y: 578 },
+
+            // --- 6. DIASPORA & HIMALAYAS (Mapped to Diaspora Inset Box) ---
+            { bo: 'བྷ་སེལ། (སུད་སི)', de: 'Basel, Schweiz', en: 'Basel, Switzerland', region: 'diaspora', x: 48, y: 578 },
+            { bo: 'ཛུ་རིག (སུད་སི)', de: 'Zürich, Schweiz', en: 'Zurich, Switzerland', region: 'diaspora', x: 84, y: 578 },
+            { bo: 'བྷརན། (སུད་སི)', de: 'Bern, Schweiz', en: 'Bern, Switzerland', region: 'diaspora', x: 118, y: 578 },
+            { bo: 'རི་ཁོན། (སུད་སི)', de: 'Rikon, Schweiz', en: 'Rikon, Switzerland', region: 'diaspora', x: 152, y: 578 },
+            { bo: 'ཇི་ནི་ཝ། (སུད་སི)', de: 'Genf / Geneva, Schweiz', en: 'Geneva, Switzerland', region: 'diaspora', x: 184, y: 578 },
+            { bo: 'རྡ་རམ་ས་ལ། (རྒྱ་གར)', de: 'Dharamsala, Indien', en: 'Dharamsala, India', region: 'diaspora', x: 48, y: 605 },
+            { bo: 'སྦེལ་ཀོབ། (རྒྱ་གར)', de: 'Bylakuppe, Indien', en: 'Bylakuppe, India', region: 'diaspora', x: 88, y: 605 },
+            { bo: 'ཀ་ཐ་མན་གྲུ། (བལ་ཡུལ)', de: 'Kathmandu, Nepal', en: 'Kathmandu, Nepal', region: 'diaspora', x: 132, y: 605 },
+            { bo: 'ལ་དྭགས། (གླེ)', de: 'Leh, Ladakh', en: 'Leh, Ladakh', region: 'diaspora', x: 176, y: 605 }
+        ];
+
+        const I18N = {
+            appTitle: {
+                bo: 'ཁྱིམ་རྒྱུད་རི་མོ།',
+                de: 'Tibetischer Familienstammbaum',
+                en: 'Tibetan Family Tree',
+                all: 'ཁྱིམ་རྒྱུད་རི་མོ། • Familienstammbaum • Family Tree'
+            },
+            appSub: {
+                bo: 'བོད་འཇར་དབྱིན་སྐད་གསུམ་ལྡན་གྱི་མི་རབས་སྐྱེས་ཁུངས་འཚོལ་ཞིབ་མ་ལག',
+                de: 'Dreisprachige (BO/DE/EN) Abstammungs- & Herkunftsforschung',
+                en: 'Trilingual (BO/DE/EN) Lineage & Ancestral Origin Explorer',
+                all: 'བོད་ཡིག • Deutsch • English — Lineage & Origin Explorer'
+            },
+            tibetMap: { bo: 'བོད་ཀྱི་ས་ཁྲ།', de: 'Tibet-Karte', en: 'Tibet Map', all: 'བོད་ཀྱི་ས་ཁྲ། / Map' },
+            addPerson: { bo: 'མི་སྣ་སྣོན་པ།', de: 'Person hinzufügen', en: 'Add Person', all: 'མི་སྣ་སྣོན་པ། / Add' },
+            export: { bo: 'ཉར་ཚགས།', de: 'Exportieren', en: 'Export', all: 'ཉར་ཚགས།' },
+            import: { bo: 'ནང་འཇུག', de: 'Importieren', en: 'Import', all: 'ནང་འཇུག' },
+            print: { bo: 'པར་འདེབས།', de: 'Drucken', en: 'Print', all: 'པར་འདེབས།' },
+            showFull: { bo: 'ཁྱིམ་རྒྱུད་ཆ་ཚང་སྟོན་པ།', de: 'Gesamten Stammbaum zeigen', en: 'Show Full Tree', all: 'ཆ་ཚང་སྟོན་པ། / Full Tree' },
+            resetSample: { bo: 'དཔེ་མཚོན་ཁྱིམ་རྒྱུད་བསྐྱར་འཇོག', de: 'Beispielfamilie zurücksetzen', en: 'Reset Sample Data', all: 'དཔེ་མཚོན་བསྐྱར་འཇོག / Reset' },
+            clearAll: { bo: 'གསར་བཟོ། / ཚང་མ་གཙང་སེལ།', de: 'Neu starten / Alles löschen', en: 'Start Fresh / Clear All', all: 'གསར་བཟོ། / Start Fresh' },
+            exitTrace: { bo: 'ཕྱིར་འཐེན།', de: 'Beenden', en: 'Exit Mode', all: 'ཕྱིར་འཐེན། / Exit' },
+            sidebarHeader: { bo: 'མི་སྣའི་ལོ་རྒྱུས་དང་སྐྱེས་ཁུངས།', de: 'Profil & Herkunftspfad', en: 'Profile & Ancestral Origins', all: 'ལོ་རྒྱུས་དང་སྐྱེས་ཁུངས། • Profile' },
+            setAsMe: { bo: 'བདག་ཉིད་ལ་ངོས་འཛིན་པ།', de: 'Als „Ich“ festlegen', en: 'Set as “Me”', all: 'བདག་ཉིད་ལ་ངོས་འཛིན། • Me / Ich' },
+            isMeBadge: { bo: 'བདག་ཉིད།', de: 'Ich', en: 'Me', all: 'བདག་ཉིད། • Me' },
+            jumpSelf: { bo: 'བདག་ཉིད།', de: 'Zu Ich', en: 'Go to Me', all: 'བདག་ཉིད། • Me' },
+            exploreOrigins: { bo: 'ས་ཁྲའི་ཐོག་སྐྱེས་ཁུངས་ལྟ་བ།', de: 'Herkunft auf Karte', en: 'View Origins on Map', all: 'ས་ཁྲའི་ཐོག་ལྟ་བ། / Map' },
+            statMembers: { bo: 'མི་སྣ་བསྡོམས།:', de: 'Personen:', en: 'Members:', all: 'མི་སྣ།:' },
+            statGen: { bo: 'མི་རབས།:', de: 'Generationen:', en: 'Generations:', all: 'མི་རབས།:' },
+            statPlaces: { bo: 'སྐྱེས་ཡུལ།:', de: 'Orte:', en: 'Places:', all: 'སྐྱེས་ཡུལ།:' },
+            traceOriginsBtn: { bo: 'སྐྱེས་ཁུངས་ཡར་འདེད།', de: 'Herkunft verfolgen', en: 'Trace Origins Upwards', all: 'སྐྱེས་ཁུངས་ཡར་འདེད། • Trace Up' },
+            tracePathTitle: { bo: 'སྐྱེས་ཁུངས་ཡར་འདེད་ལམ་བུ།', de: 'Herkunftspfad', en: 'Ancestral Origin Path', all: 'སྐྱེས་ཁུངས་ཡར་འདེད་ལམ་བུ། • Origin Path' },
+            focusHereBtn: { bo: 'འདི་ནས་ལྟ་བ།', de: 'Zweig fokussieren', en: 'Focus Subtree', all: 'འདི་ནས་ལྟ་བ། / Focus' },
+            addFather: { bo: 'ཕ་སྣོན་པ།', de: 'Vater hinzufügen', en: 'Add Father', all: '+ ཕ་སྣོན་པ། / Vater / Father' },
+            addMother: { bo: 'མ་སྣོན་པ།', de: 'Mutter hinzufügen', en: 'Add Mother', all: '+ མ་སྣོན་པ། / Mutter / Mother' },
+            addSpouse: { bo: 'བཟའ་ཟླ་སྣོན་པ།', de: 'Ehepartner hinzufügen', en: 'Add Spouse', all: '+ བཟའ་ཟླ། / Partner / Spouse' },
+            addChild: { bo: 'བུ་ཕྲུག་སྣོན་པ།', de: 'Kind hinzufügen', en: 'Add Child', all: '+ བུ་ཕྲུག / Kind / Child' },
+            father: { bo: 'ཕ་ལགས།', de: 'Vater', en: 'Father', all: 'ཕ་ལགས། / Vater / Father' },
+            mother: { bo: 'མ་ལགས།', de: 'Mutter', en: 'Mother', all: 'མ་ལགས། / Mutter / Mother' },
+            spouse: { bo: 'བཟའ་ཟླ།', de: 'Ehepartner/in', en: 'Spouse', all: 'བཟའ་ཟླ། / Ehepartner / Spouse' },
+            son: { bo: 'བུ།', de: 'Sohn', en: 'Son', all: 'བུ། / Sohn / Son' },
+            daughter: { bo: 'བུ་མོ།', de: 'Tochter', en: 'Daughter', all: 'བུ་མོ། / Tochter / Daughter' },
+            clan: { bo: 'རུས་རྒྱུད།', de: 'Abstammung', en: 'Lineage', all: 'རུས་རྒྱུད། / Abstammung / Lineage' },
+            birthplace: { bo: 'སྐྱེས་ཡུལ།', de: 'Geburtsort', en: 'Birthplace', all: 'སྐྱེས་ཡུལ། / Geburtsort / Birthplace' },
+            birthYear: { bo: 'སྐྱེས་ལོ།', de: 'Geboren', en: 'Born', all: 'སྐྱེས་ལོ། / Geb. / Born' },
+            deathYear: { bo: 'འདས་ལོ།', de: 'Gestorben', en: 'Died', all: 'འདས་ལོ། / Gest. / Died' },
+            bio: { bo: 'ལོ་རྒྱུས་མདོར་བསྡུས།', de: 'Biografie & Notizen', en: 'Biography & Notes', all: 'ལོ་རྒྱུས། / Biografie / Notes' },
+            edit: { bo: 'བཟོ་བཅོས།', de: 'Bearbeiten', en: 'Edit', all: 'བཟོ་བཅོས། / Bearbeiten / Edit' },
+            delete: { bo: 'སུབ་པ།', de: 'Löschen', en: 'Delete', all: 'སུབ་པ། / Löschen / Delete' },
+            male: { bo: 'ཕོ།', de: 'Männlich', en: 'Male', all: 'ཕོ། / Männlich / Male' },
+            female: { bo: 'མོ།', de: 'Weiblich', en: 'Female', all: 'མོ། / Weiblich / Female' },
+            other: { bo: 'གཞན།', de: 'Divers', en: 'Other', all: 'གཞན། / Divers / Other' },
+            genLabel: { bo: 'མི་རབས།', de: 'Gen.', en: 'Gen', all: 'མི་རབས། / Gen' },
+            elSky: { bo: 'ནམ་མཁའ།', de: 'Himmel', en: 'Sky', all: 'ནམ་མཁའ། (Himmel/Sky)' },
+            elWind: { bo: 'རླུང་།', de: 'Wind', en: 'Wind', all: 'རླུང་། (Wind)' },
+            elFire: { bo: 'མེ།', de: 'Feuer', en: 'Fire', all: 'མེ། (Feuer/Fire)' },
+            elWater: { bo: 'ཆུ།', de: 'Wasser', en: 'Water', all: 'ཆུ། (Wasser/Water)' },
+            elEarth: { bo: 'ས།', de: 'Erde', en: 'Earth', all: 'ས། (Erde/Earth)' },
+            legendTrace: { bo: 'སྐྱེས་ཁུངས་ཡར་འདེད།', de: 'Herkunft verfolgen', en: 'Trace Origins Upwards', all: 'སྐྱེས་ཁུངས་ཡར་འདེད། • Trace Up' }
+        };
+
+        // Application State
+        let familyData = { members: {}, meId: 'g4_1' };
+        let currentLang = 'all';
+        let selectedMemberId = null;
+        let tracedOriginTargetId = null;
+        let tracedAncestorIds = new Set();
+        let focusRootId = null;
+        let isDarkMode = false;
+        let fontScale = 1.0;
+
+        // Map Modal State
+        let mapPickerMode = false;
+        let activeMapRegionFilter = 'all';
+        let activeMapPinPlace = null;
+
+        // Canvas Pan & Zoom State
+        let panX = 50;
+        let panY = 40;
+        let scale = 1;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        // Layout Constants
+        const NODE_WIDTH = 258;
+        const NODE_HEIGHT = 138;
+        const SPOUSE_GAP = 38;
+        const SIBLING_GAP = 48;
+        const GENERATION_GAP = 165;
+
+        function t(key) {
+            return (I18N[key] && I18N[key][currentLang]) || (I18N[key] && I18N[key].bo) || key;
+        }
+
+        function getDisplayName(member, langOverride = null) {
+            const mode = langOverride || currentLang;
+            if (!member) return '';
+            const bo = member.nameBo || '';
+            const de = member.nameDe || member.nameEn || '';
+            const en = member.nameEn || member.nameDe || '';
+            if (mode === 'bo') return bo || de || en;
+            if (mode === 'de') return de || bo || en;
+            if (mode === 'en') return en || bo || de;
+            return bo || de || en;
+        }
+
+        function getDisplayOrigin(member, langOverride = null) {
+            const mode = langOverride || currentLang;
+            if (!member) return '';
+            const bo = member.originBo || '';
+            const de = member.originDe || '';
+            const en = member.originEn || '';
+            if (mode === 'bo') return bo || de || en;
+            if (mode === 'de') return de || bo || en;
+            if (mode === 'en') return en || bo || de;
+            return [bo, de, en].filter((v, idx, arr) => v && arr.indexOf(v) === idx).join(' • ');
+        }
+
+        function getDisplayBio(member, langOverride = null) {
+            const mode = langOverride || currentLang;
+            if (!member) return '';
+            const bo = member.bioBo || '';
+            const de = member.bioDe || '';
+            const en = member.bioEn || '';
+            if (mode === 'bo') return bo || de || en || '—';
+            if (mode === 'de') return de || en || bo || '—';
+            if (mode === 'en') return en || de || bo || '—';
+            const parts = [bo, de, en].filter(Boolean);
+            return parts.length > 0 ? parts.join('\n\n') : '—';
+        }
+
+        function getSampleFamilyData() {
+            return {
+                meId: 'g4_1',
+                members: {
+                    'g1_f': {
+                        id: 'g1_f',
+                        nameBo: 'མགོན་པོ་རྣམ་རྒྱལ།',
+                        nameDe: 'Gonpo Namgyal',
+                        nameEn: 'Gonpo Namgyal',
+                        gender: 'male',
+                        clan: 'ལྡོང་། • Dong',
+                        birthYear: '༡༩༡༨ / 1918',
+                        deathYear: '༡༩༩༤ / 1994',
+                        originBo: 'སྡེ་དགེ། (ཁམས)',
+                        originDe: 'Derge, Kham (Tibet)',
+                        originEn: 'Derge, Kham (Tibet)',
+                        bioBo: 'ཁྱིམ་རྒྱུད་འདིའི་མེས་པོ་གོང་མ། སྡེ་དགེ་ནས་ལྷ་སར་གནས་སྤོས་གནང་མཁན་གྱི་མཁས་པ་ཞིག་ཡིན།',
+                        bioDe: 'Urahn der Familie aus Derge (Kham), der als Gelehrter nach Lhasa zog.',
+                        bioEn: 'Ancestral patriarch from Derge (Kham) who settled in Lhasa as a scholar.',
+                        photo: '',
+                        spouses: ['g1_m'],
+                        parents: [],
+                        children: ['g2_f']
+                    },
+                    'g1_m': {
+                        id: 'g1_m',
+                        nameBo: 'ཚེ་དབང་སྒྲོལ་མ།',
+                        nameDe: 'Tsewang Dolma',
+                        nameEn: 'Tsewang Dolma',
+                        gender: 'female',
+                        clan: 'སྦྲ། • Dra',
+                        birthYear: '༡༩༢༢ / 1922',
+                        deathYear: '༢༠༠༡ / 2001',
+                        originBo: 'སྡེ་དགེ། (ཁམས)',
+                        originDe: 'Derge, Kham (Tibet)',
+                        originEn: 'Derge, Kham (Tibet)',
+                        bioBo: 'མེས་མོ་ལགས། ཁྱིམ་ཚང་གི་ལོ་རྒྱུས་དང་ངག་རྒྱུན་ཉར་ཚགས་གནང་མཁན་ཡིན།',
+                        bioDe: 'Stammmutter der Familie, die die mündliche Familiengeschichte bewahrte.',
+                        bioEn: 'Matriarch who preserved the oral lineage history of the family.',
+                        photo: '',
+                        spouses: ['g1_f'],
+                        parents: [],
+                        children: ['g2_f']
+                    },
+                    'g2_f': {
+                        id: 'g2_f',
+                        nameBo: 'བཀྲ་ཤིས་ཚེ་རིང་།',
+                        nameDe: 'Tashi Tsering',
+                        nameEn: 'Tashi Tsering',
+                        gender: 'male',
+                        clan: 'ལྡོང་། • Dong',
+                        birthYear: '༡༩༤༥ / 1945',
+                        deathYear: '༢༠༡༩ / 2019',
+                        originBo: 'ལྷ་ས། (དབུས་གཙང་)',
+                        originDe: 'Lhasa, Ü-Tsang (Tibet)',
+                        originEn: 'Lhasa, Ü-Tsang (Tibet)',
+                        bioBo: 'སྤོ་བོ་ལགས། བོད་ཀྱི་ཡིག་གཟུགས་དང་ལོ་རྒྱུས་ཞིབ་འཇུག་པ་ཞིག་ཡིན།',
+                        bioDe: 'Grossvater, tibetischer Kalligraph und Historiker in Lhasa.',
+                        bioEn: 'Grandfather, Tibetan calligrapher and historian in Lhasa.',
+                        photo: '',
+                        spouses: ['g2_m'],
+                        parents: ['g1_f', 'g1_m'],
+                        children: ['g3_f', 'g3_s']
+                    },
+                    'g2_m': {
+                        id: 'g2_m',
+                        nameBo: 'སྒྲོལ་མ་དབང་མོ།',
+                        nameDe: 'Dolma Wangmo',
+                        nameEn: 'Dolma Wangmo',
+                        gender: 'female',
+                        clan: 'འབྲུ། • Dru',
+                        birthYear: '༡༩༤༨ / 1948',
+                        deathYear: '',
+                        originBo: 'གཞིས་ཀ་རྩེ། (དབུས་གཙང་)',
+                        originDe: 'Shigatse, Ü-Tsang (Tibet)',
+                        originEn: 'Shigatse, Ü-Tsang (Tibet)',
+                        bioBo: 'རྨོ་བོ་ལགས། གཞིས་ཀ་རྩེ་ནས་ཡིན་ཞིང་བྱམས་བརྩེ་ཆེ་བའི་ཨ་མ་བཟང་པོ་ཞིག་ཡིན།',
+                        bioDe: 'Grossmutter aus Shigatse, liebevolle Hüterin der Familientraditionen.',
+                        bioEn: 'Beloved grandmother originally from Shigatse.',
+                        photo: '',
+                        spouses: ['g2_f'],
+                        parents: [],
+                        children: ['g3_f', 'g3_s']
+                    },
+                    'g3_f': {
+                        id: 'g3_f',
+                        nameBo: 'དོན་གྲུབ་རྒྱལ་མཚན།',
+                        nameDe: 'Dhondup Gyaltsen',
+                        nameEn: 'Dhondup Gyaltsen',
+                        gender: 'male',
+                        clan: 'ལྡོང་། • Dong',
+                        birthYear: '༡༩༧༢ / 1972',
+                        deathYear: '',
+                        originBo: 'ལྷ་ས། / ཛུ་རིག (སུད་སི)',
+                        originDe: 'Lhasa / Zürich, Schweiz',
+                        originEn: 'Lhasa / Zurich, Switzerland',
+                        bioBo: 'སུད་སིར་གནས་བཞུགས་བོད་སྨན་སྨན་པ་ཞིག་ཡིན།',
+                        bioDe: 'Arzt für traditionelle tibetische Medizin in Zürich.',
+                        bioEn: 'Traditional Tibetan medicine practitioner living in Zurich.',
+                        photo: '',
+                        spouses: ['g3_w'],
+                        parents: ['g2_f', 'g2_m'],
+                        children: ['g4_1', 'g4_2']
+                    },
+                    'g3_w': {
+                        id: 'g3_w',
+                        nameBo: 'ཚེ་རིང་ལྷ་མོ།',
+                        nameDe: 'Tsering Lhamo',
+                        nameEn: 'Tsering Lhamo',
+                        gender: 'female',
+                        clan: 'སྒ། • Ga',
+                        birthYear: '༡༩༧༥ / 1975',
+                        deathYear: '',
+                        originBo: 'རེབ་གོང་། (ཨ་མདོ)',
+                        originDe: 'Rebgong, Amdo (Tibet)',
+                        originEn: 'Rebgong, Amdo (Tibet)',
+                        bioBo: 'སུད་སིའི་བོད་ཡིག་སློབ་གྲྭའི་བོད་ཡིག་དགེ་རྒན་ཡིན།',
+                        bioDe: 'Tibetischlehrerin an der tibetischen Schule in der Schweiz.',
+                        bioEn: 'Tibetan language teacher at the Tibetan community school in Switzerland.',
+                        photo: '',
+                        spouses: ['g3_f'],
+                        parents: [],
+                        children: ['g4_1', 'g4_2']
+                    },
+                    'g3_s': {
+                        id: 'g3_s',
+                        nameBo: 'པདྨ་ཆོས་སྒྲོན།',
+                        nameDe: 'Pema Chodon',
+                        nameEn: 'Pema Chodon',
+                        gender: 'female',
+                        clan: 'ལྡོང་། • Dong',
+                        birthYear: '༡༩༧༦ / 1976',
+                        deathYear: '',
+                        originBo: 'ལྷ་ས། / བྷརན། (སུད་སི)',
+                        originDe: 'Lhasa / Bern, Schweiz',
+                        originEn: 'Lhasa / Bern, Switzerland',
+                        bioBo: 'ཐང་ག་དང་བོད་ཀྱི་རི་མོ་སྒྱུ་རྩལ་བ་ཞིག་ཡིན།',
+                        bioDe: 'Traditionelle Thangka-Malerin und Künstlerin in Bern.',
+                        bioEn: 'Traditional Thangka painter and artist based in Bern.',
+                        photo: '',
+                        spouses: [],
+                        parents: ['g2_f', 'g2_m'],
+                        children: []
+                    },
+                    'g4_1': {
+                        id: 'g4_1',
+                        nameBo: 'བསྟན་འཛིན་ནོར་བུ།',
+                        nameDe: 'Tenzin Norbu',
+                        nameEn: 'Tenzin Norbu',
+                        gender: 'male',
+                        clan: 'ལྡོང་། • Dong',
+                        birthYear: '༡༩༩༩ / 1999',
+                        deathYear: '',
+                        originBo: 'བྷ་སེལ། (སུད་སི)',
+                        originDe: 'Basel, Schweiz',
+                        originEn: 'Basel, Switzerland',
+                        bioBo: 'བྷ་སེལ་གྲོང་ཁྱེར་དུ་སྐྱེས་ཤིང་བོད་ཡིག་དྲ་རྒྱ་དང་རིག་གཞུང་སྲུང་སྐྱོབ་པ་ཡིན།',
+                        bioDe: 'In Basel geboren; entwickelt digitale Werkzeuge für die tibetische Sprache.',
+                        bioEn: 'Born in Basel; builds digital tools for preserving Tibetan heritage.',
+                        photo: '',
+                        spouses: [],
+                        parents: ['g3_f', 'g3_w'],
+                        children: []
+                    },
+                    'g4_2': {
+                        id: 'g4_2',
+                        nameBo: 'དབྱངས་ཅན་སྒྲོལ་དཀར།',
+                        nameDe: 'Yangchen Dolkar',
+                        nameEn: 'Yangchen Dolkar',
+                        gender: 'female',
+                        clan: 'ལྡོང་། • Dong',
+                        birthYear: '༢༠༠༣ / 2003',
+                        deathYear: '',
+                        originBo: 'ཛུ་རིག (སུད་སི)',
+                        originDe: 'Zürich, Schweiz',
+                        originEn: 'Zurich, Switzerland',
+                        bioBo: 'སྐད་ཡིག་དང་ལོ་རྒྱུས་སློབ་གཉེར་བ་ཡིན།',
+                        bioDe: 'Studentin der Sprach- und Geschichtswissenschaften in Zürich.',
+                        bioEn: 'University student in linguistics and history in Zurich.',
+                        photo: '',
+                        spouses: [],
+                        parents: ['g3_f', 'g3_w'],
+                        children: []
+                    }
+                }
+            };
+        }
+
+        // Initialize Application
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage();
+            setupCanvasInteractions();
+            setupSearch();
+            setupModalPlaceSearch();
+            setupTibetMapSearch();
+            applyLanguageUI();
+            renderTree();
+            fitTreeToScreen();
+        });
+
+        function loadFromLocalStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.members) {
+                        if (!parsed.meId && parsed.selfId) parsed.meId = parsed.selfId;
+                        familyData = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to load from localStorage:', e);
+            }
+            familyData = getSampleFamilyData();
+            saveToLocalStorage();
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(familyData));
+            } catch (e) {
+                console.error('Failed to save to localStorage:', e);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * DARK/LIGHT MODE & FONT SCALE CONTROLS
+         * ============================================================================
+         */
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            document.documentElement.classList.toggle('dark', isDarkMode);
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            const icon = document.getElementById('dark-mode-icon');
+            if (icon) {
+                icon.className = isDarkMode ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+            }
+            const header = document.getElementById('main-header');
+            if (header) {
+                header.classList.toggle('bg-slate-900', isDarkMode);
+                header.classList.toggle('text-slate-100', isDarkMode);
+                header.classList.toggle('border-slate-700', isDarkMode);
+                header.classList.toggle('bg-white', !isDarkMode);
+                header.classList.toggle('text-tibetan-slate', !isDarkMode);
+            }
+            renderTree();
+        }
+
+        function adjustFontScale(delta) {
+            fontScale = Math.min(Math.max(0.84, fontScale + delta), 1.32);
+            document.documentElement.style.setProperty('--font-scale', fontScale.toFixed(2));
+            showToast(`ཡིག་ཚད། / Schriftgrösse / Font Size: ${Math.round(fontScale * 100)}%`);
+        }
+
+        /**
+         * ============================================================================
+         * SET AS "ME / ICH / བདག་ཉིད།" (ROOT SELF IDENTIFICATION)
+         * ============================================================================
+         */
+        function setAsMe(memberId) {
+            if (!familyData.members[memberId]) return;
+            familyData.meId = memberId;
+            saveToLocalStorage();
+            renderTree();
+            openDetailSidebar(memberId);
+            showToast('བདག་ཉིད་ལ་ངོས་འཛིན་བྱས་ཟིན། • Als „Ich“ festgelegt • Set as “Me”');
+        }
+
+        function jumpToSelf() {
+            if (familyData.meId && familyData.members[familyData.meId]) {
+                focusOnMember(familyData.meId);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * LANGUAGE SWITCHER & STATISTICS
+         * ============================================================================
+         */
+        function setLanguageMode(lang) {
+            currentLang = lang;
+            applyLanguageUI();
+            renderTree();
+            if (selectedMemberId && familyData.members[selectedMemberId]) {
+                openDetailSidebar(selectedMemberId);
+            }
+            updateActiveModeBanner();
+        }
+
+        function applyLanguageUI() {
+            ['bo', 'de', 'en', 'all'].forEach(code => {
+                const btn = document.getElementById(`lang-btn-${code}`);
+                if (btn) {
+                    if (code === currentLang) {
+                        btn.className = 'lang-btn px-2 py-0.5 rounded-lg bg-lungta-blue text-white font-bold shadow-2xs transition';
+                    } else {
+                        btn.className = 'lang-btn px-2 py-0.5 rounded-lg text-tibetan-slate hover:bg-slate-200/70 transition';
+                    }
+                }
+            });
+
+            document.getElementById('app-main-title').textContent = t('appTitle');
+            document.getElementById('app-sub-title').textContent = t('appSub');
+            document.getElementById('lbl-tibet-map').textContent = t('tibetMap');
+            document.getElementById('lbl-add-person').textContent = t('addPerson');
+            document.getElementById('lbl-export').textContent = t('export');
+            document.getElementById('lbl-import').textContent = t('import');
+            document.getElementById('lbl-show-full').textContent = t('showFull');
+            document.getElementById('lbl-reset-sample').textContent = t('resetSample');
+            document.getElementById('lbl-clear-all').textContent = t('clearAll');
+            document.getElementById('lbl-exit-trace').textContent = t('exitTrace');
+            document.getElementById('sidebar-header-title').textContent = t('sidebarHeader');
+            document.getElementById('lbl-jump-self').textContent = t('jumpSelf');
+            document.getElementById('lbl-explore-origins').textContent = t('exploreOrigins');
+            document.getElementById('stat-members-label').textContent = t('statMembers');
+            document.getElementById('stat-gen-label').textContent = t('statGen');
+            document.getElementById('stat-places-label').textContent = t('statPlaces');
+
+            document.getElementById('el-sky').textContent = t('elSky');
+            document.getElementById('el-wind').textContent = t('elWind');
+            document.getElementById('el-fire').textContent = t('elFire');
+            document.getElementById('el-water').textContent = t('elWater');
+            document.getElementById('el-earth').textContent = t('elEarth');
+            document.getElementById('legend-me').textContent = t('isMeBadge');
+            document.getElementById('legend-trace').textContent = t('legendTrace');
+        }
+
+        function updateFamilyStats() {
+            const members = Object.values(familyData.members);
+            document.getElementById('stat-members-count').textContent = members.length;
+
+            const { positions } = computeTreeLayout();
+            const gens = new Set(Object.values(positions).map(p => p.gen));
+            document.getElementById('stat-gen-count').textContent = gens.size;
+
+            const places = new Set(members.map(m => m.originBo || m.originDe || m.originEn).filter(Boolean));
+            document.getElementById('stat-places-count').textContent = places.size;
+
+            const jumpBtn = document.getElementById('btn-jump-self');
+            if (familyData.meId && familyData.members[familyData.meId]) {
+                jumpBtn.classList.remove('hidden');
+            } else {
+                jumpBtn.classList.add('hidden');
+            }
+        }
+
+        /**
+         * ============================================================================
+         * UPWARD ANCESTRAL ORIGIN TRACER (སྐྱེས་ཁུངས་ཡར་འདེད།)
+         * ============================================================================
+         */
+        function traceOriginsUpwards(memberId) {
+            const m = familyData.members[memberId];
+            if (!m) return;
+
+            focusRootId = null;
+            tracedOriginTargetId = memberId;
+            tracedAncestorIds = new Set();
+
+            const queue = [memberId];
+            while (queue.length > 0) {
+                const currId = queue.shift();
+                if (tracedAncestorIds.has(currId)) continue;
+                tracedAncestorIds.add(currId);
+
+                const curr = familyData.members[currId];
+                if (curr && Array.isArray(curr.parents)) {
+                    curr.parents.forEach(pid => {
+                        if (familyData.members[pid] && !tracedAncestorIds.has(pid)) {
+                            queue.push(pid);
+                        }
+                    });
+                }
+            }
+
+            selectedMemberId = memberId;
+            updateActiveModeBanner();
+            renderTree();
+            openDetailSidebar(memberId);
+            showToast('སྐྱེས་ཁུངས་ཡར་འདེད་ལམ་བུ་བསྟན་ཡོད། • Herkunftspfad • Origins Highlighted');
+        }
+
+        function focusSubtree(memberId) {
+            if (!familyData.members[memberId]) return;
+            tracedOriginTargetId = null;
+            tracedAncestorIds.clear();
+            focusRootId = memberId;
+            updateActiveModeBanner();
+            renderTree();
+            fitTreeToScreen();
+        }
+
+        function clearActiveModes() {
+            tracedOriginTargetId = null;
+            tracedAncestorIds.clear();
+            focusRootId = null;
+            updateActiveModeBanner();
+            renderTree();
+            if (selectedMemberId && familyData.members[selectedMemberId]) {
+                openDetailSidebar(selectedMemberId);
+            }
+        }
+
+        function updateActiveModeBanner() {
+            const banner = document.getElementById('active-mode-banner');
+            const text = document.getElementById('active-mode-text');
+            const icon = document.getElementById('active-mode-icon');
+            const journeyBox = document.getElementById('origin-journey-steps');
+            const showFullMenu = document.getElementById('menu-show-full');
+
+            if (tracedOriginTargetId && familyData.members[tracedOriginTargetId]) {
+                const m = familyData.members[tracedOriginTargetId];
+                icon.className = 'fa-solid fa-route';
+                text.textContent = `${t('tracePathTitle')}: «${getDisplayName(m)}» (${tracedAncestorIds.size})`;
+                banner.classList.remove('hidden');
+                if (showFullMenu) showFullMenu.classList.remove('hidden');
+
+                const steps = buildAncestralPedigreeSteps(tracedOriginTargetId).reverse();
+                const stepChips = steps.map(step => {
+                    const places = [...new Set(step.members.map(anc => getDisplayOrigin(anc)).filter(Boolean))];
+                    const names = step.members.map(anc => getDisplayName(anc)).join(' & ');
+                    return `<span class="bg-white/15 px-2.5 py-0.5 rounded-lg inline-flex items-center gap-1.5">
+                        <strong>${names}</strong>
+                        ${places.length ? `<span class="text-amber-200">(${places.join(', ')})</span>` : ''}
+                    </span>`;
+                }).join('<i class="fa-solid fa-arrow-right text-amber-300 text-[10px]"></i>');
+
+                journeyBox.innerHTML = stepChips;
+                journeyBox.classList.remove('hidden');
+            } else if (focusRootId && familyData.members[focusRootId]) {
+                const m = familyData.members[focusRootId];
+                icon.className = 'fa-solid fa-crosshairs';
+                text.textContent = `${t('focusHereBtn')}: «${getDisplayName(m)}»`;
+                banner.classList.remove('hidden');
+                journeyBox.classList.add('hidden');
+                if (showFullMenu) showFullMenu.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+                journeyBox.classList.add('hidden');
+                if (showFullMenu) showFullMenu.classList.add('hidden');
+            }
+        }
+
+        function buildAncestralPedigreeSteps(memberId) {
+            const steps = [];
+            const visited = new Set();
+            function traverse(ids, depth) {
+                const validMembers = ids.map(id => familyData.members[id]).filter(m => m && !visited.has(m.id));
+                if (validMembers.length === 0) return;
+                validMembers.forEach(m => visited.add(m.id));
+                steps.push({ depth, members: validMembers });
+                const nextParentIds = [];
+                validMembers.forEach(m => {
+                    (m.parents || []).forEach(pid => {
+                        if (familyData.members[pid] && !visited.has(pid)) nextParentIds.push(pid);
+                    });
+                });
+                if (nextParentIds.length > 0) traverse(nextParentIds, depth + 1);
+            }
+            traverse([memberId], 0);
+            return steps;
+        }
+
+        /**
+         * ============================================================================
+         * HIERARCHICAL TREE LAYOUT & RENDER ENGINE
+         * ============================================================================
+         */
+        function getVisibleMembersMap() {
+            if (!focusRootId || !familyData.members[focusRootId]) return familyData.members;
+            const visibleIds = new Set();
+            function collectUp(id) {
+                if (!familyData.members[id] || visibleIds.has(id)) return;
+                visibleIds.add(id);
+                const m = familyData.members[id];
+                (m.spouses || []).forEach(sid => { if (familyData.members[sid]) visibleIds.add(sid); });
+                (m.parents || []).forEach(pid => collectUp(pid));
+            }
+            function collectDown(id) {
+                if (!familyData.members[id]) return;
+                visibleIds.add(id);
+                const m = familyData.members[id];
+                (m.spouses || []).forEach(sid => { if (familyData.members[sid]) visibleIds.add(sid); });
+                (m.children || []).forEach(cid => { if (!visibleIds.has(cid)) collectDown(cid); });
+            }
+            collectUp(focusRootId);
+            collectDown(focusRootId);
+            const subset = {};
+            visibleIds.forEach(id => subset[id] = familyData.members[id]);
+            return subset;
+        }
+
+        function computeTreeLayout() {
+            const members = getVisibleMembersMap();
+            const memberIds = Object.keys(members);
+            if (memberIds.length === 0) return { positions: {}, connections: [], width: 0, height: 0 };
+
+            const gen = {};
+            memberIds.forEach(id => gen[id] = 0);
+
+            let changed = true;
+            let iterations = 0;
+            while (changed && iterations < 80) {
+                changed = false;
+                iterations++;
+                memberIds.forEach(id => {
+                    const m = members[id];
+                    (m.children || []).forEach(childId => {
+                        if (members[childId] && gen[childId] <= gen[id]) {
+                            gen[childId] = gen[id] + 1;
+                            changed = true;
+                        }
+                    });
+                    (m.spouses || []).forEach(spouseId => {
+                        if (members[spouseId] && gen[spouseId] !== gen[id]) {
+                            const maxG = Math.max(gen[id], gen[spouseId]);
+                            gen[id] = maxG;
+                            gen[spouseId] = maxG;
+                            changed = true;
+                        }
+                    });
+                });
+            }
+
+            const visitedInUnit = new Set();
+            const rootUnits = [];
+            const sortedIds = [...memberIds].sort((a, b) => gen[a] - gen[b]);
+
+            sortedIds.forEach(id => {
+                if (visitedInUnit.has(id)) return;
+                const m = members[id];
+                const hasParents = (m.parents || []).some(pid => members[pid]);
+                const spouseId = (m.spouses || []).find(sid => members[sid]);
+                const spouseHasParents = spouseId ? (members[spouseId].parents || []).some(pid => members[pid]) : false;
+
+                if (!hasParents && !spouseHasParents) {
+                    const unitMembers = [id];
+                    visitedInUnit.add(id);
+                    if (spouseId && !visitedInUnit.has(spouseId)) {
+                        unitMembers.push(spouseId);
+                        visitedInUnit.add(spouseId);
+                    }
+                    rootUnits.push({ members: unitMembers, generation: gen[id] });
+                }
+            });
+
+            if (rootUnits.length === 0 && sortedIds.length > 0) {
+                rootUnits.push({ members: [sortedIds[0]], generation: gen[sortedIds[0]] });
+            }
+
+            const placedNodes = new Set();
+            const positions = {};
+            const connections = [];
+
+            function getUnitChildren(unitMemberIds) {
+                const childSet = new Set();
+                unitMemberIds.forEach(uid => {
+                    (members[uid].children || []).forEach(cid => {
+                        if (members[cid] && !placedNodes.has(cid)) childSet.add(cid);
+                    });
+                });
+                return Array.from(childSet);
+            }
+
+            function buildFamilyUnitTree(primaryId, currentGen) {
+                placedNodes.add(primaryId);
+                const m = members[primaryId];
+                const unitIds = [primaryId];
+
+                const spouseId = (m.spouses || []).find(sid => members[sid] && !placedNodes.has(sid));
+                if (spouseId) {
+                    placedNodes.add(spouseId);
+                    unitIds.push(spouseId);
+                }
+
+                if (unitIds.length === 2) {
+                    const p0 = members[unitIds[0]];
+                    const p1 = members[unitIds[1]];
+                    if (p0.gender === 'female' && p1.gender === 'male') unitIds.reverse();
+                }
+
+                const childIds = getUnitChildren(unitIds);
+                const childUnits = [];
+                childIds.forEach(cid => {
+                    if (!placedNodes.has(cid)) childUnits.push(buildFamilyUnitTree(cid, currentGen + 1));
+                });
+
+                const selfWidth = unitIds.length * NODE_WIDTH + (unitIds.length - 1) * SPOUSE_GAP;
+                let childrenTotalWidth = 0;
+                if (childUnits.length > 0) {
+                    childrenTotalWidth = childUnits.reduce((sum, cu) => sum + cu.subtreeWidth, 0) + (childUnits.length - 1) * SIBLING_GAP;
+                }
+
+                return {
+                    unitIds,
+                    generation: currentGen,
+                    selfWidth,
+                    subtreeWidth: Math.max(selfWidth, childrenTotalWidth),
+                    childUnits
+                };
+            }
+
+            const forest = [];
+            rootUnits.forEach(ru => {
+                if (!placedNodes.has(ru.members[0])) forest.push(buildFamilyUnitTree(ru.members[0], ru.generation));
+            });
+            sortedIds.forEach(id => {
+                if (!placedNodes.has(id)) forest.push(buildFamilyUnitTree(id, gen[id]));
+            });
+
+            function assignCoordinates(unitNode, startX) {
+                const y = unitNode.generation * (NODE_HEIGHT + GENERATION_GAP) + 45;
+                const unitCenterX = startX + unitNode.subtreeWidth / 2;
+                const unitStartX = unitCenterX - unitNode.selfWidth / 2;
+
+                unitNode.unitIds.forEach((uid, idx) => {
+                    positions[uid] = { x: unitStartX + idx * (NODE_WIDTH + SPOUSE_GAP), y, gen: unitNode.generation };
+                });
+
+                if (unitNode.unitIds.length === 2) {
+                    const p1 = positions[unitNode.unitIds[0]];
+                    const p2 = positions[unitNode.unitIds[1]];
+                    connections.push({
+                        type: 'spouse',
+                        id1: unitNode.unitIds[0],
+                        id2: unitNode.unitIds[1],
+                        x1: p1.x + NODE_WIDTH,
+                        y1: p1.y + NODE_HEIGHT / 2,
+                        x2: p2.x,
+                        y2: p2.y + NODE_HEIGHT / 2
+                    });
+                }
+
+                if (unitNode.childUnits.length > 0) {
+                    const childrenTotalWidth = unitNode.childUnits.reduce((sum, cu) => sum + cu.subtreeWidth, 0) + (unitNode.childUnits.length - 1) * SIBLING_GAP;
+                    let childStartX = unitCenterX - childrenTotalWidth / 2;
+                    const parentAnchorX = unitCenterX;
+                    const parentAnchorY = unitNode.unitIds.length === 2 ? (y + NODE_HEIGHT / 2) : (y + NODE_HEIGHT);
+                    const childCenters = [];
+
+                    unitNode.childUnits.forEach(cu => {
+                        assignCoordinates(cu, childStartX);
+                        const bloodlineChildId = cu.unitIds.find(uid =>
+                            unitNode.unitIds.some(pid => (members[uid].parents || []).includes(pid))
+                        ) || cu.unitIds[0];
+                        const childPos = positions[bloodlineChildId];
+                        childCenters.push({ id: bloodlineChildId, x: childPos.x + NODE_WIDTH / 2, y: childPos.y });
+                        childStartX += cu.subtreeWidth + SIBLING_GAP;
+                    });
+
+                    connections.push({
+                        type: 'parent-child',
+                        parentIds: unitNode.unitIds,
+                        parentX: parentAnchorX,
+                        parentY: parentAnchorY,
+                        children: childCenters
+                    });
+                }
+            }
+
+            let forestX = 45;
+            forest.forEach(treeRoot => {
+                assignCoordinates(treeRoot, forestX);
+                forestX += treeRoot.subtreeWidth + SIBLING_GAP * 2;
+            });
+
+            let maxX = 960;
+            let maxY = 700;
+            Object.values(positions).forEach(pos => {
+                if (pos.x + NODE_WIDTH + 120 > maxX) maxX = pos.x + NODE_WIDTH + 120;
+                if (pos.y + NODE_HEIGHT + 120 > maxY) maxY = pos.y + NODE_HEIGHT + 120;
+            });
+
+            return { positions, connections, width: maxX, height: maxY };
+        }
+
+        function renderTree() {
+            updateFamilyStats();
+            const nodesLayer = document.getElementById('tree-nodes-layer');
+            const svgLayer = document.getElementById('tree-svg-lines');
+            const emptyState = document.getElementById('empty-state');
+
+            if (Object.keys(familyData.members).length === 0) {
+                nodesLayer.innerHTML = '';
+                svgLayer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            const { positions, connections, width, height } = computeTreeLayout();
+            svgLayer.setAttribute('width', width);
+            svgLayer.setAttribute('height', height);
+            nodesLayer.style.width = width + 'px';
+            nodesLayer.style.height = height + 'px';
+
+            const isTracing = Boolean(tracedOriginTargetId);
+
+            let svgHTML = '';
+            connections.forEach(conn => {
+                if (conn.type === 'spouse') {
+                    const midX = (conn.x1 + conn.x2) / 2;
+                    const midY = conn.y1;
+                    const bothTraced = isTracing && tracedAncestorIds.has(conn.id1) && tracedAncestorIds.has(conn.id2);
+                    const strokeColor = bothTraced ? '#B91C1C' : '#1D4ED8';
+                    const opacity = isTracing && !bothTraced ? '0.2' : '1';
+
+                    svgHTML += `
+                        <g opacity="${opacity}">
+                            <line x1="${conn.x1}" y1="${midY - 3}" x2="${conn.x2}" y2="${midY - 3}" stroke="${strokeColor}" stroke-width="2" />
+                            <line x1="${conn.x1}" y1="${midY + 3}" x2="${conn.x2}" y2="${midY + 3}" stroke="${strokeColor}" stroke-width="2" />
+                            <circle cx="${midX}" cy="${midY}" r="9" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
+                            <circle cx="${midX}" cy="${midY}" r="3.5" fill="${strokeColor}" />
+                        </g>
+                    `;
+                } else if (conn.type === 'parent-child') {
+                    const midY = conn.parentY + (conn.children[0].y - conn.parentY) * 0.52;
+                    const parentInTrace = isTracing && conn.parentIds.some(pid => tracedAncestorIds.has(pid));
+
+                    conn.children.forEach(c => {
+                        const childInTrace = isTracing && tracedAncestorIds.has(c.id);
+                        const branchHighlighted = parentInTrace && childInTrace;
+                        const stroke = branchHighlighted ? '#B91C1C' : '#64748B';
+                        const strokeWidth = branchHighlighted ? '3.5' : '2';
+                        const opacity = isTracing && !branchHighlighted ? '0.18' : '0.95';
+
+                        svgHTML += `
+                            <g opacity="${opacity}">
+                                <path d="M ${conn.parentX} ${conn.parentY} L ${conn.parentX} ${midY} L ${c.x} ${midY} L ${c.x} ${c.y}"
+                                      fill="none" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round" />
+                                <circle cx="${c.x}" cy="${c.y}" r="${branchHighlighted ? 4.5 : 3}" fill="${branchHighlighted ? '#D97706' : '#1D4ED8'}" />
+                            </g>
+                        `;
+                    });
+                }
+            });
+            svgLayer.innerHTML = svgHTML;
+
+            let cardsHTML = '';
+            Object.entries(positions).forEach(([id, pos]) => {
+                const m = familyData.members[id];
+                if (!m) return;
+
+                const isSelected = id === selectedMemberId;
+                const isMe = id === familyData.meId;
+                const isOriginTarget = id === tracedOriginTargetId;
+                const isAncestorInTrace = isTracing && tracedAncestorIds.has(id);
+                const isDimmed = isTracing && !isAncestorInTrace;
+
+                const genColor = LUNGTA_GENERATION_COLORS[pos.gen % LUNGTA_GENERATION_COLORS.length];
+                const primaryName = getDisplayName(m);
+                let latinSubLine = '';
+                if (currentLang === 'all') {
+                    const deName = m.nameDe || '';
+                    const enName = m.nameEn || '';
+                    if (deName && enName && deName !== enName) {
+                        latinSubLine = `${deName} / ${enName}`;
+                    } else {
+                        latinSubLine = deName || enName;
+                    }
+                }
+
+                const originText = getDisplayOrigin(m, currentLang === 'all' ? 'bo' : currentLang);
+                const initial = (m.nameBo || m.nameDe || m.nameEn || '༄').trim().charAt(0);
+                const avatarContent = m.photo
+                    ? `<img src="${m.photo}" alt="${primaryName}" class="w-full h-full object-cover">`
+                    : `<span class="text-base font-bo font-bold">${initial}</span>`;
+
+                const isDeceased = m.deathYear && m.deathYear.trim() !== '';
+                const traceBtnText = currentLang === 'de' ? 'Herkunft' : currentLang === 'en' ? 'Trace Up' : 'ཡར་འདེད།';
+                const cardBgClass = isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-white border-tibetan-border text-tibetan-slate';
+                const footerBgClass = isDarkMode ? 'bg-slate-900/80 border-slate-700' : 'bg-tibetan-parchment/85 border-tibetan-border/60';
+
+                cardsHTML += `
+                    <div onclick="selectMember('${id}', event)"
+                         style="left: ${pos.x}px; top: ${pos.y}px; width: ${NODE_WIDTH}px; height: ${NODE_HEIGHT}px;"
+                         class="tree-node-card absolute rounded-xl border shadow-md overflow-hidden flex flex-col justify-between ${cardBgClass}
+                         ${isSelected ? 'tree-node-selected' : isMe ? 'tree-node-me' : ''}
+                         ${isOriginTarget ? 'tree-node-traced-origin' : isAncestorInTrace ? 'tree-node-traced' : ''}
+                         ${isDimmed ? 'tree-node-dimmed' : ''}">
+                        
+                        <div class="h-1.5 w-full" style="background-color: ${genColor.hex};"></div>
+
+                        <div class="px-3 py-2 flex items-center gap-2.5 flex-1 min-h-0">
+                            <div class="w-11 h-11 rounded-full border-2 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs"
+                                 style="border-color: ${isMe ? '#15803D' : genColor.hex}; background-color: ${m.gender === 'female' ? '#FFF1F2' : '#EFF6FF'}; color: ${m.gender === 'female' ? '#BE123C' : '#1D4ED8'};">
+                                ${avatarContent}
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <h4 class="font-bold text-sm truncate ${currentLang === 'bo' || currentLang === 'all' ? 'font-bo' : 'font-latin'}" title="${primaryName}">
+                                        ${primaryName}
+                                    </h4>
+                                    ${isMe ? `<span class="text-[9px] px-1.5 py-0.2 bg-lungta-green text-white rounded font-bold shrink-0">${t('isMeBadge')}</span>` : ''}
+                                    ${!isMe && isDeceased ? '<span class="text-[9px] px-1.5 py-0.2 bg-slate-100 text-slate-600 rounded shrink-0 font-bo">དམ་པ།</span>' : ''}
+                                </div>
+
+                                ${latinSubLine ? `<div class="text-[11px] font-latin text-tibetan-muted truncate leading-tight">${latinSubLine}</div>` : ''}
+
+                                <div class="flex items-center gap-1.5 mt-1 text-[10px] text-tibetan-muted truncate">
+                                    ${originText ? `<span class="truncate"><i class="fa-solid fa-location-dot text-lungta-red mr-0.5"></i>${originText}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-2.5 py-1 border-t flex items-center justify-between text-[10px] ${footerBgClass}">
+                            <span class="px-1.5 py-0.2 rounded font-semibold ${genColor.bg} ${genColor.text} ${pos.gen % 5 === 1 ? 'border border-slate-300' : ''}">
+                                ${t('genLabel')} ${pos.gen + 1}
+                            </span>
+
+                            <button onclick="event.stopPropagation(); traceOriginsUpwards('${id}')"
+                                    title="${t('traceOriginsBtn')}"
+                                    class="text-lungta-red hover:bg-red-50 px-1.5 py-0.5 rounded font-bold flex items-center gap-1 transition">
+                                <i class="fa-solid fa-route"></i>
+                                <span>${traceBtnText}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            nodesLayer.innerHTML = cardsHTML;
+        }
+
+        /**
+         * ============================================================================
+         * DETAIL SIDEBAR & STEP-BY-STEP ANCESTRAL ORIGIN PATH
+         * ============================================================================
+         */
+        function selectMember(id, event) {
+            if (event) event.stopPropagation();
+            selectedMemberId = id;
+            renderTree();
+            openDetailSidebar(id);
+        }
+
+        function openDetailSidebar(id) {
+            const m = familyData.members[id];
+            if (!m) return;
+
+            const sidebar = document.getElementById('detail-sidebar');
+            const content = document.getElementById('detail-sidebar-content');
+            sidebar.classList.remove('hidden');
+
+            const isMe = id === familyData.meId;
+            const genderLabel = m.gender === 'female' ? t('female') : m.gender === 'male' ? t('male') : t('other');
+            const initial = (m.nameBo || m.nameDe || m.nameEn || '༄').trim().charAt(0);
+            const avatarHTML = m.photo
+                ? `<img src="${m.photo}" alt="${getDisplayName(m)}" class="w-full h-full object-cover">`
+                : `<span class="text-2xl font-bo font-bold">${initial}</span>`;
+
+            const parentsList = (m.parents || []).map(pid => familyData.members[pid]).filter(Boolean);
+            const spousesList = (m.spouses || []).map(sid => familyData.members[sid]).filter(Boolean);
+            const childrenList = (m.children || []).map(cid => familyData.members[cid]).filter(Boolean);
+
+            const pedigreeSteps = buildAncestralPedigreeSteps(id);
+            let pedigreeHTML = '';
+            if (pedigreeSteps.length > 0) {
+                pedigreeHTML = `
+                    <div class="bg-amber-50/80 dark:bg-amber-950/30 border border-lungta-yellow/80 rounded-xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-xs font-bold text-tibetan-maroon dark:text-amber-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-route text-lungta-red"></i>
+                                <span>${t('tracePathTitle')}</span>
+                            </h4>
+                            <button onclick="traceOriginsUpwards('${id}')" class="text-[11px] bg-lungta-red text-white px-2.5 py-0.5 rounded-md font-bold shadow-2xs hover:bg-red-800 shrink-0">
+                                <i class="fa-solid fa-highlighter mr-1"></i> ${currentLang === 'de' ? 'Hervorheben' : currentLang === 'en' ? 'Highlight' : 'རི་མོར་སྟོན།'}
+                            </button>
+                        </div>
+                        <div class="relative pl-4 border-l-2 border-lungta-red space-y-3">
+                            ${pedigreeSteps.map((step, idx) => {
+                                const isEarliest = idx === pedigreeSteps.length - 1 && pedigreeSteps.length > 1;
+                                const stepTitle = idx === 0
+                                    ? (currentLang === 'de' ? 'Ausgewählte Person' : currentLang === 'en' ? 'Selected Person' : 'ད་ལྟའི་མི་སྣ།')
+                                    : isEarliest
+                                        ? (currentLang === 'de' ? `Älteste Herkunft (Gen. -${idx})` : currentLang === 'en' ? `Earliest Origin (Gen -${idx})` : `མེས་པོ་གོང་མ། — སྐྱེས་ཁུངས། (-${idx})`)
+                                        : (currentLang === 'de' ? `Vorfahren (-${idx})` : currentLang === 'en' ? `Ancestors (-${idx})` : `མི་རབས་ཡར་འདེད། (-${idx})`);
+
+                                return `
+                                    <div class="relative">
+                                        <span class="w-2.5 h-2.5 rounded-full ${isEarliest ? 'bg-lungta-red ring-2 ring-lungta-yellow' : 'bg-lungta-blue'} absolute -left-[21px] top-1.5"></span>
+                                        <div class="text-[10px] font-bold ${isEarliest ? 'text-lungta-red' : 'text-slate-500'}">${stepTitle}</div>
+                                        <div class="flex flex-col gap-1.5 mt-1">
+                                            ${step.members.map(anc => {
+                                                const ancOrigin = getDisplayOrigin(anc);
+                                                return `
+                                                    <button onclick="focusOnMember('${anc.id}')" class="text-left bg-white dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 border border-tibetan-border dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs shadow-2xs transition">
+                                                        <div class="flex items-center justify-between gap-2">
+                                                            <span class="font-bold">${getDisplayName(anc)}</span>
+                                                            ${anc.birthYear ? `<span class="text-[10px] text-slate-400 font-latin">${anc.birthYear}</span>` : ''}
+                                                        </div>
+                                                        ${ancOrigin ? `<div class="text-[11px] text-tibetan-maroon dark:text-amber-400 mt-0.5"><i class="fa-solid fa-location-dot text-lungta-red mr-1"></i>${ancOrigin}</div>` : ''}
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const renderRelChip = (rel, roleLabel) => `
+                <button onclick="focusOnMember('${rel.id}')" class="w-full text-left bg-tibetan-parchment dark:bg-slate-800 hover:bg-blue-50/70 dark:hover:bg-slate-700 border border-tibetan-border dark:border-slate-700 rounded-xl px-3 py-2 flex items-center justify-between transition group">
+                    <div>
+                        <span class="text-[10px] font-bold text-lungta-blue block">${roleLabel}</span>
+                        <span class="text-xs sm:text-sm font-bold">${getDisplayName(rel)}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
+                </button>
+            `;
+
+            let relationsHTML = '';
+            parentsList.forEach(p => relationsHTML += renderRelChip(p, p.gender === 'female' ? t('mother') : t('father')));
+            spousesList.forEach(s => relationsHTML += renderRelChip(s, t('spouse')));
+            childrenList.forEach(c => relationsHTML += renderRelChip(c, c.gender === 'female' ? t('daughter') : t('son')));
+
+            const originFull = getDisplayOrigin(m);
+
+            content.innerHTML = `
+                <!-- Trilingual Profile Header -->
+                <div class="flex items-start gap-3.5">
+                    <div class="w-16 h-16 rounded-full border-2 ${isMe ? 'border-lungta-green' : 'border-lungta-blue'} flex items-center justify-center shrink-0 overflow-hidden shadow-sm"
+                         style="background-color: ${m.gender === 'female' ? '#FFF1F2' : '#EFF6FF'}; color: ${m.gender === 'female' ? '#BE123C' : '#1D4ED8'};">
+                        ${avatarHTML}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-lg font-bo font-bold text-tibetan-maroon dark:text-amber-400 leading-snug">${m.nameBo || ''}</h3>
+                            ${isMe ? `<span class="text-[10px] px-2 py-0.5 bg-lungta-green text-white rounded-full font-bold"><i class="fa-solid fa-user-check mr-1"></i>${t('isMeBadge')}</span>` : ''}
+                        </div>
+                        ${m.nameDe ? `<div class="text-xs font-latin font-semibold">DE: ${m.nameDe}</div>` : ''}
+                        ${m.nameEn && m.nameEn !== m.nameDe ? `<div class="text-xs font-latin text-tibetan-muted">EN: ${m.nameEn}</div>` : ''}
+                        <div class="flex flex-wrap gap-1.5 text-[11px] text-tibetan-muted mt-1.5">
+                            <span class="bg-tibetan-parchment dark:bg-slate-800 px-2 py-0.5 rounded border border-tibetan-border dark:border-slate-700 font-semibold">${genderLabel}</span>
+                            ${m.clan ? `<span class="bg-amber-50 dark:bg-amber-950/50 text-tibetan-maroon dark:text-amber-300 px-2 py-0.5 rounded border border-lungta-yellow/50 font-semibold">${t('clan')}: ${m.clan}</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary Action Buttons -->
+                <div class="space-y-2">
+                    ${!isMe ? `
+                    <button onclick="setAsMe('${id}')" class="w-full py-1.5 px-3 rounded-xl bg-lungta-green hover:bg-green-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+                        <i class="fa-solid fa-user-check"></i>
+                        <span>${t('setAsMe')}</span>
+                    </button>
+                    ` : ''}
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="traceOriginsUpwards('${id}')" class="py-2 px-3 rounded-xl bg-lungta-red hover:bg-red-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-route"></i>
+                            <span class="truncate">${t('traceOriginsBtn')}</span>
+                        </button>
+                        <button onclick="focusSubtree('${id}')" class="py-2 px-3 rounded-xl bg-lungta-blue hover:bg-blue-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-crosshairs"></i>
+                            <span class="truncate">${t('focusHereBtn')}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Birthplace, Years & Biography -->
+                <div class="bg-tibetan-parchment dark:bg-slate-800/70 rounded-xl p-3.5 border border-tibetan-border dark:border-slate-700 space-y-2 text-xs">
+                    ${originFull ? `<div class="flex items-center justify-between gap-2">
+                        <div><span class="font-bold text-tibetan-maroon dark:text-amber-400">${t('birthplace')}:</span> <span>${originFull}</span></div>
+                        <button onclick="openTibetMapWithPlace('${(m.originBo || m.originDe || '').replace(/'/g, '')}')" class="text-[10px] text-lungta-red hover:underline font-bold shrink-0"><i class="fa-solid fa-map-pin"></i> ས་ཁྲར་ལྟ།</button>
+                    </div>` : ''}
+                    ${m.birthYear ? `<div><span class="font-bold text-tibetan-maroon dark:text-amber-400">${t('birthYear')}:</span> <span>${m.birthYear}</span> ${m.deathYear ? `• <span class="font-bold text-tibetan-maroon dark:text-amber-400">${t('deathYear')}:</span> ${m.deathYear}` : ''}</div>` : ''}
+                    <div>
+                        <span class="font-bold text-tibetan-maroon dark:text-amber-400 block mb-0.5">${t('bio')}:</span>
+                        <p class="whitespace-pre-line leading-relaxed">${getDisplayBio(m)}</p>
+                    </div>
+                </div>
+
+                <!-- Bidirectional Lineage Builder -->
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold text-tibetan-maroon dark:text-amber-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-sitemap text-lungta-green"></i>
+                        <span>མི་རབས་ཡར་མར་སྣོན་པ། • Verwandte • Relatives</span>
+                    </h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="openMemberModal('add_father', '${id}')" class="py-2 px-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 hover:bg-blue-100 border border-lungta-blue/40 text-lungta-blue dark:text-blue-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-arrow-up"></i> <span>${t('addFather')}</span>
+                        </button>
+                        <button onclick="openMemberModal('add_mother', '${id}')" class="py-2 px-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-100 border border-lungta-red/40 text-lungta-red dark:text-rose-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-arrow-up"></i> <span>${t('addMother')}</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="openMemberModal('add_spouse', '${id}')" class="py-2 px-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/40 hover:bg-amber-100 border border-lungta-yellow/60 text-amber-900 dark:text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-ring"></i> <span>${t('addSpouse')}</span>
+                        </button>
+                        <button onclick="openMemberModal('add_child', '${id}')" class="py-2 px-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-100 border border-lungta-green/40 text-lungta-green dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-arrow-down"></i> <span>${t('addChild')}</span>
+                        </button>
+                    </div>
+                </div>
+
+                ${pedigreeHTML}
+
+                ${relationsHTML ? `
+                <div class="space-y-1.5">
+                    <h4 class="text-xs font-bold text-tibetan-maroon dark:text-amber-400">ནང་མི་ཉེ་འབྲེལ། • Familie • Relations</h4>
+                    <div class="space-y-1.5">${relationsHTML}</div>
+                </div>
+                ` : ''}
+
+                <!-- Edit & Delete -->
+                <div class="pt-3 border-t border-tibetan-border dark:border-slate-700 flex items-center gap-2">
+                    <button onclick="openMemberModal('edit', '${id}')" class="flex-1 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs transition">
+                        <i class="fa-solid fa-pen-to-square"></i> <span>${t('edit')}</span>
+                    </button>
+                    <button onclick="confirmDeleteMember('${id}')" class="py-2 px-3 rounded-xl bg-red-50 dark:bg-red-950/40 hover:bg-red-100 text-lungta-red border border-red-200 dark:border-red-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-trash"></i> <span>${t('delete')}</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeDetailSidebar() {
+            document.getElementById('detail-sidebar').classList.add('hidden');
+            selectedMemberId = null;
+            renderTree();
+        }
+
+        /**
+         * ============================================================================
+         * GLOBAL SEARCH (MEMBERS + 142+ TIBETAN PLACES)
+         * ============================================================================
+         */
+        function setupSearch() {
+            const input = document.getElementById('search-input');
+            const resultsBox = document.getElementById('search-results');
+            const clearBtn = document.getElementById('clear-search-btn');
+
+            input.addEventListener('input', () => {
+                const q = input.value.trim().toLowerCase();
+                if (!q) {
+                    resultsBox.classList.add('hidden');
+                    clearBtn.classList.add('hidden');
+                    return;
+                }
+                clearBtn.classList.remove('hidden');
+
+                const memberMatches = Object.values(familyData.members).filter(m =>
+                    (m.nameBo && m.nameBo.toLowerCase().includes(q)) ||
+                    (m.nameDe && m.nameDe.toLowerCase().includes(q)) ||
+                    (m.nameEn && m.nameEn.toLowerCase().includes(q)) ||
+                    (m.clan && m.clan.toLowerCase().includes(q)) ||
+                    (m.originBo && m.originBo.toLowerCase().includes(q)) ||
+                    (m.originDe && m.originDe.toLowerCase().includes(q)) ||
+                    (m.originEn && m.originEn.toLowerCase().includes(q))
+                );
+
+                const placeMatches = TIBET_PLACES_DB.filter(p =>
+                    p.bo.toLowerCase().includes(q) ||
+                    p.de.toLowerCase().includes(q) ||
+                    p.en.toLowerCase().includes(q)
+                ).slice(0, 8);
+
+                if (memberMatches.length === 0 && placeMatches.length === 0) {
+                    resultsBox.innerHTML = `<div class="p-3 text-xs text-tibetan-muted text-center">འཚོལ་འབྲས་མ་རྙེད། / Keine Treffer / No results</div>`;
+                } else {
+                    let html = '';
+                    if (memberMatches.length > 0) {
+                        html += `<div class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-tibetan-muted">ཁྱིམ་ཚང་མི་སྣ། / Personen / Members</div>`;
+                        html += memberMatches.map(m => `
+                            <button onclick="focusOnMember('${m.id}')" class="w-full text-left px-3.5 py-2 hover:bg-tibetan-parchment border-b border-tibetan-border/50 flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-xs sm:text-sm text-tibetan-maroon">${m.nameBo || ''} ${m.nameDe ? '• ' + m.nameDe : ''}</div>
+                                    <div class="text-[11px] text-tibetan-muted">${getDisplayOrigin(m)}</div>
+                                </div>
+                                <i class="fa-solid fa-crosshairs text-lungta-blue"></i>
+                            </button>
+                        `).join('');
+                    }
+                    if (placeMatches.length > 0) {
+                        html += `<div class="px-3 py-1 bg-amber-50 text-[10px] font-bold text-tibetan-maroon">བོད་ཀྱི་ས་མིང་། / Orte in Tibet / Places</div>`;
+                        html += placeMatches.map(p => `
+                            <button onclick="openTibetMapWithPlace('${p.bo.replace(/'/g, '')}')" class="w-full text-left px-3.5 py-1.5 hover:bg-amber-50/70 border-b border-tibetan-border/50 last:border-none flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-xs text-tibetan-slate">${p.bo}</div>
+                                    <div class="text-[10px] font-latin text-tibetan-muted">${p.de} / ${p.en}</div>
+                                </div>
+                                <i class="fa-solid fa-map-location-dot text-lungta-red"></i>
+                            </button>
+                        `).join('');
+                    }
+                    resultsBox.innerHTML = html;
+                }
+                resultsBox.classList.remove('hidden');
+            });
+
+            clearBtn.addEventListener('click', () => {
+                input.value = '';
+                resultsBox.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!input.contains(e.target) && !resultsBox.contains(e.target)) {
+                    resultsBox.classList.add('hidden');
+                }
+            });
+        }
+
+        function focusOnMember(id) {
+            document.getElementById('search-results').classList.add('hidden');
+            const { positions } = computeTreeLayout();
+            const pos = positions[id];
+            if (!pos) return;
+
+            const container = document.getElementById('canvas-container');
+            const rect = container.getBoundingClientRect();
+            scale = 1;
+            panX = rect.width / 2 - (pos.x + NODE_WIDTH / 2) * scale;
+            panY = rect.height / 2 - (pos.y + NODE_HEIGHT / 2) * scale;
+            updateCanvasTransform();
+
+            selectedMemberId = id;
+            renderTree();
+            openDetailSidebar(id);
+        }
+
+        /**
+         * ============================================================================
+         * MODAL PLACE SEARCH AUTOCOMPLETE (142+ PLACES)
+         * ============================================================================
+         */
+        function setupModalPlaceSearch() {
+            const input = document.getElementById('modal-place-search');
+            const resultsBox = document.getElementById('modal-place-results');
+            if (!input || !resultsBox) return;
+
+            input.addEventListener('input', () => {
+                const q = input.value.trim().toLowerCase();
+                if (!q) {
+                    resultsBox.classList.add('hidden');
+                    return;
+                }
+                const matches = TIBET_PLACES_DB.filter(p =>
+                    p.bo.toLowerCase().includes(q) ||
+                    p.de.toLowerCase().includes(q) ||
+                    p.en.toLowerCase().includes(q)
+                ).slice(0, 12);
+
+                if (matches.length === 0) {
+                    resultsBox.innerHTML = `<div class="p-2.5 text-xs text-tibetan-muted text-center">ས་མིང་མ་རྙེད། / Ort nicht gefunden</div>`;
+                } else {
+                    resultsBox.innerHTML = matches.map(p => `
+                        <button type="button" onclick="applyPlaceToModalForm(${TIBET_PLACES_DB.indexOf(p)})"
+                            class="w-full text-left px-3 py-1.5 hover:bg-amber-50 dark:hover:bg-slate-700 border-b border-tibetan-border/40 last:border-none flex items-center justify-between text-xs">
+                            <div>
+                                <span class="font-bold text-tibetan-maroon dark:text-amber-400">${p.bo}</span>
+                                <span class="text-[11px] font-latin text-tibetan-muted ml-1.5">${p.de} / ${p.en}</span>
+                            </div>
+                            <i class="fa-solid fa-plus-circle text-lungta-green"></i>
+                        </button>
+                    `).join('');
+                }
+                resultsBox.classList.remove('hidden');
+            });
+        }
+
+        function applyPlaceToModalForm(placeIndex) {
+            const p = TIBET_PLACES_DB[placeIndex];
+            if (!p) return;
+            document.getElementById('form-origin-bo').value = p.bo;
+            document.getElementById('form-origin-de').value = p.de;
+            document.getElementById('form-origin-en').value = p.en;
+            document.getElementById('modal-place-search').value = '';
+            document.getElementById('modal-place-results').classList.add('hidden');
+            showToast(`སྐྱེས་ཡུལ་བདམས་ཟིན།: ${p.bo} (${p.de})`);
+        }
+
+        /**
+         * ============================================================================
+         * INTERACTIVE TIBET MAP & 142+ PLACES EXPLORER ENGINE
+         * ============================================================================
+         */
+        function openTibetMapModal(pickerMode = false) {
+            mapPickerMode = pickerMode;
+            document.getElementById('search-results').classList.add('hidden');
+            document.getElementById('tibet-map-modal').classList.remove('hidden');
+            renderTibetMapPlaces();
+            renderMapLineageOverlay();
+        }
+
+        function closeTibetMapModal() {
+            document.getElementById('tibet-map-modal').classList.add('hidden');
+            mapPickerMode = false;
+        }
+
+        function openTibetMapWithPlace(queryStr) {
+            document.getElementById('search-results').classList.add('hidden');
+            openTibetMapModal(false);
+            const mapInput = document.getElementById('map-search-input');
+            const cleanQ = (queryStr || '').split('(')[0].split('/')[0].trim();
+            mapInput.value = cleanQ;
+            const found = TIBET_PLACES_DB.find(p =>
+                p.bo.includes(cleanQ) ||
+                p.de.toLowerCase().includes(cleanQ.toLowerCase()) ||
+                p.en.toLowerCase().includes(cleanQ.toLowerCase())
+            );
+            if (found) {
+                activeMapPinPlace = found;
+            }
+            renderTibetMapPlaces();
+        }
+
+        function setupTibetMapSearch() {
+            const input = document.getElementById('map-search-input');
+            if (!input) return;
+            input.addEventListener('input', () => {
+                renderTibetMapPlaces();
+            });
+        }
+
+        function filterMapRegion(region) {
+            activeMapRegionFilter = region;
+            document.querySelectorAll('.reg-tab').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-1', 'ring-tibetan-maroon');
+            });
+            const activeTab = document.getElementById(`reg-tab-${region}`);
+            if (activeTab) activeTab.classList.add('ring-2', 'ring-offset-1', 'ring-tibetan-maroon');
+            renderTibetMapPlaces();
+        }
+
+        function getRegionBadgeInfo(region) {
+            switch (region) {
+                case 'utsang': return { label: 'དབུས་གཙང་/ཁམས།', color: '#F3F322', text: '#422006' };
+                case 'amdo': return { label: 'ཨ་མདོ/ཡུལ་ཤུལ།', color: '#EA1E8E', text: '#FFFFFF' };
+                case 'gansu': return { label: 'དཔའ་རིས/ཀན་ལྷོ།', color: '#1A75BC', text: '#FFFFFF' };
+                case 'kham_east': return { label: 'རྔ་བ/དཀར་མཛེས།', color: '#2A8C3C', text: '#FFFFFF' };
+                case 'dechen': return { label: 'བདེ་ཆེན།', color: '#EB5E28', text: '#FFFFFF' };
+                default: return { label: 'ཕྱི་རྒྱལ་ས་གནས།', color: '#1D4ED8', text: '#FFFFFF' };
+            }
+        }
+
+        function renderTibetMapPlaces() {
+            const listEl = document.getElementById('map-places-list');
+            const dotsGroup = document.getElementById('map-places-dots');
+            const countEl = document.getElementById('map-places-count');
+            const q = (document.getElementById('map-search-input').value || '').trim().toLowerCase();
+
+            const filtered = TIBET_PLACES_DB.filter(p => {
+                const matchesRegion = activeMapRegionFilter === 'all' || p.region === activeMapRegionFilter;
+                const matchesQuery = !q || p.bo.toLowerCase().includes(q) || p.de.toLowerCase().includes(q) || p.en.toLowerCase().includes(q);
+                return matchesRegion && matchesQuery;
+            });
+
+            countEl.textContent = filtered.length;
+
+            listEl.innerHTML = filtered.map(p => {
+                const idx = TIBET_PLACES_DB.indexOf(p);
+                const badge = getRegionBadgeInfo(p.region);
+                const isSelected = activeMapPinPlace && activeMapPinPlace.bo === p.bo;
+                return `
+                    <div onclick="selectPlaceOnMap(${idx})"
+                         class="p-2 rounded-xl border transition cursor-pointer flex items-center justify-between gap-2 ${isSelected ? 'bg-amber-100 border-lungta-red shadow-xs' : 'bg-white dark:bg-slate-800 hover:bg-amber-50/70 border-tibetan-border dark:border-slate-700'}">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-bo font-bold text-xs text-tibetan-slate dark:text-slate-100 truncate">${p.bo}</span>
+                                <span class="text-[9px] px-1.5 py-0.2 rounded font-bold shrink-0 border border-black/20" style="background:${badge.color}; color:${badge.text};">${badge.label}</span>
+                            </div>
+                            <div class="text-[10px] font-latin text-tibetan-muted truncate">${p.de} • ${p.en}</div>
+                        </div>
+                        ${mapPickerMode ? `
+                            <button onclick="event.stopPropagation(); confirmPickPlaceFromMap(${idx})" class="bg-lungta-green text-white text-[10px] font-bold px-2 py-1 rounded-lg shrink-0 shadow-2xs">
+                                འདེམས།
+                            </button>
+                        ` : `
+                            <i class="fa-solid fa-location-dot text-lungta-red text-xs shrink-0"></i>
+                        `}
+                    </div>
+                `;
+            }).join('');
+
+            let dotsSVG = '';
+            filtered.forEach(p => {
+                const idx = TIBET_PLACES_DB.indexOf(p);
+                const isSelected = activeMapPinPlace && activeMapPinPlace.bo === p.bo;
+                if (!isSelected) {
+                    dotsSVG += `
+                        <circle onclick="selectPlaceOnMap(${idx})" cx="${p.x}" cy="${p.y}" r="3.4"
+                                fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"
+                                class="cursor-pointer hover:r-5 transition">
+                            <title>${p.bo} • ${p.de} / ${p.en}</title>
+                        </circle>
+                    `;
+                }
+            });
+
+            if (activeMapPinPlace) {
+                const p = activeMapPinPlace;
+                dotsSVG += `
+                    <g class="map-pin-active" filter="url(#pin-shadow)">
+                        <circle cx="${p.x}" cy="${p.y}" r="9" fill="#B91C1C" fill-opacity="0.3"/>
+                        <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+                        <rect x="${Math.min(Math.max(p.x - 85, 15), 815)}" y="${Math.max(p.y - 34, 15)}" width="170" height="24" rx="5" fill="#0F172A" stroke="#F3F322" stroke-width="1.2"/>
+                        <text x="${Math.min(Math.max(p.x, 100), 900)}" y="${Math.max(p.y - 18, 31)}" text-anchor="middle" font-family="'Jomolhari', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">
+                            ${p.bo} (${p.de.split(' ')[0]})
+                        </text>
+                    </g>
+                `;
+            }
+
+            dotsGroup.innerHTML = dotsSVG;
+        }
+
+        function selectPlaceOnMap(idx) {
+            const p = TIBET_PLACES_DB[idx];
+            if (!p) return;
+            activeMapPinPlace = p;
+            const badge = document.getElementById('map-selected-place-badge');
+            badge.textContent = `📍 ${p.bo} • ${p.de} • ${p.en}`;
+            badge.classList.remove('hidden');
+            renderTibetMapPlaces();
+
+            if (mapPickerMode) {
+                confirmPickPlaceFromMap(idx);
+            }
+        }
+
+        function confirmPickPlaceFromMap(idx) {
+            applyPlaceToModalForm(idx);
+            closeTibetMapModal();
+        }
+
+        function renderMapLineageOverlay() {
+            const overlay = document.getElementById('map-lineage-overlay');
+            if (!overlay) return;
+
+            const targetId = tracedOriginTargetId || familyData.meId || selectedMemberId;
+            if (!targetId || !familyData.members[targetId]) {
+                overlay.innerHTML = '';
+                return;
+            }
+
+            const steps = buildAncestralPedigreeSteps(targetId).reverse();
+            const routePoints = [];
+
+            steps.forEach(step => {
+                step.members.forEach(m => {
+                    const originStr = (m.originBo || m.originDe || m.originEn || '').toLowerCase();
+                    if (!originStr) return;
+                    const matchedPlace = TIBET_PLACES_DB.find(p => {
+                        const boClean = p.bo.split('(')[0].replace('།', '').trim();
+                        const deClean = p.de.split('(')[0].split(',')[0].split('/')[0].trim().toLowerCase();
+                        return (boClean && originStr.includes(boClean)) || (deClean && originStr.includes(deClean));
+                    });
+                    if (matchedPlace) {
+                        const last = routePoints[routePoints.length - 1];
+                        if (!last || last.place.bo !== matchedPlace.bo) {
+                            routePoints.push({ member: m, place: matchedPlace });
+                        }
+                    }
+                });
+            });
+
+            let svg = '';
+            for (let i = 0; i < routePoints.length - 1; i++) {
+                const a = routePoints[i].place;
+                const b = routePoints[i + 1].place;
+                const midX = (a.x + b.x) / 2;
+                const midY = Math.min(a.y, b.y) - 35;
+                svg += `
+                    <path d="M ${a.x} ${a.y} Q ${midX} ${midY} ${b.x} ${b.y}"
+                          fill="none" stroke="#B91C1C" stroke-width="2.6" stroke-dasharray="6,3"
+                          marker-end="url(#lineage-arrow)" />
+                `;
+            }
+
+            routePoints.forEach((pt, idx) => {
+                svg += `
+                    <g>
+                        <circle cx="${pt.place.x}" cy="${pt.place.y}" r="6" fill="#D97706" stroke="#B91C1C" stroke-width="2"/>
+                        <text x="${pt.place.x}" y="${pt.place.y + 16}" text-anchor="middle" font-family="'Jomolhari', serif" font-size="10.5" font-weight="bold" fill="#7A1C1C" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">
+                            ${idx + 1}. ${pt.member.nameBo}
+                        </text>
+                    </g>
+                `;
+            });
+
+            overlay.innerHTML = svg;
+        }
+
+        /**
+         * ============================================================================
+         * ADD / EDIT MEMBER MODAL HANDLERS
+         * ============================================================================
+         */
+        function openAddRootOrQuickModal() {
+            if (selectedMemberId && familyData.members[selectedMemberId]) {
+                openMemberModal('add_child', selectedMemberId);
+            } else {
+                openMemberModal('new_root');
+            }
+        }
+
+        function openMemberModal(mode, targetId = '') {
+            const modal = document.getElementById('member-modal');
+            const title = document.getElementById('modal-title');
+            const banner = document.getElementById('relation-context-banner');
+            const bannerText = document.getElementById('relation-context-text');
+
+            document.getElementById('form-mode').value = mode;
+            document.getElementById('form-target-id').value = targetId;
+            document.getElementById('modal-place-search').value = '';
+            document.getElementById('modal-place-results').classList.add('hidden');
+
+            document.getElementById('form-is-self').checked = (mode === 'new_root' && Object.keys(familyData.members).length === 0);
+            document.getElementById('form-name-bo').value = '';
+            document.getElementById('form-name-de').value = '';
+            document.getElementById('form-name-en').value = '';
+            document.getElementById('form-origin-bo').value = '';
+            document.getElementById('form-origin-de').value = '';
+            document.getElementById('form-origin-en').value = '';
+            document.getElementById('form-gender').value = 'male';
+            document.getElementById('form-clan').value = '';
+            document.getElementById('form-birthyear').value = '';
+            document.getElementById('form-deathyear').value = '';
+            document.getElementById('form-bio-bo').value = '';
+            document.getElementById('form-bio-de').value = '';
+            document.getElementById('form-bio-en').value = '';
+            clearFormPhoto();
+
+            const targetMember = targetId ? familyData.members[targetId] : null;
+            const targetName = targetMember ? getDisplayName(targetMember) : '';
+
+            if (mode === 'edit' && targetMember) {
+                title.textContent = `${t('edit')} • ${targetName}`;
+                banner.classList.add('hidden');
+
+                document.getElementById('form-is-self').checked = (familyData.meId === targetId);
+                document.getElementById('form-name-bo').value = targetMember.nameBo || '';
+                document.getElementById('form-name-de').value = targetMember.nameDe || '';
+                document.getElementById('form-name-en').value = targetMember.nameEn || '';
+                document.getElementById('form-origin-bo').value = targetMember.originBo || '';
+                document.getElementById('form-origin-de').value = targetMember.originDe || '';
+                document.getElementById('form-origin-en').value = targetMember.originEn || '';
+                document.getElementById('form-gender').value = targetMember.gender || 'male';
+                document.getElementById('form-clan').value = targetMember.clan || '';
+                document.getElementById('form-birthyear').value = targetMember.birthYear || '';
+                document.getElementById('form-deathyear').value = targetMember.deathYear || '';
+                document.getElementById('form-bio-bo').value = targetMember.bioBo || '';
+                document.getElementById('form-bio-de').value = targetMember.bioDe || '';
+                document.getElementById('form-bio-en').value = targetMember.bioEn || '';
+
+                if (targetMember.photo) setFormPhotoPreview(targetMember.photo);
+            } else if (mode === 'add_father' && targetMember) {
+                title.textContent = t('addFather');
+                banner.classList.remove('hidden');
+                bannerText.textContent = `«${targetName}» གྱི་ཕ་ལགས་སྣོན་བཞིན་ཡོད། / Vater von ${targetName} / Father of ${targetName}`;
+                document.getElementById('form-gender').value = 'male';
+                document.getElementById('form-clan').value = targetMember.clan || '';
+            } else if (mode === 'add_mother' && targetMember) {
+                title.textContent = t('addMother');
+                banner.classList.remove('hidden');
+                bannerText.textContent = `«${targetName}» གྱི་མ་ལགས་སྣོན་བཞིན་ཡོད། / Mutter von ${targetName} / Mother of ${targetName}`;
+                document.getElementById('form-gender').value = 'female';
+            } else if (mode === 'add_spouse' && targetMember) {
+                title.textContent = t('addSpouse');
+                banner.classList.remove('hidden');
+                bannerText.textContent = `«${targetName}» གྱི་བཟའ་ཟླ་སྣོན་བཞིན་ཡོད། / Partner von ${targetName} / Spouse of ${targetName}`;
+                document.getElementById('form-gender').value = targetMember.gender === 'male' ? 'female' : 'male';
+            } else if (mode === 'add_child' && targetMember) {
+                title.textContent = t('addChild');
+                banner.classList.remove('hidden');
+                bannerText.textContent = `«${targetName}» གྱི་བུ་ཕྲུག་སྣོན་བཞིན་ཡོད། / Kind von ${targetName} / Child of ${targetName}`;
+                document.getElementById('form-clan').value = targetMember.clan || '';
+            } else {
+                title.textContent = t('addPerson');
+                banner.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => document.getElementById('form-name-bo').focus(), 100);
+        }
+
+        function closeMemberModal() {
+            document.getElementById('member-modal').classList.add('hidden');
+        }
+
+        function handleMemberFormSubmit(e) {
+            e.preventDefault();
+            const mode = document.getElementById('form-mode').value;
+            const targetId = document.getElementById('form-target-id').value;
+            const markAsSelf = document.getElementById('form-is-self').checked;
+
+            const memberPayload = {
+                nameBo: document.getElementById('form-name-bo').value.trim(),
+                nameDe: document.getElementById('form-name-de').value.trim(),
+                nameEn: document.getElementById('form-name-en').value.trim(),
+                originBo: document.getElementById('form-origin-bo').value.trim(),
+                originDe: document.getElementById('form-origin-de').value.trim(),
+                originEn: document.getElementById('form-origin-en').value.trim(),
+                gender: document.getElementById('form-gender').value,
+                clan: document.getElementById('form-clan').value.trim(),
+                birthYear: document.getElementById('form-birthyear').value.trim(),
+                deathYear: document.getElementById('form-deathyear').value.trim(),
+                bioBo: document.getElementById('form-bio-bo').value.trim(),
+                bioDe: document.getElementById('form-bio-de').value.trim(),
+                bioEn: document.getElementById('form-bio-en').value.trim(),
+                photo: document.getElementById('form-photo-data').value
+            };
+
+            if (!memberPayload.nameBo) return;
+
+            let activeId = targetId;
+            if (mode === 'edit' && familyData.members[targetId]) {
+                Object.assign(familyData.members[targetId], memberPayload);
+                if (markAsSelf) familyData.meId = targetId;
+                else if (familyData.meId === targetId) familyData.meId = null;
+                showToast('བཟོ་བཅོས་ཉར་ཚགས་བྱས་ཟིན། • Gespeichert • Saved');
+            } else {
+                const newId = 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+                activeId = newId;
+                const newMember = { id: newId, ...memberPayload, spouses: [], parents: [], children: [] };
+                familyData.members[newId] = newMember;
+
+                if (markAsSelf) familyData.meId = newId;
+
+                const target = familyData.members[targetId];
+                if ((mode === 'add_father' || mode === 'add_mother') && target) {
+                    newMember.children.push(targetId);
+                    target.parents.push(newId);
+                    const existingParentId = target.parents.find(pid => pid !== newId && familyData.members[pid]);
+                    if (existingParentId) {
+                        const coParent = familyData.members[existingParentId];
+                        if (!newMember.spouses.includes(existingParentId)) newMember.spouses.push(existingParentId);
+                        if (!coParent.spouses.includes(newId)) coParent.spouses.push(newId);
+                    }
+                } else if (mode === 'add_spouse' && target) {
+                    newMember.spouses.push(targetId);
+                    target.spouses.push(newId);
+                    (target.children || []).forEach(cid => {
+                        if (familyData.members[cid]) {
+                            if (!newMember.children.includes(cid)) newMember.children.push(cid);
+                            if (!familyData.members[cid].parents.includes(newId)) familyData.members[cid].parents.push(newId);
+                        }
+                    });
+                } else if (mode === 'add_child' && target) {
+                    newMember.parents.push(targetId);
+                    target.children.push(newId);
+                    const spouseId = (target.spouses || []).find(sid => familyData.members[sid]);
+                    if (spouseId) {
+                        newMember.parents.push(spouseId);
+                        familyData.members[spouseId].children.push(newId);
+                    }
+                }
+
+                selectedMemberId = newId;
+                showToast('མི་སྣ་གསར་པ་ཁ་སྣོན་བྱས་ཟིན། • Hinzugefügt • Added');
+            }
+
+            if (tracedOriginTargetId && familyData.members[tracedOriginTargetId]) {
+                traceOriginsUpwards(tracedOriginTargetId);
+            }
+
+            saveToLocalStorage();
+            closeMemberModal();
+            renderTree();
+            if (activeId && familyData.members[activeId]) {
+                openDetailSidebar(activeId);
+            }
+        }
+
+        function confirmDeleteMember(id) {
+            const m = familyData.members[id];
+            if (!m) return;
+            openConfirmModal(
+                'མི་སྣ་སུབ་པར་ངེས་གཏན་ཡིན་ནམ།',
+                `«${getDisplayName(m)}» ཁྱིམ་རྒྱུད་རི་མོ་ནས་སུབ་རྒྱུ་ཡིན་ནམ། / Person löschen? / Delete person?`,
+                () => {
+                    Object.values(familyData.members).forEach(other => {
+                        other.spouses = (other.spouses || []).filter(sid => sid !== id);
+                        other.parents = (other.parents || []).filter(pid => pid !== id);
+                        other.children = (other.children || []).filter(cid => cid !== id);
+                    });
+                    delete familyData.members[id];
+                    if (familyData.meId === id) familyData.meId = null;
+                    if (selectedMemberId === id) selectedMemberId = null;
+                    if (tracedOriginTargetId === id) clearActiveModes();
+                    if (focusRootId === id) clearActiveModes();
+                    saveToLocalStorage();
+                    closeDetailSidebar();
+                    renderTree();
+                    showToast('མི་སྣ་བསུབས་ཟིན། • Gelöscht • Deleted');
+                }
+            );
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 160;
+                    let w = img.width, h = img.height;
+                    if (w > h) { if (w > MAX_SIZE) { h *= MAX_SIZE / w; w = MAX_SIZE; } }
+                    else { if (h > MAX_SIZE) { w *= MAX_SIZE / h; h = MAX_SIZE; } }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    setFormPhotoPreview(canvas.toDataURL('image/jpeg', 0.82));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setFormPhotoPreview(dataUrl) {
+            document.getElementById('form-photo-data').value = dataUrl;
+            document.getElementById('form-avatar-preview').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
+            document.getElementById('remove-photo-btn').classList.remove('hidden');
+        }
+
+        function clearFormPhoto() {
+            document.getElementById('form-photo-data').value = '';
+            document.getElementById('form-photo-input').value = '';
+            document.getElementById('form-avatar-preview').innerHTML = `<i class="fa-solid fa-user"></i>`;
+            document.getElementById('remove-photo-btn').classList.add('hidden');
+        }
+
+        /**
+         * ============================================================================
+         * PAN, ZOOM, RESET & EXPORT / IMPORT / START FRESH
+         * ============================================================================
+         */
+        function setupCanvasInteractions() {
+            const container = document.getElementById('canvas-container');
+
+            container.addEventListener('mousedown', (e) => {
+                if (e.target.closest('.tree-node-card') || e.target.closest('button')) return;
+                isDragging = true;
+                dragStartX = e.clientX - panX;
+                dragStartY = e.clientY - panY;
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                panX = e.clientX - dragStartX;
+                panY = e.clientY - dragStartY;
+                updateCanvasTransform();
+            });
+            window.addEventListener('mouseup', () => isDragging = false);
+
+            container.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                zoomCanvas(e.deltaY < 0 ? 0.08 : -0.08, e.clientX, e.clientY);
+            }, { passive: false });
+
+            container.addEventListener('touchstart', (e) => {
+                if (e.target.closest('.tree-node-card') || e.target.closest('button')) return;
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    dragStartX = e.touches[0].clientX - panX;
+                    dragStartY = e.touches[0].clientY - panY;
+                }
+            }, { passive: true });
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                panX = e.touches[0].clientX - dragStartX;
+                panY = e.touches[0].clientY - dragStartY;
+                updateCanvasTransform();
+            }, { passive: true });
+            container.addEventListener('touchend', () => isDragging = false);
+        }
+
+        function zoomCanvas(delta, centerX = null, centerY = null) {
+            const container = document.getElementById('canvas-container');
+            const rect = container.getBoundingClientRect();
+            const cx = centerX !== null ? centerX - rect.left : rect.width / 2;
+            const cy = centerY !== null ? centerY - rect.top : rect.height / 2;
+            const newScale = Math.min(Math.max(0.3, scale + delta), 2.0);
+            const scaleRatio = newScale / scale;
+            panX = cx - (cx - panX) * scaleRatio;
+            panY = cy - (cy - panY) * scaleRatio;
+            scale = newScale;
+            updateCanvasTransform();
+        }
+
+        function fitTreeToScreen() {
+            const container = document.getElementById('canvas-container');
+            const rect = container.getBoundingClientRect();
+            const { width, height } = computeTreeLayout();
+            if (width <= 0 || height <= 0) return;
+
+            const scaleX = (rect.width - 40) / width;
+            const scaleY = (rect.height - 40) / height;
+            scale = Math.min(Math.max(0.42, Math.min(scaleX, scaleY)), 0.92);
+            panX = Math.max(20, (rect.width - (width - 80) * scale) / 2);
+            panY = 25;
+            updateCanvasTransform();
+        }
+
+        function updateCanvasTransform() {
+            const layer = document.getElementById('tree-transform-layer');
+            layer.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+            document.getElementById('zoom-level-label').textContent = Math.round(scale * 100) + '%';
+        }
+
+        function exportJSON() {
+            const dataStr = JSON.stringify(familyData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tibetan-family-tree-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('ཁྱིམ་རྒྱུད་ཡིག་ཆ་ཕབ་ལེན་བྱས་ཟིན། • Exported');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && typeof parsed.members === 'object') {
+                        familyData = parsed;
+                        selectedMemberId = null;
+                        clearActiveModes();
+                        saveToLocalStorage();
+                        closeDetailSidebar();
+                        renderTree();
+                        fitTreeToScreen();
+                        showToast('ཡིག་ཆ་ནང་འཇུག་ལེགས་གྲུབ་བྱུང་། • Imported');
+                    }
+                } catch (err) {
+                    showToast('ཡིག་ཆ་ཀློག་ཐུབ་མ་སོང་། • Read Error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function toggleMoreMenu() {
+            document.getElementById('more-menu').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('more-menu');
+            const btn = document.getElementById('more-menu-btn');
+            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        function loadSampleData() {
+            familyData = getSampleFamilyData();
+            selectedMemberId = null;
+            clearActiveModes();
+            saveToLocalStorage();
+            closeDetailSidebar();
+            renderTree();
+            fitTreeToScreen();
+            showToast('དཔེ་མཚོན་ཁྱིམ་རྒྱུད་བསྐྱར་འཇོག་བྱས་ཟིན། • Sample Loaded');
+        }
+
+        function loadSampleDataWithConfirm() {
+            document.getElementById('more-menu').classList.add('hidden');
+            openConfirmModal(
+                'དཔེ་མཚོན་ཁྱིམ་རྒྱུད་བསྐྱར་འཇོག་བྱེད་དམ།',
+                'ད་ལྟའི་ཁྱིམ་རྒྱུད་ཚབ་ཏུ་དཔེ་མཚོན་ཁྱིམ་རྒྱུད་བསྐྱར་འཇོག་བྱེད་རྒྱུ་ཡིན་ནམ། / Beispieldaten laden? / Reset sample data?',
+                loadSampleData
+            );
+        }
+
+        function startFreshTreeWithConfirm() {
+            document.getElementById('more-menu').classList.add('hidden');
+            openConfirmModal(
+                'ཁྱིམ་རྒྱུད་གསར་པ་བཟོ་འགོ་འཛུགས་སམ།',
+                'དཔེ་མཚོན་ཁྱིམ་རྒྱུད་བསུབས་ནས་ཁྱེད་རང་ཉིད་ཀྱི་ཁྱིམ་རྒྱུད་གསར་དུ་བཟོ་འགོ་འཛུགས་རྒྱུ་ཡིན་ནམ། / Neu starten? / Start your own family tree from scratch?',
+                () => {
+                    familyData = { members: {}, meId: null };
+                    selectedMemberId = null;
+                    clearActiveModes();
+                    saveToLocalStorage();
+                    closeDetailSidebar();
+                    renderTree();
+                    openMemberModal('new_root');
+                }
+            );
+        }
+
+        let confirmCallback = null;
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        }
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirmModal();
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2600);
+        }
+    </script>
+</body>
+</html>
