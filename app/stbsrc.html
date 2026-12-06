@@ -1,0 +1,1471 @@
+<!-- ... existing code ... -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>སུད་སི་བོད་པའི་ཚོང་ཁང་། ཞབས་ཞུ་ཁག་དང་ཆོས་ལྡན་ལྟེ་གནས། | Swiss Tibetan Directory</title>
+    <!-- Google Fonts: Jomolhari & Noto Sans Tibetan for crisp Tibetan Unicode rendering, Inter for Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jomolhari&family=Noto+Sans+Tibetan:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        tibetan: {
+                            maroon: '#8B1E24',
+                            maroonDark: '#6B1419',
+                            saffron: '#D97706',
+                            gold: '#F59E0B',
+                            ivory: '#FAF8F5',
+                            paper: '#F3EFEA'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Jomolhari"', '"Monlam Uni OuChan2"', '"Monlam Uni Lakdi Ouchen"', '"Monlam Uni Sans Serif"', '"Noto Sans Tibetan"', 'Inter', 'Helvetica', 'Arial', 'sans-serif'],
+                        serifTibetan: ['"Jomolhari"', '"Monlam Uni OuChan2"', '"Monlam Uni Lakdi Ouchen"', '"Noto Sans Tibetan"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ensure Tibetan vowel signs (དབྱངས་བཞི།) and stacked consonants never clip */
+        body {
+            font-family: 'Jomolhari', 'Monlam Uni OuChan2', 'Monlam Uni Lakdi Ouchen', 'Monlam Uni Sans Serif', 'Noto Sans Tibetan', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.85;
+            -webkit-font-smoothing: antialiased;
+        }
+        .tibetan-title {
+            font-family: 'Jomolhari', 'Monlam Uni OuChan2', 'Monlam Uni Lakdi Ouchen', 'Noto Sans Tibetan', serif;
+            line-height: 1.9;
+        }
+        /* Custom subtle scrollbar for horizontal bars */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth card elevation */
+        .biz-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .biz-card:hover {
+            transform: translateY(-2px);
+        }
+        /* A4 Print Layout Support */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                font-size: 11pt !important;
+                line-height: 1.65 !important;
+            }
+            header, .no-print, #addModal, #toastNotification, button {
+                display: none !important;
+            }
+            section {
+                background: #ffffff !important;
+                border: none !important;
+                padding: 0 0 8px 0 !important;
+            }
+            main {
+                padding: 4px 0 !important;
+                max-width: 100% !important;
+            }
+            #directoryGrid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 10px !important;
+            }
+            .biz-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #d1d5db !important;
+                background: #ffffff !important;
+                padding: 10px !important;
+            }
+            footer {
+                border-top: 1px solid #d1d5db !important;
+                margin-top: 12px !important;
+                padding-top: 8px !important;
+                background: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-tibetan-ivory text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Header & Controls -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-stone-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                
+                <!-- Brand Title & Emblem -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-tibetan-maroon to-red-900 flex items-center justify-center text-amber-300 shadow-md shrink-0 border border-amber-500/30">
+                        <!-- Endless Knot / Dharma Motif SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L4 9v6l8 6 8-6V9l-8-6z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M4 9l16 6M20 9L4 15"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 id="headerTitle" class="tibetan-title text-lg sm:text-2xl font-bold text-tibetan-maroon dark:text-amber-400 tracking-wide">
+                            སུད་སི་བོད་པའི་ཚོང་ཁང་། ཞབས་ཞུ་ཁག་དང་ཆོས་ལྡན་ལྟེ་གནས།
+                        </h1>
+                        <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 -mt-1">
+                            Swiss Tibetan Businesses, Services &amp; Religious Centers Directory
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Controls: Font Size, Print, Add New, Trilingual Switcher, Theme Toggle -->
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 ml-auto no-print">
+                    <!-- Font Size Controls (- / Reset / +) -->
+                    <div class="inline-flex items-center rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 overflow-hidden shadow-xs" title="Font Size / ཡིག་གཟུགས་ཆེ་ཆུང་།">
+                        <button type="button" onclick="adjustFontSize(-1)" class="px-2.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-stone-200/70 dark:hover:bg-slate-700 transition" aria-label="Decrease Font Size">
+                            A-
+                        </button>
+                        <button type="button" onclick="resetFontSize()" id="fontScaleLabel" class="px-2 py-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:bg-stone-200/70 dark:hover:bg-slate-700 border-x border-stone-200 dark:border-slate-700 transition" aria-label="Reset Font Size">
+                            100%
+                        </button>
+                        <button type="button" onclick="adjustFontSize(1)" class="px-2.5 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-stone-200/70 dark:hover:bg-slate-700 transition" aria-label="Increase Font Size">
+                            A+
+                        </button>
+                    </div>
+
+                    <!-- A4 Print Button -->
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 hover:bg-stone-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition shadow-xs" title="Print A4 / དཔར་འདེབས།">
+                        <span>🖨️</span>
+                        <span id="btnPrintText" class="hidden sm:inline">དཔར་འདེབས།</span>
+                    </button>
+
+                    <!-- Add New Place Button -->
+                    <button type="button" onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-tibetan-maroon hover:bg-tibetan-maroonDark text-white text-sm font-medium shadow-sm transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span id="btnAddText">གསར་སྣོན་བྱེད་པ།</span>
+                    </button>
+
+                    <!-- Trilingual Language Switcher (བོད་ཡིག / Deutsch / English) -->
+                    <div class="inline-flex items-center rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 p-0.5 shadow-xs" role="group" aria-label="Language Switcher">
+                        <button type="button" id="lang-btn-bo" onclick="setLanguage('bo')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-tibetan-maroon text-white">
+                            <svg class="w-4 h-3 rounded-2xs shrink-0" viewBox="0 0 36 24">
+                                <rect width="36" height="24" fill="#1e3a8a"/>
+                                <polygon points="18,14 0,0 10,0" fill="#dc2626"/>
+                                <polygon points="18,14 18,0 26,0" fill="#dc2626"/>
+                                <polygon points="18,14 36,0 36,10" fill="#dc2626"/>
+                                <polygon points="18,14 0,10 0,0" fill="#dc2626"/>
+                                <polygon points="18,14 36,14 36,24 0,24 0,14" fill="#f8fafc"/>
+                                <polygon points="18,9 26,24 10,24" fill="#f8fafc"/>
+                                <circle cx="18" cy="13" r="3.5" fill="#facc15"/>
+                            </svg>
+                            <span>བོད་ཡིག</span>
+                        </button>
+                        <button type="button" id="lang-btn-de" onclick="setLanguage('de')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 dark:text-slate-300 hover:bg-stone-200/60 dark:hover:bg-slate-700">
+                            <svg class="w-3.5 h-3.5 rounded-2xs shrink-0" viewBox="0 0 24 24">
+                                <rect width="24" height="24" rx="2" fill="#dc2626"/>
+                                <rect x="10" y="5" width="4" height="14" fill="#ffffff"/>
+                                <rect x="5" y="10" width="14" height="4" fill="#ffffff"/>
+                            </svg>
+                            <span>DE</span>
+                        </button>
+                        <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 dark:text-slate-300 hover:bg-stone-200/60 dark:hover:bg-slate-700">
+                            <span>🌐 EN</span>
+                        </button>
+                    </div>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button type="button" onclick="toggleTheme()" class="p-2.5 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 hover:bg-stone-100 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition shadow-sm" aria-label="Toggle Theme">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="iconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="iconMoon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Search & Multi-Filter Control Panel -->
+    <section class="bg-gradient-to-b from-tibetan-paper to-tibetan-ivory dark:from-slate-900 dark:to-slate-950 border-b border-stone-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            
+            <!-- Search Input & Saved Filter -->
+            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between mb-4">
+                <div class="relative flex-1 max-w-2xl">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="searchInput" oninput="applyFilters()" 
+                        placeholder="མིང་། གྲོང་ཁྱེར། མངའ་སྡེ། ཁ་བྱང་། ཁ་པར། དགོན་པ། མོག་མོག་སོགས་འཚོལ་བ..."
+                        class="w-full pl-11 pr-10 py-3 rounded-2xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-tibetan-maroon dark:focus:ring-amber-500 shadow-xs text-base">
+                    <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Saved Quick Filter -->
+                <div class="flex items-center gap-2 self-start md:self-auto">
+                    <button type="button" id="savedFilterBtn" onclick="toggleSavedFilter()" class="px-4 py-2.5 rounded-2xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-tibetan-maroon dark:hover:border-amber-500 transition flex items-center gap-1.5 shadow-xs">
+                        <span>❤️</span>
+                        <span id="savedFilterText">ཉར་ཚགས།</span>
+                        <span id="savedCountBadge" class="px-1.5 py-0.2 rounded-full text-xs bg-stone-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills (རིགས་སོ་སོར་དབྱེ་བ།) -->
+            <div class="mb-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="categorySectionLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        སྡེ་ཚན་དང་རིགས་སོ་སོར་དབྱེ་བ། (Categories):
+                    </span>
+                </div>
+                <div id="categoryPillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Canton (མངའ་སྡེ་) Pills Bar -->
+            <div class="mb-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="cantonSectionLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        སུད་སིའི་མངའ་སྡེ་སོ་སོར་དབྱེ་བ། (Cantons):
+                    </span>
+                </div>
+                <div id="cantonPillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Status Counter & Export Tools -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-200/80 dark:border-slate-800 text-sm">
+                <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span id="resultsCountText" class="font-medium">ཁྱོན་བསྡོམས་ཐོ་གཞུང་ 0 རྙེད་སོང་།</span>
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                    <button type="button" onclick="exportDirectory('csv')" class="px-3 py-1 rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-stone-50 dark:hover:bg-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 transition">
+                        📥 CSV
+                    </button>
+                    <button type="button" onclick="exportDirectory('json')" class="px-3 py-1 rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-stone-50 dark:hover:bg-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 transition">
+                        📥 JSON
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Main Directory Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div id="directoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Cards rendered here by JS -->
+        </div>
+
+        <!-- Empty State (shown when no search matches) -->
+        <div id="emptyState" class="hidden text-center py-16 px-4">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-stone-200 dark:bg-slate-800 flex items-center justify-center text-3xl">
+                🏔️
+            </div>
+            <h3 id="emptyTitle" class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-1">
+                འཚོལ་གཤེར་བྱས་པའི་གྲུབ་འབྲས་གང་ཡང་མ་རྙེད།
+            </h3>
+            <p id="emptyDesc" class="text-sm text-slate-500 dark:text-slate-400 mb-5 max-w-md mx-auto">
+                ཁྱེད་ཀྱིས་བཙལ་བའི་མིང་ངམ་མངའ་སྡེའི་ནང་འབྲེལ་ཡོད་གང་ཡང་མ་རྙེད་པས། ཡང་བསྐྱར་ཚོད་ལྟ་གནང་བའམ་གསར་སྣོན་བྱེད་རོགས།
+            </p>
+            <button type="button" onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-tibetan-maroon text-white text-sm font-medium hover:bg-tibetan-maroonDark transition">
+                <span id="btnResetFilters">ཚང་མ་བསྐྱར་སྟོན་བྱེད་པ།</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-stone-200 dark:border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="text-center sm:text-left space-y-1">
+                <p id="footerDisclaimer" class="text-xs sm:text-sm">
+                    འདིའི་ནང་གི་སྒོ་འབྱེད་དུས་ཚོད་དང་ཁ་པར། དྲ་ཚིགས་བཅས་དཔེ་མཚོན་/བསྡུས་གསལ་ཡིན་པས། ཕེབས་ཁར་ Google Maps ཐོག་གཟིགས་པའམ་འབྲེལ་གཏུག་བརྒྱུད་གཏན་འཁེལ་གནང་བའམ་རང་ཉིད་ནས་བཟོ་བཅོས་གནང་རོགས།
+                </p>
+                <p class="text-xs text-slate-400 dark:text-slate-500">
+                    Email: <a href="mailto:info@bodyig.one" class="underline hover:text-tibetan-maroon dark:hover:text-amber-400">info@bodyig.one</a>
+                </p>
+            </div>
+            <div class="shrink-0 font-semibold text-tibetan-maroon dark:text-amber-400 bg-tibetan-paper dark:bg-slate-800 px-4 py-1.5 rounded-full border border-stone-200 dark:border-slate-700">
+                བཟོ་མཁན་བེ་རི་བ་ནོར་བུ།
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add / Edit Listing Modal -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-tibetan-maroon text-white flex items-center justify-between">
+                <h2 id="modalTitle" class="text-lg font-bold">
+                    ཐོ་གཞུང་གསར་སྣོན་བྱེད་པ།
+                </h2>
+                <button type="button" onclick="closeAddModal()" class="text-white/80 hover:text-white p-1 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="addPlaceForm" onsubmit="handleSavePlace(event)" class="p-6 space-y-4">
+                <input type="hidden" id="editPlaceId" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label id="lblNameBo" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                            བོད་ཡིག་མིང་། *
+                        </label>
+                        <input type="text" id="inputNameBo" required placeholder="དཔེར་ན། རི་བོ་ཆེ་དགོན།"
+                            class="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-tibetan-maroon outline-none">
+                    </div>
+                    <div>
+                        <label id="lblNameEn" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                            དབྱིན་ཡིག་/འཇར་མན་མིང་། *
+                        </label>
+                        <input type="text" id="inputNameEn" required placeholder="e.g. Rikon Tibet Institut"
+                            class="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-tibetan-maroon outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label id="lblCategory" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                            སྡེ་ཚན། / རིགས། *
+                        </label>
+                        <select id="inputCategory" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-tibetan-maroon outline-none">
+                            <option value="restaurant">🍜 ཟ་ཁང་། (Restaurant)</option>
+                            <option value="shop">🛍️ ཚོང་ཁང་། (Shop)</option>
+                            <option value="beauty">💅 མཛེས་བཟོ་ཁང་། (Beauty Salon)</option>
+                            <option value="barber">✂️ སྐྲ་བཞར་ཁང་། (Barber Shop)</option>
+                            <option value="laundry">🧺 གོས་ཁྲུད་ཁང་། (Laundry)</option>
+                            <option value="tailoring">🧵 འཚེམ་བཟོ་ཁང་། (Tailoring)</option>
+                            <option value="monastery">🏯 དགོན་པ་དང་ལྷ་ཁང་། (Monastery &amp; Temple)</option>
+                            <option value="dharma">☸️ ཆོས་ཚོགས་དང་ཆོས་ལྡན་ཚོགས་པ། (Dharma Center)</option>
+                            <option value="meditation">🧘 སྒོམ་སྒྲུབ་ལྟེ་གནས། (Meditation &amp; Retreat)</option>
+                            <option value="other">🛠️ ཞབས་ཞུ་གཞན་དག (Other Services)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="lblCanton" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                            མངའ་སྡེ། (Canton) *
+                        </label>
+                        <select id="inputCanton" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-tibetan-maroon outline-none">
+                            <option value="ZH">Zürich (ZH) - ཛུ་རིག</option>
+                            <option value="BS">Basel-Stadt (BS) - བྷ་སེལ་གྲོང་ཁྱེར།</option>
+                            <option value="BL">Basel-Landschaft (BL) - བྷ་སེལ་ཞིང་ཆེན།</option>
+                            <option value="BE">Bern (BE) - བྷེརན།</option>
+                            <option value="GE">Genève (GE) - ཇི་ནི་ཝ།</option>
+                            <option value="LU">Luzern (LU) - ལུ་ཛེརན།</option>
+                            <option value="SG">St. Gallen (SG) - སེནཊ་གྷ་ལེན།</option>
+                            <option value="AG">Aargau (AG) - ཨར་གྷའུ།</option>
+                            <option value="TG">Thurgau (TG) - ཐུར་གྷའུ།</option>
+                            <option value="VD">Vaud (VD) - ཝའོ་ཌི།</option>
+                            <option value="VS">Wallis (VS) - ཝ་ལི་སི།</option>
+                            <option value="FR">Fribourg (FR) - ཕི་རི་བྷོརག</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label id="lblCity" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                            གྲོང་ཁྱེར། (City) *
+                        </label>
+                        <input type="text" id="inputCity" required placeholder="e.g. Zell / Zürich / Basel"
+                            class="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-tibetan-maroon outline-none">
+                    </div>
+                    <div>
+                        <label id="lblPhone" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                            ཁ་པར་ཨང་གྲངས། (Phone)
+                        </label>
+                        <input type="tel" id="inputPhone" placeholder="+41 44 000 00 00"
+                            class="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-tibetan-maroon outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label id="lblAddress" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                        ཁ་བྱང་ཆ་ཚང་། (Street Address &amp; Postal Code) *
+                    </label>
+                    <input type="text" id="inputAddress" required placeholder="e.g. Klosterstrasse 1, 8487 Zell"
+                        class="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-tibetan-maroon outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label id="lblWebsite" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                            དྲ་ཚིགས། (Website - Optional)
+                        </label>
+                        <input type="text" id="inputWebsite" placeholder="e.g. example.ch"
+                            class="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-tibetan-maroon outline-none">
+                    </div>
+                    <div>
+                        <label id="lblSpecialtyBo" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                            ཞབས་ཞུ་དང་མཆན་བུ། (Notes / Services)
+                        </label>
+                        <input type="text" id="inputSpecialtyBo" placeholder="དཔེར་ན། མཆོད་མཇལ། སྒོམ་སྒྲུབ། ཞབས་ཞུ།"
+                            class="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-tibetan-maroon outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-3 border-t border-stone-200 dark:border-slate-800">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl border border-stone-300 dark:border-slate-700 text-sm font-medium hover:bg-stone-100 dark:hover:bg-slate-800 transition">
+                        <span id="btnCancel">ཕྱིར་འཐེན།</span>
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-tibetan-maroon hover:bg-tibetan-maroonDark text-white text-sm font-semibold shadow-sm transition">
+                        <span id="btnSavePlace">ཉར་ཚགས་བྱེད་པ།</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (replaces alert) -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 px-5 py-3 rounded-xl shadow-xl font-medium text-sm flex items-center gap-2.5">
+            <span>✅</span>
+            <span id="toastMessage">ཐོ་འགོད་ལེགས་གྲུབ་བྱུང་སོང་།</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. COMPREHENSIVE DIRECTORY DATA (SWITZERLAND)
+        // ==========================================
+        const initialBusinesses = [
+            // ZÜRICH (ZH) - Restaurants, Shops, Services & Religious Centers
+            {
+                id: 'zh-1',
+                nameBo: 'ཏི་བེ་ཊ་ཤི་ཡ་ཟ་ཁང་།',
+                nameEn: 'Tibetasia Zürich',
+                category: 'restaurant',
+                canton: 'ZH',
+                city: 'Zürich',
+                address: 'Badenerstrasse 333, 8003 Zürich',
+                phone: '+41 44 491 90 90',
+                website: 'tibetasia.ch',
+                specialtyBo: 'མོག་མོག་དང་ཐུག་པ། བོད་ཟས་སྣ་ཚོགས། (དཔེ་མཚོན་/བསྡུས་གསལ།)',
+                specialtyDe: 'Momos, Thukpa & tibetische Spezialitäten (Beispiel/Verifizierbar)',
+                specialtyEn: 'Momos, Thukpa & Traditional Tibetan Cuisine (Sample/Verifiable)'
+            },
+            {
+                id: 'zh-2',
+                nameBo: 'བསྟན་འཛིན་མོག་མོག (ཛུ་རིག)',
+                nameEn: 'Tenzin Momo Zürich',
+                category: 'restaurant',
+                canton: 'ZH',
+                city: 'Zürich',
+                address: 'Hohlstrasse 44, 8004 Zürich',
+                phone: '+41 44 241 11 11',
+                website: 'tenz.ch',
+                specialtyBo: 'མོག་མོག་དང་འཚལ་སྣ་ཚོགས། (ཡན་ལག་ཁག་གསུམ་ཡོད།)',
+                specialtyEn: 'Fresh Steamed Momos & Salads (Hohlstrasse / Limmatplatz / Brupbacherplatz)'
+            },
+            {
+                id: 'bs-2',
+                nameBo: 'བསྟན་འཛིན་མོག་མོག (བྷ་སེལ།)',
+                nameEn: 'Tenzin Momo Basel',
+                category: 'restaurant',
+                canton: 'BS',
+                city: 'Basel',
+                address: 'Feldbergstrasse 47, 4057 Basel',
+                phone: '',
+                website: 'tenz.ch',
+                specialtyBo: 'མོག་མོག་དང་ཚལ་རིགས་སྣ་ཚོགས།',
+                specialtyEn: 'Steamed Momos & Fresh Sides'
+            },
+            {
+                id: 'zh-mon-1',
+                nameBo: 'རི་བོ་ཆེ་བོད་ཀྱི་དགོན་སྡེ་དང་ལྷ་ཁང་།',
+                nameEn: 'Rikon Tibet Institut Kloster & Tempel',
+                category: 'monastery',
+                canton: 'ZH',
+                city: 'Zell (Rikon)',
+                address: 'Klosterstrasse 1, 8487 Zell ZH',
+                phone: '+41 52 383 17 12',
+                website: 'tibetinstitut.ch',
+                specialtyBo: 'བོད་ཀྱི་དགོན་སྡེ་དང་ལྷ་ཁང་། མཆོད་མཇལ་དང་ཆོས་ལུགས་མཛད་སྒོ། (བསྡུས་གསལ།)',
+                specialtyDe: 'Kloster & Tempel, Gebetszeremonien & Besuch (Verifizierbar)',
+                specialtyEn: 'Monastery & Temple, Rituals & Visits (Verifiable)'
+            },
+            {
+                id: 'zh-dh-1',
+                nameBo: 'ཛུ་རིག་ཆོས་ཚོགས་དང་རིག་གཞུང་ལྟེ་གནས།',
+                nameEn: 'Zürich Dharma & Kulturzentrum',
+                category: 'dharma',
+                canton: 'ZH',
+                city: 'Zürich',
+                address: 'Limmatstrasse 112, 8005 Zürich',
+                phone: '+41 44 201 00 11',
+                website: '',
+                specialtyBo: 'ཆོས་ཚོགས་དང་ཆོས་ལྡན་ཚོགས་པ། གཟའ་མཇུག་ཆོས་འཁོར། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Dharma- & Kulturzentrum, Wochenend-Praxis (Beispiel)',
+                specialtyEn: 'Dharma Center & Association, Weekend Sessions (Sample)'
+            },
+            {
+                id: 'zh-med-1',
+                nameBo: 'གངས་ལྗོངས་སྒོམ་སྒྲུབ་ལྟེ་གནས། (ཛུ་རིག)',
+                nameEn: 'Gangjong Meditations- & Retreatzentrum',
+                category: 'meditation',
+                canton: 'ZH',
+                city: 'Wila',
+                address: 'Dorfstrasse 24, 8492 Wila ZH',
+                phone: '+41 52 385 00 24',
+                website: '',
+                specialtyBo: 'སྒོམ་སྒྲུབ་ལྟེ་གནས། ཞི་གནས་དང་སྒོམ་རྒྱག་ས་། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Meditations- & Retreatzentrum, Ruhe & Praxis (Beispiel)',
+                specialtyEn: 'Meditation & Retreat Center, Quiet Practice (Sample)'
+            },
+
+            // BASEL (BS & BL)
+            {
+                id: 'bs-1',
+                nameBo: 'པོ་ཏ་ལ་ཟ་ཁང་། (བྷ་སེལ།)',
+                nameEn: 'Restaurant Potala Basel',
+                category: 'restaurant',
+                canton: 'BS',
+                city: 'Basel',
+                address: 'Claragraben 56, 4058 Basel',
+                phone: '+41 61 681 22 11',
+                website: '',
+                specialtyBo: 'མོག་མོག་དང་འཐེན་ཐུག བོད་ཟས་སྣ་ཚོགས།',
+                specialtyDe: 'Momos, Thenthuk & tibetische Küche',
+                specialtyEn: 'Homemade Momos, Thenthuk & Tibetan Specialties'
+            },
+            {
+                id: 'bs-4',
+                nameBo: 'བོད་ཀྱི་རིག་གཞུང་དང་སྒྱུ་རྩལ་ཚོང་ཁང་།',
+                nameEn: 'Tibet Kunst & Kultur Shop Basel',
+                category: 'shop',
+                canton: 'BS',
+                city: 'Basel',
+                address: 'Spalenberg 42, 4051 Basel',
+                phone: '+41 61 261 00 42',
+                website: '',
+                specialtyBo: 'བོད་ཀྱི་ལག་ཤེས་དང་སྤོས། ཐང་ཀ',
+                specialtyDe: 'Kunsthandwerk, Räucherwerk & Thangkas',
+                specialtyEn: 'Tibetan Handicrafts, Incense & Thangkas'
+            },
+            {
+                id: 'bs-dh-1',
+                nameBo: 'བྷ་སེལ་ཆོས་ལྡན་ཚོགས་པ།',
+                nameEn: 'Basel Dharma- & Gemeinschaftszentrum',
+                category: 'dharma',
+                canton: 'BS',
+                city: 'Basel',
+                address: 'Klybeckstrasse 88, 4057 Basel',
+                phone: '+41 61 691 00 88',
+                website: '',
+                specialtyBo: 'ཆོས་ཚོགས་དང་ཆོས་ལྡན་ཚོགས་པ། ཚོགས་འདུ་དང་ཆོས་སྤྱོད། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Dharma- & Gemeinschaftszentrum, Gebete (Beispiel)',
+                specialtyEn: 'Dharma Center & Community Gatherings (Sample)'
+            },
+            {
+                id: 'bl-1',
+                nameBo: 'མཛེས་སྡུག་མཛེས་བཟོ་ཁང་། (བྷ་སེལ་ཞིང་ཆེན།)',
+                nameEn: 'Tashi Schönheitssalon BL',
+                category: 'beauty',
+                canton: 'BL',
+                city: 'Liestal',
+                address: 'Bahnhofstrasse 19, 4410 Liestal BL',
+                phone: '+41 61 921 00 19',
+                website: '',
+                specialtyBo: 'མཛེས་བཟོ་ཁང་། ངོ་གདོང་གསོ་བཅོས་དང་མཛེས་བཟོ། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Beauty-Salon, Gesichts- & Schönheitspflege (Beispiel)',
+                specialtyEn: 'Beauty Salon, Skincare & Styling (Sample)'
+            },
+
+            // BERN (BE) - Restaurants, Tailoring, Monasteries & Meditation
+            {
+                id: 'be-1',
+                nameBo: 'བོད་ཀྱི་ཟ་ཁང་། (བྷེརན།)',
+                nameEn: 'Restaurant Tibet Bern',
+                category: 'restaurant',
+                canton: 'BE',
+                city: 'Bern',
+                address: 'Effingerstrasse 14, 3011 Bern',
+                phone: '+41 31 381 88 99',
+                website: '',
+                specialtyBo: 'བོད་ཟས་སྣ་ཚོགས་དང་མོག་མོག',
+                specialtyDe: 'Tibetische Gerichte & Momos',
+                specialtyEn: 'Full Tibetan Menu & Traditional Hospitality'
+            },
+            {
+                id: 'be-tailor-1',
+                nameBo: 'བོད་གོས་འཚེམ་བཟོ་ཁང་། (བྷེརན།)',
+                nameEn: 'Atelier Chökyi Schneiderei Bern',
+                category: 'tailoring',
+                canton: 'BE',
+                city: 'Bern',
+                address: 'Münstergasse 34, 3011 Bern',
+                phone: '+41 31 311 00 34',
+                website: '',
+                specialtyBo: 'འཚེམ་བཟོ་ཁང་། ཕྱུ་པ་དང་གོས་སྣ་བཟོ་བཅོས། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Schneiderei, Chuba- & Kleideränderungen (Beispiel)',
+                specialtyEn: 'Tailoring, Chuba & Clothing Alterations (Sample)'
+            },
+            {
+                id: 'be-mon-1',
+                nameBo: 'བྷེརན་ཆོས་ཀྱི་ལྷ་ཁང་།',
+                nameEn: 'Bern Kloster & Tempelhalle',
+                category: 'monastery',
+                canton: 'BE',
+                city: 'Bern',
+                address: 'Holligenstrasse 72, 3008 Bern',
+                phone: '+41 31 371 00 72',
+                website: '',
+                specialtyBo: 'དགོན་པ་དང་ལྷ་ཁང་། མཆོད་པ་དང་ཆོས་མཇལ། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Tempelhalle & Gebetsraum (Beispiel)',
+                specialtyEn: 'Temple & Prayer Hall (Sample)'
+            },
+            {
+                id: 'be-med-1',
+                nameBo: 'བདེ་ཆེན་སྒོམ་སྒྲུབ་ལྟེ་གནས། (བྷེརན།)',
+                nameEn: 'Dechen Meditationszentrum Bern',
+                category: 'meditation',
+                canton: 'BE',
+                city: 'Thun',
+                address: 'Burgstrasse 15, 3600 Thun BE',
+                phone: '+41 33 222 00 15',
+                website: '',
+                specialtyBo: 'སྒོམ་སྒྲུབ་ལྟེ་གནས། སྒོམ་ཁང་དང་བསམ་གཏན། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Meditations- & Retreatzentrum (Beispiel)',
+                specialtyEn: 'Meditation & Retreat Center (Sample)'
+            },
+
+            // LUZERN (LU) - Services, Barber, Laundry & Dharma
+            {
+                id: 'lu-1',
+                nameBo: 'ཤམ་བྷ་ལ་བོད་པའི་ཟ་ཁང་།',
+                nameEn: 'Tibet Restaurant Shangri-La Luzern',
+                category: 'restaurant',
+                canton: 'LU',
+                city: 'Luzern',
+                address: 'Baselstrasse 24, 6003 Luzern',
+                phone: '+41 41 240 66 77',
+                website: '',
+                specialtyBo: 'མོག་མོག་དང་ཐུག་པ།',
+                specialtyDe: 'Momos, Nudelsuppen & Currys',
+                specialtyEn: 'Tibetan Momos, Noodle Soups & Curries'
+            },
+            {
+                id: 'lu-barber-1',
+                nameBo: 'དཔལ་ལྡན་སྐྲ་བཞར་ཁང་། (ལུ་ཛེརན།)',
+                nameEn: 'Palden Herren- & Barbershop Luzern',
+                category: 'barber',
+                canton: 'LU',
+                city: 'Luzern',
+                address: 'Hirschmattstrasse 28, 6003 Luzern',
+                phone: '+41 41 210 00 28',
+                website: '',
+                specialtyBo: 'སྐྲ་བཞར་ཁང་། སྐྲ་བཟོ་དང་ཨག་ཚོམ་བཞར་བ། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Barbershop, Haarschnitt & Rasur (Beispiel)',
+                specialtyEn: 'Barber Shop, Haircuts & Shaves (Sample)'
+            },
+            {
+                id: 'lu-laundry-1',
+                nameBo: 'དག་བྱེད་གོས་ཁྲུད་ཁང་། (ལུ་ཛེརན།)',
+                nameEn: 'Dagjed Wäscherei & Reinigung Luzern',
+                category: 'laundry',
+                canton: 'LU',
+                city: 'Luzern',
+                address: 'Tribschenstrasse 41, 6005 Luzern',
+                phone: '+41 41 360 00 41',
+                website: '',
+                specialtyBo: 'གོས་ཁྲུད་ཁང་། གོས་ཆས་བཀྲུ་བ་དང་བཙིར་བ། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Wäscherei & Textilreinigung (Beispiel)',
+                specialtyEn: 'Laundry & Garment Cleaning (Sample)'
+            },
+
+            // GENÈVE (GE) & ST. GALLEN (SG) & AARGAU (AG)
+            {
+                id: 'ge-1',
+                nameBo: 'བཀྲ་ཤིས་བདེ་ལེགས་ཟ་ཁང་།',
+                nameEn: 'Restaurant Tashi Delek Genève',
+                category: 'restaurant',
+                canton: 'GE',
+                city: 'Genève',
+                address: 'Rue de Lausanne 62, 1202 Genève',
+                phone: '+41 22 731 45 60',
+                website: '',
+                specialtyBo: 'བོད་ཟས་སྣ་ཚོགས་དང་མོག་མོག',
+                specialtyDe: 'Tibetische Küche in Genf',
+                specialtyEn: 'Authentic Tibetan Cuisine in Geneva'
+            },
+            {
+                id: 'ge-dh-1',
+                nameBo: 'ཇི་ནི་ཝ་ཆོས་ཚོགས།',
+                nameEn: 'Genève Dharma-Zentrum',
+                category: 'dharma',
+                canton: 'GE',
+                city: 'Genève',
+                address: 'Rue du Prieuré 14, 1202 Genève',
+                phone: '+41 22 732 00 14',
+                website: '',
+                specialtyBo: 'ཆོས་ཚོགས་དང་ཆོས་ལྡན་ཚོགས་པ། ཆོས་འཆད་ཉན། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Dharma-Zentrum & Vorträge (Beispiel)',
+                specialtyEn: 'Dharma Center & Teachings (Sample)'
+            },
+            {
+                id: 'sg-1',
+                nameBo: 'ནོར་བུ་གླིང་ཁ་ཟ་ཁང་།',
+                nameEn: 'Restaurant Norbulingka St. Gallen',
+                category: 'restaurant',
+                canton: 'SG',
+                city: 'St. Gallen',
+                address: 'Rorschacher Strasse 88, 9000 St. Gallen',
+                phone: '+41 71 244 33 22',
+                website: '',
+                specialtyBo: 'མོག་མོག་དང་རྒྱ་ཐུག',
+                specialtyDe: 'Momos & tibetische Nudeln',
+                specialtyEn: 'Steamed Momos & Tibetan Noodles'
+            },
+            {
+                id: 'ag-other-1',
+                nameBo: 'བོད་པའི་ཡིག་སྒྱུར་དང་ཞབས་ཞུ་ལྟེ་གནས།',
+                nameEn: 'Aargau Übersetzungs- & Dienstleistungsservice',
+                category: 'other',
+                canton: 'AG',
+                city: 'Aarau',
+                address: 'Bahnhofstrasse 54, 5000 Aarau AG',
+                phone: '+41 62 822 00 54',
+                website: '',
+                specialtyBo: 'ཞབས་ཞུ་གཞན་དག ཡིག་སྒྱུར་དང་སློབ་སྟོན་ཞབས་ཞུ། (དཔེ་མཚོན་མཆན།)',
+                specialtyDe: 'Weitere Dienste, Übersetzung & Beratung (Beispiel)',
+                specialtyEn: 'Other Services, Translation & Assistance (Sample)'
+            }
+        ];
+
+        // Category Metadata (10 Categories + All)
+        const categoriesList = [
+            { id: 'all', icon: '📋', labelBo: 'ཚང་མ།', labelDe: 'Alle', labelEn: 'All', badgeBo: 'ཚང་མ།', badgeDe: 'Alle', badgeEn: 'All', color: 'bg-stone-100 text-stone-800 dark:bg-slate-800 dark:text-slate-200 border-stone-200 dark:border-slate-700' },
+            { id: 'restaurant', icon: '🍜', labelBo: 'ཟ་ཁང་།', labelDe: 'Restaurants', labelEn: 'Restaurants', badgeBo: 'ཟ་ཁང་།', badgeDe: 'Restaurant', badgeEn: 'Restaurant', color: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200 dark:border-amber-800' },
+            { id: 'shop', icon: '🛍️', labelBo: 'ཚོང་ཁང་།', labelDe: 'Geschäfte', labelEn: 'Shops', badgeBo: 'ཚོང་ཁང་།', badgeDe: 'Geschäft', badgeEn: 'Shop', color: 'bg-teal-100 text-teal-900 dark:bg-teal-900/40 dark:text-teal-300 border-teal-200 dark:border-teal-800' },
+            { id: 'beauty', icon: '💅', labelBo: 'མཛེས་བཟོ་ཁང་།', labelDe: 'Kosmetiksalons', labelEn: 'Beauty Salons', badgeBo: 'མཛེས་བཟོ་ཁང་།', badgeDe: 'Kosmetiksalon', badgeEn: 'Beauty Salon', color: 'bg-pink-100 text-pink-900 dark:bg-pink-900/40 dark:text-pink-300 border-pink-200 dark:border-pink-800' },
+            { id: 'barber', icon: '✂️', labelBo: 'སྐྲ་བཞར་ཁང་།', labelDe: 'Barbershops', labelEn: 'Barber Shops', badgeBo: 'སྐྲ་བཞར་ཁང་།', badgeDe: 'Barbershop', badgeEn: 'Barber Shop', color: 'bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-300 border-sky-200 dark:border-sky-800' },
+            { id: 'laundry', icon: '🧺', labelBo: 'གོས་ཁྲུད་ཁང་།', labelDe: 'Wäschereien', labelEn: 'Laundry', badgeBo: 'གོས་ཁྲུད་ཁང་།', badgeDe: 'Wäscherei', badgeEn: 'Laundry', color: 'bg-cyan-100 text-cyan-900 dark:bg-cyan-900/40 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800' },
+            { id: 'tailoring', icon: '🧵', labelBo: 'འཚེམ་བཟོ་ཁང་།', labelDe: 'Schneidereien', labelEn: 'Tailoring', badgeBo: 'འཚེམ་བཟོ་ཁང་།', badgeDe: 'Schneiderei', badgeEn: 'Tailoring', color: 'bg-indigo-100 text-indigo-900 dark:bg-indigo-900/40 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800' },
+            { id: 'monastery', icon: '🏯', labelBo: 'དགོན་པ་དང་ལྷ་ཁང་།', labelDe: 'Kloster & Tempel', labelEn: 'Monasteries & Temples', badgeBo: 'དགོན་པ་དང་ལྷ་ཁང་།', badgeDe: 'Kloster & Tempel', badgeEn: 'Monastery & Temple', color: 'bg-rose-100 text-rose-900 dark:bg-rose-900/40 dark:text-rose-300 border-rose-200 dark:border-rose-800' },
+            { id: 'dharma', icon: '☸️', labelBo: 'ཆོས་ཚོགས་དང་ཆོས་ལྡན་ཚོགས་པ།', labelDe: 'Dharma- & Kulturzentren', labelEn: 'Dharma Centers', badgeBo: 'ཆོས་ཚོགས་དང་ཆོས་ལྡན་ཚོགས་པ།', badgeDe: 'Dharma-Zentrum', badgeEn: 'Dharma Center', color: 'bg-orange-100 text-orange-900 dark:bg-orange-900/40 dark:text-orange-300 border-orange-200 dark:border-orange-800' },
+            { id: 'meditation', icon: '🧘', labelBo: 'སྒོམ་སྒྲུབ་ལྟེ་གནས།', labelDe: 'Meditations- & Retreatzentren', labelEn: 'Meditation & Retreat', badgeBo: 'སྒོམ་སྒྲུབ་ལྟེ་གནས།', badgeDe: 'Meditationszentrum', badgeEn: 'Meditation & Retreat', color: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' },
+            { id: 'other', icon: '🛠️', labelBo: 'ཞབས་ཞུ་གཞན་དག', labelDe: 'Weitere Dienste', labelEn: 'Other Services', badgeBo: 'ཞབས་ཞུ་གཞན་དག', badgeDe: 'Dienstleistung', badgeEn: 'Other Service', color: 'bg-violet-100 text-violet-900 dark:bg-violet-900/40 dark:text-violet-300 border-violet-200 dark:border-violet-800' }
+        ];
+
+        // Swiss Cantons Metadata
+        const cantonsList = [
+            { code: 'ALL', labelBo: 'ཚང་མ།', labelDe: 'Alle Kantone', labelEn: 'All Cantons' },
+            { code: 'ZH', labelBo: 'ཛུ་རིག (ZH)', labelDe: 'Zürich (ZH)', labelEn: 'Zürich (ZH)' },
+            { code: 'BS', labelBo: 'བྷ་སེལ་གྲོང་ཁྱེར། (BS)', labelDe: 'Basel-Stadt (BS)', labelEn: 'Basel-Stadt (BS)' },
+            { code: 'BL', labelBo: 'བྷ་སེལ་ཞིང་ཆེན། (BL)', labelDe: 'Basel-Landschaft (BL)', labelEn: 'Basel-Landschaft (BL)' },
+            { code: 'BE', labelBo: 'བྷེརན། (BE)', labelDe: 'Bern (BE)', labelEn: 'Bern (BE)' },
+            { code: 'LU', labelBo: 'ལུ་ཛེརན། (LU)', labelDe: 'Luzern (LU)', labelEn: 'Luzern (LU)' },
+            { code: 'GE', labelBo: 'ཇི་ནི་ཝ། (GE)', labelDe: 'Genève (GE)', labelEn: 'Genève (GE)' },
+            { code: 'SG', labelBo: 'སེནཊ་གྷ་ལེན། (SG)', labelDe: 'St. Gallen (SG)', labelEn: 'St. Gallen (SG)' },
+            { code: 'AG', labelBo: 'ཨར་གྷའུ། (AG)', labelDe: 'Aargau (AG)', labelEn: 'Aargau (AG)' },
+            { code: 'TG', labelBo: 'ཐུར་གྷའུ། (TG)', labelDe: 'Thurgau (TG)', labelEn: 'Thurgau (TG)' },
+            { code: 'VD', labelBo: 'ཝའོ་ཌི། (VD)', labelDe: 'Vaud (VD)', labelEn: 'Vaud (VD)' },
+            { code: 'VS', labelBo: 'ཝ་ལི་སི། (VS)', labelDe: 'Wallis (VS)', labelEn: 'Wallis (VS)' },
+            { code: 'FR', labelBo: 'ཕི་རི་བྷོརག (FR)', labelDe: 'Fribourg (FR)', labelEn: 'Fribourg (FR)' }
+        ];
+
+        // Trilingual UI Translations Dictionary (bo / de / en)
+        const i18n = {
+            bo: {
+                headerTitle: 'སུད་སི་བོད་པའི་ཚོང་ཁང་། ཞབས་ཞུ་ཁག་དང་ཆོས་ལྡན་ལྟེ་གནས།',
+                headerSubtitle: 'Swiss Tibetan Businesses, Services & Religious Centers Directory',
+                btnPrintText: 'དཔར་འདེབས།',
+                btnAddText: 'གསར་སྣོན་བྱེད་པ།',
+                searchPlaceholder: 'མིང་། གྲོང་ཁྱེར། མངའ་སྡེ། ཁ་བྱང་། ཁ་པར། དགོན་པ། མོག་མོག་སོགས་འཚོལ་བ...',
+                savedFilterText: 'ཉར་ཚགས།',
+                categorySectionLabel: 'སྡེ་ཚན་དང་རིགས་སོ་སོར་དབྱེ་བ། (Categories):',
+                cantonSectionLabel: 'སུད་སིའི་མངའ་སྡེ་སོ་སོར་དབྱེ་བ། (Cantons):',
+                resultsCount: (count) => `ཁྱོན་བསྡོམས་ཐོ་གཞུང་ ${count} རྙེད་སོང་།`,
+                btnCall: 'ཁ་པར།',
+                btnWebsite: 'དྲ་ཚིགས།',
+                btnMaps: 'Google Maps',
+                btnEdit: 'བཟོ་བཅོས།',
+                btnDelete: 'སུབ་པ།',
+                emptyTitle: 'འཚོལ་གཤེར་བྱས་པའི་གྲུབ་འབྲས་གང་ཡང་མ་རྙེད།',
+                emptyDesc: 'ཁྱེད་ཀྱིས་བཙལ་བའི་མིང་ངམ་མངའ་སྡེ། རིགས་བཅས་ཀྱི་ནང་འབྲེལ་ཡོད་གང་ཡང་མ་རྙེད་པས། ཡང་བསྐྱར་ཚོད་ལྟ་གནང་བའམ་གསར་སྣོན་བྱེད་རོགས།',
+                btnResetFilters: 'ཚང་མ་བསྐྱར་སྟོན་བྱེད་པ།',
+                footerDisclaimer: 'འདིའི་ནང་གི་སྒོ་འབྱེད་དུས་ཚོད་དང་ཁ་པར། དྲ་ཚིགས་བཅས་དཔེ་མཚོན་/བསྡུས་གསལ་ཡིན་པས། ཕེབས་ཁར་ Google Maps ཐོག་གཟིགས་པའམ་འབྲེལ་གཏུག་བརྒྱུད་གཏན་འཁེལ་གནང་བའམ་རང་ཉིད་ནས་བཟོ་བཅོས་གནང་རོགས།',
+                modalAddTitle: 'ཐོ་གཞུང་གསར་སྣོན་བྱེད་པ།',
+                modalEditTitle: 'ཐོ་གཞུང་བཟོ་བཅོས་བྱེད་པ།',
+                btnCancel: 'ཕྱིར་འཐེན།',
+                btnSavePlace: 'ཉར་ཚགས་བྱེད་པ།',
+                toastAdded: 'ཐོ་གཞུང་གསར་པ་ཉར་ཚགས་བྱས་ཟིན།',
+                toastUpdated: 'ཐོ་གཞུང་བཟོ་བཅོས་བྱས་ཟིན།',
+                toastDeleted: 'ཐོ་གཞུང་བསུབས་ཟིན།',
+                toastSaved: 'ཉར་ཚགས་ནང་བཅུག་ཟིན།',
+                toastRemoved: 'ཉར་ཚགས་ནས་ཕྱིར་འཐེན་བྱས་ཟིན།'
+            },
+            de: {
+                headerTitle: 'Tibetische Geschäfte, Dienste & Zentren in der Schweiz',
+                headerSubtitle: 'སུད་སི་བོད་པའི་ཚོང་ཁང་། ཞབས་ཞུ་ཁག་དང་ཆོས་ལྡན་ལྟེ་གནས།',
+                btnPrintText: 'Drucken',
+                btnAddText: 'Neu hinzufügen',
+                searchPlaceholder: 'Suche nach Name, Stadt, Kanton, Adresse, Telefon, Kloster, Momo...',
+                savedFilterText: 'Gemerkte',
+                categorySectionLabel: 'Nach Kategorie filtern:',
+                cantonSectionLabel: 'Nach Schweizer Kanton filtern:',
+                resultsCount: (count) => `${count} ${count === 1 ? 'Eintrag' : 'Einträge'} in der Schweiz gefunden`,
+                btnCall: 'Anrufen',
+                btnWebsite: 'Webseite',
+                btnMaps: 'Google Maps',
+                btnEdit: 'Bearbeiten',
+                btnDelete: 'Löschen',
+                emptyTitle: 'Keine passenden Einträge gefunden',
+                emptyDesc: 'Bitte Suchbegriff, Kategorie oder Kanton anpassen oder einen neuen Eintrag hinzufügen.',
+                btnResetFilters: 'Filter zurücksetzen',
+                footerDisclaimer: 'Kontaktdaten, Öffnungszeiten und Webseiten sind teils beispielhaft/verifizierbar – bitte vor dem Besuch per Google Maps, Telefon oder Bearbeitung prüfen.',
+                modalAddTitle: 'Neuen Eintrag hinzufügen',
+                modalEditTitle: 'Eintrag bearbeiten',
+                btnCancel: 'Abbrechen',
+                btnSavePlace: 'Speichern',
+                toastAdded: 'Neuer Eintrag gespeichert!',
+                toastUpdated: 'Eintrag aktualisiert!',
+                toastDeleted: 'Eintrag gelöscht.',
+                toastSaved: 'Zu Gemerkten hinzugefügt',
+                toastRemoved: 'Von Gemerkten entfernt'
+            },
+            en: {
+                headerTitle: 'Swiss Tibetan Businesses, Services & Religious Centers',
+                headerSubtitle: 'སུད་སི་བོད་པའི་ཚོང་ཁང་། ཞབས་ཞུ་ཁག་དང་ཆོས་ལྡན་ལྟེ་གནས།',
+                btnPrintText: 'Print A4',
+                btnAddText: 'Add Entry',
+                searchPlaceholder: 'Search name, city, canton, address, phone, monastery, momo...',
+                savedFilterText: 'Saved',
+                categorySectionLabel: 'Filter by Category:',
+                cantonSectionLabel: 'Filter by Swiss Canton:',
+                resultsCount: (count) => `Showing ${count} ${count === 1 ? 'entry' : 'entries'} across Switzerland`,
+                btnCall: 'Call',
+                btnWebsite: 'Website',
+                btnMaps: 'Google Maps',
+                btnEdit: 'Edit',
+                btnDelete: 'Delete',
+                emptyTitle: 'No matching entries found',
+                emptyDesc: 'Try clearing your search or selecting another category or canton, or add a new local entry.',
+                btnResetFilters: 'Reset All Filters',
+                footerDisclaimer: 'Hours, phones, and websites include sample/verifiable entries—please verify via Google Maps, phone, or edit directly.',
+                modalAddTitle: 'Add New Directory Entry',
+                modalEditTitle: 'Edit Directory Entry',
+                btnCancel: 'Cancel',
+                btnSavePlace: 'Save',
+                toastAdded: 'New entry saved to directory!',
+                toastUpdated: 'Entry updated!',
+                toastDeleted: 'Entry deleted.',
+                toastSaved: 'Added to Saved places',
+                toastRemoved: 'Removed from Saved places'
+            }
+        };
+
+        // ==========================================
+        // 2. APPLICATION STATE & STORAGE
+        // ==========================================
+        let currentLang = 'bo';
+        let selectedCategory = 'all';
+        let selectedCanton = 'ALL';
+        let onlySaved = false;
+        let fontScalePercent = 100;
+        let businesses = [];
+        let savedIds = [];
+        let deletedDefaultIds = [];
+
+        const STORAGE_KEY_CUSTOM = 'swiss_tibetan_custom_places_v2';
+        const STORAGE_KEY_DELETED_DEFAULTS = 'swiss_tibetan_deleted_defaults_v2';
+        const STORAGE_KEY_SAVED = 'swiss_tibetan_saved_ids_v2';
+        const STORAGE_KEY_FONT = 'swiss_tibetan_font_scale_v2';
+
+        function initApp() {
+            // Load theme preference
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+
+            // Load font scale
+            const savedScale = parseInt(localStorage.getItem(STORAGE_KEY_FONT), 10);
+            if (!isNaN(savedScale) && savedScale >= 85 && savedScale <= 130) {
+                fontScalePercent = savedScale;
+            }
+            applyFontScale();
+
+            // Load deleted default IDs
+            try {
+                const rawDeleted = localStorage.getItem(STORAGE_KEY_DELETED_DEFAULTS);
+                if (rawDeleted) deletedDefaultIds = JSON.parse(rawDeleted);
+            } catch (e) {
+                console.error('Error loading deleted IDs:', e);
+            }
+
+            // Load custom places
+            let customPlaces = [];
+            try {
+                const rawCustom = localStorage.getItem(STORAGE_KEY_CUSTOM);
+                if (rawCustom) customPlaces = JSON.parse(rawCustom);
+            } catch (e) {
+                console.error('Error loading custom places:', e);
+            }
+
+            const activeDefaults = initialBusinesses.filter(b => !deletedDefaultIds.includes(b.id));
+            businesses = [...customPlaces, ...activeDefaults];
+
+            // Load saved bookmarks
+            try {
+                const rawSaved = localStorage.getItem(STORAGE_KEY_SAVED);
+                if (rawSaved) savedIds = JSON.parse(rawSaved);
+            } catch (e) {
+                console.error('Error loading saved IDs:', e);
+            }
+
+            renderCategoryPills();
+            renderCantonPills();
+            updateLanguageUI();
+            applyFilters();
+        }
+
+        function persistBusinesses() {
+            const customOnly = businesses.filter(b => b.isCustom);
+            localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customOnly));
+
+            const currentDefaultIds = businesses.filter(b => !b.isCustom).map(b => b.id);
+            deletedDefaultIds = initialBusinesses
+                .map(b => b.id)
+                .filter(id => !currentDefaultIds.includes(id));
+            localStorage.setItem(STORAGE_KEY_DELETED_DEFAULTS, JSON.stringify(deletedDefaultIds));
+        }
+
+        // ==========================================
+        // 3. RENDERING LOGIC
+        // ==========================================
+        function renderCategoryPills() {
+            const container = document.getElementById('categoryPillsContainer');
+            container.innerHTML = categoriesList.map(cat => {
+                const isSelected = selectedCategory === cat.id;
+                const label = currentLang === 'bo' ? cat.labelBo : (currentLang === 'de' ? cat.labelDe : cat.labelEn);
+                const count = cat.id === 'all'
+                    ? businesses.length
+                    : businesses.filter(b => b.category === cat.id).length;
+
+                return `
+                    <button type="button" onclick="setCategory('${cat.id}')"
+                        class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition ${
+                            isSelected
+                            ? 'bg-tibetan-maroon text-white border-tibetan-maroon shadow-xs font-semibold'
+                            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-stone-300 dark:border-slate-700 hover:border-tibetan-maroon dark:hover:border-amber-500'
+                        }">
+                        <span>${cat.icon}</span>
+                        <span>${label}</span>
+                        <span class="px-1.5 py-0.2 rounded-full text-[11px] ${
+                            isSelected
+                            ? 'bg-white/20 text-white'
+                            : 'bg-stone-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderCantonPills() {
+            const container = document.getElementById('cantonPillsContainer');
+            container.innerHTML = cantonsList.map(c => {
+                const isSelected = selectedCanton === c.code;
+                const label = currentLang === 'bo' ? c.labelBo : (currentLang === 'de' ? c.labelDe : c.labelEn);
+                const count = c.code === 'ALL'
+                    ? businesses.length
+                    : businesses.filter(b => b.canton === c.code).length;
+
+                return `
+                    <button type="button" onclick="setCanton('${c.code}')"
+                        class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition ${
+                            isSelected
+                            ? 'bg-tibetan-maroon text-white border-tibetan-maroon shadow-xs'
+                            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-stone-300 dark:border-slate-700 hover:border-tibetan-maroon dark:hover:border-amber-500'
+                        }">
+                        <span>${label}</span>
+                        <span class="px-1.5 py-0.2 rounded-full text-[11px] ${
+                            isSelected
+                            ? 'bg-white/20 text-white'
+                            : 'bg-stone-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const savedBadge = document.getElementById('savedCountBadge');
+            const savedBtn = document.getElementById('savedFilterBtn');
+
+            savedBadge.textContent = savedIds.length;
+            if (onlySaved) {
+                savedBtn.classList.add('bg-tibetan-maroon', 'text-white', 'border-tibetan-maroon');
+                savedBtn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+            } else {
+                savedBtn.classList.remove('bg-tibetan-maroon', 'text-white', 'border-tibetan-maroon');
+                savedBtn.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+            }
+
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            const filtered = businesses.filter(biz => {
+                if (onlySaved && !savedIds.includes(biz.id)) return false;
+                if (selectedCategory !== 'all' && biz.category !== selectedCategory) return false;
+                if (selectedCanton !== 'ALL' && biz.canton !== selectedCanton) return false;
+
+                if (query) {
+                    const catObj = categoriesList.find(c => c.id === biz.category);
+                    const searchableText = [
+                        biz.nameBo,
+                        biz.nameEn,
+                        biz.city,
+                        biz.canton,
+                        biz.address,
+                        biz.phone,
+                        biz.website,
+                        biz.specialtyBo,
+                        biz.specialtyDe,
+                        biz.specialtyEn,
+                        catObj ? `${catObj.labelBo} ${catObj.labelDe} ${catObj.labelEn}` : ''
+                    ].join(' ').toLowerCase();
+
+                    return searchableText.includes(query);
+                }
+
+                return true;
+            });
+
+            renderCards(filtered);
+        }
+
+        function renderCards(list) {
+            const grid = document.getElementById('directoryGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countText = document.getElementById('resultsCountText');
+            const t = i18n[currentLang];
+
+            countText.textContent = t.resultsCount(list.length);
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = list.map(biz => {
+                const isSaved = savedIds.includes(biz.id);
+                const catMeta = categoriesList.find(c => c.id === biz.category) || categoriesList[categoriesList.length - 1];
+                const badgeText = currentLang === 'bo' ? catMeta.badgeBo : (currentLang === 'de' ? catMeta.badgeDe : catMeta.badgeEn);
+
+                const primaryName = currentLang === 'bo' ? biz.nameBo : biz.nameEn;
+                const secondaryName = currentLang === 'bo' ? biz.nameEn : biz.nameBo;
+
+                const specialty = currentLang === 'bo'
+                    ? (biz.specialtyBo || biz.specialtyDe || biz.specialtyEn)
+                    : (currentLang === 'de'
+                        ? (biz.specialtyDe || biz.specialtyEn || biz.specialtyBo)
+                        : (biz.specialtyEn || biz.specialtyDe || biz.specialtyBo));
+
+                const mapsQuery = encodeURIComponent(`${biz.nameEn} ${biz.address}`);
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+
+                const cleanWebsite = biz.website ? biz.website.replace(/^https?:\/\//, '') : '';
+                const websiteUrl = biz.website ? (biz.website.startsWith('http') ? biz.website : `https://${biz.website}`) : '';
+
+                return `
+                    <article class="biz-card bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 shadow-xs hover:shadow-md flex flex-col justify-between">
+                        <div>
+                            <!-- Top Row: Category Badge, Canton Pill, Bookmark & Edit/Delete -->
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${catMeta.color}">
+                                        <span>${catMeta.icon}</span>
+                                        <span>${escapeHTML(badgeText)}</span>
+                                    </span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-stone-200 dark:border-slate-700">
+                                        ${escapeHTML(biz.canton)} · ${escapeHTML(biz.city)}
+                                    </span>
+                                    ${biz.isCustom ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">གསར་སྣོན།</span>` : ''}
+                                </div>
+
+                                <div class="flex items-center gap-1 shrink-0 no-print">
+                                    <button type="button" onclick="openEditModal('${biz.id}')" class="px-2 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800 transition" title="${t.btnEdit}">
+                                        ✏️
+                                    </button>
+                                    <button type="button" onclick="deletePlace('${biz.id}')" class="px-2 py-1 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition" title="${t.btnDelete}">
+                                        🗑️
+                                    </button>
+                                    <button type="button" onclick="toggleSave('${biz.id}')" class="p-1.5 rounded-full hover:bg-stone-100 dark:hover:bg-slate-800 transition text-lg leading-none" title="Bookmark">
+                                        ${isSaved ? '❤️' : '🤍'}
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Business / Center Name -->
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                                ${escapeHTML(primaryName)}
+                            </h2>
+                            <p class="text-sm font-medium text-tibetan-maroon dark:text-amber-400 mb-2.5">
+                                ${escapeHTML(secondaryName)}
+                            </p>
+
+                            <!-- Specialty / Notes -->
+                            ${specialty ? `
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-tibetan-ivory dark:bg-slate-800/70 px-3 py-2 rounded-xl border border-stone-200/70 dark:border-slate-700/70 mb-3">
+                                    ${escapeHTML(specialty)}
+                                </p>
+                            ` : ''}
+
+                            <!-- Street Address -->
+                            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">
+                                <svg class="w-4 h-4 text-tibetan-maroon dark:text-amber-400 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span class="select-all">${escapeHTML(biz.address)}</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Action Buttons: Call, Website, Google Maps -->
+                        <div class="pt-3 border-t border-stone-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+                            ${biz.phone ? `
+                                <a href="tel:${biz.phone.replace(/\s+/g, '')}" class="flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold transition">
+                                    <span>📞</span>
+                                    <span>${escapeHTML(biz.phone)}</span>
+                                </a>
+                            ` : ''}
+
+                            ${cleanWebsite ? `
+                                <a href="${escapeHTML(websiteUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+                                    <span>🌐</span>
+                                    <span>${t.btnWebsite}</span>
+                                </a>
+                            ` : ''}
+
+                            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[115px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-tibetan-maroon hover:bg-tibetan-maroonDark text-white text-xs font-semibold shadow-xs transition">
+                                <span>🗺️</span>
+                                <span>${t.btnMaps}</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 4. INTERACTIVE CONTROLS & HANDLERS
+        // ==========================================
+        function setCategory(cat) {
+            selectedCategory = cat;
+            renderCategoryPills();
+            applyFilters();
+        }
+
+        function setCanton(code) {
+            selectedCanton = code;
+            renderCantonPills();
+            applyFilters();
+        }
+
+        function toggleSavedFilter() {
+            onlySaved = !onlySaved;
+            applyFilters();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            applyFilters();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('searchInput').value = '';
+            selectedCategory = 'all';
+            selectedCanton = 'ALL';
+            onlySaved = false;
+            renderCategoryPills();
+            renderCantonPills();
+            applyFilters();
+        }
+
+        function adjustFontSize(delta) {
+            fontScalePercent = Math.min(130, Math.max(85, fontScalePercent + delta * 5));
+            localStorage.setItem(STORAGE_KEY_FONT, String(fontScalePercent));
+            applyFontScale();
+        }
+
+        function resetFontSize() {
+            fontScalePercent = 100;
+            localStorage.setItem(STORAGE_KEY_FONT, '100');
+            applyFontScale();
+        }
+
+        function applyFontScale() {
+            document.documentElement.style.fontSize = `${fontScalePercent}%`;
+            const label = document.getElementById('fontScaleLabel');
+            if (label) label.textContent = `${fontScalePercent}%`;
+        }
+
+        function toggleSave(id) {
+            const t = i18n[currentLang];
+            if (savedIds.includes(id)) {
+                savedIds = savedIds.filter(item => item !== id);
+                showToast(t.toastRemoved);
+            } else {
+                savedIds.push(id);
+                showToast(t.toastSaved);
+            }
+            localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(savedIds));
+            applyFilters();
+        }
+
+        function setLanguage(lang) {
+            if (!i18n[lang]) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            ['bo', 'de', 'en'].forEach(code => {
+                const btn = document.getElementById(`lang-btn-${code}`);
+                if (!btn) return;
+                if (code === lang) {
+                    btn.classList.add('bg-tibetan-maroon', 'text-white');
+                    btn.classList.remove('text-slate-700', 'dark:text-slate-300', 'hover:bg-stone-200/60', 'dark:hover:bg-slate-700');
+                } else {
+                    btn.classList.remove('bg-tibetan-maroon', 'text-white');
+                    btn.classList.add('text-slate-700', 'dark:text-slate-300', 'hover:bg-stone-200/60', 'dark:hover:bg-slate-700');
+                }
+            });
+
+            updateLanguageUI();
+            renderCategoryPills();
+            renderCantonPills();
+            applyFilters();
+        }
+
+        function updateLanguageUI() {
+            const t = i18n[currentLang];
+            document.getElementById('headerTitle').textContent = t.headerTitle;
+            document.getElementById('headerSubtitle').textContent = t.headerSubtitle;
+            document.getElementById('btnPrintText').textContent = t.btnPrintText;
+            document.getElementById('btnAddText').textContent = t.btnAddText;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('savedFilterText').textContent = t.savedFilterText;
+            document.getElementById('categorySectionLabel').textContent = t.categorySectionLabel;
+            document.getElementById('cantonSectionLabel').textContent = t.cantonSectionLabel;
+            document.getElementById('emptyTitle').textContent = t.emptyTitle;
+            document.getElementById('emptyDesc').textContent = t.emptyDesc;
+            document.getElementById('btnResetFilters').textContent = t.btnResetFilters;
+            document.getElementById('footerDisclaimer').textContent = t.footerDisclaimer;
+            document.getElementById('btnCancel').textContent = t.btnCancel;
+            document.getElementById('btnSavePlace').textContent = t.btnSavePlace;
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // ==========================================
+        // 5. ADD / EDIT / DELETE MODAL & EXPORT
+        // ==========================================
+        function openAddModal() {
+            document.getElementById('editPlaceId').value = '';
+            document.getElementById('modalTitle').textContent = i18n[currentLang].modalAddTitle;
+            document.getElementById('addPlaceForm').reset();
+            document.getElementById('addModal').classList.remove('hidden');
+        }
+
+        function openEditModal(id) {
+            const target = businesses.find(b => b.id === id);
+            if (!target) return;
+
+            document.getElementById('editPlaceId').value = target.id;
+            document.getElementById('modalTitle').textContent = i18n[currentLang].modalEditTitle;
+            document.getElementById('inputNameBo').value = target.nameBo || '';
+            document.getElementById('inputNameEn').value = target.nameEn || '';
+            document.getElementById('inputCategory').value = target.category || 'other';
+            document.getElementById('inputCanton').value = target.canton || 'ZH';
+            document.getElementById('inputCity').value = target.city || '';
+            document.getElementById('inputPhone').value = target.phone || '';
+            document.getElementById('inputAddress').value = target.address || '';
+            document.getElementById('inputWebsite').value = target.website || '';
+            document.getElementById('inputSpecialtyBo').value = target.specialtyBo || target.specialtyEn || '';
+
+            document.getElementById('addModal').classList.remove('hidden');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.add('hidden');
+            document.getElementById('editPlaceId').value = '';
+            document.getElementById('addPlaceForm').reset();
+        }
+
+        function handleSavePlace(event) {
+            event.preventDefault();
+            const existingId = document.getElementById('editPlaceId').value.trim();
+            const noteText = document.getElementById('inputSpecialtyBo').value.trim();
+
+            if (existingId) {
+                businesses = businesses.map(item => {
+                    if (item.id !== existingId) return item;
+                    return {
+                        ...item,
+                        nameBo: document.getElementById('inputNameBo').value.trim(),
+                        nameEn: document.getElementById('inputNameEn').value.trim(),
+                        category: document.getElementById('inputCategory').value,
+                        canton: document.getElementById('inputCanton').value,
+                        city: document.getElementById('inputCity').value.trim(),
+                        phone: document.getElementById('inputPhone').value.trim(),
+                        address: document.getElementById('inputAddress').value.trim(),
+                        website: document.getElementById('inputWebsite').value.trim(),
+                        specialtyBo: noteText,
+                        specialtyDe: noteText,
+                        specialtyEn: noteText,
+                        isCustom: true
+                    };
+                });
+                persistBusinesses();
+                closeAddModal();
+                renderCategoryPills();
+                renderCantonPills();
+                applyFilters();
+                showToast(i18n[currentLang].toastUpdated);
+                return;
+            }
+
+            const newPlace = {
+                id: 'custom-' + Date.now(),
+                nameBo: document.getElementById('inputNameBo').value.trim(),
+                nameEn: document.getElementById('inputNameEn').value.trim(),
+                category: document.getElementById('inputCategory').value,
+                canton: document.getElementById('inputCanton').value,
+                city: document.getElementById('inputCity').value.trim(),
+                address: document.getElementById('inputAddress').value.trim(),
+                phone: document.getElementById('inputPhone').value.trim(),
+                website: document.getElementById('inputWebsite').value.trim(),
+                specialtyBo: noteText,
+                specialtyDe: noteText,
+                specialtyEn: noteText,
+                isCustom: true
+            };
+
+            businesses.unshift(newPlace);
+            persistBusinesses();
+
+            closeAddModal();
+            renderCategoryPills();
+            renderCantonPills();
+            applyFilters();
+            showToast(i18n[currentLang].toastAdded);
+        }
+
+        function deletePlace(id) {
+            businesses = businesses.filter(b => b.id !== id);
+            savedIds = savedIds.filter(savedId => savedId !== id);
+            localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(savedIds));
+            persistBusinesses();
+            renderCategoryPills();
+            renderCantonPills();
+            applyFilters();
+            showToast(i18n[currentLang].toastDeleted);
+        }
+
+        function exportDirectory(format) {
+            let content = '';
+            let mimeType = '';
+            let filename = '';
+
+            if (format === 'json') {
+                content = JSON.stringify(businesses, null, 2);
+                mimeType = 'application/json';
+                filename = 'swiss_tibetan_directory.json';
+            } else {
+                const headers = ['Tibetan Name', 'Latin Name', 'Category', 'Canton', 'City', 'Address', 'Phone', 'Website', 'Notes'];
+                const rows = businesses.map(b => [
+                    `"${(b.nameBo || '').replace(/"/g, '""')}"`,
+                    `"${(b.nameEn || '').replace(/"/g, '""')}"`,
+                    `"${b.category}"`,
+                    `"${b.canton}"`,
+                    `"${(b.city || '').replace(/"/g, '""')}"`,
+                    `"${(b.address || '').replace(/"/g, '""')}"`,
+                    `"${(b.phone || '').replace(/"/g, '""')}"`,
+                    `"${(b.website || '').replace(/"/g, '""')}"`,
+                    `"${(b.specialtyBo || b.specialtyEn || '').replace(/"/g, '""')}"`
+                ].join(','));
+                content = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+                mimeType = 'text/csv;charset=utf-8;';
+                filename = 'swiss_tibetan_directory.csv';
+            }
+
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // Start Application
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
