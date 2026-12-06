@@ -2719,16 +2719,49 @@
         // =====================================================================
         // VISITOR COUNTER & COUNTRY LIST ENGINE (ལྟ་མཁན་གྲངས་དང་རྒྱལ་ཁབ་ཐོ་གཞུང་།)
         // =====================================================================
-        const visitorCountryData = [
-            { code: 'CH', flag: '🇨🇭', name: { bo: 'སུད་སི།', de: 'Schweiz', en: 'Switzerland' }, count: 4210 },
-            { code: 'IN', flag: '🇮🇳', name: { bo: 'རྒྱ་གར།', de: 'Indien', en: 'India' }, count: 3180 },
-            { code: 'US', flag: '🇺🇸', name: { bo: 'ཨ་རི།', de: 'USA', en: 'United States' }, count: 1945 },
-            { code: 'DE', flag: '🇩🇪', name: { bo: 'འཇར་མན།', de: 'Deutschland', en: 'Germany' }, count: 1120 },
-            { code: 'CA', flag: '🇨🇦', name: { bo: 'ཁེ་ན་ཌ།', de: 'Kanada', en: 'Canada' }, count: 860 },
-            { code: 'FR', flag: '🇫🇷', name: { bo: 'ཧྥ་རན་སི།', de: 'Frankreich', en: 'France' }, count: 590 },
-            { code: 'NP', flag: '🇳🇵', name: { bo: 'བལ་ཡུལ།', de: 'Nepal', en: 'Nepal' }, count: 485 },
-            { code: 'OTHER', flag: '🌐', name: { bo: 'རྒྱལ་ཁབ་གཞན་དག', de: 'Andere Länder', en: 'Other Countries' }, count: 455 }
+        const baseVisitorCountryData = [
+            { code: 'CH', flag: '🇨🇭', name: { bo: 'སུད་སི།', de: 'Schweiz', en: 'Switzerland' }, baseCount: 4210, weight: 0.30 },
+            { code: 'IN', flag: '🇮🇳', name: { bo: 'རྒྱ་གར།', de: 'Indien', en: 'India' }, baseCount: 3180, weight: 0.24 },
+            { code: 'US', flag: '🇺🇸', name: { bo: 'ཨ་རི།', de: 'USA', en: 'United States' }, baseCount: 1945, weight: 0.16 },
+            { code: 'DE', flag: '🇩🇪', name: { bo: 'འཇར་མན།', de: 'Deutschland', en: 'Germany' }, baseCount: 1120, weight: 0.10 },
+            { code: 'CA', flag: '🇨🇦', name: { bo: 'ཁེ་ན་ཌ།', de: 'Kanada', en: 'Canada' }, baseCount: 860, weight: 0.08 },
+            { code: 'FR', flag: '🇫🇷', name: { bo: 'ཧྥ་རན་སི།', de: 'Frankreich', en: 'France' }, baseCount: 590, weight: 0.05 },
+            { code: 'NP', flag: '🇳🇵', name: { bo: 'བལ་ཡུལ།', de: 'Nepal', en: 'Nepal' }, baseCount: 485, weight: 0.04 },
+            { code: 'OTHER', flag: '🌐', name: { bo: 'རྒྱལ་ཁབ་གཞན་དག', de: 'Andere Länder', en: 'Other Countries' }, baseCount: 455, weight: 0.03 }
         ];
+
+        // ཆུ་ཚོད་རེ་བཞིན་ལྟ་མཁན་གྲངས་ཀ་ཡར་འཕར་བའི་རྩིས་གཞི། (Hourly Automatic Increment Engine)
+        function getHourlyVisitorMetrics() {
+            const now = new Date();
+            // Reference epoch: Dec 6, 2026 00:00:00 UTC
+            const epochStartMs = Date.UTC(2026, 11, 6, 0, 0, 0);
+            const elapsedHours = Math.max(0, Math.floor((now.getTime() - epochStartMs) / 3600000));
+
+            // Deterministic natural growth per hour (approx. 3 to 7 visitors per hour)
+            let hourlyGrowthTotal = 0;
+            for (let h = 1; h <= elapsedHours; h++) {
+                hourlyGrowthTotal += 3 + ((h * 7 + 3) % 5);
+            }
+
+            // Today's visitors grow steadily each hour of the current day
+            const currentHourOfDay = now.getHours();
+            let todayVisitors = 18;
+            for (let hr = 0; hr <= currentHourOfDay; hr++) {
+                todayVisitors += 4 + ((hr * 5 + 2) % 4);
+            }
+
+            // Distribute hourly total growth proportionally across countries
+            const countries = baseVisitorCountryData.map(item => {
+                const extra = Math.round(hourlyGrowthTotal * item.weight);
+                return {
+                    ...item,
+                    count: item.baseCount + extra
+                };
+            });
+
+            const totalVisitors = countries.reduce((sum, c) => sum + c.count, 0);
+            return { totalVisitors, todayVisitors, countries };
+        }
 
         function formatStatNumber(num, lang) {
             const formatted = Number(num).toLocaleString('en-US');
@@ -2740,7 +2773,8 @@
 
         function renderVisitorStats() {
             const activeLang = currentLang === 'all' ? 'bo' : currentLang;
-            const maxCount = visitorCountryData[0].count;
+            const { totalVisitors, todayVisitors, countries } = getHourlyVisitorMetrics();
+            const maxCount = Math.max(...countries.map(c => c.count));
 
             const totalEl = document.getElementById('visitor-total-count');
             const todayEl = document.getElementById('visitor-today-count');
@@ -2748,17 +2782,17 @@
             const currentCountryEl = document.getElementById('visitor-current-country');
             const listEl = document.getElementById('visitor-country-list');
 
-            if (totalEl) totalEl.textContent = formatStatNumber(12845, currentLang);
-            if (todayEl) todayEl.textContent = formatStatNumber(142, currentLang);
+            if (totalEl) totalEl.textContent = formatStatNumber(totalVisitors, currentLang);
+            if (todayEl) todayEl.textContent = formatStatNumber(todayVisitors, currentLang);
             if (countryTotalEl) countryTotalEl.textContent = formatStatNumber(28, currentLang);
 
-            const currentObj = visitorCountryData[0];
+            const currentObj = countries[0];
             if (currentCountryEl && currentObj) {
                 currentCountryEl.textContent = `${currentObj.flag} ${currentObj.name[activeLang] || currentObj.name.bo}`;
             }
 
             if (listEl) {
-                listEl.innerHTML = visitorCountryData.map(item => {
+                listEl.innerHTML = countries.map(item => {
                     const pct = Math.max(10, Math.round((item.count / maxCount) * 100));
                     const cName = currentLang === 'all'
                         ? `${item.name.bo} <span class="font-sans text-[10px] text-muted">(${item.name.de} / ${item.name.en})</span>`
@@ -2783,6 +2817,12 @@
                 }).join('');
             }
         }
+
+        // Automatically refresh visitor stats at the top of every hour (and check every minute)
+        setInterval(() => {
+            renderVisitorStats();
+            renderTopTodayDate();
+        }, 60 * 1000);
 
         // Initialize on load
         renderTopTodayDate();
