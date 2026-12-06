@@ -230,8 +230,8 @@
                     </div>
                 </div>
 
-                <!-- Floating Draggable Vertical Tool Drawer on Right Edge (for 30x30 Expert Mode) -->
-                <div id="expert-edge-drawer" style="top: 50%; transform: translateY(-50%);" class="hidden fixed right-0 z-30 flex items-center select-none touch-none">
+                <!-- Floating Draggable Vertical Tool Drawer on Right Edge (Available across all difficulties) -->
+                <div id="expert-edge-drawer" style="top: 50%; transform: translateY(-50%);" class="fixed right-0 z-30 flex items-center select-none touch-none">
                     <!-- Collapsible Vertical Tool Stack -->
                     <div id="expert-edge-tools" class="hidden flex-col gap-1.5 bg-parchment-50/95 backdrop-blur-md border-2 border-r-0 border-maroon-800 rounded-l-2xl p-2 shadow-2xl mr-0.5">
                         <button type="button" onclick="eraseCell()" class="flex flex-col items-center justify-center gap-0.5 py-2 px-2.5 bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 rounded-xl text-maroon-900 active:scale-95 transition-all">
@@ -754,8 +754,8 @@
         };
 
         let edgeDrawerOpen = false;
-        window.toggleExpertEdgeDrawer = function() {
-            edgeDrawerOpen = !edgeDrawerOpen;
+        window.setExpertEdgeDrawerOpen = function(open) {
+            edgeDrawerOpen = !!open;
             const tools = document.getElementById('expert-edge-tools');
             const arrow = document.getElementById('edge-drawer-arrow');
             if (!tools || !arrow) return;
@@ -768,6 +768,10 @@
                 tools.classList.remove('flex');
                 arrow.textContent = '◀';
             }
+        };
+
+        window.toggleExpertEdgeDrawer = function() {
+            setExpertEdgeDrawerOpen(!edgeDrawerOpen);
         };
 
         function initDraggableEdgeDrawer() {
@@ -824,6 +828,15 @@
             handle.addEventListener('touchstart', onPointerDown, { passive: false });
             window.addEventListener('touchmove', onPointerMove, { passive: false });
             window.addEventListener('touchend', onPointerUp);
+
+            // Auto-hide drawer when touching or clicking anywhere outside the drawer
+            function onOutsideInteract(e) {
+                if (edgeDrawerOpen && !drawer.contains(e.target)) {
+                    setExpertEdgeDrawerOpen(false);
+                }
+            }
+            document.addEventListener('mousedown', onOutsideInteract, true);
+            document.addEventListener('touchstart', onOutsideInteract, { capture: true, passive: true });
         }
 
         window.toggleExpertDockPanel = function() {
@@ -966,6 +979,11 @@
         // Difficulty & Mode Controls
         function saveCurrentGameState() {
             if (!gameActive || !currentGrid || currentGrid.length !== gridSize) return;
+            const shouldAutoPause = (difficulty === 'expert' && timerLimited) || isPaused;
+            if (shouldAutoPause) {
+                isPaused = true;
+                if (timerInterval) clearInterval(timerInterval);
+            }
             savedGamesByDifficulty[difficulty] = {
                 solutionGrid: solutionGrid.map(r => r.slice()),
                 initialGrid: initialGrid.map(r => r.slice()),
@@ -979,7 +997,7 @@
                 gameActive,
                 timerLimited,
                 secondsRemaining,
-                autoPausedOnSwitch: timerLimited ? true : false
+                isPaused: shouldAutoPause
             };
         }
 
@@ -1021,7 +1039,7 @@
                 boxRows = 3;
                 boxCols = 3;
                 if (numSection) numSection.classList.remove('hidden');
-                if (edgeDrawer) edgeDrawer.classList.add('hidden');
+                if (edgeDrawer) edgeDrawer.classList.remove('hidden');
                 if (subtitle) {
                     subtitle.textContent = numeralMode === 'consonants'
                         ? 'གསལ་བྱེད་ ཀ་ ནས་ ཏ་ བར་བསྐྱར་ཟློས་མེད་པར་སྒྲིག་དགོས།'
@@ -1063,8 +1081,7 @@
                 gameActive = true;
                 timerLimited = saved.timerLimited;
                 secondsRemaining = saved.secondsRemaining;
-                // Keep paused if timerLimited was active so user can resume cleanly, or resume directly
-                isPaused = false;
+                isPaused = Boolean(saved.isPaused);
 
                 startTimerLoop();
                 updateNotesUI();
@@ -1079,9 +1096,15 @@
                     const totalText = toTibetanNum(accumulatedPoints);
                     earnedPointsWhileAway = false;
                     lastEarnedPointsAmount = 0;
+                    const pauseNote = isPaused ? ' (དུས་ཚོད་བར་མཚམས་བཞག་ཡོད་པས་「མུ་མཐུད་རྩེ་བ།」ལ་མནན་རོགས།)' : '';
                     showBanner(
-                        `🎉 བཀྲ་ཤིས་བདེ་ལེགས་དང་དགའ་བསུ་ཞུ། ཁྱེད་ཀྱིས་སྐར་གྲངས་ ${earnedText} བསགས་ནས་「${DIFFICULTY_LABELS[diff]}」ལ་ཕྱིར་ཕེབས་པར་དགའ་བསུ་ཞུ། (བསགས་སྐར་བསྡོམས།: ${totalText}) རྩེད་མོ་མུ་མཐུད་རྩེ་རོགས།`,
+                        `🎉 བཀྲ་ཤིས་བདེ་ལེགས་དང་དགའ་བསུ་ཞུ། ཁྱེད་ཀྱིས་སྐར་གྲངས་ ${earnedText} བསགས་ནས་「${DIFFICULTY_LABELS[diff]}」ལ་ཕྱིར་ཕེབས་པར་དགའ་བསུ་ཞུ། (བསགས་སྐར་བསྡོམས།: ${totalText})${pauseNote}`,
                         'success'
+                    );
+                } else if (isPaused) {
+                    showBanner(
+                        `「${DIFFICULTY_LABELS[diff]}」རིམ་པར་ཕྱིར་ཕེབས་པར་དགའ་བསུ་ཞུ། དུས་ཚོད་རང་འགུལ་གྱིས་བར་མཚམས་བཞག་ཡོད་པས་「མུ་མཐུད་རྩེ་བ།」ལ་མནན་རོགས།`,
+                        'info'
                     );
                 } else {
                     showBanner(
@@ -1092,6 +1115,9 @@
                 return;
             }
 
+            // When starting a fresh game on another difficulty, default timer to unlimited unless user sets it
+            timerLimited = false;
+            isPaused = false;
             startNewGame();
         };
 
