@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>བོད་ཡིག་རྩེད་ཆས་སྙིང་རྗེ་མོ། - ཀ་མད་སུམ་ཅུ་དང་སྲོག་ཆགས།</title>
+  <!-- Google Fonts for beautiful Tibetan rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jomolhari&family=Noto+Serif+Tibetan:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --sky-top: #d9f0ff;
+      --sky-bottom: #fff6e9;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --accent-rose: #ff758f;
+      --accent-amber: #ffb703;
+      --accent-teal: #2ec4b6;
+      --accent-indigo: #5e60ce;
+    }
+
+    body {
+      font-family: 'Noto Serif Tibetan', 'Jomolhari', serif;
+      background: linear-gradient(180deg, var(--sky-top) 0%, #eef8ff 45%, var(--sky-bottom) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tibetan-title {
+      font-family: 'Jomolhari', 'Noto Serif Tibetan', serif;
+      line-height: 1.5;
+    }
+
+    .tibetan-lg {
+      font-family: 'Noto Serif Tibetan', serif;
+      line-height: 1.6;
+    }
+
+    .phonetic {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Gentle swaying animation for Lungta (Prayer Flags) */
+    @keyframes swayFlag {
+      0%, 100% { transform: rotate(-4deg) skewX(-2deg); }
+      50% { transform: rotate(5deg) skewX(3deg); }
+    }
+    .prayer-flag {
+      transform-origin: top center;
+      animation: swayFlag 3.5s ease-in-out infinite;
+    }
+    .prayer-flag:nth-child(even) {
+      animation-delay: 0.6s;
+    }
+    .prayer-flag:nth-child(3n) {
+      animation-delay: 1.2s;
+    }
+
+    /* Floating clouds in background */
+    @keyframes floatCloud {
+      0% { transform: translateX(-15vw); }
+      100% { transform: translateX(115vw); }
+    }
+    .bg-cloud {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.65;
+      z-index: 0;
+      animation: floatCloud linear infinite;
+    }
+
+    /* Bubble / Cloud pop game items */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.95);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+        transform: translateY(-30px) scale(1);
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-460px) scale(1.03);
+        opacity: 0;
+      }
+    }
+
+    @keyframes wobble {
+      0%, 100% { margin-left: 0px; }
+      50% { margin-left: 14px; }
+    }
+
+    .game-bubble {
+      position: absolute;
+      bottom: -80px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      box-shadow: inset -6px -8px 16px rgba(0,0,0,0.08), inset 6px 8px 16px rgba(255,255,255,0.9), 0 10px 20px rgba(94, 96, 206, 0.15);
+      transition: transform 0.15s ease;
+      animation: floatUp linear forwards, wobble 2.8s ease-in-out infinite;
+    }
+
+    .game-bubble:hover {
+      transform: scale(1.12) !important;
+    }
+
+    .game-bubble:active {
+      transform: scale(0.92) !important;
+    }
+
+    /* Cute bounce animation */
+    @keyframes cuteBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-14px) scale(1.08); }
+      65% { transform: translateY(3px) scale(0.96); }
+    }
+    .animate-cute-bounce {
+      animation: cuteBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Shake animation for gentle wrong feedback */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-2deg); }
+      75% { transform: translateX(8px) rotate(2deg); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.4s ease-in-out;
+    }
+
+    /* Falling flower petal confetti */
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(90vh) rotate(540deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+    .petal {
+      position: fixed;
+      top: -30px;
+      pointer-events: none;
+      z-index: 60;
+      animation: petalFall 2.4s ease-out forwards;
+    }
+
+    /* Particle burst on bubble pop */
+    @keyframes popParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+    .pop-particle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: popParticle 0.55s ease-out forwards;
+    }
+
+    /* Custom scrollbar for small screens */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between text-slate-800">
+
+  <!-- Decorative Drifting Clouds -->
+  <div class="bg-cloud top-14" style="animation-duration: 38s; left: -10%;">
+    <svg width="130" height="55" viewBox="0 0 130 55" fill="none">
+      <path d="M25 45H105C116 45 125 36 125 25C125 14 116 5 105 5C102 5 99 5.7 96.5 7C91 2.6 84 0 76 0C60.5 0 48 11.5 46.2 26.5C43.5 25.5 40.5 25 37.5 25C25 25 15 34 15 45H25Z" fill="white"/>
+    </svg>
+  </div>
+  <div class="bg-cloud top-32" style="animation-duration: 52s; animation-delay: -18s;">
+    <svg width="100" height="42" viewBox="0 0 130 55" fill="none">
+      <path d="M25 45H105C116 45 125 36 125 25C125 14 116 5 105 5C102 5 99 5.7 96.5 7C91 2.6 84 0 76 0C60.5 0 48 11.5 46.2 26.5C43.5 25.5 40.5 25 37.5 25C25 25 15 34 15 45H25Z" fill="white"/>
+    </svg>
+  </div>
+
+  <!-- Top Prayer Flags (རླུང་རྟ) Garland -->
+  <div class="w-full overflow-hidden pointer-events-none z-10 pt-1">
+    <svg class="w-full h-12 md:h-14" viewBox="0 0 1200 70" preserveAspectRatio="none">
+      <!-- Rope -->
+      <path d="M0,4 Q300,24 600,8 T1200,6" stroke="#94a3b8" stroke-width="2" fill="none"/>
+      <!-- Flags repeating traditional 5 colors: Blue, White, Red, Green, Yellow -->
+      <g id="lungta-flags"></g>
+    </svg>
+  </div>
+
+  <!-- Header & Score Bar -->
+  <header class="relative z-20 max-w-5xl w-full mx-auto px-3 sm:px-6 pt-1 pb-3">
+    <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-lg border-2 border-sky-100 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-rose-400 flex items-center justify-center shadow-md text-white text-2xl font-bold shrink-0">
+          ཀ
+        </div>
+        <div>
+          <h1 class="tibetan-title text-xl sm:text-2xl font-bold text-slate-800 tracking-wide">
+            བོད་ཡིག་རྩེད་ཆས་སྙིང་རྗེ་མོ།
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500">
+            ཀ་མད་སུམ་ཅུ་དང་སྲོག་ཆགས་སྦྱོང་བའི་དགའ་ཚལ།
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls: Stars, Hints Toggle, Sound Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Phonetic Cue Toggle -->
+        <button id="toggle-phonetic" onclick="togglePhonetic()" title="སྒྲ་གདངས་སྟོན་པ / སྦེད་པ"
+          class="px-3 py-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
+          <span>🔤</span>
+          <span id="phonetic-btn-text">སྒྲ་གདངས།</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="toggle-sound" onclick="toggleSound()" title="སྒྲ་འབྱེད་པ / གསོད་པ"
+          class="p-2.5 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 transition shadow-sm" aria-label="Sound Toggle">
+          <span id="sound-icon" class="text-lg">🔊</span>
+        </button>
+
+        <!-- Star Counter (སྐར་མ) -->
+        <div class="flex items-center gap-2 bg-gradient-to-r from-amber-100 to-yellow-100 border-2 border-amber-300 px-3.5 py-1.5 rounded-2xl shadow-sm">
+          <span class="text-xl animate-pulse">⭐</span>
+          <div class="flex flex-col leading-none">
+            <span class="text-[11px] text-amber-700 font-semibold">སྐར་མ།</span>
+            <span id="star-count" class="text-lg sm:text-xl font-bold text-amber-800 phonetic">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Mode Tabs -->
+    <nav class="grid grid-cols-3 gap-2 sm:gap-4 mt-3">
+      <button onclick="switchMode('bubbles')" id="tab-bubbles"
+        class="mode-tab active-tab group flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 py-2.5 px-3 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-md border-2 bg-gradient-to-r from-sky-500 to-indigo-500 text-white border-sky-300">
+        <span class="text-xl sm:text-2xl group-hover:scale-110 transition-transform">🫧</span>
+        <span>ཡི་གེ་འཚོལ་བ།</span>
+      </button>
+
+      <button onclick="switchMode('animals')" id="tab-animals"
+        class="mode-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 py-2.5 px-3 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-sm border-2 bg-white/90 hover:bg-rose-50 text-slate-700 border-rose-200">
+        <span class="text-xl sm:text-2xl group-hover:scale-110 transition-transform">🐾</span>
+        <span>སྲོག་ཆགས་དང་མིང་།</span>
+      </button>
+
+      <button onclick="switchMode('alphabet')" id="tab-alphabet"
+        class="mode-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 py-2.5 px-3 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-sm border-2 bg-white/90 hover:bg-amber-50 text-slate-700 border-amber-200">
+        <span class="text-xl sm:text-2xl group-hover:scale-110 transition-transform">📚</span>
+        <span>ཀ་མད་སུམ་ཅུ།</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Interactive Game Stage -->
+  <main class="relative z-20 flex-grow max-w-5xl w-full mx-auto px-3 sm:px-6 pb-8">
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: BUBBLE POP / LETTER CATCH (ཡི་གེ་འཚོལ་བ།)          -->
+    <!-- ========================================================= -->
+    <section id="mode-bubbles" class="bg-white/90 backdrop-blur-md rounded-3xl shadow-xl border-2 border-sky-200 overflow-hidden">
+      <!-- Top Prompt Bar -->
+      <div class="bg-gradient-to-r from-sky-100 via-indigo-50 to-purple-100 px-4 py-3 sm:px-6 sm:py-4 border-b border-sky-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div id="bubble-target-badge" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border-4 border-indigo-400 shadow-md flex flex-col items-center justify-center">
+            <span id="target-letter" class="text-3xl sm:text-4xl font-bold text-indigo-700 leading-none">ཀ</span>
+            <span id="target-phonetic" class="text-xs font-bold text-indigo-400 phonetic mt-1">ka</span>
+          </div>
+          <div>
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-200/70 text-indigo-800 text-xs font-semibold mb-1">
+              ལས་འགན།
+            </div>
+            <h2 id="bubble-prompt" class="tibetan-lg text-lg sm:text-2xl font-bold text-slate-800">
+              « <span class="text-indigo-600">ཀ</span> » འཚོལ་དང་།
+            </h2>
+            <p id="bubble-feedback" class="text-xs sm:text-sm text-slate-600 font-medium">
+              ལྒང་ཕུག་ནང་གི་ཡི་གེ་འདྲ་མཚུངས་དེར་མནན་རོགས།
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Row Filter for progressive learning -->
+          <select id="bubble-row-select" onchange="resetBubbleRound()"
+            class="bg-white border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-indigo-400 shadow-sm">
+            <option value="all">གསལ་བྱེད་སུམ་ཅུ་ཚང་མ། (All 30)</option>
+            <option value="0">སྡེ་པ་དང་པོ། (ཀ ཁ ག ང)</option>
+            <option value="1">སྡེ་པ་གཉིས་པ། (ཅ ཆ ཇ ཉ)</option>
+            <option value="2">སྡེ་པ་གསུམ་པ། (ཏ ཐ ད ན)</option>
+            <option value="3">སྡེ་པ་བཞི་པ། (པ ཕ བ མ)</option>
+            <option value="4">སྡེ་པ་ལྔ་པ། (ཙ ཚ ཛ ཝ)</option>
+            <option value="5">སྡེ་པ་དྲུག་པ། (ཞ ཟ འ ཡ)</option>
+            <option value="6">སྡེ་པ་བདུན་པ། (ར ལ ཤ ས)</option>
+            <option value="7">སྡེ་པ་བརྒྱད་པ། (ཧ ཨ)</option>
+          </select>
+
+          <button onclick="skipBubbleTarget()" title="ཡི་གེ་གཞན་ཞིག་བརྗེ་བ"
+            class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm shadow transition">
+            བརྗེ་བ། ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- Sky Arena for Floating Bubbles -->
+      <div id="bubble-arena" class="relative w-full h-[380px] sm:h-[430px] bg-gradient-to-b from-sky-200/40 via-sky-50/40 to-emerald-50/50 overflow-hidden">
+        <!-- Cute Snow Leopard Mascot cheering in corner -->
+        <div class="absolute bottom-2 left-3 z-10 flex items-end gap-2 pointer-events-none">
+          <div id="mascot-bubble" class="w-16 h-16 sm:w-20 sm:h-20 transition-transform"></div>
+          <div id="mascot-speech" class="bg-white/95 border border-sky-200 rounded-2xl rounded-bl-none px-3 py-1.5 shadow-sm text-xs sm:text-sm text-slate-700 mb-3">
+            བཀྲ་ཤིས་བདེ་ལེགས། ཡི་གེ་འཚོལ་རོགས།
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: CUTE ANIMAL MATCHING (སྲོག་ཆགས་དང་མིང་།)          -->
+    <!-- ========================================================= -->
+    <section id="mode-animals" class="hidden bg-white/90 backdrop-blur-md rounded-3xl shadow-xl border-2 border-rose-200 p-4 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-rose-100">
+        <div>
+          <h2 class="tibetan-lg text-xl sm:text-2xl font-bold text-rose-700">
+            🐾 སྲོག་ཆགས་སྙིང་རྗེ་མོའི་མིང་འཚོལ་བ།
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            གཤམ་གྱི་སྲོག་ཆགས་འདིའི་བོད་མིང་གང་ཡིན་ནམ།
+          </p>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-bold text-rose-700">
+          བསྟུད་མར་འགྲིག་པ།: <span id="animal-streak" class="phonetic text-base">0</span> 🔥
+        </div>
+      </div>
+
+      <!-- Animal Showcase Card -->
+      <div class="mt-5 flex flex-col items-center">
+        <div id="animal-card" class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-gradient-to-b from-amber-50 via-rose-50 to-emerald-50 border-4 border-rose-200 shadow-inner flex items-center justify-center p-4 transition-transform">
+          <!-- Cute SVG Animal injected here -->
+        </div>
+
+        <p id="animal-hint-text" class="mt-3 text-sm sm:text-base text-slate-600 font-medium text-center min-h-[28px]">
+          མིང་འགྲིག་པ་དེར་མནན་དང་།
+        </p>
+
+        <!-- 4 Multiple Choice Buttons -->
+        <div id="animal-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full max-w-2xl mt-4">
+          <!-- Buttons injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 3: INTERACTIVE ALPHABET BOARD (ཀ་མད་སུམ་ཅུ།)          -->
+    <!-- ========================================================= -->
+    <section id="mode-alphabet" class="hidden bg-white/90 backdrop-blur-md rounded-3xl shadow-xl border-2 border-amber-200 p-4 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-amber-100">
+        <div>
+          <h2 class="tibetan-lg text-xl sm:text-2xl font-bold text-amber-800">
+            📚 གསལ་བྱེད་སུམ་ཅུ། (སྡེ་པ་བརྒྱད།)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            ཡི་གེ་རེ་རེར་མནན་ནས་དཔེར་བརྗོད་དང་རི་མོ་སྙིང་རྗེ་མོར་ལྟོས་དང་།
+          </p>
+        </div>
+
+        <!-- Selected Letter Spotlight Card -->
+        <div id="alphabet-spotlight" class="flex items-center gap-3 sm:gap-4 bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300 rounded-2xl px-4 py-2.5 shadow-sm">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border-2 border-amber-400 flex flex-col items-center justify-center shadow-sm shrink-0">
+            <span id="spot-char" class="text-3xl sm:text-4xl font-bold text-amber-700 leading-none">ཀ</span>
+            <span id="spot-phonetic" class="text-xs font-bold text-amber-500 phonetic mt-0.5">ka</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="spot-emoji" class="text-3xl sm:text-4xl">🍎</span>
+            <div>
+              <div id="spot-word" class="tibetan-lg text-lg sm:text-xl font-bold text-slate-800">ཀུ་ཤུ།</div>
+              <div id="spot-meaning" class="text-xs sm:text-sm text-slate-500">ཤིང་ཏོག་ཀུ་ཤུ་མངར་མོ།</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7.5 Rows (སྡེ་པ་བརྒྱད) Grid -->
+      <div id="alphabet-grid" class="mt-4 space-y-2.5">
+        <!-- Rows injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Himalayan Snow-Capped Mountains Footer Silhouette -->
+  <footer class="relative z-10 w-full pointer-events-none mt-auto">
+    <svg class="w-full h-24 sm:h-32 block" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <!-- Distant mountains -->
+      <polygon points="0,160 180,45 380,160" fill="#cbd5e1" opacity="0.55"/>
+      <polygon points="180,45 135,75 162,72 180,84 198,70 225,75" fill="#ffffff" opacity="0.85"/>
+
+      <polygon points="520,160 760,25 1020,160" fill="#94a3b8" opacity="0.45"/>
+      <polygon points="760,25 700,62 735,58 760,74 788,56 822,63" fill="#ffffff" opacity="0.9"/>
+
+      <polygon points="1040,160 1260,40 1440,160" fill="#cbd5e1" opacity="0.55"/>
+      <polygon points="1260,40 1210,70 1240,66 1260,80 1285,65 1312,72" fill="#ffffff" opacity="0.85"/>
+
+      <!-- Foreground green meadows -->
+      <path d="M0,125 Q360,95 720,128 T1440,115 L1440,160 L0,160 Z" fill="#86efac" opacity="0.7"/>
+      <path d="M0,138 Q480,118 960,140 T1440,130 L1440,160 L0,160 Z" fill="#4ade80" opacity="0.85"/>
+    </svg>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. TIBETAN DATA: 30 CONSONANTS (གསལ་བྱེད་སུམ་ཅུ) & EXAMPLE WORDS
+    // =========================================================================
+    const TIBETAN_CONSONANTS = [
+      // Row 1: ཀ་སྡེ།
+      [
+        { char: 'ཀ', phonetic: 'ka', word: 'ཀུ་ཤུ།', meaning: 'ཤིང་ཏོག་ཀུ་ཤུ། (Apple)', emoji: '🍎', note: 261.63 },
+        { char: 'ཁ', phonetic: 'kha', word: 'ཁ་བ།', meaning: 'གངས་དཀར་པོ། (Snow)', emoji: '❄️', note: 293.66 },
+        { char: 'ག', phonetic: 'ga', word: 'གཡག', meaning: 'བོད་ཀྱི་གཡག (Yak)', emoji: '🐃', note: 329.63 },
+        { char: 'ང', phonetic: 'nga', word: 'ངང་པ།', meaning: 'མཚོ་ཁའི་ངང་པ། (Swan/Goose)', emoji: '🦢', note: 349.23 }
+      ],
+      // Row 2: ཅ་སྡེ།
+      [
+        { char: 'ཅ', phonetic: 'ca', word: 'ཅོག་ཙེ།', meaning: 'ཤིང་གི་ཅོག་ཙེ། (Table)', emoji: '🪑', note: 392.00 },
+        { char: 'ཆ', phonetic: 'cha', word: 'ཆུ་བོ།', meaning: 'གཙང་པོའི་ཆུ། (River)', emoji: '🌊', note: 440.00 },
+        { char: 'ཇ', phonetic: 'ja', word: 'ཇ་མངར་མོ།', meaning: 'བོད་ཇ། (Sweet Tea)', emoji: '🍵', note: 493.88 },
+        { char: 'ཉ', phonetic: 'nya', word: 'ཉ་མོ།', meaning: 'ཆུ་ནང་གི་ཉ། (Fish)', emoji: '🐟', note: 523.25 }
+      ],
+      // Row 3: ཏ་སྡེ།
+      [
+        { char: 'ཏ', phonetic: 'ta', word: 'ཏོག་ཙེ།', meaning: 'ཞིང་ལས་ཏོག་ཙེ། (Hoe)', emoji: '⛏️', note: 261.63 },
+        { char: 'ཐ', phonetic: 'tha', word: 'ཐག་པ།', meaning: 'ཐག་པ་རིང་པོ། (Rope)', emoji: '🪢', note: 293.66 },
+        { char: 'ད', phonetic: 'da', word: 'དར་ལྕོག', meaning: 'རླུང་རྟ་དར་ལྕོག (Prayer Flag)', emoji: '🎏', note: 329.63 },
+        { char: 'ན', phonetic: 'na', word: 'ནགས་ཚལ།', meaning: 'ཤིང་ནགས་སྔོན་པོ། (Forest)', emoji: '🌲', note: 349.23 }
+      ],
+      // Row 4: པ་སྡེ།
+      [
+        { char: 'པ', phonetic: 'pa', word: 'པད་མ།', meaning: 'མེ་ཏོག་པད་མ། (Lotus)', emoji: '🪷', note: 392.00 },
+        { char: 'ཕ', phonetic: 'pha', word: 'ཕ་བོང་།', meaning: 'བྲག་རྡོ་ཆེན་པོ། (Boulder)', emoji: '🪨', note: 440.00 },
+        { char: 'བ', phonetic: 'ba', word: 'བ་མོ།', meaning: 'འོ་མ་སྟེར་མཁན། (Cow)', emoji: '🐄', note: 493.88 },
+        { char: 'མ', phonetic: 'ma', word: 'མེ་ཏོག', meaning: 'མཛེས་པའི་མེ་ཏོག (Flower)', emoji: '🌸', note: 523.25 }
+      ],
+      // Row 5: ཙ་སྡེ།
+      [
+        { char: 'ཙ', phonetic: 'tsa', word: 'ཙི་ཙི།', meaning: 'ཙི་ཙི་ཆུང་ཆུང་། (Mouse)', emoji: '🐭', note: 261.63 },
+        { char: 'ཚ', phonetic: 'tsha', word: 'ཚལ་རིགས།', meaning: 'སྔོ་ཚལ་ཞིམ་པོ། (Vegetables)', emoji: '🥬', note: 293.66 },
+        { char: 'ཛ', phonetic: 'dza', word: 'ཛ་ཡུ།', meaning: 'རྫ་མ་སྣོད་ཆས། (Clay Pot)', emoji: '🏺', note: 329.63 },
+        { char: 'ཝ', phonetic: 'wa', word: 'ཝ་དམར།', meaning: 'ཝ་དམར་སྙིང་རྗེ་མོ། (Red Panda/Fox)', emoji: '🦊', note: 349.23 }
+      ],
+      // Row 6: ཞ་སྡེ།
+      [
+        { char: 'ཞ', phonetic: 'zha', word: 'ཞྭ་མོ།', meaning: 'དྲོད་ལྡན་ཞྭ་མོ། (Hat)', emoji: '🧢', note: 392.00 },
+        { char: 'ཟ', phonetic: 'za', word: 'ཟླ་བ།', meaning: 'མཚན་མོའི་ཟླ་བ། (Moon)', emoji: '🌙', note: 440.00 },
+        { char: 'འ', phonetic: "'a", word: 'འཕྱི་བ།', meaning: 'རྩྭ་ཐང་གི་འཕྱི་བ། (Marmot)', emoji: '🐹', note: 493.88 },
+        { char: 'ཡ', phonetic: 'ya', word: 'ཡི་གེ', meaning: 'བོད་ཀྱི་ཡི་གེ (Letter)', emoji: '✍️', note: 523.25 }
+      ],
+      // Row 7: ར་སྡེ།
+      [
+        { char: 'ར', phonetic: 'ra', word: 'རི་བོང་།', meaning: 'རི་བོང་རྣ་རིང་། (Rabbit)', emoji: '🐰', note: 261.63 },
+        { char: 'ལ', phonetic: 'la', word: 'ལུག་གུ།', meaning: 'ལུག་གུ་དཀར་པོ། (Lamb)', emoji: '🐑', note: 293.66 },
+        { char: 'ཤ', phonetic: 'sha', word: 'ཤ་བ།', meaning: 'ནགས་ཀྱི་ཤ་བ། (Deer)', emoji: '🦌', note: 329.63 },
+        { char: 'ས', phonetic: 'sa', word: 'སེང་གེ', meaning: 'གངས་སེང་དཀར་མོ། (Snow Lion)', emoji: '🦁', note: 349.23 }
+      ],
+      // Row 8: ཧ་སྡེ། (Half row)
+      [
+        { char: 'ཧ', phonetic: 'ha', word: 'ཧ་ལོ།', meaning: 'མེ་ཏོག་ཧ་ལོ། (Hollyhock Flower)', emoji: '🌺', note: 392.00 },
+        { char: 'ཨ', phonetic: 'a', word: 'ཨ་མ།', meaning: 'བྱམས་ལྡན་ཨ་མ། (Mother)', emoji: '👩‍👧', note: 523.25 }
+      ]
+    ];
+
+    const FLAT_CONSONANTS = TIBETAN_CONSONANTS.flat();
+
+    // =========================================================================
+    // 2. CUTE CUSTOM INLINE SVG ANIMALS FOR MATCHING GAME
+    // =========================================================================
+    const CUTE_ANIMALS = [
+      {
+        id: 'yak',
+        tibetan: 'གཡག',
+        phonetic: 'yak',
+        desc: 'བོད་ཀྱི་གཡག་ཆེན་པོ།',
+        svg: `<svg viewBox="0 0 160 160" class="w-full h-full">
+          <!-- Fluffy Yak Body -->
+          <ellipse cx="80" cy="100" rx="48" ry="36" fill="#3f2e26"/>
+          <path d="M36 105 Q45 128 56 115 Q68 130 80 116 Q92 130 104 115 Q115 128 124 105" fill="#2b1e18"/>
+          <!-- Legs -->
+          <rect x="48" y="122" width="12" height="22" rx="6" fill="#2b1e18"/>
+          <rect x="100" y="122" width="12" height="22" rx="6" fill="#2b1e18"/>
+          <!-- Horns -->
+          <path d="M46 58 Q24 44 34 24 Q40 42 54 50 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <path d="M114 58 Q136 44 126 24 Q120 42 106 50 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <!-- Head -->
+          <circle cx="80" cy="72" r="32" fill="#4a372e"/>
+          <!-- Fluffy Hair Bangs -->
+          <path d="M52 60 Q65 44 80 54 Q95 44 108 60 Q95 66 80 62 Q65 66 52 60 Z" fill="#2b1e18"/>
+          <!-- Muzzle -->
+          <ellipse cx="80" cy="84" rx="18" ry="12" fill="#d6c5b3"/>
+          <circle cx="74" cy="82" r="2.5" fill="#4a372e"/>
+          <circle cx="86" cy="82" r="2.5" fill="#4a372e"/>
+          <path d="M75 90 Q80 94 85 90" stroke="#4a372e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Cute Eyes & Blush -->
+          <circle cx="65" cy="70" r="4" fill="#1e293b"/>
+          <circle cx="66.5" cy="68.5" r="1.5" fill="#ffffff"/>
+          <circle cx="95" cy="70" r="4" fill="#1e293b"/>
+          <circle cx="96.5" cy="68.5" r="1.5" fill="#ffffff"/>
+          <ellipse cx="58" cy="78" rx="5" ry="3" fill="#fda4af" opacity="0.7"/>
+          <ellipse cx="102" cy="78" rx="5" ry="3" fill="#fda4af" opacity="0.7"/>
+        </svg>`
+      },
+      {
+        id: 'snowleopard',
+        tibetan: 'གཟིག',
+        phonetic: 'zik',
+        desc: 'གངས་རིའི་གཟིག་སྙིང་རྗེ་མོ།',
+        svg: `<svg viewBox="0 0 160 160" class="w-full h-full">
+          <!-- Fluffy Tail -->
+          <path d="M115 118 Q148 110 142 82 Q136 68 126 78" stroke="#cbd5e1" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <!-- Body -->
+          <ellipse cx="80" cy="106" rx="40" ry="32" fill="#e2e8f0"/>
+          <!-- Ears -->
+          <circle cx="50" cy="44" r="13" fill="#cbd5e1"/>
+          <circle cx="50" cy="44" r="7" fill="#fbcfe8"/>
+          <circle cx="110" cy="44" r="13" fill="#cbd5e1"/>
+          <circle cx="110" cy="44" r="7" fill="#fbcfe8"/>
+          <!-- Head -->
+          <circle cx="80" cy="68" r="34" fill="#f1f5f9"/>
+          <!-- Rosette Spots -->
+          <circle cx="62" cy="50" r="4" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <circle cx="98" cy="50" r="4" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <circle cx="80" cy="44" r="3.5" fill="#64748b"/>
+          <circle cx="58" cy="104" r="5" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <circle cx="102" cy="108" r="5" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <!-- Eyes -->
+          <circle cx="66" cy="66" r="5" fill="#0f766e"/>
+          <circle cx="67.5" cy="64.5" r="2" fill="#ffffff"/>
+          <circle cx="94" cy="66" r="5" fill="#0f766e"/>
+          <circle cx="95.5" cy="64.5" r="2" fill="#ffffff"/>
+          <!-- Nose & Smile -->
+          <polygon points="75,76 85,76 80,82" fill="#fb7185"/>
+          <path d="M72 85 Q80 91 88 85" stroke="#475569" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Paws -->
+          <ellipse cx="62" cy="134" rx="12" ry="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <ellipse cx="98" cy="134" rx="12" ry="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        id: 'marmot',
+        tibetan: 'འཕྱི་བ།',
+        phonetic: 'chi-wa',
+        desc: 'རྩྭ་ཐང་གི་འཕྱི་བ་ཆུང་ཆུང་།',
+        svg: `<svg viewBox="0 0 160 160" class="w-full h-full">
+          <!-- Chubby Body -->
+          <ellipse cx="80" cy="102" rx="42" ry="38" fill="#d97706"/>
+          <ellipse cx="80" cy="106" rx="28" ry="26" fill="#fde68a"/>
+          <!-- Small Round Ears -->
+          <circle cx="52" cy="48" r="9" fill="#b45309"/>
+          <circle cx="108" cy="48" r="9" fill="#b45309"/>
+          <!-- Head -->
+          <circle cx="80" cy="66" r="30" fill="#d97706"/>
+          <!-- Cheeks -->
+          <circle cx="62" cy="74" r="10" fill="#fef3c7"/>
+          <circle cx="98" cy="74" r="10" fill="#fef3c7"/>
+          <!-- Cute Buck Teeth -->
+          <rect x="75" y="80" width="4.5" height="7" rx="1.5" fill="#ffffff" stroke="#92400e" stroke-width="1"/>
+          <rect x="80.5" y="80" width="4.5" height="7" rx="1.5" fill="#ffffff" stroke="#92400e" stroke-width="1"/>
+          <!-- Nose -->
+          <ellipse cx="80" cy="74" rx="5" ry="3.5" fill="#451a03"/>
+          <!-- Eyes -->
+          <circle cx="67" cy="62" r="4.5" fill="#1e293b"/>
+          <circle cx="68.5" cy="60.5" r="1.5" fill="#ffffff"/>
+          <circle cx="93" cy="62" r="4.5" fill="#1e293b"/>
+          <circle cx="94.5" cy="60.5" r="1.5" fill="#ffffff"/>
+          <!-- Little Paws -->
+          <ellipse cx="64" cy="102" rx="8" ry="6" fill="#92400e"/>
+          <ellipse cx="96" cy="102" rx="8" ry="6" fill="#92400e"/>
+        </svg>`
+      },
+      {
+        id: 'crane',
+        tibetan: 'ཁྲུང་ཁྲུང་།',
+        phonetic: 'trung-trung',
+        desc: 'ཁྲུང་ཁྲུང་སྐེ་ནག་མཛེས་པོ།',
+        svg: `<svg viewBox="0 0 160 160" class="w-full h-full">
+          <!-- Long Legs -->
+          <line x1="72" y1="115" x2="72" y2="148" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="88" y1="115" x2="88" y2="148" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- White Body & Black Tail Feathers -->
+          <ellipse cx="84" cy="96" rx="34" ry="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <path d="M112 88 Q134 94 128 110 Q114 108 106 102 Z" fill="#1e293b"/>
+          <!-- Elegant Black Neck -->
+          <path d="M62 92 Q48 64 62 38" stroke="#1e293b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <!-- Head with Red Crown -->
+          <circle cx="64" cy="36" r="12" fill="#1e293b"/>
+          <path d="M56 26 Q64 20 72 26" fill="#ef4444"/>
+          <!-- Beak -->
+          <polygon points="52,35 30,39 52,42" fill="#f59e0b"/>
+          <!-- Eye -->
+          <circle cx="60" cy="35" r="2.5" fill="#ffffff"/>
+          <circle cx="59.5" cy="35" r="1.2" fill="#0f172a"/>
+        </svg>`
+      },
+      {
+        id: 'rabbit',
+        tibetan: 'རི་བོང་།',
+        phonetic: 'ri-bong',
+        desc: 'རི་བོང་རྣ་རིང་དཀར་པོ།',
+        svg: `<svg viewBox="0 0 160 160" class="w-full h-full">
+          <!-- Long Ears -->
+          <ellipse cx="64" cy="36" rx="10" ry="28" transform="rotate(-10 64 36)" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+          <ellipse cx="64" cy="36" rx="5" ry="20" transform="rotate(-10 64 36)" fill="#fbcfe8"/>
+          <ellipse cx="96" cy="36" rx="10" ry="28" transform="rotate(10 96 36)" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+          <ellipse cx="96" cy="36" rx="5" ry="20" transform="rotate(10 96 36)" fill="#fbcfe8"/>
+          <!-- Body -->
+          <ellipse cx="80" cy="112" rx="34" ry="30" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+          <!-- Head -->
+          <circle cx="80" cy="74" r="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+          <!-- Eyes -->
+          <circle cx="68" cy="70" r="4.5" fill="#be123c"/>
+          <circle cx="69.5" cy="68.5" r="1.5" fill="#ffffff"/>
+          <circle cx="92" cy="70" r="4.5" fill="#be123c"/>
+          <circle cx="93.5" cy="68.5" r="1.5" fill="#ffffff"/>
+          <!-- Nose & Blush -->
+          <polygon points="76,78 84,78 80,83" fill="#fb7185"/>
+          <path d="M74 86 Q80 90 86 86" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="80" r="5" fill="#fecdd3"/>
+          <circle cx="100" cy="80" r="5" fill="#fecdd3"/>
+        </svg>`
+      },
+      {
+        id: 'redpanda',
+        tibetan: 'ཝ་དམར།',
+        phonetic: 'wa-mar',
+        desc: 'ཤིང་ནགས་ཀྱི་ཝ་དམར།',
+        svg: `<svg viewBox="0 0 160 160" class="w-full h-full">
+          <!-- Striped Fluffy Tail -->
+          <path d="M108 116 Q146 112 142 84 Q136 72 120 84" stroke="#ea580c" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M126 105 L138 96" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+          <!-- Body -->
+          <ellipse cx="80" cy="108" rx="36" ry="30" fill="#c2410c"/>
+          <!-- Ears -->
+          <polygon points="46,56 54,32 70,48" fill="#ea580c"/>
+          <polygon points="50,52 55,38 65,48" fill="#ffffff"/>
+          <polygon points="114,56 106,32 90,48" fill="#ea580c"/>
+          <polygon points="110,52 105,38 95,48" fill="#ffffff"/>
+          <!-- Head -->
+          <circle cx="80" cy="70" r="32" fill="#ea580c"/>
+          <!-- White Face Markings -->
+          <ellipse cx="66" cy="74" rx="9" ry="7" fill="#ffffff"/>
+          <ellipse cx="94" cy="74" rx="9" ry="7" fill="#ffffff"/>
+          <ellipse cx="80" cy="82" rx="14" ry="10" fill="#ffffff"/>
+          <!-- Eyes & Nose -->
+          <circle cx="67" cy="68" r="4" fill="#1e293b"/>
+          <circle cx="93" cy="68" r="4" fill="#1e293b"/>
+          <circle cx="80" cy="79" r="4" fill="#1e293b"/>
+          <path d="M74 86 Q80 90 86 86" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'deer',
+        tibetan: 'ཤ་བ།',
+        phonetic: 'sha-wa',
+        desc: 'རི་ཀླུང་གི་ཤ་བ།',
+        svg: `<svg viewBox="0 0 160 160" class="w-full h-full">
+          <!-- Antlers -->
+          <path d="M66 46 L56 20 M59 32 L48 28 M62 38 L70 30" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M94 46 L104 20 M101 32 L112 28 M98 38 L90 30" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Body -->
+          <ellipse cx="80" cy="112" rx="34" ry="26" fill="#d97706"/>
+          <circle cx="68" cy="106" r="3" fill="#fef3c7"/>
+          <circle cx="82" cy="102" r="3" fill="#fef3c7"/>
+          <circle cx="94" cy="108" r="3" fill="#fef3c7"/>
+          <!-- Ears -->
+          <ellipse cx="52" cy="56" rx="11" ry="6" transform="rotate(-25 52 56)" fill="#d97706"/>
+          <ellipse cx="108" cy="56" rx="11" ry="6" transform="rotate(25 108 56)" fill="#d97706"/>
+          <!-- Head -->
+          <ellipse cx="80" cy="70" rx="24" ry="26" fill="#f59e0b"/>
+          <ellipse cx="80" cy="82" rx="12" ry="9" fill="#fef3c7"/>
+          <!-- Eyes & Nose -->
+          <circle cx="69" cy="66" r="4" fill="#1e293b"/>
+          <circle cx="70" cy="65" r="1.5" fill="#ffffff"/>
+          <circle cx="91" cy="66" r="4" fill="#1e293b"/>
+          <circle cx="92" cy="65" r="1.5" fill="#ffffff"/>
+          <circle cx="80" cy="78" r="3.5" fill="#451a03"/>
+        </svg>`
+      },
+      {
+        id: 'monkey',
+        tibetan: 'སྤྲེའུ།',
+        phonetic: 'tre-u',
+        desc: 'སྤྲེའུ་རྩེད་མོ་དགའ་བོ།',
+        svg: `<svg viewBox="0 0 160 160" class="w-full h-full">
+          <!-- Body -->
+          <ellipse cx="80" cy="112" rx="34" ry="28" fill="#92400e"/>
+          <ellipse cx="80" cy="114" rx="20" ry="18" fill="#fde68a"/>
+          <!-- Big Cute Ears -->
+          <circle cx="46" cy="68" r="13" fill="#92400e"/>
+          <circle cx="46" cy="68" r="8" fill="#fde68a"/>
+          <circle cx="114" cy="68" r="13" fill="#92400e"/>
+          <circle cx="114" cy="68" r="8" fill="#fde68a"/>
+          <!-- Head -->
+          <circle cx="80" cy="68" r="28" fill="#92400e"/>
+          <!-- Face Mask -->
+          <ellipse cx="72" cy="64" rx="10" ry="9" fill="#fef3c7"/>
+          <ellipse cx="88" cy="64" rx="10" ry="9" fill="#fef3c7"/>
+          <ellipse cx="80" cy="78" rx="18" ry="12" fill="#fef3c7"/>
+          <!-- Eyes & Big Smile -->
+          <circle cx="72" cy="63" r="3.5" fill="#1e293b"/>
+          <circle cx="88" cy="63" r="3.5" fill="#1e293b"/>
+          <path d="M70 78 Q80 87 90 78" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & AUDIO SYNTHESIZER (Web Audio API - Gentle Xylophone / Chimes)
+    // =========================================================================
+    let state = {
+      stars: 0,
+      soundEnabled: true,
+      showPhonetics: true,
+      currentMode: 'bubbles',
+      targetConsonant: FLAT_CONSONANTS[0],
+      bubbleTimer: null,
+      animalStreak: 0,
+      currentAnimal: null
+    };
+
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq = 523.25, duration = 0.35, type = 'sine', delay = 0) {
+      if (!state.soundEnabled) return;
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {
+        // Ignore audio errors if blocked before user gesture
+      }
+    }
+
+    function playSuccessChime() {
+      playTone(523.25, 0.25, 'sine', 0);     // C5
+      playTone(659.25, 0.25, 'sine', 0.09);  // E5
+      playTone(783.99, 0.35, 'sine', 0.18);  // G5
+      playTone(1046.50, 0.45, 'sine', 0.27); // C6
+    }
+
+    function playGentleBoop() {
+      playTone(240, 0.22, 'triangle', 0);
+      playTone(195, 0.28, 'triangle', 0.1);
+    }
+
+    function playPopSound() {
+      playTone(620, 0.14, 'sine', 0);
+      playTone(880, 0.18, 'sine', 0.05);
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS: STARS, CONFETTI PETALS, PRAYER FLAGS, PHONETICS
+    // =========================================================================
+    function addStars(amount = 1) {
+      state.stars += amount;
+      const el = document.getElementById('star-count');
+      el.textContent = state.stars;
+      el.parentElement.parentElement.classList.remove('animate-cute-bounce');
+      void el.parentElement.parentElement.offsetWidth;
+      el.parentElement.parentElement.classList.add('animate-cute-bounce');
+    }
+
+    function spawnFlowerPetals(count = 14) {
+      const petals = ['🌸', '🌼', '🌺', '✨', '🪷'];
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'petal text-xl sm:text-2xl';
+        span.textContent = petals[Math.floor(Math.random() * petals.length)];
+        span.style.left = Math.random() * 96 + 'vw';
+        span.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        span.style.animationDelay = (Math.random() * 0.35) + 's';
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 3200);
+      }
+    }
+
+    function renderLungtaFlags() {
+      const container = document.getElementById('lungta-flags');
+      const colors = ['#38bdf8', '#ffffff', '#fb7185', '#4ade80', '#facc15'];
+      let html = '';
+      for (let i = 0; i < 24; i++) {
+        const x = 15 + i * 50;
+        const y = 8 + Math.sin(i * 0.45) * 6;
+        const color = colors[i % colors.length];
+        html += `
+          <g class="prayer-flag" style="transform-origin: ${x + 18}px ${y}px;">
+            <rect x="${x}" y="${y}" width="36" height="44" rx="4" fill="${color}" stroke="#cbd5e1" stroke-width="0.8"/>
+            <text x="${x + 18}" y="${y + 26}" font-size="13" text-anchor="middle" fill="#334155" opacity="0.55">ཨོཾ</text>
+          </g>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) playPopSound();
+    }
+
+    function togglePhonetic() {
+      state.showPhonetics = !state.showPhonetics;
+      const btn = document.getElementById('toggle-phonetic');
+      btn.classList.toggle('opacity-60', !state.showPhonetics);
+      updatePhoneticVisibility();
+      playTone(440, 0.15, 'sine', 0);
+    }
+
+    function updatePhoneticVisibility() {
+      document.querySelectorAll('.phonetic-cue').forEach(el => {
+        el.style.display = state.showPhonetics ? 'inline-block' : 'none';
+      });
+      const targetPhon = document.getElementById('target-phonetic');
+      if (targetPhon) targetPhon.style.display = state.showPhonetics ? 'block' : 'none';
+      const spotPhon = document.getElementById('spot-phonetic');
+      if (spotPhon) spotPhon.style.display = state.showPhonetics ? 'block' : 'none';
+    }
+
+    // =========================================================================
+    // 5. MODE SWITCHING
+    // =========================================================================
+    function switchMode(mode) {
+      state.currentMode = mode;
+      playTone(523.25, 0.18, 'sine', 0);
+
+      // Update Tab Styles
+      const tabs = {
+        bubbles: { el: document.getElementById('tab-bubbles'), activeClass: 'from-sky-500 to-indigo-500 text-white border-sky-300' },
+        animals: { el: document.getElementById('tab-animals'), activeClass: 'from-rose-500 to-pink-500 text-white border-rose-300' },
+        alphabet: { el: document.getElementById('tab-alphabet'), activeClass: 'from-amber-500 to-orange-500 text-white border-amber-300' }
+      };
+
+      Object.keys(tabs).forEach(key => {
+        const t = tabs[key];
+        if (key === mode) {
+          t.el.className = `mode-tab group flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 py-2.5 px-3 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-md border-2 bg-gradient-to-r ${t.activeClass}`;
+        } else {
+          t.el.className = `mode-tab group flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 py-2.5 px-3 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-sm border-2 bg-white/90 hover:bg-slate-50 text-slate-700 border-slate-200`;
+        }
+      });
+
+      // Show/Hide Sections
+      document.getElementById('mode-bubbles').classList.toggle('hidden', mode !== 'bubbles');
+      document.getElementById('mode-animals').classList.toggle('hidden', mode !== 'animals');
+      document.getElementById('mode-alphabet').classList.toggle('hidden', mode !== 'alphabet');
+
+      if (mode === 'bubbles') {
+        startBubbleSpawner();
+      } else {
+        stopBubbleSpawner();
+      }
+    }
+
+    // =========================================================================
+    // 6. MODE 1 LOGIC: BUBBLE POP / LETTER CATCH (ཡི་གེ་འཚོལ་བ།)
+    // =========================================================================
+    function getActiveRowPool() {
+      const val = document.getElementById('bubble-row-select').value;
+      if (val === 'all') return FLAT_CONSONANTS;
+      return TIBETAN_CONSONANTS[parseInt(val, 10)] || FLAT_CONSONANTS;
+    }
+
+    function pickNewBubbleTarget() {
+      const pool = getActiveRowPool();
+      let next = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && next.char === state.targetConsonant.char) {
+        next = pool[(pool.indexOf(next) + 1) % pool.length];
+      }
+      state.targetConsonant = next;
+
+      const badge = document.getElementById('bubble-target-badge');
+      badge.classList.remove('animate-cute-bounce');
+      void badge.offsetWidth;
+      badge.classList.add('animate-cute-bounce');
+
+      document.getElementById('target-letter').textContent = next.char;
+      document.getElementById('target-phonetic').textContent = next.phonetic;
+      document.getElementById('bubble-prompt').innerHTML = `« <span class="text-indigo-600">${next.char}</span> » འཚོལ་དང་།`;
+      updatePhoneticVisibility();
+    }
+
+    function skipBubbleTarget() {
+      playTone(440, 0.15, 'sine', 0);
+      pickNewBubbleTarget();
+    }
+
+    function resetBubbleRound() {
+      const arena = document.getElementById('bubble-arena');
+      arena.querySelectorAll('.game-bubble').forEach(b => b.remove());
+      pickNewBubbleTarget();
+      spawnBubble(true);
+    }
+
+    function createPopParticles(x, y, color) {
+      const arena = document.getElementById('bubble-arena');
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('div');
+        p.className = 'pop-particle';
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.backgroundColor = color;
+        const angle = (Math.PI * 2 * i) / 10;
+        const dist = 35 + Math.random() * 35;
+        p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        arena.appendChild(p);
+        setTimeout(() => p.remove(), 600);
+      }
+    }
+
+    function spawnBubble(forceTarget = false) {
+      if (state.currentMode !== 'bubbles') return;
+      const arena = document.getElementById('bubble-arena');
+      const pool = getActiveRowPool();
+
+      // Ensure at least ~45% chance the bubble matches target so kids never wait long
+      const isTarget = forceTarget || Math.random() < 0.48;
+      const item = isTarget
+        ? state.targetConsonant
+        : pool[Math.floor(Math.random() * pool.length)];
+
+      const bubbleColors = [
+        { bg: 'radial-gradient(circle at 30% 30%, #ffffff, #bae6fd)', border: '#38bdf8', pop: '#38bdf8' },
+        { bg: 'radial-gradient(circle at 30% 30%, #ffffff, #fecdd3)', border: '#fb7185', pop: '#fb7185' },
+        { bg: 'radial-gradient(circle at 30% 30%, #ffffff, #fde68a)', border: '#fbbf24', pop: '#fbbf24' },
+        { bg: 'radial-gradient(circle at 30% 30%, #ffffff, #ddd6fe)', border: '#a78bfa', pop: '#a78bfa' },
+        { bg: 'radial-gradient(circle at 30% 30%, #ffffff, #a7f3d0)', border: '#34d399', pop: '#34d399' }
+      ];
+      const theme = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+
+      const bubble = document.createElement('button');
+      bubble.type = 'button';
+      bubble.className = 'game-bubble w-20 h-20 sm:w-24 sm:h-24 border-2';
+      bubble.style.background = theme.bg;
+      bubble.style.borderColor = theme.border;
+
+      const maxLeft = Math.max(20, arena.clientWidth - 110);
+      bubble.style.left = (15 + Math.random() * (maxLeft - 15)) + 'px';
+      const duration = 6.5 + Math.random() * 3.0;
+      bubble.style.animationDuration = `${duration}s, 2.6s`;
+
+      bubble.innerHTML = `
+        <span class="text-3xl sm:text-4xl font-bold text-slate-800 leading-none pointer-events-none">${item.char}</span>
+        <span class="phonetic-cue text-xs font-bold text-slate-500 phonetic mt-0.5 pointer-events-none" style="display: ${state.showPhonetics ? 'inline-block' : 'none'}">${item.phonetic}</span>
+      `;
+
+      bubble.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        const rect = arena.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+
+        if (item.char === state.targetConsonant.char) {
+          // Correct!
+          playSuccessChime();
+          createPopParticles(clickX, clickY, theme.pop);
+          bubble.remove();
+          addStars(1);
+          spawnFlowerPetals(8);
+
+          const praises = [
+            'ཡག་པོ་བྱུང་། 🌟 (Great job!)',
+            'ཐུགས་རྗེ་ཆེ། འགྲིག་སོང་། 🎉',
+            'མཁས་པ་རེད། 👏 (Wonderful!)',
+            'དཔེ་ཡག་པོ་འདུག 🌸'
+          ];
+          document.getElementById('mascot-speech').textContent = praises[Math.floor(Math.random() * praises.length)];
+          document.getElementById('bubble-feedback').textContent = `« ${item.char} » — ${item.word}`;
+          pickNewBubbleTarget();
+        } else {
+          // Gentle encouragement to try again
+          playGentleBoop();
+          bubble.classList.add('animate-shake');
+          setTimeout(() => bubble.classList.remove('animate-shake'), 420);
+          document.getElementById('mascot-speech').textContent = `འདི་ « ${item.char} » རེད། « ${state.targetConsonant.char} » འཚོལ་དང་།`;
+        }
+      });
+
+      arena.appendChild(bubble);
+      setTimeout(() => {
+        if (bubble.parentNode) bubble.remove();
+      }, duration * 1000);
+    }
+
+    function startBubbleSpawner() {
+      stopBubbleSpawner();
+      spawnBubble(true);
+      state.bubbleTimer = setInterval(() => {
+        spawnBubble(false);
+      }, 1450);
+    }
+
+    function stopBubbleSpawner() {
+      if (state.bubbleTimer) {
+        clearInterval(state.bubbleTimer);
+        state.bubbleTimer = null;
+      }
+    }
+
+    // =========================================================================
+    // 7. MODE 2 LOGIC: CUTE ANIMAL MATCHING (སྲོག་ཆགས་དང་མིང་།)
+    // =========================================================================
+    function loadNextAnimalRound() {
+      let nextAnimal = CUTE_ANIMALS[Math.floor(Math.random() * CUTE_ANIMALS.length)];
+      if (state.currentAnimal && nextAnimal.id === state.currentAnimal.id) {
+        nextAnimal = CUTE_ANIMALS[(CUTE_ANIMALS.indexOf(nextAnimal) + 1) % CUTE_ANIMALS.length];
+      }
+      state.currentAnimal = nextAnimal;
+
+      const card = document.getElementById('animal-card');
+      card.innerHTML = nextAnimal.svg;
+      card.classList.remove('animate-cute-bounce');
+      void card.offsetWidth;
+      card.classList.add('animate-cute-bounce');
+
+      document.getElementById('animal-hint-text').textContent = 'མིང་འགྲིག་པ་དེར་མནན་དང་།';
+
+      // Build 3 distractors + 1 correct option
+      const distractors = CUTE_ANIMALS.filter(a => a.id !== nextAnimal.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const choices = [...distractors, nextAnimal].sort(() => Math.random() - 0.5);
+
+      const optionsContainer = document.getElementById('animal-options');
+      optionsContainer.innerHTML = '';
+
+      choices.forEach(choice => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'py-3.5 px-5 rounded-2xl bg-white hover:bg-rose-50 border-2 border-rose-200 hover:border-rose-400 shadow-sm hover:shadow-md transition-all flex items-center justify-between text-left group';
+        btn.innerHTML = `
+          <span class="tibetan-lg text-2xl sm:text-3xl font-bold text-slate-800 group-hover:text-rose-700">${choice.tibetan}</span>
+          <span class="phonetic-cue text-sm font-bold text-slate-400 phonetic bg-slate-100 px-2.5 py-1 rounded-xl" style="display: ${state.showPhonetics ? 'inline-block' : 'none'}">${choice.phonetic}</span>
+        `;
+
+        btn.onclick = () => {
+          if (choice.id === state.currentAnimal.id) {
+            playSuccessChime();
+            addStars(2);
+            state.animalStreak += 1;
+            document.getElementById('animal-streak').textContent = state.animalStreak;
+            spawnFlowerPetals(12);
+
+            btn.className = 'py-3.5 px-5 rounded-2xl bg-emerald-100 border-2 border-emerald-500 shadow-md flex items-center justify-between text-left animate-cute-bounce';
+            document.getElementById('animal-hint-text').innerHTML = `<span class="text-emerald-700 font-bold">འགྲིག་སོང་། 🎉 ${choice.desc}</span>`;
+
+            // Disable buttons briefly before next round
+            optionsContainer.querySelectorAll('button').forEach(b => b.disabled = true);
+            setTimeout(loadNextAnimalRound, 1300);
+          } else {
+            playGentleBoop();
+            state.animalStreak = 0;
+            document.getElementById('animal-streak').textContent = '0';
+            btn.classList.add('animate-shake', 'bg-amber-50', 'border-amber-300');
+            document.getElementById('animal-hint-text').innerHTML = `<span class="text-amber-700">ཡང་བསྐྱར་ཚོད་ལྟ་གནང་དང་། 🐾</span>`;
+            setTimeout(() => btn.classList.remove('animate-shake'), 450);
+          }
+        };
+
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 8. MODE 3 LOGIC: INTERACTIVE ALPHABET BOARD (ཀ་མད་སུམ་ཅུ།)
+    // =========================================================================
+    function renderAlphabetBoard() {
+      const grid = document.getElementById('alphabet-grid');
+      grid.innerHTML = '';
+
+      const rowColors = [
+        'from-sky-50 to-blue-50 border-sky-200 text-sky-800 hover:bg-sky-100',
+        'from-indigo-50 to-violet-50 border-indigo-200 text-indigo-800 hover:bg-indigo-100',
+        'from-rose-50 to-pink-50 border-rose-200 text-rose-800 hover:bg-rose-100',
+        'from-amber-50 to-yellow-50 border-amber-200 text-amber-800 hover:bg-amber-100',
+        'from-emerald-50 to-teal-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100',
+        'from-purple-50 to-fuchsia-50 border-purple-200 text-purple-800 hover:bg-purple-100',
+        'from-orange-50 to-red-50 border-orange-200 text-orange-800 hover:bg-orange-100',
+        'from-cyan-50 to-teal-50 border-cyan-200 text-cyan-800 hover:bg-cyan-100'
+      ];
+
+      TIBETAN_CONSONANTS.forEach((row, rowIndex) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'grid grid-cols-4 gap-2 sm:gap-3';
+
+        row.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `py-3 sm:py-4 px-2 rounded-2xl bg-gradient-to-b ${rowColors[rowIndex]} border-2 shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-center relative`;
+          btn.innerHTML = `
+            <span class="text-3xl sm:text-4xl font-bold leading-none">${item.char}</span>
+            <div class="flex items-center gap-1.5 mt-1.5">
+              <span class="text-base sm:text-lg">${item.emoji}</span>
+              <span class="phonetic-cue text-xs font-bold opacity-75 phonetic" style="display: ${state.showPhonetics ? 'inline-block' : 'none'}">${item.phonetic}</span>
+            </div>
+          `;
+
+          btn.onclick = () => {
+            playTone(item.note, 0.35, 'sine', 0);
+            btn.classList.remove('animate-cute-bounce');
+            void btn.offsetWidth;
+            btn.classList.add('animate-cute-bounce');
+
+            // Update Spotlight Card
+            const spot = document.getElementById('alphabet-spotlight');
+            spot.classList.remove('animate-cute-bounce');
+            void spot.offsetWidth;
+            spot.classList.add('animate-cute-bounce');
+
+            document.getElementById('spot-char').textContent = item.char;
+            document.getElementById('spot-phonetic').textContent = item.phonetic;
+            document.getElementById('spot-emoji').textContent = item.emoji;
+            document.getElementById('spot-word').textContent = item.word;
+            document.getElementById('spot-meaning').textContent = item.meaning;
+          };
+
+          rowDiv.appendChild(btn);
+        });
+
+        grid.appendChild(rowDiv);
+      });
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      renderLungtaFlags();
+      // Set cute Snow Leopard SVG as mascot in Bubble mode
+      document.getElementById('mascot-bubble').innerHTML = CUTE_ANIMALS[1].svg;
+
+      renderAlphabetBoard();
+      loadNextAnimalRound();
+      pickNewBubbleTarget();
+      startBubbleSpawner();
+    };
+  </script>
+</body>
+</html>
