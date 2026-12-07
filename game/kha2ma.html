@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི་ཡི་རྩེད་མོ། — 2 White &amp; 24 Black Stones</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-bg: #f6efe2;
+      --paper-card: #fffaf0;
+      --wood-dark: #3b2314;
+      --wood-mid: #6b3e22;
+      --accent-crimson: #9e2a2b;
+      --accent-gold: #c88a2b;
+      --accent-jade: #2b6e56;
+    }
+
+    body {
+      font-family: 'Noto Serif Tibetan', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(200, 138, 43, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 82% 88%, rgba(158, 42, 43, 0.07) 0%, transparent 45%);
+      color: var(--wood-dark);
+      min-height: 100vh;
+    }
+
+    .tibetan-title {
+      letter-spacing: 0.01em;
+      line-height: 1.45;
+    }
+
+    .board-surface {
+      background: linear-gradient(155deg, #f3e6cf 0%, #e7d2ae 55%, #dec397 100%);
+      box-shadow:
+        0 18px 40px -14px rgba(59, 35, 20, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        inset 0 -2px 6px rgba(59, 35, 20, 0.14);
+    }
+
+    .stone-white {
+      filter: drop-shadow(0 3px 4px rgba(30, 20, 10, 0.35));
+    }
+
+    .stone-black {
+      filter: drop-shadow(0 3px 4px rgba(15, 10, 5, 0.45));
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.18); opacity: 0.55; }
+    }
+
+    .pulse-hint {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.5s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(59, 35, 20, 0.06); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(107, 62, 34, 0.32); border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-stone-900">
+  <div id="app" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5">
+
+    <!-- Top Header & Mode Bar -->
+    <header class="bg-[#fffaf0]/95 border border-amber-900/15 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-900/10 text-amber-950 border border-amber-900/15">
+            བོད་ཀྱི་སྲོལ་རྒྱུན་རྩེད་མོ། · Tibetan Folk Game
+          </span>
+        </div>
+        <h1 class="tibetan-title text-xl sm:text-2xl md:text-3xl font-bold text-[#2f1a0e] mt-1">
+          རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི་ཡི་རྩེད་མོ།
+        </h1>
+        <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+          Game of 2 White Stones &amp; 24 Black Stones · འགག་སྒོ་གཉིས་དང་དཀྱིལ་གྱི་རྡོ་ནག་བརྒྱད།
+        </p>
+      </div>
+
+      <!-- Mode & Action Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <label class="sr-only" for="modeSelect">Game Mode</label>
+        <select id="modeSelect"
+          class="bg-[#f6efe2] hover:bg-amber-100/70 text-[#2f1a0e] border border-amber-900/25 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-700 cursor-pointer transition">
+          <option value="pvp">༢ མི་ (2 Players)</option>
+          <option value="white_ai">རྡོ་དཀར་ AI (Play Black vs AI)</option>
+          <option value="black_ai">རྡོ་ནག་ AI (Play White vs AI)</option>
+        </select>
+
+        <button id="undoBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#f6efe2] hover:bg-amber-100 disabled:opacity-40 disabled:pointer-events-none text-[#2f1a0e] border border-amber-900/25 transition cursor-pointer">
+          <span>↩</span>
+          <span>ཕྱིར་འཐེན། <span class="text-stone-500 font-normal">(Undo)</span></span>
+        </button>
+
+        <button id="resetBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#9e2a2b] hover:bg-[#822021] text-amber-50 shadow-sm transition cursor-pointer">
+          <span>↻</span>
+          <span>བསྐྱར་སྒྲིག <span class="text-amber-200/90 font-normal">(Reset)</span></span>
+        </button>
+
+        <button id="soundBtn" type="button" title="Toggle Stone Sound"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#f6efe2] hover:bg-amber-100 text-[#2f1a0e] border border-amber-900/25 transition cursor-pointer">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline text-xs">སྒྲ།</span>
+        </button>
+
+        <button id="rulesBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#2b6e56] hover:bg-[#225845] text-emerald-50 shadow-sm transition cursor-pointer">
+          <span>📜</span>
+          <span>སྒྲིག་ལམ། <span class="text-emerald-200/90 font-normal">(Rules)</span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout: Left Status & Controls, Right Interactive Board -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+
+      <!-- Left Panel: Turn Banner, Counters, Black Action Mode & Log -->
+      <aside class="lg:col-span-5 flex flex-col gap-4">
+
+        <!-- Turn & Status Card -->
+        <section id="statusCard" class="bg-[#fffaf0] border border-amber-900/15 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">
+              ད་ལྟའི་རེས་མོ། · Current Turn
+            </span>
+            <span id="aiBadge" class="hidden px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300">
+              AI བསམ་གཞིག་བྱེད་བཞིན་པ...
+            </span>
+          </div>
+
+          <div id="turnDisplay" class="mt-2 flex items-center gap-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <p id="statusMessage" class="mt-2.5 text-sm text-[#3b2314] bg-[#f6efe2] border border-amber-900/10 rounded-xl p-3 leading-relaxed">
+            <!-- Populated dynamically -->
+          </p>
+        </section>
+
+        <!-- Stone Counters -->
+        <section class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="bg-[#fffaf0] border border-amber-900/15 rounded-2xl p-3 sm:p-3.5 shadow-sm text-center">
+            <div class="text-xs text-stone-500 font-medium">རྡོ་ནག་ཟོས་པ།</div>
+            <div class="text-[11px] text-stone-400">Captured</div>
+            <div id="capturedCount" class="text-2xl font-bold text-[#9e2a2b] mt-1">0</div>
+          </div>
+
+          <div class="bg-[#fffaf0] border border-amber-900/15 rounded-2xl p-3 sm:p-3.5 shadow-sm text-center">
+            <div class="text-xs text-stone-500 font-medium">པང་སྟེང་རྡོ་ནག</div>
+            <div class="text-[11px] text-stone-400">On Board</div>
+            <div id="onBoardBlackCount" class="text-2xl font-bold text-[#2f1a0e] mt-1">8</div>
+          </div>
+
+          <div class="bg-[#fffaf0] border border-amber-900/15 rounded-2xl p-3 sm:p-3.5 shadow-sm text-center">
+            <div class="text-xs text-stone-500 font-medium">ལག་ཏུ་ལྷག་པ།</div>
+            <div class="text-[11px] text-stone-400">Reserve / 16</div>
+            <div id="reserveBlackCount" class="text-2xl font-bold text-[#2b6e56] mt-1">16</div>
+          </div>
+        </section>
+
+        <!-- Black Turn Action Helper (Seamless Move or Add) -->
+        <section id="blackActionCard" class="bg-[#fffaf0] border border-amber-900/15 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-bold text-[#2f1a0e]">
+              རྡོ་ནག་གི་བྱ་ཐབས། <span class="text-xs font-normal text-stone-500">(Black Turn: Move or Add)</span>
+            </h2>
+            <span id="blackActionHintTag" class="text-xs px-2 py-0.5 rounded-full bg-amber-900/10 text-amber-950 font-semibold">
+              རེས་མོས།
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-[#f6efe2] border border-amber-900/15 rounded-xl p-2.5">
+              <div class="font-bold text-[#2f1a0e]">༡. རྡོ་ནག་འགུལ་བ། (Move)</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">པང་སྟེང་གི་རྡོ་ནག་ལ་མནན་ནས་འཁྲིས་ཀྱི་ས་སྟོང་དུ་སྤོས།</div>
+            </div>
+            <div class="bg-[#f6efe2] border border-amber-900/15 rounded-xl p-2.5">
+              <div class="font-bold text-[#2b6e56]">༢. རྡོ་ནག་སྣོན་པ། (Add)</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">ས་སྟོང་གང་རུང་ལ་ཐད་ཀར་མནན་ནས་ལག་པའི་རྡོ་ནག་སྣོན།</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Black Turn Action Helper (Move vs Place) -->
+        <section id="blackActionCard" class="bg-[#fffaf0] border border-amber-900/15 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-bold text-[#2f1a0e]">
+              རྡོ་ནག་གི་བྱ་ཐབས། <span class="text-xs font-normal text-stone-500">(Black Action)</span>
+            </h2>
+            <span id="blackActionHintTag" class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-700">
+              སྤོ་བ་དང་འཇོག་པ།
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="modeMoveBtn" type="button"
+              class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer text-left">
+              <div class="font-bold">༡. རྡོ་ནག་སྤོ་བ།</div>
+              <div class="text-[11px] opacity-80">Move stone on line</div>
+            </button>
+            <button id="modePlaceBtn" type="button"
+              class="py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer text-left">
+              <div class="font-bold">༢. རྡོ་ནག་འཇོག་པ།</div>
+              <div class="text-[11px] opacity-80">Place new from 24</div>
+            </button>
+          </div>
+          <p class="text-xs text-stone-500 mt-2 leading-relaxed">
+            💡 རྡོ་ནག་གི་རེས་མོར་ སྒང་གི་རྡོ་ནག་སྤོ་བའམ་ དམིགས་ཡུལ་གྱི་ས་སྟོང་དུ་རྡོ་ནག་གསར་པ་འཇོག་ཐུབ། (Click a black stone to move it, or click an empty spot in Place mode to deploy a reserve stone.)
+          </p>
+        </section>
+
+        <!-- Move History Log -->
+        <section class="bg-[#fffaf0] border border-amber-900/15 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-bold text-[#2f1a0e]">
+              འགུལ་སྐྱོད་ཐོ། <span class="text-xs font-normal text-stone-500">(Move Log)</span>
+            </h2>
+            <span id="moveCounterBadge" class="text-xs text-stone-500">0 moves</span>
+          </div>
+          <div id="moveLog" class="max-h-44 overflow-y-auto space-y-1.5 pr-1 text-xs text-stone-700">
+            <div class="text-stone-400 italic">རྩེད་མོ་ད་ལྟ་མགོ་བཙུགས་པ་ཡིན། · Game started.</div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Panel: Interactive SVG Board -->
+      <section class="lg:col-span-7 flex flex-col items-center">
+        <div class="w-full max-w-[600px] board-surface rounded-3xl p-2.5 sm:p-4 border-2 border-[#6b3e22]/35">
+          <div class="relative w-full aspect-[4/5.33]">
+            <svg id="gameBoard" viewBox="0 0 600 800" class="w-full h-full select-none touch-manipulation" role="img" aria-label="རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི་ཡི་རྩེད་མོའི་སྒྲོམ།">
+              <defs>
+                <!-- Radial gradients for tactile white and black stones -->
+                <radialGradient id="whiteStoneGrad" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="65%" stop-color="#f5efe4" />
+                  <stop offset="100%" stop-color="#d8ccb8" />
+                </radialGradient>
+                <radialGradient id="blackStoneGrad" cx="32%" cy="28%" r="68%">
+                  <stop offset="0%" stop-color="#4a443f" />
+                  <stop offset="55%" stop-color="#221e1b" />
+                  <stop offset="100%" stop-color="#0d0b0a" />
+                </radialGradient>
+                <radialGradient id="centerLotusGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#c88a2b" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#c88a2b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Subtle decorative inner frame -->
+              <rect x="14" y="14" width="572" height="772" rx="22" fill="none" stroke="#6b3e22" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 4" />
+
+              <!-- Gate labels -->
+              <text x="300" y="48" text-anchor="middle" fill="#6b3e22" font-size="14" font-weight="700" opacity="0.85">
+                འགག་སྒོ་གོང་མ། · Top Gate
+              </text>
+              <text x="300" y="762" text-anchor="middle" fill="#6b3e22" font-size="14" font-weight="700" opacity="0.85">
+                འགག་སྒོ་འོག་མ། · Bottom Gate
+              </text>
+
+              <!-- Center subtle ornament -->
+              <circle cx="300" cy="400" r="36" fill="url(#centerLotusGrad)" />
+
+              <!-- Layer 1: Board Edges / Lines -->
+              <g id="edgesLayer" stroke="#263b6e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></g>
+
+              <!-- Layer 2: Highlighted Valid Moves & Captures -->
+              <g id="highlightsLayer"></g>
+
+              <!-- Layer 3: Intersection Nodes -->
+              <g id="nodesLayer"></g>
+
+              <!-- Layer 4: Stones -->
+              <g id="stonesLayer"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Legend below board -->
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-4 text-xs text-stone-600">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#fffdf9] border border-stone-500 shadow-sm"></span>
+            <span>རྡོ་དཀར་ (White: Jump &amp; Capture)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#1c1815] border border-black shadow-sm"></span>
+            <span>རྡོ་ནག་ (Black: Surround &amp; Block)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-3.5 h-3.5 rounded-full bg-emerald-500/80 border border-emerald-700"></span>
+            <span>འགྲོ་ས་ (Move)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-3.5 h-3.5 rounded-full bg-rose-600/85 border border-rose-800"></span>
+            <span>ཟ་བའི་འཆོང་ས་ (Capture Jump)</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameOverModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
+    <div class="bg-[#fffaf0] border-2 border-amber-900/25 rounded-3xl max-w-md w-full p-6 shadow-2xl text-center">
+      <div id="winnerIcon" class="text-5xl mb-2">🏆</div>
+      <h2 id="winnerTitle" class="text-2xl font-bold text-[#2f1a0e]">རྩེད་མོ་མཇུག་སྒྲིལ།</h2>
+      <p id="winnerSubtitle" class="text-sm text-stone-600 mt-1"></p>
+      <div id="winnerStats" class="mt-4 bg-[#f6efe2] rounded-2xl p-3.5 text-xs text-stone-700 space-y-1"></div>
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button id="playAgainBtn" type="button"
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#9e2a2b] hover:bg-[#822021] text-white shadow transition cursor-pointer">
+          བསྐྱར་དུ་རྩེ། · Play Again
+        </button>
+        <button id="closeModalBtn" type="button"
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#f6efe2] hover:bg-amber-100 text-[#2f1a0e] border border-amber-900/25 transition cursor-pointer">
+          སྒྲོམ་ལ་ལྟ། · Inspect Board
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal ('སྒྲིག་ལམ') -->
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-[2px] p-4">
+    <div class="bg-[#fffaf0] border border-amber-900/25 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-amber-900/15 pb-3.5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#2f1a0e]">
+            སྒྲིག་ལམ་དང་རྩེད་ཐབས། <span class="text-sm font-normal text-stone-500">(Rules &amp; Gameplay)</span>
+          </h2>
+          <p class="text-xs text-stone-500 mt-0.5">རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི་ཡི་རྩེད་མོ།</p>
+        </div>
+        <button id="closeRulesBtn" type="button"
+          class="w-9 h-9 rounded-full bg-[#f6efe2] hover:bg-amber-100 text-stone-700 flex items-center justify-center font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm text-[#3b2314] leading-relaxed">
+        <div class="bg-[#f6efe2] rounded-2xl p-4">
+          <h3 class="font-bold text-[#9e2a2b] mb-1.5">༡. རྩེད་མོ་སྒྲིག་སྟངས། (Setup)</h3>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            རྡོ་དཀར་གཉིས་འགག་སྒོ་གོང་འོག་གཉིས་སུ་བཞག རྡོ་ནག་ཉེར་བཞི་ལས་བརྒྱད་དཀྱིལ་གྱི་མཐའ་སྐོར་དུ་བཞག་ཅིང་། ལྷག་མ་བཅུ་དྲུག་ལག་ཏུ་ཉར་དགོས།
+          </p>
+          <p class="text-xs text-stone-600 mt-1">
+            2 White stones sit at the top and bottom gates (2,0) and (2,4). Out of 24 Black stones, 8 surround the center and 16 remain in reserve.
+          </p>
+        </div>
+
+        <div class="bg-[#f6efe2] rounded-2xl p-4">
+          <h3 class="font-bold text-[#2f1a0e] mb-1.5">༢. རྩེད་ཐབས་དང་རེས་མོས། (Turn Alternation)</h3>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            ཐོག་མར་རྡོ་དཀར་གྱིས་མགོ་འཛུགས་དགོས། རྡོ་དཀར་གྱིས་ཐེངས་རེར་ཐིག་ལམ་དེད་ནས་གོམ་པ་གཅིག་འགུལ་བའམ། ཡང་ན་རྡོ་ནག་གཅིག་གི་སྟེང་ནས་ཐད་ཀར་འཆོང་སྟེ་རྡོ་ནག་གཅིག་ཟ་དགོས། <strong>རྡོ་དཀར་ཐེངས་རེ་འགུལ་བའམ་ཟ་རྗེས། རྡོ་ནག་གིས་ལག་པའི་རྡོ་ནག་གཅིག་ས་སྟོང་དུ་སྣོན་པའམ། ཡང་ན་པང་སྟེང་གི་རྡོ་ནག་གཅིག་ཐིག་ལམ་དེད་ནས་གོམ་པ་གཅིག་འགུལ་དགོས། དེ་ལྟར་རྡོ་དཀར་དང་རྡོ་ནག་གཉིས་རེས་མོས་ཀྱིས་རྩེ་དགོས།</strong>
+          </p>
+          <p class="text-xs text-stone-600 mt-1.5">
+            White starts first: on each turn, White either moves 1 step along a line OR jumps straight over 1 adjacent Black stone to capture it. Immediately after White moves or captures once, Black either adds 1 reserve Black stone onto an empty spot OR moves 1 existing Black stone 1 step along a line. Play strictly alternates turn by turn.
+          </p>
+        </div>
+
+        <div class="bg-[#f6efe2] rounded-2xl p-4">
+          <h3 class="font-bold text-[#2b6e56] mb-1.5">༣. རྒྱལ་ཕམ་འབྱེད་སྟངས། (Win Conditions)</h3>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            རྡོ་ནག་གིས་རྡོ་དཀར་གཉིས་ཀ་འགུལ་ས་དང་འཆོང་ས་མེད་པར་བསྐོར་ནས་བཀག་ཐུབ་ན་རྡོ་ནག་རྒྱལ། རྡོ་དཀར་གྱིས་རྡོ་ནག་མང་པོ་བཟས་ཏེ་རྡོ་དཀར་འགོག་མི་ཐུབ་པར་བཟོས་ན་རྡོ་དཀར་རྒྱལ།
+          </p>
+          <p class="text-xs text-stone-600 mt-1">
+            Black wins by completely surrounding both White stones so neither has any valid move or jump. White wins by capturing enough Black stones (leaving fewer than 4 total Black stones) so Black can no longer trap both White stones.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 text-right">
+        <button id="gotItRulesBtn" type="button"
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#2f1a0e] hover:bg-[#1e1008] text-amber-50 transition cursor-pointer">
+          ཧ་གོ་སོང་། · Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི་ཡི་རྩེད་མོ།
+     * Interactive Board Game Engine & Renderer
+     *
+     * Exact Board Topology matching IMG_2015.heic:
+     * - Central 5x5 square grid: columns x in {0, 1, 2, 3, 4} (from x=120 to x=480, spacing 90)
+     *                            and rows y in {0, 1, 2, 3, 4} (from y=220 to y=580, spacing 90).
+     * - Top Gate Triangle ('འགག་སྒོ་གོང་མ'):
+     *   Apex at (2,0) [x=300, y=220], middle bar at y=155, top base at y=90.
+     * - Bottom Gate Triangle ('འགག་སྒོ་འོག་མ'):
+     *   Apex at (2,4) [x=300, y=580], middle bar at y=645, bottom base at y=710.
+     */
+
+    const TOTAL_BLACK_STONES = 24;
+    const INITIAL_BLACK_ON_BOARD = 8;
+
+    // Gentle stone placement/capture sound feedback via Web Audio API
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playStoneSound(type = 'move') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (type === 'capture') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(145, now + 0.14);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } else if (type === 'win') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.11);
+          osc.frequency.setValueAtTime(659.25, now + 0.22);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.46);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.095);
+        }
+      } catch (_) {
+        // Ignore audio errors if blocked by browser autoplay policies
+      }
+    }
+
+    // Build all nodes and edges on the board matching IMG_2015.heic
+    function createBoardGraph() {
+      const nodes = new Map();
+
+      // Central 5x5 grid nodes: x = 120 + c*90, y = 220 + r*90
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 5; c++) {
+          const id = `${c},${r}`;
+          const label = `(${c},${r})`;
+          nodes.set(id, {
+            id,
+            x: 120 + c * 90,
+            y: 220 + r * 90,
+            c,
+            r,
+            zone: (c === 2 && r === 0) ? 'top_gate' : (c === 2 && r === 4) ? 'bottom_gate' : 'grid',
+            label
+          });
+        }
+      }
+
+      // Top Gate Triangle ('འགག་སྒོ་གོང་མ') above (2,0) [x=300, y=220]
+      const topGateNodes = [
+        { id: 'tg_ml', x: 235, y: 155, zone: 'top_gate', label: 'སྟེང་གི་དཀྱིལ་གཡོན།' },
+        { id: 'tg_mc', x: 300, y: 155, zone: 'top_gate', label: 'སྟེང་གི་དཀྱིལ།' },
+        { id: 'tg_mr', x: 365, y: 155, zone: 'top_gate', label: 'སྟེང་གི་དཀྱིལ་གཡས།' },
+        { id: 'tg_l',  x: 170, y: 90,  zone: 'top_gate', label: 'སྟེང་གི་རྩེ་གཡོན།' },
+        { id: 'tg_c',  x: 300, y: 90,  zone: 'top_gate', label: 'སྟེང་གི་རྩེ་དཀྱིལ།' },
+        { id: 'tg_r',  x: 430, y: 90,  zone: 'top_gate', label: 'སྟེང་གི་རྩེ་གཡས།' },
+      ];
+
+      // Bottom Gate Triangle ('འགག་སྒོ་འོག་མ') below (2,4) [x=300, y=580]
+      const botGateNodes = [
+        { id: 'bg_ml', x: 235, y: 645, zone: 'bottom_gate', label: 'འོག་གི་དཀྱིལ་གཡོན།' },
+        { id: 'bg_mc', x: 300, y: 645, zone: 'bottom_gate', label: 'འོག་གི་དཀྱིལ།' },
+        { id: 'bg_mr', x: 365, y: 645, zone: 'bottom_gate', label: 'འོག་གི་དཀྱིལ་གཡས།' },
+        { id: 'bg_l',  x: 170, y: 710, zone: 'bottom_gate', label: 'འོག་གི་རྩེ་གཡོན།' },
+        { id: 'bg_c',  x: 300, y: 710, zone: 'bottom_gate', label: 'འོག་གི་རྩེ་དཀྱིལ།' },
+        { id: 'bg_r',  x: 430, y: 710, zone: 'bottom_gate', label: 'འོག་གི་རྩེ་གཡས།' },
+      ];
+
+      for (const n of [...topGateNodes, ...botGateNodes]) {
+        nodes.set(n.id, n);
+      }
+
+      const rawEdges = [];
+      const addEdge = (a, b) => {
+        if (!nodes.has(a) || !nodes.has(b) || a === b) return;
+        const key = a < b ? `${a}--${b}` : `${b}--${a}`;
+        if (!rawEdges.some(e => e.key === key)) {
+          rawEdges.push({ key, a, b });
+        }
+      };
+
+      // 1. All 5 horizontal and 5 vertical lines in the 5x5 grid
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 4; c++) {
+          addEdge(`${c},${r}`, `${c + 1},${r}`);
+        }
+      }
+      for (let c = 0; c < 5; c++) {
+        for (let r = 0; r < 4; r++) {
+          addEdge(`${c},${r}`, `${c},${r + 1}`);
+        }
+      }
+
+      // 2. Two main corner-to-corner diagonals: (0,0)-(4,4) and (4,0)-(0,4)
+      for (let i = 0; i < 4; i++) {
+        addEdge(`${i},${i}`, `${i + 1},${i + 1}`);
+        addEdge(`${4 - i},${i}`, `${3 - i},${i + 1}`);
+      }
+
+      // 3. Four diamond diagonals connecting mid-sides:
+      // (2,0)-(1,1)-(0,2), (2,0)-(3,1)-(4,2), (0,2)-(1,3)-(2,4), (4,2)-(3,3)-(2,4)
+      addEdge('2,0', '1,1');
+      addEdge('1,1', '0,2');
+      addEdge('2,0', '3,1');
+      addEdge('3,1', '4,2');
+      addEdge('0,2', '1,3');
+      addEdge('1,3', '2,4');
+      addEdge('4,2', '3,3');
+      addEdge('3,3', '2,4');
+
+      // 4. Top Gate Triangle lines
+      addEdge('2,0', 'tg_ml');
+      addEdge('tg_ml', 'tg_l');
+      addEdge('2,0', 'tg_mr');
+      addEdge('tg_mr', 'tg_r');
+      addEdge('2,0', 'tg_mc');
+      addEdge('tg_mc', 'tg_c');
+      addEdge('tg_ml', 'tg_mc');
+      addEdge('tg_mc', 'tg_mr');
+      addEdge('tg_l', 'tg_c');
+      addEdge('tg_c', 'tg_r');
+
+      // 5. Bottom Gate Triangle lines
+      addEdge('2,4', 'bg_ml');
+      addEdge('bg_ml', 'bg_l');
+      addEdge('2,4', 'bg_mr');
+      addEdge('bg_mr', 'bg_r');
+      addEdge('2,4', 'bg_mc');
+      addEdge('bg_mc', 'bg_c');
+      addEdge('bg_ml', 'bg_mc');
+      addEdge('bg_mc', 'bg_mr');
+      addEdge('bg_l', 'bg_c');
+      addEdge('bg_c', 'bg_r');
+
+      // Build adjacency map
+      const adj = new Map();
+      for (const id of nodes.keys()) adj.set(id, []);
+      for (const e of rawEdges) {
+        adj.get(e.a).push(e.b);
+        adj.get(e.b).push(e.a);
+      }
+
+      // Precompute straight-line collinear jump triples (from -> over -> land)
+      // Two edges A-B and B-C form a valid jump over B if and only if A, B, and C lie on
+      // the exact same straight geometric line segment (verified by direction vector equality).
+      const jumpTriples = [];
+      for (const [overId, neighbors] of adj.entries()) {
+        const overNode = nodes.get(overId);
+        for (let i = 0; i < neighbors.length; i++) {
+          for (let j = 0; j < neighbors.length; j++) {
+            if (i === j) continue;
+            const fromId = neighbors[i];
+            const landId = neighbors[j];
+            const fromNode = nodes.get(fromId);
+            const landNode = nodes.get(landId);
+
+            const dx1 = overNode.x - fromNode.x;
+            const dy1 = overNode.y - fromNode.y;
+            const dx2 = landNode.x - overNode.x;
+            const dy2 = landNode.y - overNode.y;
+
+            const len1 = Math.hypot(dx1, dy1);
+            const len2 = Math.hypot(dx2, dy2);
+            if (len1 === 0 || len2 === 0) continue;
+
+            // Exact collinear direction check (unit vectors identical)
+            const ux1 = dx1 / len1;
+            const uy1 = dy1 / len1;
+            const ux2 = dx2 / len2;
+            const uy2 = dy2 / len2;
+
+            if (Math.abs(ux1 - ux2) < 1e-4 && Math.abs(uy1 - uy2) < 1e-4) {
+              jumpTriples.push({ from: fromId, over: overId, land: landId });
+            }
+          }
+        }
+      }
+
+      return { nodes, edges: rawEdges, adj, jumpTriples };
+    }
+
+    const GRAPH = createBoardGraph();
+
+    // Initial board state
+    function createInitialState() {
+      const board = {};
+      for (const id of GRAPH.nodes.keys()) {
+        board[id] = null; // 'W' | 'B' | null
+      }
+
+      // 2 White stones at the two gate junctions: (2,0) and (2,4)
+      board['2,0'] = 'W';
+      board['2,4'] = 'W';
+
+      // 8 Black stones arranged in a ring around center (2,2)
+      const initialBlackRing = [
+        '1,1', '2,1', '3,1',
+        '1,2',        '3,2',
+        '1,3', '2,3', '3,3'
+      ];
+      for (const pos of initialBlackRing) {
+        board[pos] = 'B';
+      }
+
+      return {
+        board,
+        turn: 'W', // 'W' starts first; strictly 1 action per turn alternating W <-> B
+        capturedBlack: 0,
+        reservedBlack: TOTAL_BLACK_STONES - INITIAL_BLACK_ON_BOARD, // 16
+        selectedNode: null,
+        winner: null, // 'W' | 'B' | null
+        winReason: '',
+        moveCount: 0,
+        logs: [],
+        history: []
+      };
+    }
+
+    let state = createInitialState();
+    let aiTimer = null;
+
+    // DOM Elements
+    const edgesLayer = document.getElementById('edgesLayer');
+    const highlightsLayer = document.getElementById('highlightsLayer');
+    const nodesLayer = document.getElementById('nodesLayer');
+    const stonesLayer = document.getElementById('stonesLayer');
+
+    const modeSelect = document.getElementById('modeSelect');
+    const undoBtn = document.getElementById('undoBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const rulesBtn = document.getElementById('rulesBtn');
+
+    const turnDisplay = document.getElementById('turnDisplay');
+    const statusMessage = document.getElementById('statusMessage');
+    const aiBadge = document.getElementById('aiBadge');
+    const capturedCountEl = document.getElementById('capturedCount');
+    const onBoardBlackCountEl = document.getElementById('onBoardBlackCount');
+    const reserveBlackCountEl = document.getElementById('reserveBlackCount');
+    const moveLogEl = document.getElementById('moveLog');
+    const moveCounterBadge = document.getElementById('moveCounterBadge');
+    const blackActionHintTag = document.getElementById('blackActionHintTag');
+
+    const gameOverModal = document.getElementById('gameOverModal');
+    const winnerIcon = document.getElementById('winnerIcon');
+    const winnerTitle = document.getElementById('winnerTitle');
+    const winnerSubtitle = document.getElementById('winnerSubtitle');
+    const winnerStats = document.getElementById('winnerStats');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    const rulesModal = document.getElementById('rulesModal');
+    const closeRulesBtn = document.getElementById('closeRulesBtn');
+    const gotItRulesBtn = document.getElementById('gotItRulesBtn');
+
+    // Deep clone helper for undo history
+    function snapshotState(s) {
+      return {
+        board: { ...s.board },
+        turn: s.turn,
+        capturedBlack: s.capturedBlack,
+        reservedBlack: s.reservedBlack,
+        selectedNode: s.selectedNode,
+        winner: s.winner,
+        winReason: s.winReason,
+        moveCount: s.moveCount,
+        logs: [...s.logs]
+      };
+    }
+
+    function pushHistory() {
+      state.history.push(snapshotState(state));
+      if (state.history.length > 100) state.history.shift();
+    }
+
+    // Legal move helpers
+    function getJumpsFrom(board, fromId) {
+      if (board[fromId] !== 'W') return [];
+      const jumps = [];
+      for (const t of GRAPH.jumpTriples) {
+        if (t.from === fromId && board[t.over] === 'B' && board[t.land] === null) {
+          jumps.push({ from: fromId, over: t.over, to: t.land, isCapture: true });
+        }
+      }
+      return jumps;
+    }
+
+    function getStepMovesFrom(board, fromId, piece) {
+      if (board[fromId] !== piece) return [];
+      const moves = [];
+      for (const nId of GRAPH.adj.get(fromId)) {
+        if (board[nId] === null) {
+          moves.push({ from: fromId, to: nId, isCapture: false });
+        }
+      }
+      return moves;
+    }
+
+    function getWhiteLegalMovesForNode(board, nodeId) {
+      if (board[nodeId] !== 'W') return [];
+      const jumps = getJumpsFrom(board, nodeId);
+      const steps = getStepMovesFrom(board, nodeId, 'W');
+      return [...jumps, ...steps];
+    }
+
+    function whiteHasAnyMove(board) {
+      for (const [id, val] of Object.entries(board)) {
+        if (val === 'W' && getWhiteLegalMovesForNode(board, id).length > 0) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function getAllBlackMoves(board, reservedBlack) {
+      const actions = [];
+      // 1. Move existing black stone by 1 step
+      for (const [id, val] of Object.entries(board)) {
+        if (val === 'B') {
+          for (const step of getStepMovesFrom(board, id, 'B')) {
+            actions.push({ type: 'move', from: id, to: step.to });
+          }
+        }
+      }
+      // 2. Add 1 reserve black stone on any empty intersection
+      if (reservedBlack > 0) {
+        for (const [id, val] of Object.entries(board)) {
+          if (val === null) {
+            actions.push({ type: 'place', to: id });
+          }
+        }
+      }
+      return actions;
+    }
+
+    function checkWinCondition(currentState) {
+      const onBoardBlack = Object.values(currentState.board).filter(v => v === 'B').length;
+      const remainingTotalBlack = onBoardBlack + currentState.reservedBlack;
+
+      // White wins if fewer than 4 total Black stones remain (cannot trap two White stones)
+      if (remainingTotalBlack < 4) {
+        return {
+          winner: 'W',
+          reason: `རྡོ་དཀར་གྱིས་རྡོ་ནག་ ${currentState.capturedBlack} བཟས་ཏེ་རྡོ་ནག་ལྷག་མ་ ${remainingTotalBlack} ལས་མེད་པས་རྡོ་དཀར་རྒྱལ་སོང་། (White captured ${currentState.capturedBlack} stones; fewer than 4 Black stones remain!)`
+        };
+      }
+
+      // If it is now White's turn and neither White stone can move or jump, Black wins
+      if (currentState.turn === 'W' && !whiteHasAnyMove(currentState.board)) {
+        return {
+          winner: 'B',
+          reason: 'རྡོ་ནག་གིས་རྡོ་དཀར་གཉིས་ཀ་འགུལ་ས་དང་འཆོང་ས་མེད་པར་བསྐོར་ནས་བཀག་ཐུབ་པས་རྡོ་ནག་རྒྱལ་སོང་། (Both White stones are completely trapped with zero valid moves!)'
+        };
+      }
+
+      // If it is now Black's turn and Black has no legal move or reserve placement, White wins
+      if (currentState.turn === 'B' && getAllBlackMoves(currentState.board, currentState.reservedBlack).length === 0) {
+        return {
+          winner: 'W',
+          reason: 'རྡོ་ནག་ལ་འགུལ་ས་དང་སྣོན་ས་མེད་པས་རྡོ་དཀར་རྒྱལ་སོང་། (Black has no legal moves or placements left!)'
+        };
+      }
+
+      return null;
+    }
+
+    function addLog(textBo, textEn) {
+      state.moveCount += 1;
+      state.logs.unshift({
+        num: state.moveCount,
+        bo: textBo,
+        en: textEn
+      });
+    }
+
+    function isAITurn() {
+      const mode = modeSelect.value;
+      if (state.winner) return false;
+      if (mode === 'white_ai' && state.turn === 'W') return true;
+      if (mode === 'black_ai' && state.turn === 'B') return true;
+      return false;
+    }
+
+    // Execute White's single action and immediately pass turn to Black (རེས་མོས)
+    function applyWhiteMove(move) {
+      clearAiTimer();
+      pushHistory();
+
+      const fromLabel = GRAPH.nodes.get(move.from).label;
+      const toLabel = GRAPH.nodes.get(move.to).label;
+
+      state.board[move.from] = null;
+      state.board[move.to] = 'W';
+      state.selectedNode = null;
+
+      if (move.isCapture && move.over) {
+        state.board[move.over] = null;
+        state.capturedBlack += 1;
+        const overLabel = GRAPH.nodes.get(move.over).label;
+        addLog(
+          `རྡོ་དཀར་ ${fromLabel} ནས་ ${toLabel} ལ་འཆོང་སྟེ་ ${overLabel} གི་རྡོ་ནག་གཅིག་ཟོས།`,
+          `White jumped ${fromLabel} → ${toLabel}, capturing 1 Black stone at ${overLabel}`
+        );
+        playStoneSound('capture');
+      } else {
+        addLog(
+          `རྡོ་དཀར་ ${fromLabel} ནས་ ${toLabel} ལ་གོམ་པ་གཅིག་འགུལ།`,
+          `White moved 1 step ${fromLabel} → ${toLabel}`
+        );
+        playStoneSound('move');
+      }
+
+      // Strict alternating turn: immediately switch to Black's turn
+      state.turn = 'B';
+
+      const winCheck = checkWinCondition(state);
+      if (winCheck) {
+        state.winner = winCheck.winner;
+        state.winReason = winCheck.reason;
+        playStoneSound('win');
+      }
+
+      render();
+      scheduleAiIfNeeded();
+    }
+
+    // Execute Black's single action (move 1 step OR add 1 reserve stone) and immediately pass turn to White
+    function applyBlackAction(action) {
+      clearAiTimer();
+      pushHistory();
+
+      const toLabel = GRAPH.nodes.get(action.to).label;
+
+      if (action.type === 'move') {
+        const fromLabel = GRAPH.nodes.get(action.from).label;
+        state.board[action.from] = null;
+        state.board[action.to] = 'B';
+        addLog(
+          `རྡོ་ནག་ ${fromLabel} ནས་ ${toLabel} ལ་གོམ་པ་གཅིག་འགུལ།`,
+          `Black moved 1 step ${fromLabel} → ${toLabel}`
+        );
+        playStoneSound('move');
+      } else if (action.type === 'place') {
+        if (state.reservedBlack <= 0 || state.board[action.to] !== null) return;
+        state.board[action.to] = 'B';
+        state.reservedBlack -= 1;
+        addLog(
+          `ལག་པའི་རྡོ་ནག་གཅིག་ ${toLabel} ལ་བསྣན།`,
+          `Black added 1 reserve stone at ${toLabel}`
+        );
+        playStoneSound('move');
+      }
+
+      state.selectedNode = null;
+      // Strict alternating turn: immediately switch to White's turn
+      state.turn = 'W';
+
+      const winCheck = checkWinCondition(state);
+      if (winCheck) {
+        state.winner = winCheck.winner;
+        state.winReason = winCheck.reason;
+        playStoneSound('win');
+      }
+
+      render();
+      scheduleAiIfNeeded();
+    }
+
+    // Node click handler
+    function handleNodeClick(nodeId) {
+      if (state.winner) return;
+      if (isAITurn()) return;
+
+      const occupant = state.board[nodeId];
+
+      // --- WHITE TURN (1 move or 1 capture jump, then alternate) ---
+      if (state.turn === 'W') {
+        if (occupant === 'W') {
+          state.selectedNode = (state.selectedNode === nodeId) ? null : nodeId;
+          render();
+          return;
+        }
+
+        if (state.selectedNode) {
+          const moves = getWhiteLegalMovesForNode(state.board, state.selectedNode);
+          const chosen = moves.find(m => m.to === nodeId);
+          if (chosen) {
+            applyWhiteMove(chosen);
+            return;
+          }
+        }
+
+        // Convenience: if user clicks an empty spot directly and only one White stone can reach it
+        if (occupant === null && !state.selectedNode) {
+          const whiteNodes = Object.keys(state.board).filter(k => state.board[k] === 'W');
+          const matching = whiteNodes
+            .map(wId => ({ wId, move: getWhiteLegalMovesForNode(state.board, wId).find(m => m.to === nodeId) }))
+            .filter(item => item.move);
+          if (matching.length === 1) {
+            applyWhiteMove(matching[0].move);
+          }
+        }
+        return;
+      }
+
+      // --- BLACK TURN (Click existing Black stone to move 1 step, OR click empty intersection to add 1 reserve stone) ---
+      if (state.turn === 'B') {
+        // If a Black stone is currently selected for moving
+        if (state.selectedNode && state.board[state.selectedNode] === 'B') {
+          if (occupant === 'B') {
+            // Clicking same stone deselects (allowing click-to-place on any empty spot); clicking another Black stone selects it
+            state.selectedNode = (state.selectedNode === nodeId) ? null : nodeId;
+            render();
+            return;
+          }
+          if (occupant === null) {
+            const steps = getStepMovesFrom(state.board, state.selectedNode, 'B');
+            const validStep = steps.find(s => s.to === nodeId);
+            if (validStep) {
+              applyBlackAction({ type: 'move', from: state.selectedNode, to: nodeId });
+              return;
+            }
+            // Clicked an empty spot not adjacent to selected Black stone: deselect so player sees clear state
+            state.selectedNode = null;
+            render();
+            return;
+          }
+        }
+
+        // Clicked an existing Black stone -> select it to move 1 step
+        if (occupant === 'B') {
+          state.selectedNode = nodeId;
+          render();
+          return;
+        }
+
+        // Clicked an empty intersection with no Black stone selected -> place 1 reserve Black stone directly
+        if (occupant === null && !state.selectedNode && state.reservedBlack > 0) {
+          applyBlackAction({ type: 'place', to: nodeId });
+          return;
+        }
+      }
+    }
+
+    // Tactical AI Move Selection (strictly 1 action per turn)
+    function computeBestWhiteMove(board) {
+      const candidates = [];
+      for (const [id, val] of Object.entries(board)) {
+        if (val === 'W') {
+          for (const m of getWhiteLegalMovesForNode(board, id)) {
+            candidates.push(m);
+          }
+        }
+      }
+      if (candidates.length === 0) return null;
+
+      let bestScore = -Infinity;
+      let bestMoves = [];
+      for (const m of candidates) {
+        let score = m.isCapture ? 140 : 12;
+        const sim = { ...board };
+        sim[m.from] = null;
+        sim[m.to] = 'W';
+        if (m.isCapture && m.over) sim[m.over] = null;
+
+        // Mobility after single move
+        let mobility = 0;
+        let nextCaptureThreats = 0;
+        for (const [k, v] of Object.entries(sim)) {
+          if (v === 'W') {
+            const wMoves = getWhiteLegalMovesForNode(sim, k);
+            mobility += wMoves.length;
+            nextCaptureThreats += wMoves.filter(x => x.isCapture).length;
+          }
+        }
+
+        // Avoid getting cornered deep inside gate tips unless capturing
+        const destNode = GRAPH.nodes.get(m.to);
+        if (destNode && destNode.zone !== 'grid' && !m.isCapture) {
+          score -= 10;
+        }
+
+        score += mobility * 6 + nextCaptureThreats * 18 + (Math.random() * 4);
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestMoves = [m];
+        } else if (Math.abs(score - bestScore) < 1) {
+          bestMoves.push(m);
+        }
+      }
+      return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+    }
+
+    function computeBestBlackAction(board, reservedBlack) {
+      const actions = getAllBlackMoves(board, reservedBlack);
+      if (actions.length === 0) return null;
+
+      const whitePositions = Object.entries(board)
+        .filter(([, v]) => v === 'W')
+        .map(([k]) => k);
+
+      let bestScore = -Infinity;
+      let bestActions = [];
+
+      const pool = actions.length > 95
+        ? actions.sort(() => Math.random() - 0.5).slice(0, 95)
+        : actions;
+
+      for (const act of pool) {
+        const sim = { ...board };
+        if (act.type === 'move') {
+          sim[act.from] = null;
+          sim[act.to] = 'B';
+        } else {
+          sim[act.to] = 'B';
+        }
+
+        // Measure White's remaining mobility and immediate jump captures
+        let whiteMovesCount = 0;
+        let whiteJumpCount = 0;
+        for (const wPos of whitePositions) {
+          const wMoves = getWhiteLegalMovesForNode(sim, wPos);
+          whiteMovesCount += wMoves.length;
+          whiteJumpCount += wMoves.filter(x => x.isCapture).length;
+        }
+
+        // Proximity to White stones & gate bottlenecks
+        const destNode = GRAPH.nodes.get(act.to);
+        let minDistToWhite = Infinity;
+        for (const wPos of whitePositions) {
+          const wNode = GRAPH.nodes.get(wPos);
+          const d = Math.hypot(destNode.x - wNode.x, destNode.y - wNode.y);
+          if (d < minDistToWhite) minDistToWhite = d;
+        }
+
+        let score = 0;
+        if (whiteMovesCount === 0) score += 10000; // Winning trap!
+        score -= whiteJumpCount * 95;
+        score -= whiteMovesCount * 16;
+        score -= minDistToWhite * 0.09;
+        if (act.to === '2,0' || act.to === '2,4') score += 14; // Guard gate junctions
+        if (act.type === 'place') score += 3;
+        score += Math.random() * 3.5;
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestActions = [act];
+        } else if (Math.abs(score - bestScore) < 1) {
+          bestActions.push(act);
+        }
+      }
+
+      return bestActions[Math.floor(Math.random() * bestActions.length)];
+    }
+
+    function clearAiTimer() {
+      if (aiTimer) {
+        clearTimeout(aiTimer);
+        aiTimer = null;
+      }
+    }
+
+    function scheduleAiIfNeeded() {
+      clearAiTimer();
+      if (!isAITurn()) return;
+
+      aiTimer = setTimeout(() => {
+        if (state.winner || !isAITurn()) return;
+        if (state.turn === 'W') {
+          const move = computeBestWhiteMove(state.board);
+          if (move) {
+            applyWhiteMove(move);
+          }
+        } else if (state.turn === 'B') {
+          const act = computeBestBlackAction(state.board, state.reservedBlack);
+          if (act) {
+            applyBlackAction(act);
+          }
+        }
+      }, 480);
+    }
+
+    // SVG Board Rendering
+    function renderEdges() {
+      edgesLayer.innerHTML = '';
+      for (const e of GRAPH.edges) {
+        const n1 = GRAPH.nodes.get(e.a);
+        const n2 = GRAPH.nodes.get(e.b);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', n1.x);
+        line.setAttribute('y1', n1.y);
+        line.setAttribute('x2', n2.x);
+        line.setAttribute('y2', n2.y);
+        edgesLayer.appendChild(line);
+      }
+    }
+
+    function renderHighlightsAndNodes() {
+      highlightsLayer.innerHTML = '';
+      nodesLayer.innerHTML = '';
+
+      const activeTargets = new Map(); // targetNodeId -> { type: 'move' | 'capture' }
+
+      if (!state.winner && !isAITurn()) {
+        if (state.turn === 'W') {
+          if (state.selectedNode && state.board[state.selectedNode] === 'W') {
+            const moves = getWhiteLegalMovesForNode(state.board, state.selectedNode);
+            for (const m of moves) {
+              activeTargets.set(m.to, { type: m.isCapture ? 'capture' : 'move' });
+            }
+          }
+        } else if (state.turn === 'B') {
+          if (state.selectedNode && state.board[state.selectedNode] === 'B') {
+            const steps = getStepMovesFrom(state.board, state.selectedNode, 'B');
+            for (const s of steps) {
+              activeTargets.set(s.to, { type: 'move' });
+            }
+          }
+        }
+      }
+
+      // Draw move/capture target indicators
+      for (const [targetId, info] of activeTargets.entries()) {
+        const n = GRAPH.nodes.get(targetId);
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+        const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        pulse.setAttribute('cx', n.x);
+        pulse.setAttribute('cy', n.y);
+        pulse.setAttribute('r', info.type === 'capture' ? '19' : '15');
+        pulse.setAttribute('fill', info.type === 'capture' ? 'rgba(225, 29, 72, 0.24)' : 'rgba(16, 185, 129, 0.24)');
+        pulse.setAttribute('class', 'pulse-hint pointer-events-none');
+        g.appendChild(pulse);
+
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', n.x);
+        dot.setAttribute('cy', n.y);
+        dot.setAttribute('r', info.type === 'capture' ? '9.5' : '8');
+        dot.setAttribute('fill', info.type === 'capture' ? '#e11d48' : '#059669');
+        dot.setAttribute('stroke', '#fffaf0');
+        dot.setAttribute('stroke-width', '2.5');
+        dot.setAttribute('class', 'pointer-events-none');
+        g.appendChild(dot);
+
+        highlightsLayer.appendChild(g);
+      }
+
+      // Draw intersection points & generous hit targets
+      for (const [id, n] of GRAPH.nodes.entries()) {
+        const isGateJunction = (id === '2,0' || id === '2,4');
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', n.x);
+        dot.setAttribute('cy', n.y);
+        dot.setAttribute('r', isGateJunction ? '7' : '4.5');
+        dot.setAttribute('fill', isGateJunction ? '#9e2a2b' : '#263b6e');
+        dot.setAttribute('opacity', state.board[id] ? '0.35' : '0.85');
+        nodesLayer.appendChild(dot);
+
+        // Invisible larger touch/click target
+        const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        hit.setAttribute('cx', n.x);
+        hit.setAttribute('cy', n.y);
+        hit.setAttribute('r', '24');
+        hit.setAttribute('fill', 'transparent');
+        hit.setAttribute('class', 'cursor-pointer');
+        hit.addEventListener('click', () => handleNodeClick(id));
+        nodesLayer.appendChild(hit);
+      }
+    }
+
+    function renderStones() {
+      stonesLayer.innerHTML = '';
+
+      for (const [id, piece] of Object.entries(state.board)) {
+        if (!piece) continue;
+        const n = GRAPH.nodes.get(id);
+        const isSelected = (state.selectedNode === id);
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'cursor-pointer');
+        g.addEventListener('click', () => handleNodeClick(id));
+
+        if (isSelected) {
+          const selRing = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          selRing.setAttribute('cx', n.x);
+          selRing.setAttribute('cy', n.y);
+          selRing.setAttribute('r', '24');
+          selRing.setAttribute('fill', 'none');
+          selRing.setAttribute('stroke', '#d97706');
+          selRing.setAttribute('stroke-width', '3.5');
+          selRing.setAttribute('stroke-dasharray', '5 3');
+          g.appendChild(selRing);
+        }
+
+        const stone = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        stone.setAttribute('cx', n.x);
+        stone.setAttribute('cy', n.y);
+        stone.setAttribute('r', '18.5');
+        if (piece === 'W') {
+          stone.setAttribute('fill', 'url(#whiteStoneGrad)');
+          stone.setAttribute('stroke', '#786c5c');
+          stone.setAttribute('stroke-width', '2');
+          stone.setAttribute('class', 'stone-white');
+        } else {
+          stone.setAttribute('fill', 'url(#blackStoneGrad)');
+          stone.setAttribute('stroke', '#090807');
+          stone.setAttribute('stroke-width', '1.8');
+          stone.setAttribute('class', 'stone-black');
+        }
+        g.appendChild(stone);
+
+        // Subtle inner highlight ring for tactile depth
+        const inner = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        inner.setAttribute('cx', n.x);
+        inner.setAttribute('cy', n.y);
+        inner.setAttribute('r', '13.5');
+        inner.setAttribute('fill', 'none');
+        inner.setAttribute('stroke', piece === 'W' ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.14)');
+        inner.setAttribute('stroke-width', '1.2');
+        inner.setAttribute('class', 'pointer-events-none');
+        g.appendChild(inner);
+
+        stonesLayer.appendChild(g);
+      }
+    }
+
+    function renderHUD() {
+      // Counters
+      const onBoardBlack = Object.values(state.board).filter(v => v === 'B').length;
+      capturedCountEl.textContent = String(state.capturedBlack);
+      onBoardBlackCountEl.textContent = String(onBoardBlack);
+      reserveBlackCountEl.textContent = String(state.reservedBlack);
+      moveCounterBadge.textContent = `${state.moveCount} ${state.moveCount === 1 ? 'move' : 'moves'}`;
+
+      // Undo button state
+      undoBtn.disabled = state.history.length === 0;
+
+      // AI badge
+      aiBadge.classList.toggle('hidden', !isAITurn());
+
+      // Turn Display & Status Guidance
+      if (state.winner) {
+        const isWhiteWin = state.winner === 'W';
+        turnDisplay.innerHTML = `
+          <span class="inline-block w-6 h-6 rounded-full ${isWhiteWin ? 'bg-[#fffdf9] border-2 border-stone-500' : 'bg-[#1c1815] border-2 border-black'}"></span>
+          <span class="text-lg sm:text-xl font-bold text-[#9e2a2b]">
+            ${isWhiteWin ? 'རྡོ་དཀར་རྒྱལ་སོང་། (White Wins!)' : 'རྡོ་ནག་རྒྱལ་སོང་། (Black Wins!)'}
+          </span>
+        `;
+        statusMessage.textContent = state.winReason;
+        blackActionHintTag.textContent = 'མཇུག་སྒྲིལ།';
+      } else if (state.turn === 'W') {
+        turnDisplay.innerHTML = `
+          <span class="inline-block w-6 h-6 rounded-full bg-[#fffdf9] border-2 border-stone-500 shadow"></span>
+          <span class="text-lg sm:text-xl font-bold text-[#2f1a0e]">
+            རྡོ་དཀར་གྱི་རེས་མོ། <span class="text-sm font-medium text-stone-500">(White's Turn)</span>
+          </span>
+        `;
+        statusMessage.textContent = 'རྡོ་དཀར་ཞིག་གདམས་ནས་ གོམ་པ་གཅིག་འགུལ་བའམ་ རྡོ་ནག་གཅིག་འཆོང་ནས་ཟོ། དེ་རྗེས་རྡོ་ནག་གི་རེས་མོ་ཡིན། (Select a White stone to move 1 step OR jump over 1 Black stone to capture it, then play alternates to Black.)';
+        blackActionHintTag.textContent = 'རྡོ་དཀར་རྗེས་སུ།';
+      } else {
+        turnDisplay.innerHTML = `
+          <span class="inline-block w-6 h-6 rounded-full bg-[#1c1815] border-2 border-black shadow"></span>
+          <span class="text-lg sm:text-xl font-bold text-[#2f1a0e]">
+            རྡོ་ནག་གི་རེས་མོ། <span class="text-sm font-medium text-stone-500">(Black's Turn)</span>
+          </span>
+        `;
+        if (state.selectedNode && state.board[state.selectedNode] === 'B') {
+          statusMessage.textContent = `རྡོ་ནག་ ${GRAPH.nodes.get(state.selectedNode).label} བདམས་ཟིན། ལྗང་ཁུའི་ས་སྟོང་དུ་གོམ་པ་གཅིག་སྤོས་ཤིག (Click a green target to move 1 step, or click the selected stone again to deselect and place a new stone.)`;
+          blackActionHintTag.textContent = 'འགུལ་བཞིན་པ། (Moving)';
+        } else {
+          statusMessage.textContent = state.reservedBlack > 0
+            ? `ས་སྟོང་གང་རུང་ལ་མནན་ནས་ལག་པའི་རྡོ་ནག་གཅིག་སྣོན་པའམ། པང་སྟེང་གི་རྡོ་ནག་ལ་མནན་ནས་གོམ་པ་གཅིག་འགུལ། (Click any empty spot to add 1 of ${state.reservedBlack} reserve stones, OR click an existing Black stone to move 1 step.)`
+            : 'ལག་པའི་རྡོ་ནག་ཚང་མ་བཞག་ཚར་བས་ པང་སྟེང་གི་རྡོ་ནག་ཅིག་གོམ་པ་གཅིག་འགུལ། (All reserve stones placed; click a Black stone to move 1 step.)';
+          blackActionHintTag.textContent = state.reservedBlack > 0 ? 'སྣོན་པའམ་འགུལ་བ།' : 'འགུལ་བ། (Move)';
+        }
+      }
+
+      // Move Log
+      if (state.logs.length === 0) {
+        moveLogEl.innerHTML = '<div class="text-stone-400 italic">རྩེད་མོ་ད་ལྟ་མགོ་བཙུགས་པ་ཡིན། · Game started.</div>';
+      } else {
+        moveLogEl.innerHTML = state.logs.map(entry => `
+          <div class="bg-[#f6efe2] border border-amber-900/10 rounded-lg px-2.5 py-1.5 flex items-start gap-2">
+            <span class="font-bold text-amber-900 shrink-0">#${entry.num}</span>
+            <div class="leading-snug">
+              <div class="text-[#2f1a0e] font-medium">${entry.bo}</div>
+              <div class="text-[11px] text-stone-500">${entry.en}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Game Over Modal
+      if (state.winner) {
+        const isW = state.winner === 'W';
+        winnerIcon.textContent = isW ? '⚪🏆' : '⚫🛡️';
+        winnerTitle.textContent = isW ? 'རྡོ་དཀར་རྒྱལ་སོང་། (White Wins!)' : 'རྡོ་ནག་རྒྱལ་སོང་། (Black Wins!)';
+        winnerSubtitle.textContent = state.winReason;
+        winnerStats.innerHTML = `
+          <div>རྡོ་ནག་ཟོས་པ། (Captured): <strong>${state.capturedBlack}</strong></div>
+          <div>པང་སྟེང་རྡོ་ནག (On Board): <strong>${onBoardBlack}</strong> · ལག་ཏུ་ལྷག་པ། (Reserve): <strong>${state.reservedBlack}</strong></div>
+          <div>འགུལ་སྐྱོད་ཁྱོན། (Total Turns): <strong>${state.moveCount}</strong></div>
+        `;
+        gameOverModal.classList.remove('hidden');
+        gameOverModal.classList.add('flex');
+      } else {
+        gameOverModal.classList.add('hidden');
+        gameOverModal.classList.remove('flex');
+      }
+    }
+
+    function render() {
+      renderHighlightsAndNodes();
+      renderStones();
+      renderHUD();
+    }
+
+    // Controls & Event Listeners
+    function resetGame() {
+      clearAiTimer();
+      state = createInitialState();
+      render();
+      scheduleAiIfNeeded();
+    }
+
+    function undoMove() {
+      clearAiTimer();
+      if (state.history.length === 0) return;
+      const prev = state.history.pop();
+      state = {
+        ...prev,
+        history: state.history
+      };
+      render();
+    }
+
+    resetBtn.addEventListener('click', resetGame);
+    playAgainBtn.addEventListener('click', resetGame);
+    closeModalBtn.addEventListener('click', () => {
+      gameOverModal.classList.add('hidden');
+      gameOverModal.classList.remove('flex');
+    });
+
+    undoBtn.addEventListener('click', undoMove);
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playStoneSound('move');
+    });
+
+    modeSelect.addEventListener('change', () => {
+      clearAiTimer();
+      render();
+      scheduleAiIfNeeded();
+    });
+
+    rulesBtn.addEventListener('click', () => {
+      rulesModal.classList.remove('hidden');
+      rulesModal.classList.add('flex');
+    });
+
+    const hideRules = () => {
+      rulesModal.classList.add('hidden');
+      rulesModal.classList.remove('flex');
+    };
+    closeRulesBtn.addEventListener('click', hideRules);
+    gotItRulesBtn.addEventListener('click', hideRules);
+    rulesModal.addEventListener('click', (e) => {
+      if (e.target === rulesModal) hideRules();
+    });
+    gameOverModal.addEventListener('click', (e) => {
+      if (e.target === gameOverModal) {
+        gameOverModal.classList.add('hidden');
+        gameOverModal.classList.remove('flex');
+      }
+    });
+
+    // Initialize board once
+    renderEdges();
+    render();
+    scheduleAiIfNeeded();
+  </script>
+</body>
+</html>
