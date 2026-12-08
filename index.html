@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>bodyig.one — བོད་ཡིག་དྲ་བའི་མཉེན་ཆས།</title>
-    <link rel="icon" type="image/svg+xml" href="picsvg.svg">
+    <link rel="icon" type="image/png" href="https://ai.tibet-corner.ch/bodyig_one_logo.png">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -290,8 +290,28 @@
 
                     <!-- Settings Popover Panel -->
                     <div id="settings-popover" class="hidden absolute right-0 mt-1.5 w-64 rounded-2xl bg-slate-900/95 backdrop-blur-md border border-blue-300/30 shadow-2xl p-3.5 z-50 flex-col gap-3 text-white">
-                        <!-- Font Family Selector inside Settings -->
+                        <!-- Logo Selector inside Settings -->
                         <div class="flex flex-col gap-1.5">
+                            <span class="text-xs text-amber-200 font-bold flex items-center gap-1.5">
+                                <span>🖼️</span>
+                                <span data-i18n="toolbar.logoLabel">དྲ་ཚིགས་མཚོན་རྟགས།</span>
+                            </span>
+                            <div class="grid grid-cols-2 gap-1.5 bg-white/10 rounded-xl p-1.5 border border-white/15" role="group" aria-label="Logo Selector">
+                                <button type="button" onclick="setSiteLogo('https://ai.tibet-corner.ch/bodyig_one_logo.png', 'logo-opt-1')" id="logo-opt-1"
+                                    class="flex flex-col items-center gap-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 shadow-2xs transition">
+                                    <img src="https://ai.tibet-corner.ch/bodyig_one_logo.png" alt="Logo 1" class="w-8 h-8 rounded-full object-cover border border-slate-900/20 bg-slate-900">
+                                    <span data-i18n="toolbar.logo1">མཚོན་རྟགས་ ༡</span>
+                                </button>
+                                <button type="button" onclick="setSiteLogo('https://ai.tibet-corner.ch/BodyigOneLogo2.png', 'logo-opt-2')" id="logo-opt-2"
+                                    class="flex flex-col items-center gap-1 py-1.5 px-2 rounded-lg text-[11px] font-medium text-blue-100 hover:text-white transition">
+                                    <img src="https://ai.tibet-corner.ch/BodyigOneLogo2.png" alt="Logo 2" class="w-8 h-8 rounded-full object-cover border border-white/20 bg-slate-900">
+                                    <span data-i18n="toolbar.logo2">མཚོན་རྟགས་ ༢</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Font Family Selector inside Settings -->
+                        <div class="flex flex-col gap-1.5 border-t border-white/10 pt-2.5">
                             <label for="font-selector" class="text-xs text-amber-200 font-bold flex items-center gap-1.5">
                                 <span>✒️</span>
                                 <span data-i18n="toolbar.fontLabel">ཡིག་གཟུགས:</span>
@@ -355,41 +375,7 @@
 
             <!-- Brand Identity Card -->
             <div class="bg-surface rounded-2xl border border-borderwarm p-3.5 shadow-2xs flex items-center gap-3">
-                <div class="w-16 h-16 shrink-0 rounded-full bg-white p-0.5 border border-borderwarm shadow-xs flex items-center justify-center overflow-hidden">
-                    <!-- Custom Vector SVG Matching User's White-Ring Black-Outline Emblem (picsvg.svg) -->
-                    <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="bodyig.one བོད་ཡིག་དྲ་བ།">
-                        <defs>
-                            <path id="logoTopTextPath" d="M 33,150 A 117,117 0 1,1 267,150" />
-                            <path id="logoBottomTextPath" d="M 271,150 A 121,121 0 1,1 29,150" />
-                        </defs>
-                        <!-- Outer & Inner White Rings with Crisp Black Borders -->
-                        <circle cx="150" cy="150" r="146" fill="#FFFFFF" stroke="#111111" stroke-width="3.5" />
-                        <circle cx="150" cy="150" r="98" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-
-                        <!-- Top Arc: ༄༅།། ཀ་ཁ་ག་ང་། ཅ་ཆ་ཇ་ཉ། ཏ་ཐ་ད་ན། པ་ཕ་བ་མ། -->
-                        <text font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF" stroke="#111111" stroke-width="1.25" paint-order="stroke fill" letter-spacing="1.1">
-                            <textPath href="#logoTopTextPath" startOffset="50%" text-anchor="middle">
-                                ༄༅།། ཀ་ཁ་ག་ང་། ཅ་ཆ་ཇ་ཉ། ཏ་ཐ་ད་ན། པ་ཕ་བ་མ།
-                            </textPath>
-                        </text>
-
-                        <!-- Bottom Arc: ཙ་ཚ་ཛ་ཝ། ཞ་ཟ་འ་ཡ། ར་ལ་ཤ་ས། ཧ་ཨ། ཨི་ཨུ་ཨེ་ཨོ།། -->
-                        <text font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF" stroke="#111111" stroke-width="1.25" paint-order="stroke fill" letter-spacing="1.1">
-                            <textPath href="#logoBottomTextPath" startOffset="50%" text-anchor="middle">
-                                ཙ་ཚ་ཛ་ཝ། ཞ་ཟ་འ་ཡ། ར་ལ་ཤ་ས། ཧ་ཨ། ཨི་ཨུ་ཨེ་ཨོ།།
-                            </textPath>
-                        </text>
-
-                        <!-- Snow Mountain Outline -->
-                        <path d="M 55,193 L 86,144 L 103,124 L 116,96 L 125,103 L 146,66 L 165,98 L 174,89 L 194,126 L 210,144 L 245,193 Z"
-                              fill="#FFFFFF" stroke="#111111" stroke-width="4.5" stroke-linejoin="round" />
-
-                        <!-- Center Text: བོད་ / སྐད་ཡིག / www.bodyig.one -->
-                        <text x="150" y="128" text-anchor="middle" font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" paint-order="stroke fill">བོད་</text>
-                        <text x="150" y="160" text-anchor="middle" font-family="'Monlam Uni OuChan2', 'Noto Sans Tibetan', sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" paint-order="stroke fill">སྐད་ཡིག</text>
-                        <text x="150" y="183" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111111">www.bodyig.one</text>
-                    </svg>
-                </div>
+                <img id="site-brand-logo" src="https://ai.tibet-corner.ch/bodyig_one_logo.png" alt="bodyig.one བོད་ཡིག་དྲ་བ།" class="w-14 h-14 shrink-0 rounded-full object-cover border border-amber-400/60 shadow-xs bg-slate-900">
                 <div class="min-w-0">
                     <h1 class="text-lg font-bold text-maroon leading-snug truncate" data-i18n="brand.title">བོད་ཡིག་དྲ་བ།</h1>
                     <p class="text-xs font-sans font-semibold text-saffron tracking-wide">bodyig.one</p>
@@ -527,26 +513,40 @@
             <section id="view-home" class="flex flex-col gap-4">
                 <!-- Hero Banner -->
                 <div class="bg-gradient-to-r from-maroon via-maroon-dark to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm border border-saffron/30 relative overflow-hidden">
-                    <div class="max-w-2xl">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-semibold mb-2" data-i18n="hero.badge">
-                            བོད་ཀྱི་སྐད་ཡིག་དང་དེང་རབས་འཕྲུལ་རིག
-                        </span>
-                        <h2 class="text-xl sm:text-2xl font-bold leading-snug text-white" data-i18n="hero.title">
-                            བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།
-                        </h2>
-                        <p class="text-sm text-amber-100/90 mt-2 leading-relaxed" data-i18n="hero.desc">
-                            དྲ་ཚིགས་འདིར་བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས་དང་། བོད་ཡིག་སློབ་སྦྱོང་རྩེད་རིགས། བོད་ཀྱི་རིག་གཞུང་དང་འབྲེལ་བའི་དྲ་ཐག་བཅས་རིན་མེད་ངང་བེད་སྤྱོད་གཏོང་ཐུབ།
-                        </p>
-                        <div class="mt-4 flex flex-wrap gap-2.5">
-                            <a href="https://bodyig.one/app/office.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition">
-                                <span data-i18n="hero.ctaPrimary">བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                            <button type="button" onclick="switchView('games')"
-                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20 transition" data-i18n="hero.ctaSecondary">
-                                རྩེད་རིགས་ཁག་ལ་གཟིགས།
-                            </button>
+                    <!-- Subtle decorative golden aura on the right -->
+                    <div class="pointer-events-none absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-amber-400/10 blur-2xl"></div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-5 relative z-10">
+                        <!-- Left: Welcome Text & Buttons -->
+                        <div class="max-w-xl flex-1 text-center sm:text-left">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-semibold mb-2" data-i18n="hero.badge">
+                                བོད་ཀྱི་སྐད་ཡིག་དང་དེང་རབས་འཕྲུལ་རིག
+                            </span>
+                            <h2 class="text-xl sm:text-2xl font-bold leading-snug text-white" data-i18n="hero.title">
+                                བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།
+                            </h2>
+                            <p class="text-sm text-amber-100/90 mt-2 leading-relaxed" data-i18n="hero.desc">
+                                དྲ་ཚིགས་འདིར་བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས་དང་། བོད་ཡིག་སློབ་སྦྱོང་རྩེད་རིགས། བོད་ཀྱི་རིག་གཞུང་དང་འབྲེལ་བའི་དྲ་ཐག་བཅས་རིན་མེད་ངང་བེད་སྤྱོད་གཏོང་ཐུབ།
+                            </p>
+                            <div class="mt-4 flex flex-wrap justify-center sm:justify-start gap-2.5">
+                                <a href="https://bodyig.one/app/office.html" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition">
+                                    <span data-i18n="hero.ctaPrimary">བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས་སྤྱོད་པ།</span>
+                                    <span>↗</span>
+                                </a>
+                                <button type="button" onclick="switchView('games')"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/20 transition" data-i18n="hero.ctaSecondary">
+                                    རྩེད་རིགས་ཁག་ལ་གཟིགས།
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right: Ornamental Logo Emblem -->
+                        <div class="shrink-0 flex items-center justify-center">
+                            <div class="relative p-1.5 rounded-full bg-gradient-to-tr from-amber-500/40 via-amber-300/20 to-white/15 shadow-lg ring-1 ring-amber-300/40">
+                                <img id="site-hero-logo" src="https://ai.tibet-corner.ch/bodyig_one_logo.png" alt="bodyig.one བོད་ཡིག་དྲ་བ།"
+                                    class="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover bg-slate-950 border-2 border-amber-300/70 shadow-md transition-transform duration-300 hover:scale-105">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1628,13 +1628,8 @@
          ===================================================================== -->
     <footer class="hidden lg:block bg-surface border-t border-borderwarm py-3 px-5 text-xs text-muted">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <svg viewBox="0 0 300 300" class="w-8 h-8 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="150" cy="150" r="146" fill="#FFFFFF" stroke="#111111" stroke-width="6" />
-                    <circle cx="150" cy="150" r="98" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
-                    <path d="M 55,193 L 86,144 L 103,124 L 116,96 L 125,103 L 146,66 L 165,98 L 174,89 L 194,126 L 210,144 L 245,193 Z"
-                          fill="#FFFFFF" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
-                </svg>
+            <div class="flex items-center gap-2">
+                <img id="site-footer-logo" src="https://ai.tibet-corner.ch/bodyig_one_logo.png" alt="bodyig.one" class="w-5 h-5 rounded-full object-cover border border-amber-400/50">
                 <span>© 2026 <strong class="font-sans text-maroon">bodyig.one</strong> — <span data-i18n="footer.rights">བོད་ཡིག་དྲ་བ། བདག་དབང་ཡོངས་རྫོགས་སྲུང་བརྩི་ཡོད།</span></span>
             </div>
             <span class="text-xs font-semibold text-maroon">པར་གཞི་ v༢ པ།</span>
@@ -1810,12 +1805,42 @@
             });
         }
 
+        // 3b. Site Logo Switcher (མཚོན་རྟགས་ ༡ དང་ ༢ བརྗེ་བསྒྱུར།)
+        function setSiteLogo(logoUrl, activeBtnId) {
+            const brandLogo = document.getElementById('site-brand-logo');
+            const heroLogo = document.getElementById('site-hero-logo');
+            const footerLogo = document.getElementById('site-footer-logo');
+            const faviconLink = document.querySelector('link[rel="icon"]');
+
+            if (brandLogo) brandLogo.src = logoUrl;
+            if (heroLogo) heroLogo.src = logoUrl;
+            if (footerLogo) footerLogo.src = logoUrl;
+            if (faviconLink) faviconLink.href = logoUrl;
+
+            ['logo-opt-1', 'logo-opt-2'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                if (id === activeBtnId) {
+                    btn.className = 'flex flex-col items-center gap-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 shadow-2xs transition';
+                } else {
+                    btn.className = 'flex flex-col items-center gap-1 py-1.5 px-2 rounded-lg text-[11px] font-medium text-blue-100 hover:text-white transition';
+                }
+            });
+
+            try {
+                localStorage.setItem('bodyig_selected_logo', JSON.stringify({ logoUrl, activeBtnId }));
+            } catch (e) {}
+        }
+
         // 4. Trilingual Translations (བོད་ཡིག / Deutsch / English)
         const translations = {
             bo: {
                 "toolbar.settingsBtn": "སྒྲིག་འགོད།",
                 "toolbar.themeDay": "ཉིན་མོ།",
                 "toolbar.themeNight": "མཚན་མོ།",
+                "toolbar.logoLabel": "དྲ་ཚིགས་མཚོན་རྟགས།",
+                "toolbar.logo1": "མཚོན་རྟགས་ ༡",
+                "toolbar.logo2": "མཚོན་རྟགས་ ༢",
                 "toolbar.fontLabel": "ཡིག་གཟུགས:",
                 "toolbar.sizeLabel": "ཡིག་ཚད་ཆེ་ཆུང་།",
                 "toolbar.sizeSm": "ཆུང་།",
@@ -1989,6 +2014,9 @@
                 "toolbar.settingsBtn": "Einstellungen",
                 "toolbar.themeDay": "Tag",
                 "toolbar.themeNight": "Nacht",
+                "toolbar.logoLabel": "Website-Logo:",
+                "toolbar.logo1": "Logo 1",
+                "toolbar.logo2": "Logo 2",
                 "toolbar.fontLabel": "Schriftart:",
                 "toolbar.sizeLabel": "Schriftgröße:",
                 "toolbar.sizeSm": "Klein",
@@ -2162,6 +2190,9 @@
                 "toolbar.settingsBtn": "Settings",
                 "toolbar.themeDay": "Day",
                 "toolbar.themeNight": "Night",
+                "toolbar.logoLabel": "Website Logo:",
+                "toolbar.logo1": "Logo 1",
+                "toolbar.logo2": "Logo 2",
                 "toolbar.fontLabel": "Font:",
                 "toolbar.sizeLabel": "Text Size:",
                 "toolbar.sizeSm": "Small",
@@ -2939,6 +2970,12 @@
         }, 60 * 1000);
 
         // Initialize on load
+        try {
+            const savedLogo = JSON.parse(localStorage.getItem('bodyig_selected_logo') || 'null');
+            if (savedLogo && savedLogo.logoUrl && savedLogo.activeBtnId) {
+                setSiteLogo(savedLogo.logoUrl, savedLogo.activeBtnId);
+            }
+        } catch (e) {}
         renderTopTodayDate();
         renderTibetanCalendar();
         renderVisitorStats();
