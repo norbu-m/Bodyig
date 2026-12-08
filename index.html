@@ -194,6 +194,55 @@
 <body class="min-h-screen flex flex-col bg-paper text-ink antialiased selection:bg-maroon selection:text-white">
 
     <!-- =====================================================================
+         FULL-SCREEN WELCOME SPLASH OVERLAY (Dismisses on Tap / Click)
+         ===================================================================== -->
+    <div id="welcome-splash-overlay"
+         onclick="dismissWelcomeSplash()"
+         ontouchstart="dismissWelcomeSplash()"
+         role="dialog"
+         aria-modal="true"
+         aria-label="བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།"
+         class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-sm cursor-pointer select-none transition-opacity duration-500 opacity-100 p-4">
+
+        <!-- Large Animated GIF Background -->
+        <img src="https://ai.tibet-corner.ch/Gemini_Generated_Gif_ljzwixljzwixljzw.gif"
+             alt="བོད་ཡིག་དྲ་བའི་དགའ་བསུའི་འགུལ་རིས།"
+             onerror="this.style.display='none'"
+             class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-75">
+
+        <!-- Soft Dark Scrim for Clear Text Contrast -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-maroon-dark/55 to-slate-950/75"></div>
+
+        <!-- Centered Grand Welcome Greeting -->
+        <div class="relative z-10 max-w-2xl w-full text-center flex flex-col items-center gap-4 px-5 py-8 rounded-3xl bg-slate-950/55 border border-amber-300/35 shadow-2xl backdrop-blur-md">
+            <img id="splash-brand-logo"
+                 src="https://ai.tibet-corner.ch/bodyig_one_logo.png"
+                 alt="bodyig.one"
+                 class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-amber-300 shadow-lg bg-slate-900">
+
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40 text-xs sm:text-sm font-bold tracking-wide"
+                  data-i18n="splash.badge">
+                ༄༅། །བོད་ཡིག་དྲ་བ། · bodyig.one
+            </span>
+
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold text-amber-200 leading-tight drop-shadow-md"
+                data-i18n="splash.title">
+                བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།
+            </h1>
+
+            <p class="text-sm sm:text-base text-amber-50/95 max-w-lg leading-relaxed"
+               data-i18n="splash.subtitle">
+                བོད་ཀྱི་སྐད་ཡིག་དང་མཉེན་ཆས། སློབ་སྦྱོང་རྩེད་རིགས་བཅས་ཀྱི་སྟེགས་བུར་ཕེབས་པར་དགའ་བསུ་ཞུ།
+            </p>
+
+            <div class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md animate-pulse">
+                <span>👆</span>
+                <span data-i18n="splash.tapHint">དྲ་ངོས་འདིར་ཐུག་ཙམ་བྱས་ན་ཡལ་ནས་ནང་དོན་ལ་འཛུལ་ཐུབ།</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
          TOP UTILITY BAR (Sticky Top: Combined Language + Date + Day/Night + Settings)
          ===================================================================== -->
     <header class="sticky top-0 z-50 glossy-navy-bar text-white px-3 sm:px-5 py-2">
@@ -1815,11 +1864,13 @@
         function setSiteLogo(logoUrl, activeBtnId) {
             const brandLogo = document.getElementById('site-brand-logo');
             const heroLogo = document.getElementById('site-hero-logo');
+            const splashLogo = document.getElementById('splash-brand-logo');
             const footerLogo = document.getElementById('site-footer-logo');
             const faviconLink = document.querySelector('link[rel="icon"]');
 
             if (brandLogo) brandLogo.src = logoUrl;
             if (heroLogo) heroLogo.src = logoUrl;
+            if (splashLogo) splashLogo.src = logoUrl;
             if (footerLogo) footerLogo.src = logoUrl;
             if (faviconLink) faviconLink.href = logoUrl;
 
@@ -1841,6 +1892,10 @@
         // 4. Trilingual Translations (བོད་ཡིག / Deutsch / English)
         const translations = {
             bo: {
+                "splash.badge": "༄༅། །བོད་ཡིག་དྲ་བ། · bodyig.one",
+                "splash.title": "བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།",
+                "splash.subtitle": "བོད་ཀྱི་སྐད་ཡིག་དང་མཉེན་ཆས། སློབ་སྦྱོང་རྩེད་རིགས་བཅས་ཀྱི་སྟེགས་བུར་ཕེབས་པར་དགའ་བསུ་ཞུ།",
+                "splash.tapHint": "དྲ་ངོས་འདིར་ཐུག་ཙམ་བྱས་ན་ཡལ་ནས་ནང་དོན་ལ་འཛུལ་ཐུབ།",
                 "toolbar.settingsBtn": "སྒྲིག་འགོད།",
                 "toolbar.themeDay": "ཉིན་མོ།",
                 "toolbar.themeNight": "མཚན་མོ།",
@@ -2017,6 +2072,10 @@
                 "stats.yourLocationLabel": "ཁྱེད་ཀྱི་ས་གནས།"
             },
             de: {
+                "splash.badge": "༄༅། །བོད་ཡིག་དྲ་བ། · bodyig.one",
+                "splash.title": "Herzlich willkommen bei bodyig.one",
+                "splash.subtitle": "Plattform für tibetische Sprache, Software-Werkzeuge und Lernspiele.",
+                "splash.tapHint": "Zum Schließen und Fortfahren einfach kurz berühren oder klicken.",
                 "toolbar.settingsBtn": "Einstellungen",
                 "toolbar.themeDay": "Tag",
                 "toolbar.themeNight": "Nacht",
@@ -2193,6 +2252,10 @@
                 "stats.yourLocationLabel": "Ihr Standort:"
             },
             en: {
+                "splash.badge": "༄༅། །བོད་ཡིག་དྲ་བ། · bodyig.one",
+                "splash.title": "Welcome to bodyig.one",
+                "splash.subtitle": "Tibetan language tools, office apps, and interactive learning games.",
+                "splash.tapHint": "Tap or click anywhere to fade out and enter the portal.",
                 "toolbar.settingsBtn": "Settings",
                 "toolbar.themeDay": "Day",
                 "toolbar.themeNight": "Night",
@@ -2974,6 +3037,28 @@
             renderVisitorStats();
             renderTopTodayDate();
         }, 60 * 1000);
+
+        // Welcome Splash Dismiss on Tap / Click / Key
+        let splashDismissed = false;
+        function dismissWelcomeSplash() {
+            if (splashDismissed) return;
+            splashDismissed = true;
+            const overlay = document.getElementById('welcome-splash-overlay');
+            if (!overlay) return;
+            overlay.classList.remove('opacity-100');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                if (overlay && overlay.parentNode) {
+                    overlay.remove();
+                }
+            }, 520);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!splashDismissed && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
+                dismissWelcomeSplash();
+            }
+        });
 
         // Initialize on load
         try {
