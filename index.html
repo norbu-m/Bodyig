@@ -202,40 +202,37 @@
          role="dialog"
          aria-modal="true"
          aria-label="བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།"
-         class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-sm cursor-pointer select-none transition-opacity duration-500 opacity-100 p-4">
+         class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950 cursor-pointer select-none transition-opacity duration-500 opacity-100 p-4">
 
-        <!-- Large Animated GIF Background -->
+        <!-- Large Full-Clarity Animated GIF Background -->
         <img src="https://ai.tibet-corner.ch/Gemini_Generated_Gif_ljzwixljzwixljzw.gif"
              alt="བོད་ཡིག་དྲ་བའི་དགའ་བསུའི་འགུལ་རིས།"
              onerror="this.style.display='none'"
-             class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-75">
+             class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-100">
 
-        <!-- Soft Dark Scrim for Clear Text Contrast -->
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-maroon-dark/55 to-slate-950/75"></div>
-
-        <!-- Centered Grand Welcome Greeting -->
-        <div class="relative z-10 max-w-2xl w-full text-center flex flex-col items-center gap-4 px-5 py-8 rounded-3xl bg-slate-950/55 border border-amber-300/35 shadow-2xl backdrop-blur-md">
+        <!-- Fully Transparent Container: Only Logo & Welcome Text Visible -->
+        <div class="relative z-10 max-w-2xl w-full text-center flex flex-col items-center gap-4 px-5 py-8 bg-transparent">
             <img id="splash-brand-logo"
                  src="https://ai.tibet-corner.ch/bodyig_one_logo.png"
                  alt="bodyig.one"
-                 class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-amber-300 shadow-lg bg-slate-900">
+                 class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-amber-300 shadow-2xl bg-slate-900">
 
-            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40 text-xs sm:text-sm font-bold tracking-wide"
+            <span class="inline-block px-3.5 py-1 text-amber-200 text-xs sm:text-sm font-bold tracking-wide [text-shadow:_0_2px_10px_rgb(0_0_0_/_95%)]"
                   data-i18n="splash.badge">
                 ༄༅། །བོད་ཡིག་དྲ་བ། · bodyig.one
             </span>
 
-            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold text-amber-200 leading-tight drop-shadow-md"
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold text-amber-200 leading-tight [text-shadow:_0_3px_14px_rgb(0_0_0_/_98%)]"
                 data-i18n="splash.title">
                 བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།
             </h1>
 
-            <p class="text-sm sm:text-base text-amber-50/95 max-w-lg leading-relaxed"
+            <p class="text-sm sm:text-base text-white max-w-lg leading-relaxed font-semibold [text-shadow:_0_2px_10px_rgb(0_0_0_/_98%)]"
                data-i18n="splash.subtitle">
                 བོད་ཀྱི་སྐད་ཡིག་དང་མཉེན་ཆས། སློབ་སྦྱོང་རྩེད་རིགས་བཅས་ཀྱི་སྟེགས་བུར་ཕེབས་པར་དགའ་བསུ་ཞུ།
             </p>
 
-            <div class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md animate-pulse">
+            <div class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg animate-pulse">
                 <span>👆</span>
                 <span data-i18n="splash.tapHint">དྲ་ངོས་འདིར་ཐུག་ཙམ་བྱས་ན་ཡལ་ནས་ནང་དོན་ལ་འཛུལ་ཐུབ།</span>
             </div>
