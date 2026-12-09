@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="de" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Sushi Mania SA — Verderb / Produkte Tracker</title>
+
+  <!-- Google Fonts: Inter & Noto Sans Tibetan for crisp multilingual rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tibetan:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF & AutoTable for reliable 1-page A4 PDF generation on mobile & desktop -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Tibetan', 'sans-serif'],
+            tibetan: ['Noto Sans Tibetan', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Tibetan', sans-serif;
+    }
+
+    /* Hide number input spinners for clean mobile/desktop sheet entry */
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+
+    /* Sticky table headers and product columns */
+    .table-container {
+      overflow: auto;
+      max-height: calc(100vh - 235px);
+      min-height: 360px;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    thead tr:nth-child(2) th {
+      top: 34px;
+      z-index: 20;
+    }
+    .sticky-col-idx {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+    }
+    .sticky-col-name {
+      position: sticky;
+      left: 34px;
+      z-index: 15;
+    }
+    thead .sticky-col-idx,
+    thead .sticky-col-name {
+      z-index: 30;
+    }
+    tfoot td {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+    }
+    tfoot .sticky-col-idx,
+    tfoot .sticky-col-name {
+      z-index: 30;
+    }
+
+    /* Subtle right border shadow on sticky product name column */
+    .sticky-shadow {
+      box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+    .dark .sticky-shadow {
+      box-shadow: 3px 0 8px -2px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Print Styling: Clean 1-Page A4 Kitchen Clipboard Sheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 5mm;
+      }
+      html, body {
+        width: 200mm !important;
+        height: 287mm !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 7pt !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+        margin-bottom: 2mm !important;
+        padding-bottom: 1mm !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .table-container {
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        font-size: 6.2pt !important;
+        line-height: 1.05 !important;
+      }
+      th, td {
+        border: 0.5pt solid #222 !important;
+        padding: 0.7mm 0.8mm !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        position: static !important;
+        height: auto !important;
+      }
+      .cat-row td {
+        background: #e5e7eb !important;
+        font-weight: 700 !important;
+        padding: 0.8mm 1mm !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .ver-cell-print {
+        color: #b91c1c !important;
+        font-weight: 600 !important;
+      }
+      input.cell-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 2.8mm !important;
+        text-align: center !important;
+        font-size: 6.2pt !important;
+        line-height: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
+      <span id="toast-icon" class="text-emerald-400">✓</span>
+      <span id="toast-msg">Gespeichert</span>
+    </div>
+  </div>
+
+  <!-- Print Header (Visible only when printing) -->
+  <div class="hidden print-only mb-2 border-b-2 border-black pb-2">
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-lg font-extrabold tracking-tight uppercase">Sushi Mania SA — SUSHI BAR</h1>
+        <p id="print-subtitle" class="text-xs font-bold">Verderb / Produkte von Drachen Center</p>
+      </div>
+      <div class="text-right">
+        <p id="print-kw" class="text-sm font-extrabold">KW: 50 / 2026</p>
+        <p id="print-dates" class="text-xs">07.12.2026 – 13.12.2026</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header & Controls -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 shadow-sm no-print">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5">
+      <!-- Row 1: Brand, Language Switcher, Theme Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-rose-700 flex items-center justify-center text-white font-black text-base shadow-sm shrink-0">
+            🍣
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Sushi Mania SA
+              </h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-700 dark:bg-red-950/80 dark:text-red-300 border border-red-200 dark:border-red-800/60">
+                Basel
+              </span>
+            </div>
+            <p id="ui-subtitle" class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              Verderb / Produkte Tracker
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Language Flags + Dark Mode + Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Language Switcher -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Language">
+            <button onclick="setLang('de')" id="lang-de" class="lang-btn px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all" title="Deutsch">
+              <span>🇨🇭</span><span class="hidden md:inline">DE</span>
+            </button>
+            <button onclick="setLang('en')" id="lang-en" class="lang-btn px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all" title="English">
+              <span>🇬🇧</span><span class="hidden md:inline">EN</span>
+            </button>
+            <button onclick="setLang('bo')" id="lang-bo" class="lang-btn px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all font-tibetan" title="བོད་ཡིག (Tibetan)">
+              <svg class="w-4 h-3 rounded-[2px] shrink-0 shadow-2xs" viewBox="0 0 36 24" aria-hidden="true">
+                <rect width="36" height="24" fill="#003893"/>
+                <polygon points="18,12 0,0 7,0" fill="#CE1126"/>
+                <polygon points="18,12 14,0 22,0" fill="#CE1126"/>
+                <polygon points="18,12 29,0 36,0" fill="#CE1126"/>
+                <polygon points="18,12 36,6 36,14" fill="#CE1126"/>
+                <polygon points="18,12 0,6 0,14" fill="#CE1126"/>
+                <polygon points="18,14 0,24 36,24" fill="#FFFFFF"/>
+                <circle cx="18" cy="11" r="4.2" fill="#FCD116"/>
+                <circle cx="18" cy="14" r="2.2" fill="#CE1126"/>
+                <rect x="0" y="0" width="36" height="1.5" fill="#FCD116"/>
+                <rect x="0" y="22.5" width="36" height="1.5" fill="#FCD116"/>
+                <rect x="0" y="0" width="1.5" height="24" fill="#FCD116"/>
+              </svg>
+              <span class="text-[11px] sm:text-xs">བོད་ཡིག</span>
+            </button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button onclick="toggleTheme()" id="theme-btn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition-colors" title="Theme wechseln">
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Location Tabs + KW & Year Selector -->
+      <div class="mt-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+        <!-- Location Tabs -->
+        <div class="grid grid-cols-3 sm:inline-flex rounded-xl bg-slate-100 dark:bg-slate-800/90 p-1 border border-slate-200 dark:border-slate-700/80 gap-1">
+          <button onclick="selectLocation('dreispitz')" id="tab-dreispitz" class="loc-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-center truncate">
+            📍 Dreispitz
+          </button>
+          <button onclick="selectLocation('drachen')" id="tab-drachen" class="loc-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-center truncate">
+            🐉 Drachen Center
+          </button>
+          <button onclick="selectLocation('sbb')" id="tab-sbb" class="loc-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-center truncate">
+            🚆 SBB
+          </button>
+        </div>
+
+        <!-- Calendar Week (KW) & Date Range Controls -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+          <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700">
+            <button onclick="stepKW(-1)" class="p-1 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs" title="Vorherige Woche">◀</button>
+            <label for="kw-select" class="text-xs font-bold text-slate-600 dark:text-slate-300">KW</label>
+            <select id="kw-select" onchange="onKWChange()" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-0.5 text-xs sm:text-sm font-extrabold text-red-600 dark:text-red-400 focus:outline-none">
+            </select>
+            <select id="year-select" onchange="onKWChange()" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-1.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none">
+              <option value="2025">2025</option>
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+            </select>
+            <button onclick="stepKW(1)" class="p-1 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs" title="Nächste Woche">▶</button>
+          </div>
+
+          <!-- Week Date Span Badge -->
+          <div id="week-span-badge" class="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
+            07.12 – 13.12.2026
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Mobile Day Focus Pills + Search + Action Buttons -->
+      <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <!-- Day Focus Selector (All Days vs Single Day Mo-So) -->
+        <div class="flex items-center gap-1 overflow-x-auto pb-0.5 max-w-full" id="day-focus-bar">
+          <button onclick="setDayFocus('all')" id="focus-all" class="day-pill px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 transition-all">
+            Mo–So
+          </button>
+          <button onclick="setDayFocus(0)" id="focus-0" class="day-pill px-2 py-1 rounded-lg text-xs font-semibold shrink-0 transition-all">Mo</button>
+          <button onclick="setDayFocus(1)" id="focus-1" class="day-pill px-2 py-1 rounded-lg text-xs font-semibold shrink-0 transition-all">Di</button>
+          <button onclick="setDayFocus(2)" id="focus-2" class="day-pill px-2 py-1 rounded-lg text-xs font-semibold shrink-0 transition-all">Mi</button>
+          <button onclick="setDayFocus(3)" id="focus-3" class="day-pill px-2 py-1 rounded-lg text-xs font-semibold shrink-0 transition-all">Do</button>
+          <button onclick="setDayFocus(4)" id="focus-4" class="day-pill px-2 py-1 rounded-lg text-xs font-semibold shrink-0 transition-all">Fr</button>
+          <button onclick="setDayFocus(5)" id="focus-5" class="day-pill px-2 py-1 rounded-lg text-xs font-semibold shrink-0 transition-all">Sa</button>
+          <button onclick="setDayFocus(6)" id="focus-6" class="day-pill px-2 py-1 rounded-lg text-xs font-semibold shrink-0 transition-all">So</button>
+        </div>
+
+        <!-- Search & Toolbar Actions -->
+        <div class="flex flex-wrap items-center gap-1.5 ml-auto">
+          <div class="relative">
+            <input type="text" id="search-input" oninput="renderTable()" placeholder="Produkt suchen..." class="w-36 sm:w-44 pl-7 pr-2 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500" />
+            <span class="absolute left-2 top-1.5 text-slate-400 text-xs">🔍</span>
+          </div>
+
+          <button onclick="openAddModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition-colors">
+            <span>+</span><span id="btn-add-label">Produkt</span>
+          </button>
+
+          <button onclick="copyWhatsAppSummary()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition-colors" title="WhatsApp Zusammenfassung kopieren">
+            <span>📋</span><span class="hidden sm:inline" id="btn-wa-label">WhatsApp</span>
+          </button>
+
+          <button onclick="exportCSV()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition-colors" title="Als CSV herunterladen">
+            <span>⬇️</span><span class="hidden sm:inline">CSV</span>
+          </button>
+
+          <button onclick="generateSinglePageA4PDF()" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition-colors" title="1 Seite A4 PDF herunterladen">
+            <span>📄</span><span id="btn-print-label">PDF (1 A4)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-2 sm:px-6 py-3 flex flex-col gap-3">
+
+    <!-- KPI Summary Strip & Data Utilities -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 no-print">
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div>
+          <p id="kpi-pro-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Produkte (Pro.)</p>
+          <p id="kpi-pro-val" class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm font-bold">📦</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div>
+          <p id="kpi-ver-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Verderb (Ver.)</p>
+          <p id="kpi-ver-val" class="text-lg sm:text-xl font-extrabold text-rose-600 dark:text-rose-400">0</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm font-bold">🗑️</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div>
+          <p id="kpi-rate-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Verlust-Quote</p>
+          <p id="kpi-rate-val" class="text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400">0.0%</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm font-bold">📊</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-center gap-1">
+        <div class="flex items-center justify-between gap-1">
+          <button onclick="loadSampleKW50()" class="flex-1 px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/80 dark:hover:bg-amber-900 text-amber-900 dark:text-amber-200 text-[11px] font-bold transition-colors truncate" id="btn-sample">
+            📥 KW 50 Daten
+          </button>
+          <button onclick="confirmClearWeek()" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 dark:bg-slate-800 dark:hover:bg-rose-950 text-slate-600 hover:text-rose-700 dark:text-slate-300 text-[11px] font-bold transition-colors" id="btn-clear">
+            🧹 Leeren
+          </button>
+        </div>
+        <p id="autosave-status" class="text-[10px] text-slate-400 text-center truncate">✓ Lokal gespeichert</p>
+      </div>
+    </div>
+
+    <!-- Main Data Entry Sheet Table -->
+    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex-1 flex flex-col overflow-hidden">
+      <div class="table-container" id="table-scroll-wrapper">
+        <table class="w-full border-collapse text-xs sm:text-sm select-none" id="tracker-table">
+          <thead id="table-head">
+            <!-- Dynamically populated -->
+          </thead>
+          <tbody id="table-body" class="divide-y divide-slate-200 dark:divide-slate-800">
+            <!-- Dynamically populated -->
+          </tbody>
+          <tfoot id="table-foot">
+            <!-- Dynamically populated -->
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 id="modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">Neues Produkt hinzufügen</h3>
+        <button onclick="closeProductModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <form onsubmit="saveNewProduct(event)" class="mt-4 space-y-3">
+        <div>
+          <label id="lbl-prod-cat" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Kategorie</label>
+          <select id="modal-cat-select" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500"></select>
+        </div>
+        <div>
+          <label id="lbl-prod-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Produktname</label>
+          <input type="text" id="modal-prod-name" required placeholder="z.B. Sushi Osaka" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeProductModal()" id="btn-modal-cancel" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">Abbrechen</button>
+          <button type="submit" id="btn-modal-save" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Replaces window.confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <h3 id="confirm-title" class="text-base font-extrabold text-slate-900 dark:text-white">Woche leeren?</h3>
+      <p id="confirm-desc" class="mt-1.5 text-xs text-slate-600 dark:text-slate-400">Möchten Sie wirklich alle Einträge für diesen Standort und diese Kalenderwoche löschen?</p>
+      <div class="flex items-center justify-end gap-2 mt-4">
+        <button onclick="closeConfirmModal()" id="btn-confirm-no" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">Abbrechen</button>
+        <button onclick="executeClearWeek()" id="btn-confirm-yes" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Ja, leeren</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MULTILINGUAL TRANSLATIONS (DE / EN / BO - Tibetan)
+    // =========================================================================
+    const I18N = {
+      de: {
+        subtitle: 'Verderb / Produkte Tracker',
+        allDays: 'Mo–So',
+        daysShort: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+        searchPlaceholder: 'Produkt suchen...',
+        addProduct: 'Produkt',
+        whatsapp: 'WhatsApp',
+        printPdf: 'PDF (1 A4)',
+        kpiPro: 'Produkte (Pro.)',
+        kpiVer: 'Verderb (Ver.)',
+        kpiRate: 'Verlust-Quote',
+        loadSample: '📥 KW 50 Daten',
+        clearWeek: '🧹 Leeren',
+        savedLocal: '✓ Lokal gespeichert',
+        productHeader: 'Produkte',
+        verHeader: 'Ver.',
+        proHeader: 'Pro.',
+        totalHeader: 'Total',
+        grandTotal: 'Total Tag / Woche',
+        modalAddTitle: 'Neues Produkt hinzufügen',
+        lblCat: 'Kategorie',
+        lblName: 'Produktname',
+        cancel: 'Abbrechen',
+        save: 'Speichern',
+        confirmTitle: 'Woche leeren?',
+        confirmDesc: 'Möchten Sie wirklich alle Einträge für diesen Standort und diese Kalenderwoche löschen?',
+        confirmYes: 'Ja, leeren',
+        toastAdded: 'Produkt hinzugefügt',
+        toastSample: 'KW 50 Beispieldaten geladen',
+        toastCleared: 'Woche geleert',
+        toastCopied: 'WhatsApp-Zusammenfassung kopiert!',
+        toastCsv: 'CSV heruntergeladen',
+        toastPdf: '1-Seiten A4 PDF heruntergeladen!'
+      },
+      en: {
+        subtitle: 'Daily Trash / Products Tracker',
+        allDays: 'Mon–Sun',
+        daysShort: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        searchPlaceholder: 'Search product...',
+        addProduct: 'Product',
+        whatsapp: 'WhatsApp',
+        printPdf: 'PDF (1 A4)',
+        kpiPro: 'Products (Pro.)',
+        kpiVer: 'Trash / Loss (Ver.)',
+        kpiRate: 'Waste Rate',
+        loadSample: '📥 KW 50 Data',
+        clearWeek: '🧹 Clear',
+        savedLocal: '✓ Saved locally',
+        productHeader: 'Products',
+        verHeader: 'Trash',
+        proHeader: 'Prod.',
+        totalHeader: 'Total',
+        grandTotal: 'Daily / Weekly Total',
+        modalAddTitle: 'Add New Product',
+        lblCat: 'Category',
+        lblName: 'Product Name',
+        cancel: 'Cancel',
+        save: 'Save',
+        confirmTitle: 'Clear week?',
+        confirmDesc: 'Do you really want to delete all entries for this location and calendar week?',
+        confirmYes: 'Yes, clear',
+        toastAdded: 'Product added',
+        toastSample: 'KW 50 sample data loaded',
+        toastCleared: 'Week cleared',
+        toastCopied: 'WhatsApp summary copied!',
+        toastCsv: 'CSV downloaded',
+        toastPdf: '1-Page A4 PDF downloaded!'
+      },
+      bo: {
+        subtitle: 'ཉིན་རེའི་འཕྲོ་བརླག་དང་ཐོན་རྫས་ཐོ་འགོད།',
+        allDays: 'གཟའ་ཟླ་–ཉི་མ།',
+        daysShort: ['ཟླ་བ།', 'མིག་དམར།', 'ལྷག་པ།', 'ཕུར་བུ།', 'པ་སངས།', 'སྤེན་པ།', 'ཉི་མ།'],
+        searchPlaceholder: 'ཐོན་རྫས་འཚོལ་བ...',
+        addProduct: 'ཐོན་རྫས་སྣོན་པ།',
+        whatsapp: 'WhatsApp',
+        printPdf: 'PDF (A4 ཤོག་གཅིག)',
+        kpiPro: 'ཐོན་རྫས། (Pro.)',
+        kpiVer: 'འཕྲོ་བརླག (Ver.)',
+        kpiRate: 'འཕྲོ་བརླག་བརྒྱ་ཆ།',
+        loadSample: '📥 KW 50 གཞི་གྲངས།',
+        clearWeek: '🧹 གཙང་སེལ།',
+        savedLocal: '✓ ཉར་ཚགས་བྱས་ཟིན།',
+        productHeader: 'ཐོན་རྫས།',
+        verHeader: 'འཕྲོ་བརླག',
+        proHeader: 'ཐོན་རྫས།',
+        totalHeader: 'བསྡོམས།',
+        grandTotal: 'ཉིན་རེ་དང་གཟའ་འཁོར་བསྡོམས།',
+        modalAddTitle: 'ཐོན་རྫས་གསར་པ་སྣོན་པ།',
+        lblCat: 'སྡེ་ཚན།',
+        lblName: 'ཐོན་རྫས་ཀྱི་མིང་།',
+        cancel: 'རྩིས་མེད།',
+        save: 'ཉར་ཚགས།',
+        confirmTitle: 'གཟའ་འཁོར་གཙང་སེལ་བྱེད་དམ།',
+        confirmDesc: 'ས་གནས་དང་གཟའ་འཁོར་འདིའི་ཐོ་འགོད་ཚང་མ་བསུབ་རྒྱུ་ཡིན་ནམ།',
+        confirmYes: 'ཡིན། གཙང་སེལ་བྱོས།',
+        toastAdded: 'ཐོན་རྫས་གསར་པ་བསྣན་ཟིན།',
+        toastSample: 'KW 50 དཔེ་མཚོན་གཞི་གྲངས་བླུགས་ཟིན།',
+        toastCleared: 'གཟའ་འཁོར་གཙང་སེལ་བྱས་ཟིན།',
+        toastCopied: 'WhatsApp བསྡོམས་ཐོ་འདྲ་བཤུས་བྱས་ཟིན།',
+        toastCsv: 'CSV ཕབ་ལེན་བྱས་ཟིན།',
+        toastPdf: 'A4 ཤོག་གཅིག་ཅན་གྱི་ PDF ཕབ་ལེན་བྱས་ཟིན།'
+      }
+    };
+
+    // =========================================================================
+    // 2. LOCATION PRODUCT CATALOGS (Updated per user instructions)
+    // =========================================================================
+    const DEFAULT_CATALOGS = {
+      drachen: [
+        // Sushi (1-18)
+        { id: 'dc_1', num: 1, cat: 'Sushi', name: 'Sushi Inzai' },
+        { id: 'dc_2', num: 2, cat: 'Sushi', name: 'Sushi Katori' },
+        { id: 'dc_3', num: 3, cat: 'Sushi', name: 'Sushi Sano' },
+        { id: 'dc_4', num: 4, cat: 'Sushi', name: 'Sushi Toyama' },
+        { id: 'dc_5', num: 5, cat: 'Sushi', name: 'Sushi Sakura' },
+        { id: 'dc_6', num: 6, cat: 'Sushi', name: 'Sushi Kyoto' },
+        { id: 'dc_7', num: 7, cat: 'Sushi', name: 'Sushi Tama' },
+        { id: 'dc_8', num: 8, cat: 'Sushi', name: 'Sushi Akita' },
+        { id: 'dc_9', num: 9, cat: 'Sushi', name: 'Sushi Aomori' },
+        { id: 'dc_4b', num: 10, cat: 'Sushi', name: 'Sushi Seto' },
+        { id: 'dc_10', num: 11, cat: 'Sushi', name: 'Sushi Kobe' },
+        { id: 'dc_11', num: 12, cat: 'Sushi', name: 'Sushi Seto Aburi' },
+        { id: 'dc_12', num: 13, cat: 'Sushi', name: 'Sushi Kasai' },
+        { id: 'dc_13', num: 14, cat: 'Sushi', name: 'Sushi Komaki' },
+        { id: 'dc_14', num: 15, cat: 'Sushi', name: 'Sushi Yatomi' },
+        { id: 'dc_15', num: 16, cat: 'Sushi', name: 'Sushi Yokohama' },
+        { id: 'dc_16', num: 17, cat: 'Sushi', name: 'Sushi Nara' },
+        { id: 'dc_17', num: 18, cat: 'Sushi', name: 'Sushi Amami' },
+        // Party Plate (19-22)
+        { id: 'dc_18', num: 19, cat: 'Party Plate', name: 'Sushi Asakura' },
+        { id: 'dc_19', num: 20, cat: 'Party Plate', name: 'Sushi Kamakura' },
+        { id: 'dc_20', num: 21, cat: 'Party Plate', name: 'Sushi Takayama' },
+        { id: 'dc_21', num: 22, cat: 'Party Plate', name: 'Sushi Wakkanai' },
+        // Salate (23-26)
+        { id: 'dc_26', num: 23, cat: 'Salate', name: 'Pulled Beef' },
+        { id: 'dc_27', num: 24, cat: 'Salate', name: 'Smoked Salmon Salad' },
+        { id: 'dc_28', num: 25, cat: 'Salate', name: 'Sashimi Salad' },
+        { id: 'dc_29', num: 26, cat: 'Salate', name: 'Chicken Quinoa Salad' },
+        // Poke (27-33)
+        { id: 'dc_30', num: 27, cat: 'Poke', name: 'Chirashi Salmon' },
+        { id: 'dc_31', num: 28, cat: 'Poke', name: 'Poke Sushi Rice Bowl' },
+        { id: 'dc_32', num: 29, cat: 'Poke', name: 'Poke Bowl Shrimp' },
+        { id: 'dc_33', num: 30, cat: 'Poke', name: 'Poke Bowl Zuke Don' },
+        { id: 'dc_34', num: 31, cat: 'Poke', name: 'Poke Bowl Yamakake' },
+        { id: 'dc_35', num: 32, cat: 'Poke', name: 'Poke Bowl Spicy Salmon' },
+        { id: 'dc_36', num: 33, cat: 'Poke', name: 'Poke Bowl Salmon Teriyaki' },
+        // Noodle (34-38)
+        { id: 'dc_37', num: 34, cat: 'Noodle', name: 'Chicken Curry Noodle' },
+        { id: 'dc_38', num: 35, cat: 'Noodle', name: 'Korean Chicken Japchae' },
+        { id: 'dc_39', num: 36, cat: 'Noodle', name: 'Korean Spicy Noodle' },
+        { id: 'dc_40', num: 37, cat: 'Noodle', name: 'Yakisoba Veg' },
+        { id: 'dc_41', num: 38, cat: 'Noodle', name: 'Yakisoba Chicken' },
+        // Desert (39-43)
+        { id: 'dc_42', num: 39, cat: 'Desert', name: 'DUO Mochi Mango Passion' },
+        { id: 'dc_43', num: 40, cat: 'Desert', name: 'DUO Mochi Matcha' },
+        { id: 'dc_44', num: 41, cat: 'Desert', name: 'DUO Mochi Chocolate' },
+        { id: 'dc_45', num: 42, cat: 'Desert', name: 'Dorayaki Choko' },
+        { id: 'dc_46', num: 43, cat: 'Desert', name: 'Dorayaki Strawberry' }
+      ],
+
+      sbb: [
+        // Sushi (1-13 — Sushi Seto moved up right after Sushi Yokohama)
+        { id: 'sbb_1', num: 1, cat: 'Sushi', name: 'Sushi Chiba' },
+        { id: 'sbb_2', num: 2, cat: 'Sushi', name: 'Sushi Narita' },
+        { id: 'sbb_3', num: 3, cat: 'Sushi', name: 'Sushi Nara' },
+        { id: 'sbb_4', num: 4, cat: 'Sushi', name: 'Sushi Tama' },
+        { id: 'sbb_5', num: 5, cat: 'Sushi', name: 'Sushi Akita' },
+        { id: 'sbb_6', num: 6, cat: 'Sushi', name: 'Sushi Yatomi' },
+        { id: 'sbb_7', num: 7, cat: 'Sushi', name: 'Sushi Sakai' },
+        { id: 'sbb_8', num: 8, cat: 'Sushi', name: 'Sushi Inzai' },
+        { id: 'sbb_9', num: 9, cat: 'Sushi', name: 'Sushi Kurume' },
+        { id: 'sbb_10', num: 10, cat: 'Sushi', name: 'Sushi Vutoyama' },
+        { id: 'sbb_11', num: 11, cat: 'Sushi', name: 'Sushi Kimitsu' },
+        { id: 'sbb_12', num: 12, cat: 'Sushi', name: 'Sushi Yokohama' },
+        { id: 'sbb_29', num: 13, cat: 'Sushi', name: 'Sushi Seto' },
+        // Sushi Push Pop (14-17)
+        { id: 'sbb_13', num: 14, cat: 'Sushi Push Pop', name: 'California Roll' },
+        { id: 'sbb_14', num: 15, cat: 'Sushi Push Pop', name: 'Spicy Salmon' },
+        { id: 'sbb_15', num: 16, cat: 'Sushi Push Pop', name: 'Veggie Maki' },
+        { id: 'sbb_16', num: 17, cat: 'Sushi Push Pop', name: 'Salmon Philadelphia' },
+        // Salade (18-19)
+        { id: 'sbb_17', num: 18, cat: 'Salade', name: 'Salade Pulled Beef' },
+        { id: 'sbb_18', num: 19, cat: 'Salade', name: 'Salade Smoked Salmon' },
+        // Asia Snack (20-23)
+        { id: 'sbb_19', num: 20, cat: 'Asia Snack', name: 'Poke Bowl Salmon' },
+        { id: 'sbb_20', num: 21, cat: 'Asia Snack', name: 'Poke Bowl Tuna' },
+        { id: 'sbb_21', num: 22, cat: 'Asia Snack', name: 'Poke Bowl Smoked Salmon' },
+        { id: 'sbb_22', num: 23, cat: 'Asia Snack', name: 'Poke Bowl Mix' },
+        // Asia Noodles (24-26)
+        { id: 'sbb_23', num: 24, cat: 'Asia Noodles', name: 'Korean Spicy Noodles' },
+        { id: 'sbb_24', num: 25, cat: 'Asia Noodles', name: 'Japchae Noodles' },
+        { id: 'sbb_25', num: 26, cat: 'Asia Noodles', name: 'Curry Noodles' },
+        // Summer Rolls (27-29)
+        { id: 'sbb_26', num: 27, cat: 'Summer Rolls', name: 'Rauchlachs' },
+        { id: 'sbb_27', num: 28, cat: 'Summer Rolls', name: 'Gemüse' },
+        { id: 'sbb_28', num: 29, cat: 'Summer Rolls', name: 'Crevetten' }
+      ],
+
+      dreispitz: [
+        // Sushi (1-18)
+        { id: 'dr_1', num: 1, cat: 'Sushi', name: 'Sushi Inzai' },
+        { id: 'dr_2', num: 2, cat: 'Sushi', name: 'Sushi Katori' },
+        { id: 'dr_3', num: 3, cat: 'Sushi', name: 'Sushi Sano' },
+        { id: 'dr_4', num: 4, cat: 'Sushi', name: 'Sushi Toyama' },
+        { id: 'dr_5', num: 5, cat: 'Sushi', name: 'Sushi Sakura' },
+        { id: 'dr_6', num: 6, cat: 'Sushi', name: 'Sushi Kyoto' },
+        { id: 'dr_7', num: 7, cat: 'Sushi', name: 'Sushi Tama' },
+        { id: 'dr_8', num: 8, cat: 'Sushi', name: 'Sushi Akita' },
+        { id: 'dr_9', num: 9, cat: 'Sushi', name: 'Sushi Aomori' },
+        { id: 'dr_4b', num: 10, cat: 'Sushi', name: 'Sushi Seto' },
+        { id: 'dr_10', num: 11, cat: 'Sushi', name: 'Sushi Kobe' },
+        { id: 'dr_11', num: 12, cat: 'Sushi', name: 'Sushi Seto Aburi' },
+        { id: 'dr_12', num: 13, cat: 'Sushi', name: 'Sushi Kasai' },
+        { id: 'dr_13', num: 14, cat: 'Sushi', name: 'Sushi Komaki' },
+        { id: 'dr_14', num: 15, cat: 'Sushi', name: 'Sushi Yatomi' },
+        { id: 'dr_15', num: 16, cat: 'Sushi', name: 'Sushi Yokohama' },
+        { id: 'dr_16', num: 17, cat: 'Sushi', name: 'Sushi Nara' },
+        { id: 'dr_17', num: 18, cat: 'Sushi', name: 'Sushi Amami' },
+        // Party Plate (19-22)
+        { id: 'dr_18', num: 19, cat: 'Party Plate', name: 'Sushi Asakura' },
+        { id: 'dr_19', num: 20, cat: 'Party Plate', name: 'Sushi Kamakura' },
+        { id: 'dr_20', num: 21, cat: 'Party Plate', name: 'Sushi Takayama' },
+        { id: 'dr_21', num: 22, cat: 'Party Plate', name: 'Sushi Wakkanai' },
+        // Salate (23-26)
+        { id: 'dr_26', num: 23, cat: 'Salate', name: 'Pulled Beef' },
+        { id: 'dr_27', num: 24, cat: 'Salate', name: 'Smoked Salmon Salad' },
+        { id: 'dr_28', num: 25, cat: 'Salate', name: 'Sashimi Salad' },
+        { id: 'dr_29', num: 26, cat: 'Salate', name: 'Chicken Quinoa Salad' },
+        // Poke (27-33)
+        { id: 'dr_30', num: 27, cat: 'Poke', name: 'Chirashi Salmon' },
+        { id: 'dr_31', num: 28, cat: 'Poke', name: 'Poke Sushi Rice Bowl' },
+        { id: 'dr_32', num: 29, cat: 'Poke', name: 'Poke Bowl Shrimp' },
+        { id: 'dr_33', num: 30, cat: 'Poke', name: 'Poke Bowl Zuke Don' },
+        { id: 'dr_34', num: 31, cat: 'Poke', name: 'Poke Bowl Yamakake' },
+        { id: 'dr_35', num: 32, cat: 'Poke', name: 'Poke Bowl Spicy Salmon' },
+        { id: 'dr_36', num: 33, cat: 'Poke', name: 'Poke Bowl Salmon Teriyaki' },
+        // Noodle (34-38)
+        { id: 'dr_37', num: 34, cat: 'Noodle', name: 'Chicken Curry Noodle' },
+        { id: 'dr_38', num: 35, cat: 'Noodle', name: 'Korean Chicken Japchae' },
+        { id: 'dr_39', num: 36, cat: 'Noodle', name: 'Korean Spicy Noodle' },
+        { id: 'dr_40', num: 37, cat: 'Noodle', name: 'Yakisoba Veg' },
+        { id: 'dr_41', num: 38, cat: 'Noodle', name: 'Yakisoba Chicken' },
+        // Desert (39-43)
+        { id: 'dr_42', num: 39, cat: 'Desert', name: 'DUO Mochi Mango Passion' },
+        { id: 'dr_43', num: 40, cat: 'Desert', name: 'DUO Mochi Matcha' },
+        { id: 'dr_44', num: 41, cat: 'Desert', name: 'DUO Mochi Chocolate' },
+        { id: 'dr_45', num: 42, cat: 'Desert', name: 'Dorayaki Choko' },
+        { id: 'dr_46', num: 43, cat: 'Desert', name: 'Dorayaki Strawberry' }
+      ]
+    };
+
+    // =========================================================================
+    // 3. SAMPLE DATA FROM UPLOADED KW 50 SHEETS (Drachen Center, SBB, Dreispitz)
+    // =========================================================================
+    // Data format: { [itemId]: { [dayIdx 0..6]: { v: number|'', p: number|'' } } }
+    const SAMPLE_KW50 = {
+      drachen: {
+        dc_2:  { 1: { p: 8 } },
+        dc_3:  { 2: { p: 4 } },
+        dc_4b: { 2: { p: 6 } },
+        dc_6:  { 0: { p: 6 }, 2: { p: 4 } },
+        dc_7:  { 0: { v: 1 }, 1: { p: 6 } },
+        dc_8:  { 0: { v: 2 }, 2: { v: 4, p: 8 } },
+        dc_9:  { 0: { p: 10 } },
+        dc_10: { 0: { v: 4, p: 6 }, 1: { p: 1 } },
+        dc_11: { 0: { p: 5 }, 1: { p: 1 } },
+        dc_12: { 1: { p: 4 } },
+        dc_15: { 0: { p: 8 }, 2: { v: 1, p: 8 } },
+        dc_16: { 0: { p: 10 }, 2: { v: 4, p: 6 } },
+        dc_17: { 1: { p: 4 }, 2: { p: 4 } },
+        dc_28: { 0: { p: 4 }, 2: { p: 1 } },
+        dc_31: { 0: { v: 4, p: 6 }, 1: { v: 5, p: 8 } },
+        dc_32: { 0: { p: 6 } },
+        dc_33: { 0: { v: 8 } },
+        dc_34: { 0: { v: 15, p: 10 }, 1: { v: 10, p: 15 }, 2: { v: 15, p: 15 } },
+        dc_35: { 0: { v: 12, p: 27 }, 1: { v: 10, p: 20 }, 2: { v: 22, p: 27 } },
+        dc_36: { 0: { v: 3 }, 1: { p: 7 } },
+        dc_40: { 0: { v: 4, p: 5 }, 1: { p: 2 }, 2: { v: 1, p: 2 } },
+        dc_41: { 1: { p: 4 }, 2: { p: 3 } },
+        dc_42: { 0: { v: 2, p: 3 } },
+        dc_43: { 0: { v: 2, p: 3 }, 1: { v: 1 } },
+        dc_44: { 0: { p: 2 }, 1: { p: 12 } },
+        dc_45: { 0: { v: 2, p: 4 }, 1: { p: 4 }, 2: { v: 3, p: 3 } },
+        dc_46: { 0: { v: 2, p: 4 } }
+      },
+      sbb: {
+        sbb_1:  { 0: { v: 1 }, 1: { v: 3, p: 8 }, 2: { p: 8 } },
+        sbb_2:  { 0: { v: 1, p: 8 }, 2: { v: 2, p: 8 } },
+        sbb_3:  { 0: { v: 14, p: 8 }, 1: { p: 4 }, 2: { v: 2, p: 8 } },
+        sbb_4:  { 0: { v: 1, p: 12 }, 1: { p: 6 }, 2: { v: 4 } },
+        sbb_5:  { 1: { v: 2, p: 8 }, 2: { p: 12 } },
+        sbb_6:  { 0: { v: 1, p: 8 }, 2: { p: 8 } },
+        sbb_7:  { 0: { v: 2, p: 8 }, 1: { p: 8 }, 2: { p: 8 } },
+        sbb_8:  { 1: { v: 2, p: 8 }, 2: { p: 8 } },
+        sbb_9:  { 0: { v: 6, p: 8 }, 2: { p: 8 } },
+        sbb_12: { 0: { p: 8 }, 2: { p: 12 } },
+        sbb_29: { 1: { p: 10 }, 2: { p: 12 } },
+        sbb_18: { 0: { v: 1, p: 8 }, 1: { p: 8 }, 2: { p: 8 } },
+        sbb_19: { 0: { p: 40 }, 1: { p: 35 }, 2: { v: 5, p: 30 } },
+        sbb_20: { 0: { v: 3, p: 16 }, 1: { v: 4, p: 16 }, 2: { v: 7, p: 15 } },
+        sbb_21: { 0: { v: 2, p: 20 }, 1: { v: 1, p: 16 }, 2: { p: 15 } },
+        sbb_22: { 0: { v: 11, p: 12 }, 1: { p: 20 }, 2: { v: 2, p: 15 } },
+        sbb_23: { 1: { p: 8 }, 2: { p: 8 } },
+        sbb_24: { 1: { p: 8 }, 2: { p: 8 } },
+        sbb_25: { 1: { p: 8 }, 2: { p: 8 } },
+        sbb_26: { 0: { v: 7 } },
+        sbb_27: { 0: { v: 5 } },
+        sbb_28: { 0: { v: 4 } }
+      },
+      dreispitz: {
+        dr_1:  { 0: { v: 1, p: 10 }, 1: { p: 12 }, 2: { v: 2, p: 10 } },
+        dr_4b: { 0: { p: 8 }, 1: { v: 1, p: 8 }, 2: { p: 10 } },
+        dr_16: { 0: { v: 2, p: 12 }, 1: { p: 10 }, 2: { v: 1, p: 12 } },
+        dr_35: { 0: { v: 4, p: 20 }, 1: { v: 3, p: 22 }, 2: { v: 2, p: 24 } },
+        dr_45: { 0: { v: 1, p: 4 }, 1: { p: 4 }, 2: { v: 1, p: 4 } },
+        dr_46: { 0: { v: 1, p: 4 }, 2: { p: 4 } }
+      }
+    };
+
+    // =========================================================================
+    // 4. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY_CATALOGS = 'sushi_mania_catalogs_v5';
+    const STORAGE_KEY_ENTRIES = 'sushi_mania_entries_v5';
+    const STORAGE_KEY_PREFS = 'sushi_mania_prefs_v5';
+
+    let state = {
+      location: 'drachen', // 'dreispitz' | 'drachen' | 'sbb'
+      kw: 50,
+      year: 2026,
+      lang: 'de',
+      dayFocus: 'all', // 'all' or 0..6
+      theme: 'light',
+      catalogs: {},
+      entries: {}
+    };
+
+    function loadState() {
+      // Load Preferences
+      try {
+        const savedPrefs = JSON.parse(localStorage.getItem(STORAGE_KEY_PREFS) || '{}');
+        if (savedPrefs.location) state.location = savedPrefs.location;
+        if (savedPrefs.kw) state.kw = savedPrefs.kw;
+        if (savedPrefs.year) state.year = savedPrefs.year;
+        if (savedPrefs.lang) state.lang = savedPrefs.lang;
+        if (savedPrefs.theme) state.theme = savedPrefs.theme;
+      } catch (e) { console.warn('Prefs load fallback', e); }
+
+      // Load Catalogs
+      try {
+        const savedCats = JSON.parse(localStorage.getItem(STORAGE_KEY_CATALOGS) || 'null');
+        state.catalogs = savedCats || JSON.parse(JSON.stringify(DEFAULT_CATALOGS));
+      } catch (e) {
+        state.catalogs = JSON.parse(JSON.stringify(DEFAULT_CATALOGS));
+      }
+
+      // Load Entries (Start completely clear by default)
+      try {
+        const savedEntries = JSON.parse(localStorage.getItem(STORAGE_KEY_ENTRIES) || 'null');
+        state.entries = savedEntries || {};
+      } catch (e) {
+        state.entries = {};
+      }
+    }
+
+    function savePrefs() {
+      localStorage.setItem(STORAGE_KEY_PREFS, JSON.stringify({
+        location: state.location,
+        kw: state.kw,
+        year: state.year,
+        lang: state.lang,
+        theme: state.theme
+      }));
+    }
+
+    function saveCatalogs() {
+      localStorage.setItem(STORAGE_KEY_CATALOGS, JSON.stringify(state.catalogs));
+    }
+
+    function saveEntries() {
+      localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(state.entries));
+      const statusEl = document.getElementById('autosave-status');
+      if (statusEl) {
+        statusEl.textContent = I18N[state.lang].savedLocal;
+      }
+    }
+
+    function getSheetKey() {
+      return `${state.location}_${state.year}_${state.kw}`;
+    }
+
+    function getCurrentSheetData() {
+      const key = getSheetKey();
+      if (!state.entries[key]) {
+        state.entries[key] = {};
+      }
+      return state.entries[key];
+    }
+
+    // =========================================================================
+    // 5. ISO CALENDAR WEEK DATE CALCULATIONS (Mo -> So)
+    // =========================================================================
+    function getDatesOfISOWeek(kw, year) {
+      // ISO 8601: Week 1 is the week with the first Thursday of the year
+      const jan4 = new Date(year, 0, 4);
+      const dayOfWeek = jan4.getDay() || 7; // 1 (Mon) to 7 (Sun)
+      const mondayWeek1 = new Date(jan4);
+      mondayWeek1.setDate(jan4.getDate() - dayOfWeek + 1);
+
+      const targetMonday = new Date(mondayWeek1);
+      targetMonday.setDate(mondayWeek1.getDate() + (kw - 1) * 7);
+
+      const dates = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(targetMonday);
+        d.setDate(targetMonday.getDate() + i);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        dates.push({
+          dateObj: d,
+          shortStr: `${dd}.${mm}`,
+          fullStr: `${dd}.${mm}.${d.getFullYear()}`
+        });
+      }
+      return dates;
+    }
+
+    function populateKWDropdown() {
+      const sel = document.getElementById('kw-select');
+      sel.innerHTML = '';
+      for (let w = 1; w <= 53; w++) {
+        const opt = document.createElement('option');
+        opt.value = w;
+        opt.textContent = String(w).padStart(2, '0');
+        if (w === Number(state.kw)) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      document.getElementById('year-select').value = String(state.year);
+    }
+
+    function onKWChange() {
+      state.kw = parseInt(document.getElementById('kw-select').value, 10);
+      state.year = parseInt(document.getElementById('year-select').value, 10);
+      savePrefs();
+      updateDateDisplays();
+      renderTable();
+    }
+
+    function stepKW(delta) {
+      let nextKW = state.kw + delta;
+      let nextYear = state.year;
+      if (nextKW < 1) {
+        nextYear -= 1;
+        nextKW = 52;
+      } else if (nextKW > 52) {
+        nextYear += 1;
+        nextKW = 1;
+      }
+      state.kw = nextKW;
+      state.year = nextYear;
+      document.getElementById('kw-select').value = String(state.kw);
+      document.getElementById('year-select').value = String(state.year);
+      savePrefs();
+      updateDateDisplays();
+      renderTable();
+    }
+
+    function updateDateDisplays() {
+      const dates = getDatesOfISOWeek(state.kw, state.year);
+      const t = I18N[state.lang];
+      document.getElementById('week-span-badge').textContent = `${dates[0].shortStr} – ${dates[6].fullStr}`;
+
+      // Update day focus pills with dates
+      for (let i = 0; i < 7; i++) {
+        const pill = document.getElementById(`focus-${i}`);
+        if (pill) {
+          pill.textContent = `${t.daysShort[i]} ${dates[i].shortStr}`;
+        }
+      }
+
+      // Update Print Header
+      const locTitles = {
+        dreispitz: 'Dreispitz',
+        drachen: 'Drachen Center',
+        sbb: 'Migros Basel SBB'
+      };
+      document.getElementById('print-subtitle').textContent = `Verderb / Produkte von ${locTitles[state.location]}`;
+      document.getElementById('print-kw').textContent = `KW: ${state.kw} / ${state.year}`;
+      document.getElementById('print-dates').textContent = `${dates[0].fullStr} – ${dates[6].fullStr}`;
+    }
+
+    // =========================================================================
+    // 6. UI CONTROLS: LOCATION, LANGUAGE, THEME, DAY FOCUS
+    // =========================================================================
+    function selectLocation(loc) {
+      state.location = loc;
+      savePrefs();
+      updateActiveTabs();
+      updateDateDisplays();
+      renderTable();
+    }
+
+    function updateActiveTabs() {
+      ['dreispitz', 'drachen', 'sbb'].forEach(loc => {
+        const btn = document.getElementById(`tab-${loc}`);
+        if (loc === state.location) {
+          btn.className = 'loc-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-center truncate bg-red-600 text-white shadow-sm';
+        } else {
+          btn.className = 'loc-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-center truncate text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60';
+        }
+      });
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      savePrefs();
+      applyTranslations();
+      updateDateDisplays();
+      renderTable();
+    }
+
+    function applyTranslations() {
+      const t = I18N[state.lang];
+      document.getElementById('ui-subtitle').textContent = t.subtitle;
+      document.getElementById('focus-all').textContent = t.allDays;
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('btn-add-label').textContent = t.addProduct;
+      document.getElementById('btn-wa-label').textContent = t.whatsapp;
+      document.getElementById('btn-print-label').textContent = t.printPdf;
+      document.getElementById('kpi-pro-label').textContent = t.kpiPro;
+      document.getElementById('kpi-ver-label').textContent = t.kpiVer;
+      document.getElementById('kpi-rate-label').textContent = t.kpiRate;
+      document.getElementById('btn-sample').textContent = t.loadSample;
+      document.getElementById('btn-clear').textContent = t.clearWeek;
+      document.getElementById('autosave-status').textContent = t.savedLocal;
+      document.getElementById('modal-title').textContent = t.modalAddTitle;
+      document.getElementById('lbl-prod-cat').textContent = t.lblCat;
+      document.getElementById('lbl-prod-name').textContent = t.lblName;
+      document.getElementById('btn-modal-cancel').textContent = t.cancel;
+      document.getElementById('btn-modal-save').textContent = t.save;
+      document.getElementById('confirm-title').textContent = t.confirmTitle;
+      document.getElementById('confirm-desc').textContent = t.confirmDesc;
+      document.getElementById('btn-confirm-no').textContent = t.cancel;
+      document.getElementById('btn-confirm-yes').textContent = t.confirmYes;
+
+      // Highlight active language pill
+      ['de', 'en', 'bo'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === state.lang) {
+          btn.className = 'lang-btn px-2 py-1 rounded-lg text-xs font-bold flex items-center gap-1 transition-all bg-white dark:bg-slate-900 text-red-600 dark:text-red-400 shadow-xs';
+        } else {
+          btn.className = 'lang-btn px-2 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900';
+        }
+      });
+    }
+
+    function setDayFocus(focus) {
+      state.dayFocus = focus;
+      updateDayFocusPills();
+      renderTable();
+    }
+
+    function updateDayFocusPills() {
+      const allBtn = document.getElementById('focus-all');
+      if (state.dayFocus === 'all') {
+        allBtn.className = 'day-pill px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 transition-all bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 shadow-xs';
+      } else {
+        allBtn.className = 'day-pill px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0 transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      }
+
+      for (let i = 0; i < 7; i++) {
+        const pill = document.getElementById(`focus-${i}`);
+        if (state.dayFocus === i) {
+          pill.className = 'day-pill px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 transition-all bg-red-600 text-white shadow-xs';
+        } else {
+          pill.className = 'day-pill px-2 py-1 rounded-lg text-xs font-semibold shrink-0 transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        }
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      savePrefs();
+    }
+
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      if (state.theme === 'dark') {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+    }
+
+    // =========================================================================
+    // 7. TABLE RENDERING & REAL-TIME TOTAL CALCULATIONS
+    // =========================================================================
+    function getVisibleDays() {
+      if (state.dayFocus === 'all') return [0, 1, 2, 3, 4, 5, 6];
+      return [Number(state.dayFocus)];
+    }
+
+    function renderTable() {
+      const t = I18N[state.lang];
+      const dates = getDatesOfISOWeek(state.kw, state.year);
+      const visibleDays = getVisibleDays();
+      const catalog = state.catalogs[state.location] || [];
+      const sheetData = getCurrentSheetData();
+      const searchQuery = (document.getElementById('search-input').value || '').trim().toLowerCase();
+
+      // 1. Render Table Header (2 rows: Day + Date on row 1, Ver. / Pro. on row 2)
+      const thead = document.getElementById('table-head');
+      let headRow1 = `
+        <tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-b border-slate-300 dark:border-slate-700">
+          <th rowspan="2" class="sticky-col-idx bg-slate-100 dark:bg-slate-800 w-[34px] min-w-[34px] max-w-[34px] px-1 py-2 text-center font-bold text-[11px] border-r border-slate-200 dark:border-slate-700">#</th>
+          <th rowspan="2" class="sticky-col-name sticky-shadow bg-slate-100 dark:bg-slate-800 min-w-[145px] sm:min-w-[205px] px-2.5 py-2 text-left font-extrabold text-xs border-r border-slate-300 dark:border-slate-700">${t.productHeader}</th>
+      `;
+
+      visibleDays.forEach(dIdx => {
+        headRow1 += `
+          <th colspan="2" class="px-1.5 py-1.5 text-center font-extrabold border-r border-slate-300 dark:border-slate-700 min-w-[96px] sm:min-w-[112px]">
+            <div class="text-xs leading-tight">${t.daysShort[dIdx]}</div>
+            <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${dates[dIdx].shortStr}</div>
+          </th>
+        `;
+      });
+
+      headRow1 += `
+          <th colspan="2" class="px-2 py-1.5 text-center font-extrabold bg-slate-200/80 dark:bg-slate-700/90 min-w-[92px]">
+            <div class="text-xs leading-tight">${t.totalHeader}</div>
+            <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-300">KW ${state.kw}</div>
+          </th>
+        </tr>
+      `;
+
+      let headRow2 = `<tr class="bg-slate-50 dark:bg-slate-800/95 border-b-2 border-slate-300 dark:border-slate-600 text-[11px]">`;
+      visibleDays.forEach(() => {
+        headRow2 += `
+          <th class="px-1 py-1 text-center font-bold text-rose-700 dark:text-rose-400 bg-rose-50/90 dark:bg-rose-950/50 border-r border-slate-200 dark:border-slate-700 w-[48px] sm:w-[56px]">${t.verHeader}</th>
+          <th class="px-1 py-1 text-center font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/90 dark:bg-emerald-950/50 border-r border-slate-300 dark:border-slate-700 w-[48px] sm:w-[56px]">${t.proHeader}</th>
+        `;
+      });
+      headRow2 += `
+        <th class="px-1 py-1 text-center font-bold text-rose-700 dark:text-rose-400 bg-rose-100/70 dark:bg-rose-950/70 border-r border-slate-200 dark:border-slate-700 w-[46px]">${t.verHeader}</th>
+        <th class="px-1 py-1 text-center font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100/70 dark:bg-emerald-950/70 w-[46px]">${t.proHeader}</th>
+      </tr>`;
+
+      thead.innerHTML = headRow1 + headRow2;
+
+      // 2. Render Table Body grouped by Category
+      const tbody = document.getElementById('table-body');
+      let bodyHtml = '';
+      let currentCat = null;
+      const colCount = 2 + visibleDays.length * 2 + 2;
+
+      catalog.forEach((item, index) => {
+        if (searchQuery && !item.name.toLowerCase().includes(searchQuery) && !item.cat.toLowerCase().includes(searchQuery)) {
+          return;
+        }
+
+        // Category Banner Row
+        if (item.cat !== currentCat) {
+          currentCat = item.cat;
+          bodyHtml += `
+            <tr class="cat-row bg-slate-200/80 dark:bg-slate-800/90">
+              <td class="sticky-col-idx bg-slate-200 dark:bg-slate-800 px-1 py-1 text-center font-bold text-[10px] text-slate-500"></td>
+              <td class="sticky-col-name sticky-shadow bg-slate-200 dark:bg-slate-800 px-2.5 py-1 font-extrabold text-[11px] uppercase tracking-wider text-slate-700 dark:text-slate-200">${escapeHtml(currentCat)}</td>
+              <td colspan="${colCount - 2}" class="px-2 py-1"></td>
+            </tr>
+          `;
+        }
+
+        const itemEntry = sheetData[item.id] || {};
+        let rowTotalVer = 0;
+        let rowTotalPro = 0;
+
+        // Calculate full-week totals for row summary
+        for (let d = 0; d < 7; d++) {
+          const v = Number(itemEntry[d]?.v) || 0;
+          const p = Number(itemEntry[d]?.p) || 0;
+          rowTotalVer += v;
+          rowTotalPro += p;
+        }
+
+        bodyHtml += `
+          <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors group">
+            <td class="sticky-col-idx bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/90 px-1 py-1.5 text-center text-[11px] font-semibold text-slate-400 border-r border-slate-200 dark:border-slate-800">
+              ${item.num || index + 1}
+            </td>
+            <td class="sticky-col-name sticky-shadow bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/90 px-2.5 py-1.5 font-medium text-xs text-slate-800 dark:text-slate-100 border-r border-slate-300 dark:border-slate-700">
+              <div class="flex items-center justify-between gap-1">
+                <span class="truncate" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+              </div>
+            </td>
+        `;
+
+        visibleDays.forEach(dIdx => {
+          const valV = itemEntry[dIdx]?.v ?? '';
+          const valP = itemEntry[dIdx]?.p ?? '';
+          bodyHtml += `
+            <td class="p-0.5 bg-rose-50/45 dark:bg-rose-950/20 border-r border-slate-200 dark:border-slate-800 text-center ver-cell-print">
+              <input
+                type="number"
+                inputmode="numeric"
+                min="0"
+                max="9999"
+                data-item="${item.id}"
+                data-day="${dIdx}"
+                data-type="v"
+                value="${valV}"
+                oninput="onCellInput(this)"
+                onfocus="this.select()"
+                class="cell-input w-full h-8 text-center text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-300 bg-transparent rounded-md focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                aria-label="${escapeHtml(item.name)} ${t.daysShort[dIdx]} ${t.verHeader}"
+              />
+            </td>
+            <td class="p-0.5 bg-emerald-50/45 dark:bg-emerald-950/20 border-r border-slate-300 dark:border-slate-700 text-center">
+              <input
+                type="number"
+                inputmode="numeric"
+                min="0"
+                max="9999"
+                data-item="${item.id}"
+                data-day="${dIdx}"
+                data-type="p"
+                value="${valP}"
+                oninput="onCellInput(this)"
+                onfocus="this.select()"
+                class="cell-input w-full h-8 text-center text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-300 bg-transparent rounded-md focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                aria-label="${escapeHtml(item.name)} ${t.daysShort[dIdx]} ${t.proHeader}"
+              />
+            </td>
+          `;
+        });
+
+        bodyHtml += `
+            <td id="row-tot-v-${item.id}" class="px-1.5 py-1.5 text-center font-extrabold text-xs text-rose-700 dark:text-rose-400 bg-rose-50/70 dark:bg-rose-950/30 border-r border-slate-200 dark:border-slate-800">
+              ${rowTotalVer > 0 ? rowTotalVer : '—'}
+            </td>
+            <td id="row-tot-p-${item.id}" class="px-1.5 py-1.5 text-center font-extrabold text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/30">
+              ${rowTotalPro > 0 ? rowTotalPro : '—'}
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = bodyHtml;
+
+      // 3. Render Footer Totals
+      recalculateTotals();
+    }
+
+    function onCellInput(inputEl) {
+      const itemId = inputEl.dataset.item;
+      const dayIdx = Number(inputEl.dataset.day);
+      const type = inputEl.dataset.type; // 'v' or 'p'
+      const rawVal = inputEl.value.trim();
+
+      const sheetData = getCurrentSheetData();
+      if (!sheetData[itemId]) sheetData[itemId] = {};
+      if (!sheetData[itemId][dayIdx]) sheetData[itemId][dayIdx] = {};
+
+      if (rawVal === '') {
+        delete sheetData[itemId][dayIdx][type];
+      } else {
+        const num = Math.max(0, parseInt(rawVal, 10) || 0);
+        sheetData[itemId][dayIdx][type] = num;
+      }
+
+      saveEntries();
+
+      // Update row total cells immediately without re-rendering inputs (keeps mobile keyboard open!)
+      let rowV = 0;
+      let rowP = 0;
+      for (let d = 0; d < 7; d++) {
+        rowV += Number(sheetData[itemId][d]?.v) || 0;
+        rowP += Number(sheetData[itemId][d]?.p) || 0;
+      }
+      const cellV = document.getElementById(`row-tot-v-${itemId}`);
+      const cellP = document.getElementById(`row-tot-p-${itemId}`);
+      if (cellV) cellV.textContent = rowV > 0 ? rowV : '—';
+      if (cellP) cellP.textContent = rowP > 0 ? rowP : '—';
+
+      recalculateTotals();
+    }
+
+    function recalculateTotals() {
+      const t = I18N[state.lang];
+      const visibleDays = getVisibleDays();
+      const catalog = state.catalogs[state.location] || [];
+      const sheetData = getCurrentSheetData();
+
+      const dayTotals = Array.from({ length: 7 }, () => ({ v: 0, p: 0 }));
+      let grandVer = 0;
+      let grandPro = 0;
+
+      catalog.forEach(item => {
+        const entry = sheetData[item.id] || {};
+        for (let d = 0; d < 7; d++) {
+          const v = Number(entry[d]?.v) || 0;
+          const p = Number(entry[d]?.p) || 0;
+          dayTotals[d].v += v;
+          dayTotals[d].p += p;
+          grandVer += v;
+          grandPro += p;
+        }
+      });
+
+      // Update Top KPI Cards
+      document.getElementById('kpi-pro-val').textContent = grandPro.toLocaleString('de-CH');
+      document.getElementById('kpi-ver-val').textContent = grandVer.toLocaleString('de-CH');
+      const ratio = grandPro > 0 ? ((grandVer / grandPro) * 100).toFixed(1) : '0.0';
+      document.getElementById('kpi-rate-val').textContent = `${ratio}%`;
+
+      // Render Sticky Footer Row
+      const tfoot = document.getElementById('table-foot');
+      let footHtml = `
+        <tr class="bg-slate-100 dark:bg-slate-800 border-t-2 border-slate-400 dark:border-slate-600 font-extrabold text-xs shadow-inner">
+          <td class="sticky-col-idx bg-slate-100 dark:bg-slate-800 px-1 py-2 text-center border-r border-slate-300 dark:border-slate-700">∑</td>
+          <td class="sticky-col-name sticky-shadow bg-slate-100 dark:bg-slate-800 px-2.5 py-2 text-left uppercase tracking-wider text-slate-800 dark:text-white border-r border-slate-300 dark:border-slate-700">${t.grandTotal}</td>
+      `;
+
+      visibleDays.forEach(dIdx => {
+        footHtml += `
+          <td class="px-1 py-2 text-center text-rose-700 dark:text-rose-400 bg-rose-100/80 dark:bg-rose-950/70 border-r border-slate-200 dark:border-slate-700">
+            ${dayTotals[dIdx].v}
+          </td>
+          <td class="px-1 py-2 text-center text-emerald-700 dark:text-emerald-400 bg-emerald-100/80 dark:bg-emerald-950/70 border-r border-slate-300 dark:border-slate-700">
+            ${dayTotals[dIdx].p}
+          </td>
+        `;
+      });
+
+      footHtml += `
+          <td class="px-1.5 py-2 text-center text-rose-800 dark:text-rose-300 bg-rose-200/80 dark:bg-rose-900/80 border-r border-slate-300 dark:border-slate-700">
+            ${grandVer}
+          </td>
+          <td class="px-1.5 py-2 text-center text-emerald-800 dark:text-emerald-300 bg-emerald-200/80 dark:bg-emerald-900/80">
+            ${grandPro}
+          </td>
+        </tr>
+      `;
+      tfoot.innerHTML = footHtml;
+    }
+
+    // =========================================================================
+    // 8. ADD PRODUCT, LOAD SAMPLE, CLEAR WEEK, EXPORT & WHATSAPP SUMMARY
+    // =========================================================================
+    function openAddModal() {
+      const catalog = state.catalogs[state.location] || [];
+      const cats = [...new Set(catalog.map(i => i.cat))];
+      const catSel = document.getElementById('modal-cat-select');
+      catSel.innerHTML = '';
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        catSel.appendChild(opt);
+      });
+      document.getElementById('modal-prod-name').value = '';
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('modal-prod-name').focus(), 50);
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveNewProduct(e) {
+      e.preventDefault();
+      const cat = document.getElementById('modal-cat-select').value;
+      const name = document.getElementById('modal-prod-name').value.trim();
+      if (!name) return;
+
+      const catalog = state.catalogs[state.location];
+      const newItem = {
+        id: `${state.location}_custom_${Date.now()}`,
+        num: catalog.length + 1,
+        cat: cat,
+        name: name
+      };
+
+      // Insert after the last item of that category
+      let insertIdx = catalog.length;
+      for (let i = catalog.length - 1; i >= 0; i--) {
+        if (catalog[i].cat === cat) {
+          insertIdx = i + 1;
+          break;
+        }
+      }
+      catalog.splice(insertIdx, 0, newItem);
+      catalog.forEach((item, idx) => { item.num = idx + 1; });
+
+      saveCatalogs();
+      closeProductModal();
+      renderTable();
+      showToast(I18N[state.lang].toastAdded);
+    }
+
+    function loadSampleKW50() {
+      const sample = SAMPLE_KW50[state.location] || {};
+      state.entries[getSheetKey()] = JSON.parse(JSON.stringify(sample));
+      saveEntries();
+      renderTable();
+      showToast(I18N[state.lang].toastSample);
+    }
+
+    function confirmClearWeek() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeClearWeek() {
+      state.entries[getSheetKey()] = {};
+      saveEntries();
+      closeConfirmModal();
+      renderTable();
+      showToast(I18N[state.lang].toastCleared);
+    }
+
+    function copyWhatsAppSummary() {
+      const locNames = { dreispitz: 'Dreispitz', drachen: 'Drachen Center', sbb: 'Migros Basel SBB' };
+      const dates = getDatesOfISOWeek(state.kw, state.year);
+      const catalog = state.catalogs[state.location] || [];
+      const sheetData = getCurrentSheetData();
+      const t = I18N[state.lang];
+
+      let grandVer = 0;
+      let grandPro = 0;
+      const dayLines = [];
+
+      for (let d = 0; d < 7; d++) {
+        let dV = 0;
+        let dP = 0;
+        catalog.forEach(item => {
+          dV += Number(sheetData[item.id]?.[d]?.v) || 0;
+          dP += Number(sheetData[item.id]?.[d]?.p) || 0;
+        });
+        grandVer += dV;
+        grandPro += dP;
+        if (dV > 0 || dP > 0) {
+          dayLines.push(`• ${t.daysShort[d]} (${dates[d].shortStr}): Pro. *${dP}* | Ver. *${dV}*`);
+        }
+      }
+
+      const ratio = grandPro > 0 ? ((grandVer / grandPro) * 100).toFixed(1) : '0.0';
+      const summary = [
+        `🍣 *Sushi Mania SA — ${locNames[state.location]}*`,
+        `📅 KW ${state.kw} (${dates[0].shortStr} – ${dates[6].fullStr})`,
+        ``,
+        ...dayLines,
+        ``,
+        `📦 *Total Pro.:* ${grandPro}`,
+        `🗑️ *Total Ver.:* ${grandVer} (${ratio}%)`
+      ].join('\n');
+
+      // Use textarea + execCommand('copy') for reliable iFrame/mobile clipboard support
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(t.toastCopied);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportCSV() {
+      const locNames = { dreispitz: 'Dreispitz', drachen: 'Drachen_Center', sbb: 'SBB' };
+      const dates = getDatesOfISOWeek(state.kw, state.year);
+      const catalog = state.catalogs[state.location] || [];
+      const sheetData = getCurrentSheetData();
+
+      const headers = ['Nr', 'Kategorie', 'Produkt'];
+      dates.forEach((d, idx) => {
+        const dayLabel = I18N.de.daysShort[idx];
+        headers.push(`${dayLabel} ${d.shortStr} Ver.`);
+        headers.push(`${dayLabel} ${d.shortStr} Pro.`);
+      });
+      headers.push('Total Ver.', 'Total Pro.');
+
+      const rows = [headers.join(';')];
+
+      catalog.forEach(item => {
+        const entry = sheetData[item.id] || {};
+        let totV = 0;
+        let totP = 0;
+        const row = [item.num, `"${item.cat}"`, `"${item.name}"`];
+        for (let d = 0; d < 7; d++) {
+          const v = entry[d]?.v ?? '';
+          const p = entry[d]?.p ?? '';
+          totV += Number(v) || 0;
+          totP += Number(p) || 0;
+          row.push(v, p);
+        }
+        row.push(totV, totP);
+        rows.push(row.join(';'));
+      });
+
+      const csvContent = '\uFEFF' + rows.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SushiMania_${locNames[state.location]}_KW${state.kw}_${state.year}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(I18N[state.lang].toastCsv);
+    }
+
+    function generateSinglePageA4PDF() {
+      // Fallback to native print if jsPDF failed to load offline
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        window.print();
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4',
+        compress: true
+      });
+
+      const locTitles = {
+        dreispitz: 'Dreispitz',
+        drachen: 'Drachen Center',
+        sbb: 'Migros Basel SBB'
+      };
+      const locFileNames = {
+        dreispitz: 'Dreispitz',
+        drachen: 'Drachen_Center',
+        sbb: 'SBB'
+      };
+
+      const dates = getDatesOfISOWeek(state.kw, state.year);
+      const catalog = state.catalogs[state.location] || [];
+      const sheetData = getCurrentSheetData();
+      const daysDe = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+
+      // Page dimensions: A4 = 210mm x 297mm
+      const marginX = 5;
+      const topY = 5;
+
+      // Top Header Banner matching Sushi Mania SA Clipboard Form
+      doc.setFillColor(24, 24, 27);
+      doc.rect(marginX, topY, 210 - marginX * 2, 7.5, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.text('Sushi Mania SA  —  SUSHI BAR', marginX + 2.5, topY + 5);
+
+      doc.setFontSize(9);
+      doc.text(`KW: ${state.kw} / ${state.year}`, 210 - marginX - 2.5, topY + 5, { align: 'right' });
+
+      // Subheader bar with Location & Date range
+      doc.setTextColor(20, 20, 20);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.text(`Verderb / Produkte von ${locTitles[state.location]}`, marginX, topY + 11);
+      doc.setFont('helvetica', 'normal');
+      doc.text(`Datum: ${dates[0].fullStr} – ${dates[6].fullStr}`, 210 - marginX, topY + 11, { align: 'right' });
+
+      // Build 2-row table header: Days (Mo-So) + Dates, then Ver. / Pro.
+      const headRow1 = [
+        { content: '#', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } },
+        { content: 'Produkte', rowSpan: 2, styles: { halign: 'left', valign: 'middle' } }
+      ];
+      daysDe.forEach((dName, idx) => {
+        headRow1.push({
+          content: `${dName}\n${dates[idx].shortStr}`,
+          colSpan: 2,
+          styles: { halign: 'center', valign: 'middle' }
+        });
+      });
+      headRow1.push({
+        content: 'Total\nKW',
+        colSpan: 2,
+        styles: { halign: 'center', valign: 'middle' }
+      });
+
+      const headRow2 = [];
+      for (let d = 0; d < 7; d++) {
+        headRow2.push({ content: 'Ver.', styles: { halign: 'center', textColor: [185, 28, 28], fillColor: [254, 242, 242] } });
+        headRow2.push({ content: 'Pro.', styles: { halign: 'center', textColor: [21, 128, 61], fillColor: [240, 253, 244] } });
+      }
+      headRow2.push({ content: 'Ver.', styles: { halign: 'center', textColor: [185, 28, 28], fillColor: [254, 226, 226] } });
+      headRow2.push({ content: 'Pro.', styles: { halign: 'center', textColor: [21, 128, 61], fillColor: [220, 252, 231] } });
+
+      // Build body rows with category headers
+      const bodyRows = [];
+      let currentCat = null;
+      const dayTotals = Array.from({ length: 7 }, () => ({ v: 0, p: 0 }));
+      let grandVer = 0;
+      let grandPro = 0;
+
+      catalog.forEach((item, idx) => {
+        if (item.cat !== currentCat) {
+          currentCat = item.cat;
+          bodyRows.push([
+            {
+              content: currentCat.toUpperCase(),
+              colSpan: 18,
+              styles: {
+                fillColor: [226, 232, 240],
+                textColor: [15, 23, 42],
+                fontStyle: 'bold',
+                halign: 'left'
+              }
+            }
+          ]);
+        }
+
+        const entry = sheetData[item.id] || {};
+        let rowV = 0;
+        let rowP = 0;
+        const row = [
+          { content: String(item.num || idx + 1), styles: { halign: 'center', textColor: [100, 116, 139] } },
+          { content: item.name, styles: { halign: 'left', fontStyle: 'normal' } }
+        ];
+
+        for (let d = 0; d < 7; d++) {
+          const rawV = entry[d]?.v;
+          const rawP = entry[d]?.p;
+          const numV = Number(rawV) || 0;
+          const numP = Number(rawP) || 0;
+          rowV += numV;
+          rowP += numP;
+          dayTotals[d].v += numV;
+          dayTotals[d].p += numP;
+          grandVer += numV;
+          grandPro += numP;
+
+          row.push({
+            content: rawV !== undefined && rawV !== '' ? String(rawV) : '',
+            styles: { halign: 'center', textColor: [185, 28, 28], fontStyle: 'bold', fillColor: [255, 245, 245] }
+          });
+          row.push({
+            content: rawP !== undefined && rawP !== '' ? String(rawP) : '',
+            styles: { halign: 'center', textColor: [21, 128, 61], fillColor: [243, 253, 247] }
+          });
+        }
+
+        row.push({
+          content: rowV > 0 ? String(rowV) : '',
+          styles: { halign: 'center', textColor: [185, 28, 28], fontStyle: 'bold', fillColor: [254, 232, 232] }
+        });
+        row.push({
+          content: rowP > 0 ? String(rowP) : '',
+          styles: { halign: 'center', textColor: [21, 128, 61], fontStyle: 'bold', fillColor: [230, 252, 238] }
+        });
+
+        bodyRows.push(row);
+      });
+
+      // Totals Footer Row
+      const totalRow = [
+        { content: '∑', styles: { halign: 'center', fontStyle: 'bold', fillColor: [241, 245, 249] } },
+        { content: 'TOTAL TAG / WOCHE', styles: { halign: 'left', fontStyle: 'bold', fillColor: [241, 245, 249] } }
+      ];
+      for (let d = 0; d < 7; d++) {
+        totalRow.push({
+          content: dayTotals[d].v > 0 ? String(dayTotals[d].v) : '0',
+          styles: { halign: 'center', fontStyle: 'bold', textColor: [185, 28, 28], fillColor: [254, 226, 226] }
+        });
+        totalRow.push({
+          content: dayTotals[d].p > 0 ? String(dayTotals[d].p) : '0',
+          styles: { halign: 'center', fontStyle: 'bold', textColor: [21, 128, 61], fillColor: [220, 252, 231] }
+        });
+      }
+      totalRow.push({
+        content: String(grandVer),
+        styles: { halign: 'center', fontStyle: 'bold', textColor: [185, 28, 28], fillColor: [254, 202, 202] }
+      });
+      totalRow.push({
+        content: String(grandPro),
+        styles: { halign: 'center', fontStyle: 'bold', textColor: [21, 128, 61], fillColor: [187, 247, 208] }
+      });
+      bodyRows.push(totalRow);
+      // Dynamically calculate exact row height & font size so the ENTIRE product list fits on 1 single A4 page (297mm)
+      const tableStartY = topY + 12.5;
+      const bottomMargin = 3.5;
+      const availableHeight = 297 - tableStartY - bottomMargin; // ~281mm available
+      const headerHeight = 8.5;
+      const bodyAvailableHeight = availableHeight - headerHeight;
+      // Subtract 0.15mm lineWidth per row so borders never push total height over 297mm
+      const exactRowHeight = Math.max(2.6, (bodyAvailableHeight / bodyRows.length) - 0.18);
+      const dynamicFontSize = Math.max(4.8, Math.min(6.4, exactRowHeight * 1.45));
+
+      // Column widths summing strictly to 200mm (210mm - 2 * 5mm margins)
+      const colStyles = {
+        0: { cellWidth: 6.5 },
+        1: { cellWidth: 45.5 }
+      };
+      // 16 numeric columns (7 days * 2 + 2 total) = 148mm -> 9.25mm each
+      for (let c = 2; c < 18; c++) {
+        colStyles[c] = { cellWidth: 9.25 };
+      }
+
+      doc.autoTable({
+        startY: tableStartY,
+        margin: { left: marginX, right: marginX, bottom: bottomMargin },
+        head: [headRow1, headRow2],
+        body: bodyRows,
+        theme: 'grid',
+        styles: {
+          font: 'helvetica',
+          fontSize: dynamicFontSize,
+          cellPadding: { top: 0.05, bottom: 0.05, left: 0.5, right: 0.5 },
+          lineColor: [71, 85, 105],
+          lineWidth: 0.15,
+          minCellHeight: exactRowHeight,
+          valign: 'middle',
+          overflow: 'ellipsize'
+        },
+        headStyles: {
+          fillColor: [241, 245, 249],
+          textColor: [15, 23, 42],
+          fontStyle: 'bold',
+          fontSize: 5.5,
+          minCellHeight: 4.1,
+          cellPadding: { top: 0.15, bottom: 0.15, left: 0.25, right: 0.25 }
+        },
+        columnStyles: colStyles,
+        pageBreak: 'auto',
+        rowPageBreak: 'avoid'
+      });
+
+      // Remove any accidental blank trailing page if autoTable added 0.1mm overflow
+      while (doc.internal.getNumberOfPages() > 1) {
+        doc.deletePage(doc.internal.getNumberOfPages());
+      }
+
+      doc.save(`SushiMania_${locFileNames[state.location]}_KW${state.kw}_${state.year}.pdf`);
+      showToast(I18N[state.lang].toastPdf);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme();
+      populateKWDropdown();
+      updateActiveTabs();
+      applyTranslations();
+      updateDayFocusPills();
+      updateDateDisplays();
+      renderTable();
+    });
+  </script>
+</body>
+</html>
