@@ -153,19 +153,42 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        html.dark .bg-paper { background-color: #0F172A !important; }
-        html.dark .bg-surface { background-color: #1E293B !important; }
+        /* Live High-Tech Circuit Canvas & Glassmorphic Cards */
+        #live-tech-bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.48;
+            transition: opacity 0.35s ease;
+        }
+        html.dark #live-tech-bg-canvas {
+            opacity: 0.92;
+        }
+        .bg-surface {
+            background-color: rgba(255, 255, 255, 0.88) !important;
+            backdrop-filter: blur(10px);
+        }
+        html.dark .bg-paper { background-color: #040B16 !important; }
+        html.dark .bg-surface {
+            background-color: rgba(11, 23, 42, 0.82) !important;
+            backdrop-filter: blur(12px);
+            border-color: rgba(56, 189, 248, 0.24) !important;
+            box-shadow: 0 4px 24px rgba(2, 132, 199, 0.08);
+        }
         html.dark .text-ink { color: #F8FAFC !important; }
         html.dark .text-muted { color: #94A3B8 !important; }
-        html.dark .border-borderwarm { border-color: #334155 !important; }
-        html.dark .text-maroon { color: #FBBF24 !important; }
+        html.dark .border-borderwarm { border-color: rgba(56, 189, 248, 0.22) !important; }
+        html.dark .text-maroon { color: #38BDF8 !important; }
         html.dark .bg-saffron-light\/40,
         html.dark .bg-saffron-light\/45,
-        html.dark .bg-saffron-light\/85 { background-color: rgba(245, 158, 11, 0.16) !important; }
-        html.dark .hover\:bg-paper:hover { background-color: #293548 !important; }
-        html.dark .bg-paper\/75 { background-color: rgba(15, 23, 42, 0.75) !important; }
-        html.dark .bg-surface\/95 { background-color: rgba(30, 41, 59, 0.95) !important; }
-        html.dark nav[aria-label="Mobile Navigation"] { background-color: rgba(15, 23, 42, 0.96) !important; }
+        html.dark .bg-saffron-light\/85 { background-color: rgba(14, 165, 233, 0.16) !important; }
+        html.dark .hover\:bg-paper:hover { background-color: rgba(15, 34, 64, 0.9) !important; }
+        html.dark .bg-paper\/75 { background-color: rgba(8, 18, 34, 0.78) !important; }
+        html.dark .bg-surface\/95 { background-color: rgba(11, 23, 42, 0.92) !important; }
+        html.dark nav[aria-label="Mobile Navigation"] { background-color: rgba(4, 11, 22, 0.95) !important; }
 
         /* Glossy Luminous Deep Navy Top Utility Bar */
         .glossy-navy-bar {
@@ -191,7 +214,12 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-paper text-ink antialiased selection:bg-maroon selection:text-white">
+<body class="min-h-screen flex flex-col bg-paper text-ink antialiased selection:bg-maroon selection:text-white relative">
+
+    <!-- =====================================================================
+         LIVE HIGH-TECH FUTURISTIC CIRCUIT BOARD BACKGROUND CANVAS
+         ===================================================================== -->
+    <canvas id="live-tech-bg-canvas" aria-hidden="true"></canvas>
 
     <!-- =====================================================================
          FULL-SCREEN WELCOME SPLASH OVERLAY (Dismisses on Tap / Click)
@@ -414,7 +442,7 @@
     <!-- =====================================================================
          APP WORKSPACE SHELL (Desktop Left Sidebar + Main App Workspace)
          ===================================================================== -->
-    <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col lg:flex-row gap-4 px-3 sm:px-5 py-4 pb-24 lg:pb-6">
+    <div class="relative z-10 flex-1 max-w-7xl w-full mx-auto flex flex-col lg:flex-row gap-4 px-3 sm:px-5 py-4 pb-24 lg:pb-6">
 
         <!-- LEFT APP SIDEBAR (Brand + Navigation + Tibetan Calendar Widget) -->
         <aside class="w-full lg:w-72 shrink-0 flex flex-col gap-3">
@@ -492,9 +520,9 @@
                         <span id="tib-cal-sys-pill" class="px-1.5 py-0.5 rounded-full bg-white/15 text-amber-100 text-[9px] font-semibold">སྨན་རྩིས་ཁང་།</span>
                     </div>
                     <div class="mt-1 flex items-baseline justify-between gap-1">
-                        <span id="tib-cal-month-day" class="text-xs font-bold text-white tracking-wide">བོད་ཟླ་ ༡༠ ཚེས་ ༡༩</span>
+                        <span id="tib-cal-month-day" class="text-xs font-bold text-white tracking-wide">བོད་ཟླ་ ༡༡ ཚེས་ ༢</span>
                     </div>
-                    <div id="tib-cal-weekday" class="text-[10px] text-amber-100/90 mt-0.5">གཟའ་ཉི་མ།</div>
+                    <div id="tib-cal-weekday" class="text-[10px] text-amber-100/90 mt-0.5">གཟའ་ཕུར་བུ།</div>
 
                     <!-- Daily Almanac Results (ཉིན་རེའི་གཟའ་སྐར་འབྱུང་འཕྲོད་དང་ཚེས་འབྲས།) -->
                     <div id="tib-cal-almanac" class="mt-2 pt-2 border-t border-white/15 text-[10.5px] leading-snug text-amber-50 flex flex-col gap-1">
@@ -1575,9 +1603,9 @@
                         <span id="mob-tib-cal-sys-pill" class="px-1.5 py-0.5 rounded-full bg-white/15 text-amber-100 text-[9px] font-semibold">སྨན་རྩིས་ཁང་།</span>
                     </div>
                     <div class="mt-1 flex items-baseline justify-between gap-1">
-                        <span id="mob-tib-cal-month-day" class="text-xs font-bold text-white tracking-wide">བོད་ཟླ་ ༡༠ ཚེས་ ༡༩</span>
+                        <span id="mob-tib-cal-month-day" class="text-xs font-bold text-white tracking-wide">བོད་ཟླ་ ༡༡ ཚེས་ ༢</span>
                     </div>
-                    <div id="mob-tib-cal-weekday" class="text-[10px] text-amber-100/90 mt-0.5">གཟའ་ཉི་མ།</div>
+                    <div id="mob-tib-cal-weekday" class="text-[10px] text-amber-100/90 mt-0.5">གཟའ་ཕུར་བུ།</div>
 
                     <!-- Daily Almanac Results -->
                     <div id="mob-tib-cal-almanac" class="mt-2 pt-2 border-t border-white/15 text-[10.5px] leading-snug text-amber-50 flex flex-col gap-1"></div>
@@ -1678,7 +1706,7 @@
     <!-- =====================================================================
          FOOTER (Desktop)
          ===================================================================== -->
-    <footer class="hidden lg:block bg-surface border-t border-borderwarm py-3 px-5 text-xs text-muted">
+    <footer class="relative z-10 hidden lg:block bg-surface border-t border-borderwarm py-3 px-5 text-xs text-muted">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <img id="site-footer-logo" src="https://ai.tibet-corner.ch/bodyig_one_logo.png" alt="bodyig.one" class="w-5 h-5 rounded-full object-cover border border-amber-400/50">
@@ -2661,11 +2689,13 @@
         }
 
         function getMonthStartGregorian(offsetMonths) {
-            const refStart = new Date(2026, 10, 9, 12, 0, 0); // Nov 9, 2026 = Tibetan Month 10, Day 1
+            // Dec 9, 2026 = Tibetan Month 11, Day 1 (Fire Male Horse Year, Rabjung 17)
+            // Therefore Dec 10, 2026 = Tibetan Month 11, Day 2 (བོད་ཟླ་ ༡༡ ཚེས་ ༢)
+            const refStart = new Date(2026, 11, 9, 12, 0, 0);
             const start = new Date(refStart);
             start.setDate(refStart.getDate() + Math.round(offsetMonths * 29.530588));
-            const tibMonth = ((10 - 1 + offsetMonths) % 12 + 12) % 12 + 1;
-            let tibYear = 2026 + Math.floor((9 + offsetMonths) / 12);
+            const tibMonth = ((11 - 1 + offsetMonths) % 12 + 12) % 12 + 1;
+            let tibYear = 2026 + Math.floor((10 + offsetMonths) / 12);
             return { startDate: start, tibMonth, tibYear };
         }
 
@@ -2897,9 +2927,9 @@
             const gregStr = `${today.getDate()} ${gregMonths[today.getMonth()]} ${today.getFullYear()}`;
             const weekdayStr = tibWeekdays[today.getDay()];
 
-            // Find today's Tibetan month & day
+            // Find today's Tibetan month & day across nearby lunar months
             let tibStr = '';
-            for (let offset = -1; offset <= 1; offset++) {
+            for (let offset = -2; offset <= 2; offset++) {
                 const { startDate, tibMonth, tibYear } = getMonthStartGregorian(offset);
                 const { seq } = buildLunarMonthSequence(tibYear, tibMonth, currentCalSystem);
                 for (let idx = 0; idx < seq.length; idx++) {
@@ -3067,6 +3097,305 @@
         renderTopTodayDate();
         renderTibetanCalendar();
         renderVisitorStats();
+
+        // =====================================================================
+        // LIVE HIGH-TECH CIRCUIT BOARD ANIMATION ENGINE
+        // =====================================================================
+        (function initLiveHighTechCircuitBg() {
+            const canvas = document.getElementById('live-tech-bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let traces = [];
+            let nodes = [];
+            let pulses = [];
+            let mouseX = -9999;
+            let mouseY = -9999;
+            let tick = 0;
+
+            function buildCircuitNetwork() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                traces = [];
+                nodes = [];
+                pulses = [];
+
+                const cx = width * 0.5;
+                const cy = height * 0.46;
+                const chipHalf = Math.min(width, height) < 640 ? 34 : 52;
+
+                // Radiating 45-degree futuristic PCB traces from central processor
+                const traceCount = Math.max(26, Math.floor((width + height) / 48));
+                for (let i = 0; i < traceCount; i++) {
+                    const side = i % 4; // 0: top, 1: right, 2: bottom, 3: left
+                    const spread = ((i / traceCount) - 0.5) * 1.8;
+                    let sx = cx;
+                    let sy = cy;
+                    let dx = 0;
+                    let dy = 0;
+
+                    if (side === 0) {
+                        sx = cx + spread * chipHalf * 1.4;
+                        sy = cy - chipHalf;
+                        dx = 0;
+                        dy = -1;
+                    } else if (side === 1) {
+                        sx = cx + chipHalf;
+                        sy = cy + spread * chipHalf * 1.4;
+                        dx = 1;
+                        dy = 0;
+                    } else if (side === 2) {
+                        sx = cx + spread * chipHalf * 1.4;
+                        sy = cy + chipHalf;
+                        dx = 0;
+                        dy = 1;
+                    } else {
+                        sx = cx - chipHalf;
+                        sy = cy + spread * chipHalf * 1.4;
+                        dx = -1;
+                        dy = 0;
+                    }
+
+                    const pts = [{ x: sx, y: sy }];
+                    let curX = sx;
+                    let curY = sy;
+
+                    // First orthogonal segment
+                    const seg1 = 35 + ((i * 29) % 110);
+                    curX += dx * seg1;
+                    curY += dy * seg1;
+                    pts.push({ x: curX, y: curY });
+
+                    // 45-degree diagonal bend
+                    const diagDir = (i % 2 === 0 ? 1 : -1);
+                    const diagLen = 40 + ((i * 41) % 130);
+                    if (dx === 0) {
+                        curX += diagDir * diagLen;
+                        curY += dy * diagLen;
+                    } else {
+                        curX += dx * diagLen;
+                        curY += diagDir * diagLen;
+                    }
+                    pts.push({ x: curX, y: curY });
+
+                    // Long outer extension
+                    const seg2 = Math.max(width, height) * 0.65;
+                    curX += dx * seg2;
+                    curY += dy * seg2;
+                    pts.push({ x: curX, y: curY });
+
+                    const isGoldAccent = (i % 5 === 0);
+                    traces.push({ pts, isGoldAccent });
+
+                    // Terminal via pad
+                    nodes.push({
+                        x: pts[2].x,
+                        y: pts[2].y,
+                        r: (i % 3 === 0) ? 3.2 : 2.1,
+                        isGold: isGoldAccent,
+                        phase: i * 0.7
+                    });
+
+                    // Traveling energy data pulse
+                    pulses.push({
+                        traceIndex: i,
+                        progress: (i * 0.17) % 1,
+                        speed: 0.0022 + (i % 6) * 0.00055,
+                        isGold: isGoldAccent
+                    });
+                }
+
+                // Ambient micro-nodes / solder dots
+                const dotCount = Math.floor((width * height) / 14000);
+                for (let j = 0; j < dotCount; j++) {
+                    nodes.push({
+                        x: ((j * 197) % width),
+                        y: ((j * 313) % height),
+                        r: (j % 4 === 0) ? 2.4 : 1.4,
+                        isGold: (j % 4 === 0),
+                        phase: j * 0.45
+                    });
+                }
+            }
+
+            function drawOctagonChip(cx, cy, size, dark) {
+                const cut = size * 0.28;
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(cx - size + cut, cy - size);
+                ctx.lineTo(cx + size - cut, cy - size);
+                ctx.lineTo(cx + size, cy - size + cut);
+                ctx.lineTo(cx + size, cy + size - cut);
+                ctx.lineTo(cx + size - cut, cy + size);
+                ctx.lineTo(cx - size + cut, cy + size);
+                ctx.lineTo(cx - size, cy + size - cut);
+                ctx.lineTo(cx - size, cy - size + cut);
+                ctx.closePath();
+
+                const pulseGlow = 0.55 + Math.sin(tick * 0.04) * 0.2;
+                ctx.fillStyle = dark ? 'rgba(6, 22, 44, 0.92)' : 'rgba(224, 242, 254, 0.72)';
+                ctx.fill();
+
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = dark
+                    ? `rgba(56, 189, 248, ${pulseGlow + 0.25})`
+                    : `rgba(2, 132, 199, ${pulseGlow})`;
+                ctx.shadowColor = dark ? '#00E5FF' : '#0284C7';
+                ctx.shadowBlur = dark ? 22 : 10;
+                ctx.stroke();
+
+                // Inner Core Die
+                const inner = size * 0.54;
+                const icut = inner * 0.28;
+                ctx.beginPath();
+                ctx.moveTo(cx - inner + icut, cy - inner);
+                ctx.lineTo(cx + inner - icut, cy - inner);
+                ctx.lineTo(cx + inner, cy - inner + icut);
+                ctx.lineTo(cx + inner, cy + inner - icut);
+                ctx.lineTo(cx + inner - icut, cy + inner);
+                ctx.lineTo(cx - inner + icut, cy + inner);
+                ctx.lineTo(cx - inner, cy + inner - icut);
+                ctx.lineTo(cx - inner, cy - inner + icut);
+                ctx.closePath();
+                ctx.fillStyle = dark ? '#030812' : '#BAE6FD';
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function getPointAlongPolyline(pts, t) {
+                let totalLen = 0;
+                const segLens = [];
+                for (let i = 0; i < pts.length - 1; i++) {
+                    const dx = pts[i + 1].x - pts[i].x;
+                    const dy = pts[i + 1].y - pts[i].y;
+                    const len = Math.hypot(dx, dy);
+                    segLens.push(len);
+                    totalLen += len;
+                }
+                let target = t * totalLen;
+                for (let i = 0; i < segLens.length; i++) {
+                    if (target <= segLens[i] || i === segLens.length - 1) {
+                        const localT = segLens[i] > 0 ? target / segLens[i] : 0;
+                        return {
+                            x: pts[i].x + (pts[i + 1].x - pts[i].x) * localT,
+                            y: pts[i].y + (pts[i + 1].y - pts[i].y) * localT
+                        };
+                    }
+                    target -= segLens[i];
+                }
+                return pts[0];
+            }
+
+            function renderFrame() {
+                tick++;
+                const dark = document.documentElement.classList.contains('dark');
+
+                // Deep Cyber Blueprint Background Gradient
+                const bgGrad = ctx.createRadialGradient(
+                    width * 0.5, height * 0.46, 30,
+                    width * 0.5, height * 0.46, Math.max(width, height) * 0.78
+                );
+                if (dark) {
+                    bgGrad.addColorStop(0, '#09203F');
+                    bgGrad.addColorStop(0.55, '#041024');
+                    bgGrad.addColorStop(1, '#02060D');
+                } else {
+                    bgGrad.addColorStop(0, '#E0F2FE');
+                    bgGrad.addColorStop(0.55, '#F5F3EE');
+                    bgGrad.addColorStop(1, '#FAF7F2');
+                }
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Draw Circuit Traces
+                traces.forEach(tr => {
+                    ctx.beginPath();
+                    ctx.moveTo(tr.pts[0].x, tr.pts[0].y);
+                    for (let k = 1; k < tr.pts.length; k++) {
+                        ctx.lineTo(tr.pts[k].x, tr.pts[k].y);
+                    }
+                    ctx.lineWidth = 1.25;
+                    if (dark) {
+                        ctx.strokeStyle = tr.isGoldAccent
+                            ? 'rgba(245, 158, 11, 0.24)'
+                            : 'rgba(14, 165, 233, 0.34)';
+                    } else {
+                        ctx.strokeStyle = tr.isGoldAccent
+                            ? 'rgba(217, 119, 6, 0.22)'
+                            : 'rgba(2, 132, 199, 0.22)';
+                    }
+                    ctx.stroke();
+                });
+
+                // Draw Via Pads & Interactive Cursor Glow
+                nodes.forEach(nd => {
+                    const distMouse = Math.hypot(nd.x - mouseX, nd.y - mouseY);
+                    const nearCursor = distMouse < 140;
+                    const twinkle = 0.45 + Math.sin(tick * 0.05 + nd.phase) * 0.35;
+
+                    ctx.beginPath();
+                    ctx.arc(nd.x, nd.y, nearCursor ? nd.r * 1.9 : nd.r, 0, Math.PI * 2);
+                    if (nd.isGold) {
+                        ctx.fillStyle = dark
+                            ? `rgba(251, 191, 36, ${nearCursor ? 0.95 : twinkle})`
+                            : `rgba(217, 119, 6, ${nearCursor ? 0.85 : twinkle * 0.7})`;
+                    } else {
+                        ctx.fillStyle = dark
+                            ? `rgba(56, 189, 248, ${nearCursor ? 0.98 : twinkle})`
+                            : `rgba(14, 165, 233, ${nearCursor ? 0.85 : twinkle * 0.7})`;
+                    }
+                    ctx.fill();
+                });
+
+                // Draw Live Traveling Data Pulses along Traces
+                pulses.forEach(p => {
+                    p.progress += p.speed;
+                    if (p.progress > 1) p.progress = 0;
+
+                    const tr = traces[p.traceIndex];
+                    if (!tr) return;
+                    const pos = getPointAlongPolyline(tr.pts, p.progress);
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, p.isGold ? 2.6 : 3.1, 0, Math.PI * 2);
+                    if (p.isGold) {
+                        ctx.fillStyle = dark ? '#FDE68A' : '#D97706';
+                        ctx.shadowColor = '#F59E0B';
+                    } else {
+                        ctx.fillStyle = dark ? '#7DD3FC' : '#0284C7';
+                        ctx.shadowColor = '#00E5FF';
+                    }
+                    ctx.shadowBlur = dark ? 14 : 6;
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                // Central Processor Octagon
+                const chipHalf = Math.min(width, height) < 640 ? 34 : 52;
+                drawOctagonChip(width * 0.5, height * 0.46, chipHalf, dark);
+
+                requestAnimationFrame(renderFrame);
+            }
+
+            window.addEventListener('resize', buildCircuitNetwork);
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) {
+                    mouseX = e.touches[0].clientX;
+                    mouseY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            buildCircuitNetwork();
+            renderFrame();
+        })();
     </script>
 </body>
 </html>
