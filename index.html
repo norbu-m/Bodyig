@@ -469,12 +469,12 @@
                 <button type="button" onclick="switchView('software')" id="nav-btn-software"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
                     <span class="flex items-center gap-2.5"><span>💻</span><span data-i18n="nav.software">མཉེན་ཆས།</span></span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">10</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">11</span>
                 </button>
                 <button type="button" onclick="switchView('games')" id="nav-btn-games"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
                     <span class="flex items-center gap-2.5"><span>🎮</span><span data-i18n="nav.games">རྩེད་རིགས།</span></span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">9</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">12</span>
                 </button>
                 <button type="button" onclick="switchView('links')" id="nav-btn-links"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
@@ -1036,6 +1036,32 @@
                             </a>
                         </div>
                     </article>
+
+                    <!-- Software 11: Tibetan Excel Spreadsheet -->
+                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg shrink-0">📊</div>
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft11.badge">
+                                        པར་གཞི་ ༡ · རིན་མེད།
+                                    </span>
+                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft11.title">བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས།</h3>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft11.desc">
+                                བོད་ཡིག་དང་བོད་པའི་ཨང་ཀིའི་ཐོག་ནས་རེའུ་མིག་དང་རྩིས་ཐོ། དཔལ་འབྱོར་དང་གྲངས་ཀའི་བསྡོམས་རྩིས་སྟབས་བདེར་བཟོ་ཐུབ་པའི་དྲ་ཐོག་རྩིས་ཐོ་མཉེན་ཆས་ཤིག་ཡིན།
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft11.footerNote">བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <a href="https://bodyig.one/app/tib-excel.html" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
+                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </article>
                 </div>
             </section>
 
@@ -1279,6 +1305,84 @@
                         <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
                             <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameFamily.ctaNote">ཁྱིམ་བརྒྱུད་རི་མོ་སྒྲིག་འདོད་ན་འདིར་གནོན།</span>
                             <a href="https://bodyig.one/app/family_tree.html" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
+                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Game 10: Snake & Ladders (སྦྲུལ་དང་སྐས་འཛེགས་རྩེད་མོ།) -->
+                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-lime-50 border border-lime-200 flex items-center justify-center text-lg shrink-0">🐍</div>
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameSnake.badge">
+                                        པར་གཞི་ ༡ · རིན་མེད།
+                                    </span>
+                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameSnake.title">སྦྲུལ་དང་སྐས་འཛེགས་རྩེད་མོ།</h3>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameSnake.desc">
+                                ཤོ་འཕེན་ནས་སྐས་འཛེགས་བརྒྱུད་ཡར་འཛེགས་པ་དང་སྦྲུལ་ལ་གཡོལ་ནས་མཐའ་མའི་དམིགས་ཡུལ་དུ་སླེབས་དགོས་པའི་སྤྲོ་སྣང་ལྡན་པའི་རྩེད་མོ་ཞིག་ཡིན།
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameSnake.ctaNote">སྦྲུལ་དང་སྐས་འཛེགས་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
+                            <a href="https://bodyig.one/game/snake_ladders.html" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
+                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Game 11: Thirty Consonants & Animals (ཀ་མེད་སུམ་ཅུ་དང་སྲོག་ཆགས།) -->
+                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🦁</div>
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameTibal.badge">
+                                        པར་གཞི་ ༡ · རིན་མེད།
+                                    </span>
+                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameTibal.title">ཀ་མེད་སུམ་ཅུ་དང་སྲོག་ཆགས།</h3>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameTibal.desc">
+                                བོད་ཡིག་གསལ་བྱེད་སུམ་ཅུ་དང་སྲོག་ཆགས་ཀྱི་མིང་དང་པར་རིས་སྦྱར་ནས་བྱིས་པ་དང་སློབ་གཉེར་བ་རྣམས་ལ་བོད་ཡིག་སློབ་སྦྱོང་བྱེད་བདེ་བའི་རྩེད་མོ་ཞིག་ཡིན།
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameTibal.ctaNote">ཀ་མེད་སུམ་ཅུ་དང་སྲོག་ཆགས་རྩེད་མོ་རྩེ་འདོད་ན་འདིར་གནོན།</span>
+                            <a href="https://bodyig.one/game/tibol.html" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
+                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Game 12: Kha2ma (ཁ་གཉིས་མ། — རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི།) -->
+                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-lg shrink-0">⚪⚫</div>
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameKha2ma.badge">
+                                        པར་གཞི་ ༡ · རིན་མེད།
+                                    </span>
+                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameKha2ma.title">ཁ་གཉིས་མ།</h3>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameKha2ma.desc">
+                                རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི་བཅས་བེད་སྤྱད་ནས་འགུལ་སྐྱོད་དང་འཐབ་རྩལ་གྱི་ལམ་ནས་རྩེ་བའི་བོད་ཀྱི་སྲོལ་རྒྱུན་རིག་རྩལ་རྩེད་མོ་ཞིག་ཡིན།
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameKha2ma.ctaNote">ཁ་གཉིས་མའི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
+                            <a href="https://bodyig.one/game/kha2ma.html" target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
                                 <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
                                 <span>↗</span>
@@ -1987,6 +2091,10 @@
                 "soft10.title": "བོད་ཀྱི་བཞེས་ལག་ལག་དེབ།",
                 "soft10.desc": "བོད་ཀྱི་སྲོལ་རྒྱུན་ཞལ་ཟས་དང་བཞེས་ལག་སྣ་ཚོགས་གཡོས་སྦྱོར་བྱེད་ཐབས་གསལ་པོར་བཀོད་པའི་དྲ་ཐོག་ལག་དེབ་མཉེན་ཆས་ཤིག་ཡིན།",
                 "soft10.footerNote": "བོད་ཀྱི་བཞེས་ལག་ལག་དེབ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།",
+                "soft11.badge": "པར་གཞི་ ༡ · རིན་མེད།",
+                "soft11.title": "བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས།",
+                "soft11.desc": "བོད་ཡིག་དང་བོད་པའི་ཨང་ཀིའི་ཐོག་ནས་རེའུ་མིག་དང་རྩིས་ཐོ། དཔལ་འབྱོར་དང་གྲངས་ཀའི་བསྡོམས་རྩིས་སྟབས་བདེར་བཟོ་ཐུབ་པའི་དྲ་ཐོག་རྩིས་ཐོ་མཉེན་ཆས་ཤིག་ཡིན།",
+                "soft11.footerNote": "བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།",
                 "games.subtitle": "བོད་ཡིག་སློབ་སྦྱོང་དང་རིག་རྩལ་སྦྱོང་བརྡར་གྱི་རྩེད་རིགས་ཁག",
                 "game1.badge": "པར་གཞི་ ༡ · རིན་མེད།",
                 "game1.title": "གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག",
@@ -2024,6 +2132,18 @@
                 "gameFamily.title": "ཁྱིམ་བརྒྱུད་རི་མོ།",
                 "gameFamily.desc": "རང་ཉིད་ཀྱི་ཁྱིམ་བརྒྱུད་དང་གཉེན་ཉེའི་འབྲེལ་བ་རྣམས་གསལ་པོར་བཀོད་ཅིང་བོད་པའི་གཉེན་ཉེའི་འབོད་སྟངས་སྦྱོང་བའི་རི་མོ་སྒྲིག་ཆས་ཤིག་ཡིན།",
                 "gameFamily.ctaNote": "ཁྱིམ་བརྒྱུད་རི་མོ་སྒྲིག་འདོད་ན་འདིར་གནོན།",
+                "gameSnake.badge": "པར་གཞི་ ༡ · རིན་མེད།",
+                "gameSnake.title": "སྦྲུལ་དང་སྐས་འཛེགས་རྩེད་མོ།",
+                "gameSnake.desc": "ཤོ་འཕེན་ནས་སྐས་འཛེགས་བརྒྱུད་ཡར་འཛེགས་པ་དང་སྦྲུལ་ལ་གཡོལ་ནས་མཐའ་མའི་དམིགས་ཡུལ་དུ་སླེབས་དགོས་པའི་སྤྲོ་སྣང་ལྡན་པའི་རྩེད་མོ་ཞིག་ཡིན།",
+                "gameSnake.ctaNote": "སྦྲུལ་དང་སྐས་འཛེགས་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།",
+                "gameTibal.badge": "པར་གཞི་ ༡ · རིན་མེད།",
+                "gameTibal.title": "ཀ་མེད་སུམ་ཅུ་དང་སྲོག་ཆགས།",
+                "gameTibal.desc": "བོད་ཡིག་གསལ་བྱེད་སུམ་ཅུ་དང་སྲོག་ཆགས་ཀྱི་མིང་དང་པར་རིས་སྦྱར་ནས་བྱིས་པ་དང་སློབ་གཉེར་བ་རྣམས་ལ་བོད་ཡིག་སློབ་སྦྱོང་བྱེད་བདེ་བའི་རྩེད་མོ་ཞིག་ཡིན།",
+                "gameTibal.ctaNote": "ཀ་མེད་སུམ་ཅུ་དང་སྲོག་ཆགས་རྩེད་མོ་རྩེ་འདོད་ན་འདིར་གནོན།",
+                "gameKha2ma.badge": "པར་གཞི་ ༡ · རིན་མེད།",
+                "gameKha2ma.title": "ཁ་གཉིས་མ།",
+                "gameKha2ma.desc": "རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི་བཅས་བེད་སྤྱད་ནས་འགུལ་སྐྱོད་དང་འཐབ་རྩལ་གྱི་ལམ་ནས་རྩེ་བའི་བོད་ཀྱི་སྲོལ་རྒྱུན་རིག་རྩལ་རྩེད་མོ་ཞིག་ཡིན།",
+                "gameKha2ma.ctaNote": "ཁ་གཉིས་མའི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།",
                 "links.subtitle": "བོད་ཀྱི་སྐད་ཡིག་དང་རིག་གཞུང་། ཚིག་མཛོད་བཅས་ཀྱི་འབྲེལ་ཡོད་དྲ་ཚིགས་ཁག",
                 "links.item1Title": "གོང་ས་མཆོག་གི་བོད་ཡིག་དྲ་ཚིགས།",
                 "links.item1Desc": "༸གོང་ས་༸སྐྱབས་མགོན་ཆེན་པོ་མཆོག་གི་གཞུང་འབྲེལ་བོད་ཡིག་དྲ་ཚིགས།",
@@ -2167,6 +2287,10 @@
                 "soft10.title": "Tibetisches Kochbuch",
                 "soft10.desc": "Ein digitales Kochbuch mit verständlichen Anleitungen zur Zubereitung traditioneller tibetischer Gerichte.",
                 "soft10.footerNote": "Klicken Sie hier, um das tibetische Kochbuch zu öffnen:",
+                "soft11.badge": "Version 1 · Kostenlos",
+                "soft11.title": "Tibetische Tabellenkalkulation (Excel)",
+                "soft11.desc": "Eine Online-Tabellenkalkulation für Tabellen, Listen und Berechnungen mit tibetischer Schrift und Zahlen.",
+                "soft11.footerNote": "Klicken Sie hier, um die tibetische Tabellenkalkulation zu öffnen:",
                 "games.subtitle": "Lernspiele für tibetische Schrift, Gedächtnis und Geschicklichkeit",
                 "game1.badge": "Version 1 · Kostenlos",
                 "game1.title": "Konsonanten-Juwelen Matching",
@@ -2204,6 +2328,18 @@
                 "gameFamily.title": "Stammbaum-Diagramm",
                 "gameFamily.desc": "Gestalten Sie Ihren eigenen Familienstammbaum und lernen Sie die traditionellen tibetischen Verwandtschaftsbezeichnungen.",
                 "gameFamily.ctaNote": "Klicken Sie hier, um den Stammbaum zu öffnen:",
+                "gameSnake.badge": "Version 1 · Kostenlos",
+                "gameSnake.title": "Schlangen und Leitern",
+                "gameSnake.desc": "Würfeln Sie, klettern Sie die Leitern hinauf und weichen Sie den Schlangen aus, um als Erster das Ziel zu erreichen.",
+                "gameSnake.ctaNote": "Klicken Sie hier, um Schlangen und Leitern zu spielen:",
+                "gameTibal.badge": "Version 1 · Kostenlos",
+                "gameTibal.title": "30 Konsonanten & Tiere",
+                "gameTibal.desc": "Lernen Sie die 30 tibetischen Konsonanten spielerisch zusammen mit Tiernamen und Bildern.",
+                "gameTibal.ctaNote": "Klicken Sie hier, um das Konsonanten- & Tierspiel zu spielen:",
+                "gameKha2ma.badge": "Version 1 · Kostenlos",
+                "gameKha2ma.title": "Kha2ma (ཁ་གཉིས་མ།)",
+                "gameKha2ma.desc": "Traditionelles tibetisches Taktikspiel mit 2 weißen und 24 schwarzen Spielsteinen.",
+                "gameKha2ma.ctaNote": "Klicken Sie hier, um Kha2ma zu spielen:",
                 "links.subtitle": "Nützliche Ressourcen für tibetische Sprache, Wörterbücher und Kultur",
                 "links.item1Title": "Offizielle tibetische Website S.H. des Dalai Lama",
                 "links.item1Desc": "Offizielle tibetischsprachige Website Seiner Heiligkeit des Dalai Lama.",
@@ -2347,6 +2483,10 @@
                 "soft10.title": "Tibetan Cook Book",
                 "soft10.desc": "An interactive recipe guide featuring step-by-step instructions for preparing traditional Tibetan dishes.",
                 "soft10.footerNote": "Click here to open the Tibetan Cook Book app:",
+                "soft11.badge": "Version 1 · Free",
+                "soft11.title": "Tibetan Spreadsheet (Excel)",
+                "soft11.desc": "An online spreadsheet tool for tables, lists, and calculations supporting Tibetan script and numerals.",
+                "soft11.footerNote": "Click here to open the Tibetan Spreadsheet app:",
                 "games.subtitle": "Educational and skill-building games for Tibetan learners",
                 "game1.badge": "Version 1 · Free",
                 "game1.title": "Consonant Jewels Matching",
@@ -2384,6 +2524,18 @@
                 "gameFamily.title": "Family Tree Builder",
                 "gameFamily.desc": "Build your interactive family tree and learn traditional Tibetan kinship terms.",
                 "gameFamily.ctaNote": "Click here to open the Family Tree app:",
+                "gameSnake.badge": "Version 1 · Free",
+                "gameSnake.title": "Snakes and Ladders",
+                "gameSnake.desc": "Roll the dice, climb up the ladders, and avoid the snakes in this classic board game.",
+                "gameSnake.ctaNote": "Click here to play Snakes and Ladders:",
+                "gameTibal.badge": "Version 1 · Free",
+                "gameTibal.title": "30 Consonants & Animals",
+                "gameTibal.desc": "Learn the 30 Tibetan consonants matched with animal names and illustrations.",
+                "gameTibal.ctaNote": "Click here to play 30 Consonants & Animals:",
+                "gameKha2ma.badge": "Version 1 · Free",
+                "gameKha2ma.title": "Kha2ma (ཁ་གཉིས་མ།)",
+                "gameKha2ma.desc": "Traditional Tibetan board strategy game played with 2 white stones and 24 black stones.",
+                "gameKha2ma.ctaNote": "Click here to play Kha2ma:",
                 "links.subtitle": "Useful resources for Tibetan language, dictionaries, and heritage",
                 "links.item1Title": "Official Tibetan Website of H.H. the Dalai Lama",
                 "links.item1Desc": "Official Tibetan-language website of His Holiness the Dalai Lama.",
@@ -2689,9 +2841,9 @@
         }
 
         function getMonthStartGregorian(offsetMonths) {
-            // Dec 9, 2026 = Tibetan Month 11, Day 1 (Fire Male Horse Year, Rabjung 17)
-            // Therefore Dec 10, 2026 = Tibetan Month 11, Day 2 (བོད་ཟླ་ ༡༡ ཚེས་ ༢)
-            const refStart = new Date(2026, 11, 9, 12, 0, 0);
+            // Dec 10, 2026 = Tibetan Month 11, Day 1 (Fire Male Horse Year, Rabjung 17)
+            // Therefore Dec 12, 2026 = Tibetan Month 11, Day 3 (བོད་ཟླ་ ༡༡ ཚེས་ ༣)
+            const refStart = new Date(2026, 11, 10, 12, 0, 0);
             const start = new Date(refStart);
             start.setDate(refStart.getDate() + Math.round(offsetMonths * 29.530588));
             const tibMonth = ((11 - 1 + offsetMonths) % 12 + 12) % 12 + 1;
