@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="bo" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>བོད་འཚོལ། - བོད་ཡིག་འཚོལ་གཤེར་དྲ་བ།</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Tibetan & Noto Serif Tibetan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tibetan:wght@300;400;500;600;700&family=Noto+Serif+Tibetan:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Tibetan"', 'sans-serif'],
+                        serif: ['"Noto Serif Tibetan"', 'serif'],
+                    },
+                    colors: {
+                        gBlue: '#4285F4',
+                        gRed: '#EA4335',
+                        gYellow: '#FBBC05',
+                        gGreen: '#34A853',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tibetan Typography & Layout Optimization */
+        body {
+            font-family: 'Noto Sans Tibetan', sans-serif;
+            line-height: 1.9;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Prevent clipping of Tibetan stacked letters and vowel signs */
+        input, button, h1, h2, h3, p, span, a {
+            line-height: 1.85;
+        }
+
+        .tibetan-title {
+            font-family: 'Noto Serif Tibetan', serif;
+            line-height: 1.7;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+
+        /* Voice Pulse Animation */
+        @keyframes pulseRing {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            70% { transform: scale(1.35); opacity: 0; }
+            100% { transform: scale(1.35); opacity: 0; }
+        }
+        .voice-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 9999px;
+            background-color: #EA4335;
+            animation: pulseRing 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#202124] text-[#202124] dark:text-[#e8eaed] min-h-screen flex flex-col transition-colors duration-200 selection:bg-blue-100 dark:selection:bg-blue-900">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <div id="home-view" class="flex-1 flex flex-col justify-between">
+        
+        <!-- Top Navigation Bar -->
+        <header class="w-full px-4 sm:px-6 py-3 flex items-center justify-between text-sm">
+            <div class="flex items-center space-x-4 sm:space-x-6">
+                <button onclick="openInfoModal('about')" class="hover:underline text-gray-700 dark:text-gray-300 py-1">ངོ་སྤྲོད།</button>
+                <button onclick="openInfoModal('guide')" class="hover:underline text-gray-700 dark:text-gray-300 py-1">བཀོལ་སྤྱོད་ལམ་སྟོན།</button>
+            </div>
+
+            <div class="flex items-center space-x-3 sm:space-x-5">
+                <button onclick="triggerQuickSearch('གློག་འཕྲིན།')" class="hover:underline text-gray-700 dark:text-gray-300 hidden sm:inline-block">གློག་འཕྲིན།</button>
+                <button onclick="goToImagesTab()" class="hover:underline text-gray-700 dark:text-gray-300">པར་རིས།</button>
+                
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle-home" onclick="toggleDarkMode()" title="ཉིན་མོ་ / མཚན་མོ།" class="p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition flex items-center gap-1.5 text-gray-600 dark:text-gray-300">
+                    <span id="theme-icon-home">🌙</span>
+                    <span id="theme-label-home" class="text-xs hidden md:inline">མཚན་མོ།</span>
+                </button>
+
+                <!-- Apps Grid Menu Button -->
+                <div class="relative">
+                    <button onclick="toggleAppsMenu('home-apps-menu')" title="ལག་ཆ་ཁག" class="p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition text-gray-600 dark:text-gray-300">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M6,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM16,6c0,1.1 0.9,2 2,2s2,-0.9 2,-2 -0.9,-2 -2,-2 -2,0.9 -2,2zM12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2z"/>
+                        </svg>
+                    </button>
+                    <!-- Apps Dropdown -->
+                    <div id="home-apps-menu" class="hidden absolute right-0 mt-2 w-72 bg-white dark:bg-[#2d2e30] rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-4 z-50">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-3 px-2">བོད་འཚོལ་ལག་ཆ་ཁག</div>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <button onclick="triggerQuickSearch('བོད་ཀྱི་ལོ་རྒྱུས།')" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 flex flex-col items-center gap-1">
+                                <span class="text-2xl">📜</span>
+                                <span>ལོ་རྒྱུས།</span>
+                            </button>
+                            <button onclick="triggerQuickSearch('བོད་སྨན་རིག་པ།')" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 flex flex-col items-center gap-1">
+                                <span class="text-2xl">🌿</span>
+                                <span>གསོ་རིག</span>
+                            </button>
+                            <button onclick="triggerQuickSearch('སུམ་ཅུ་པ།')" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 flex flex-col items-center gap-1">
+                                <span class="text-2xl">✍️</span>
+                                <span>བརྡ་སྤྲོད།</span>
+                            </button>
+                            <button onclick="goToImagesTab()" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 flex flex-col items-center gap-1">
+                                <span class="text-2xl">🖼️</span>
+                                <span>པར་རིས།</span>
+                            </button>
+                            <button onclick="toggleKeyboard()" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 flex flex-col items-center gap-1">
+                                <span class="text-2xl">⌨️</span>
+                                <span>མཐེབ་གཞོང་།</span>
+                            </button>
+                            <button onclick="feelingLucky()" class="p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 flex flex-col items-center gap-1">
+                                <span class="text-2xl">🎲</span>
+                                <span>བསོད་ནམས།</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile Button -->
+                <button onclick="openInfoModal('profile')" class="w-9 h-9 rounded-full bg-gBlue text-white font-semibold flex items-center justify-center shadow-sm hover:shadow transition text-sm" title="སྤྱོད་མཁན་ཐོ་ཁོངས།">
+                    བོད
+                </button>
+            </div>
+        </header>
+
+        <!-- Center Main Content -->
+        <main class="flex-1 flex flex-col items-center justify-center px-4 -mt-10 sm:-mt-16">
+            
+            <!-- Google-style Colorful Tibetan Logo -->
+            <div class="mb-6 sm:mb-8 select-none text-center">
+                <h1 class="tibetan-title text-5xl sm:text-7xl font-bold tracking-wide inline-flex items-center">
+                    <span class="text-[#4285F4]">བོ</span><span class="text-[#EA4335]">ད་</span><span class="text-[#FBBC05]">འ</span><span class="text-[#4285F4]">ཚོ</span><span class="text-[#34A853]">ལ</span><span class="text-[#EA4335]">།</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">བོད་ཡིག་ཤེས་བྱ་ཀུན་འདུས་འཚོལ་གཤེར་དྲ་བ།</p>
+            </div>
+
+            <!-- Main Pill Search Box -->
+            <div class="w-full max-w-2xl relative">
+                <div class="flex items-center w-full bg-white dark:bg-[#303134] border border-gray-200 dark:border-gray-600 hover:shadow-md focus-within:shadow-md rounded-full px-4 sm:px-5 py-2.5 sm:py-3 transition-shadow">
+                    <!-- Magnifying Glass -->
+                    <svg class="w-5 h-5 text-gray-400 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+
+                    <!-- Search Input -->
+                    <input 
+                        id="home-search-input" 
+                        type="text" 
+                        autocomplete="off"
+                        placeholder="བོད་ཡིག་ཐོག་འཚོལ་ཞིབ་གནང་རོགས། དཔེར་ན། ཕོ་བྲང་པོ་ཏ་ལ།" 
+                        class="w-full bg-transparent outline-none text-base sm:text-lg text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                        oninput="handleInputSync(this.value)"
+                        onkeydown="if(event.key === 'Enter') executeSearch()"
+                    />
+
+                    <!-- Clear ('X') Button -->
+                    <button id="home-clear-btn" onclick="clearSearchInput()" class="hidden p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 border-r border-gray-200 dark:border-gray-600 pr-2.5 mr-2" title="གཙང་སེལ།">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+
+                    <!-- Virtual Tibetan Keyboard Toggle -->
+                    <button onclick="toggleKeyboard()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-300 mr-1.5 transition" title="བོད་ཡིག་མཐེབ་གཞོང་།">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <rect x="2" y="5" width="20" height="14" rx="2" stroke-width="2"/>
+                            <path stroke-linecap="round" stroke-width="2" d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/>
+                        </svg>
+                    </button>
+
+                    <!-- Voice Search Button -->
+                    <button onclick="openVoiceModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition" title="སྐད་གདངས་འཚོལ་ཞིབ།">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"/>
+                            <path fill="#34A853" d="M11 18.08h2v3.92h-2z"/>
+                            <path fill="#FBBC05" d="M7.05 16.87c-1.27-1.33-2.05-2.83-2.05-4.87h2c0 1.45 0.56 2.42 1.47 3.38v0.32l-1.15 1.18z"/>
+                            <path fill="#EA4335" d="M12 16.93a4.97 5.25 0 0 1 -3.54 -1.55l-1.41 1.49c1.26 1.34 3.02 2.13 4.95 2.13 3.87 0 6.99-2.92 6.99-7h-1.99c0 2.92-2.24 4.93-5 4.93z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Live Autocomplete Dropdown -->
+                <div id="home-suggestions-dropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white dark:bg-[#303134] rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 py-2 z-30 overflow-hidden">
+                </div>
+            </div>
+
+            <!-- Main Action Buttons -->
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <button onclick="executeSearch()" class="px-6 py-2.5 bg-[#f8f9fa] dark:bg-[#303134] hover:border-gray-300 dark:hover:border-gray-500 border border-transparent rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 shadow-xs transition">
+                    འཚོལ་གཤེར།
+                </button>
+                <button onclick="feelingLucky()" class="px-6 py-2.5 bg-[#f8f9fa] dark:bg-[#303134] hover:border-gray-300 dark:hover:border-gray-500 border border-transparent rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 shadow-xs transition">
+                    བསོད་ནམས་བརྟག་པ།
+                </button>
+            </div>
+
+            <!-- Quick Suggested Tibetan Search Chips -->
+            <div class="mt-8 max-w-2xl text-center">
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">མང་ཚོགས་ཀྱིས་འཚོལ་མང་བའི་བརྗོད་གཞི་ཁག</p>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <button onclick="triggerQuickSearch('ཕོ་བྲང་པོ་ཏ་ལ།')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800 transition">
+                        ཕོ་བྲང་པོ་ཏ་ལ།
+                    </button>
+                    <button onclick="triggerQuickSearch('བོད་ཀྱི་ལོ་རྒྱུས།')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-900/60 border border-red-200 dark:border-red-800 transition">
+                        བོད་ཀྱི་ལོ་རྒྱུས།
+                    </button>
+                    <button onclick="triggerQuickSearch('བོད་སྨན་རིག་པ།')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm bg-green-50 dark:bg-green-950/50 text-green-700 dark:text-green-300 hover:bg-green-100 dark:hover:bg-green-900/60 border border-green-200 dark:border-green-800 transition">
+                        བོད་སྨན་རིག་པ།
+                    </button>
+                    <button onclick="triggerQuickSearch('སུམ་ཅུ་པ།')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800 transition">
+                        སུམ་ཅུ་པ།
+                    </button>
+                    <button onclick="triggerQuickSearch('ཇོ་མོ་གླང་མ།')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/60 border border-purple-200 dark:border-purple-800 transition">
+                        ཇོ་མོ་གླང་མ།
+                    </button>
+                    <button onclick="triggerQuickSearch('ལྷ་ས།')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/60 border border-teal-200 dark:border-teal-800 transition">
+                        ལྷ་ས།
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Home Footer -->
+        <footer class="bg-[#f2f2f2] dark:bg-[#171717] text-gray-600 dark:text-gray-400 text-xs sm:text-sm border-t border-gray-200 dark:border-gray-800">
+            <div class="px-6 py-3 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+                <span>བོད་ཡུལ། • གངས་ཅན་ལྗོངས།</span>
+                <span class="text-xs text-gray-500">བོད་ཡིག་འཚོལ་གཤེར་མ་ལག་ཐོན་རིམ་ ༢.༠</span>
+            </div>
+            <div class="px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-5">
+                    <button onclick="openInfoModal('about')" class="hover:underline">དྲ་ཚིགས་ངོ་སྤྲོད།</button>
+                    <button onclick="triggerQuickSearch('བོད་ཀྱི་རིག་གནས།')" class="hover:underline">རིག་གནས་མཛོད།</button>
+                    <button onclick="openInfoModal('guide')" class="hover:underline">འཚོལ་ཐབས་ལམ་སྟོན།</button>
+                </div>
+                <div class="flex flex-wrap gap-5">
+                    <button onclick="openInfoModal('privacy')" class="hover:underline">གསང་དོན་སྲུང་སྐྱོབ།</button>
+                    <button onclick="openInfoModal('terms')" class="hover:underline">བཀོལ་སྤྱོད་ཆ་རྐྱེན།</button>
+                    <button onclick="toggleDarkMode()" class="hover:underline">མདོག་གཞི་སྒྱུར་བ།</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- ==================== SEARCH RESULTS VIEW (SERP) ==================== -->
+    <div id="serp-view" class="hidden flex-1 flex flex-col">
+        
+        <!-- Sticky SERP Header -->
+        <header class="sticky top-0 z-30 bg-white dark:bg-[#202124] border-b border-gray-200 dark:border-gray-700 pt-3 sm:pt-4 px-4 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 max-w-7xl">
+                
+                <!-- Logo + Search Box Row -->
+                <div class="flex items-center gap-4 sm:gap-6 flex-1">
+                    <!-- Compact Logo (Returns Home) -->
+                    <button onclick="goHome()" class="tibetan-title text-2xl sm:text-3xl font-bold shrink-0 select-none focus:outline-none" title="མདུན་ཤོག་ཏུ་ལོག་པ།">
+                        <span class="text-[#4285F4]">བོ</span><span class="text-[#EA4335]">ད་</span><span class="text-[#FBBC05]">འ</span><span class="text-[#4285F4]">ཚོ</span><span class="text-[#34A853]">ལ</span><span class="text-[#EA4335]">།</span>
+                    </button>
+
+                    <!-- Compact Pill Search Input -->
+                    <div class="flex items-center flex-1 max-w-2xl bg-white dark:bg-[#303134] border border-gray-200 dark:border-gray-600 shadow-sm focus-within:shadow-md rounded-full px-4 py-2">
+                        <input 
+                            id="serp-search-input" 
+                            type="text" 
+                            autocomplete="off"
+                            placeholder="བོད་ཡིག་ཐོག་འཚོལ་ཞིབ་གནང་རོགས།" 
+                            class="w-full bg-transparent outline-none text-sm sm:text-base text-gray-800 dark:text-gray-100"
+                            oninput="handleInputSync(this.value)"
+                            onkeydown="if(event.key === 'Enter') executeSearch()"
+                        />
+
+                        <button id="serp-clear-btn" onclick="clearSearchInput()" class="hidden p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 border-r border-gray-200 dark:border-gray-600 pr-2 mr-2" title="གཙང་སེལ།">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+
+                        <button onclick="toggleKeyboard()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-300 mr-1" title="བོད་ཡིག་མཐེབ་གཞོང་།">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <rect x="2" y="5" width="20" height="14" rx="2" stroke-width="2"/>
+                                <path stroke-linecap="round" stroke-width="2" d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/>
+                            </svg>
+                        </button>
+
+                        <button onclick="openVoiceModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 mr-1" title="སྐད་གདངས་འཚོལ་ཞིབ།">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"/>
+                                <path fill="#34A853" d="M11 18.08h2v3.92h-2z"/>
+                                <path fill="#FBBC05" d="M7.05 16.87c-1.27-1.33-2.05-2.83-2.05-4.87h2c0 1.45 0.56 2.42 1.47 3.38v0.32l-1.15 1.18z"/>
+                                <path fill="#EA4335" d="M12 16.93a4.97 5.25 0 0 1 -3.54 -1.55l-1.41 1.49c1.26 1.34 3.02 2.13 4.95 2.13 3.87 0 6.99-2.92 6.99-7h-1.99c0 2.92-2.24 4.93-5 4.93z"/>
+                            </svg>
+                        </button>
+
+                        <button onclick="executeSearch()" class="p-1.5 text-gBlue hover:bg-blue-50 dark:hover:bg-gray-700 rounded-full" title="འཚོལ་གཤེར།">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Controls -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300" title="ཉིན་མོ་ / མཚན་མོ།">
+                        <span id="theme-icon-serp">🌙</span>
+                    </button>
+                    <button onclick="openInfoModal('profile')" class="w-8 h-8 rounded-full bg-gBlue text-white font-semibold flex items-center justify-center text-xs">
+                        བོད
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Navigation Tabs -->
+            <nav class="flex items-center space-x-1 sm:space-x-6 mt-3 md:ml-36 overflow-x-auto no-scrollbar text-sm">
+                <button onclick="switchCategory('all')" id="tab-all" class="serp-tab pb-2.5 px-2 border-b-2 border-gBlue text-gBlue font-medium flex items-center gap-1.5 whitespace-nowrap">
+                    <span>🔍</span> <span>ཚང་མ།</span>
+                </button>
+                <button onclick="switchCategory('images')" id="tab-images" class="serp-tab pb-2.5 px-2 border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 flex items-center gap-1.5 whitespace-nowrap">
+                    <span>🖼️</span> <span>པར་རིས།</span>
+                </button>
+                <button onclick="switchCategory('news')" id="tab-news" class="serp-tab pb-2.5 px-2 border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 flex items-center gap-1.5 whitespace-nowrap">
+                    <span>📰</span> <span>གསར་འགྱུར།</span>
+                </button>
+                <button onclick="switchCategory('videos')" id="tab-videos" class="serp-tab pb-2.5 px-2 border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 flex items-center gap-1.5 whitespace-nowrap">
+                    <span>🎬</span> <span>བརྙན་འཕྲིན།</span>
+                </button>
+                <button onclick="switchCategory('encyclopedia')" id="tab-encyclopedia" class="serp-tab pb-2.5 px-2 border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 flex items-center gap-1.5 whitespace-nowrap">
+                    <span>📚</span> <span>རིག་མཛོད།</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- SERP Main Results Body -->
+        <main class="flex-1 px-4 sm:px-8 md:pl-44 py-5 max-w-7xl w-full">
+            
+            <!-- Results Meta Stats -->
+            <div id="results-stats" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-5">
+                འཚོལ་ཞིབ་གྲུབ་འབྲས་ཁག་ ༨ ཙམ་རྙེད་སོང་། (དུས་ཡུན་སྐར་ཆ་ ༠.༡༢)
+            </div>
+
+            <!-- Two Column Grid: Left Results + Right Knowledge Panel -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Column: Results List / Image Grid -->
+                <div id="results-container" class="lg:col-span-7 space-y-7">
+                    <!-- Dynamic Results Injected Here -->
+                </div>
+
+                <!-- Right Column: Knowledge Panel (ཤེས་བྱའི་ངོ་སྤྲོད།) -->
+                <aside id="knowledge-panel-container" class="lg:col-span-5">
+                    <!-- Dynamic Knowledge Card Injected Here -->
+                </aside>
+
+            </div>
+        </main>
+
+        <!-- SERP Footer -->
+        <footer class="mt-12 bg-[#f2f2f2] dark:bg-[#171717] text-gray-600 dark:text-gray-400 text-xs sm:text-sm border-t border-gray-200 dark:border-gray-800 px-6 sm:px-12 md:pl-44 py-5">
+            <div class="flex flex-wrap items-center justify-between gap-4 max-w-4xl">
+                <span>བོད་འཚོལ། • བོད་ཡིག་ཤེས་བྱའི་འཚོལ་གཤེར་མ་ལག</span>
+                <div class="flex gap-4">
+                    <button onclick="goHome()" class="hover:underline">མདུན་ཤོག</button>
+                    <button onclick="openInfoModal('about')" class="hover:underline">ངོ་སྤྲོད།</button>
+                    <button onclick="openInfoModal('guide')" class="hover:underline">ལམ་སྟོན།</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- ==================== FLOATING VIRTUAL TIBETAN KEYBOARD ==================== -->
+    <div id="tibetan-keyboard" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:w-[540px] bg-white dark:bg-[#2d2e30] border border-gray-300 dark:border-gray-600 rounded-2xl shadow-2xl p-3 sm:p-4 z-50 select-none">
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-gray-800 dark:text-gray-100">⌨️ བོད་ཡིག་མཐེབ་གཞོང་།</span>
+                <span class="text-xs text-gray-500 dark:text-gray-400">(གསལ་བྱེད་སུམ་ཅུ་དང་དབྱངས་བཞི།)</span>
+            </div>
+            <button onclick="toggleKeyboard()" class="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500" title="སྒོ་རྒྱག་པ།">
+                ✕
+            </button>
+        </div>
+
+        <!-- Vowels & Punctuation Row -->
+        <div class="grid grid-cols-9 gap-1.5 mb-2">
+            <button onclick="insertTibetanChar('ི')" class="py-1.5 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 hover:bg-blue-100 rounded-lg font-medium text-base border border-blue-200 dark:border-blue-800">ི (གི་གུ)</button>
+            <button onclick="insertTibetanChar('ུ')" class="py-1.5 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 hover:bg-blue-100 rounded-lg font-medium text-base border border-blue-200 dark:border-blue-800">ུ (ཞབས་ཀྱུ)</button>
+            <button onclick="insertTibetanChar('ེ')" class="py-1.5 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 hover:bg-blue-100 rounded-lg font-medium text-base border border-blue-200 dark:border-blue-800">ེ (འགྲེང་བུ)</button>
+            <button onclick="insertTibetanChar('ོ')" class="py-1.5 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-200 hover:bg-blue-100 rounded-lg font-medium text-base border border-blue-200 dark:border-blue-800">ོ (ན་རོ)</button>
+            <button onclick="insertTibetanChar('་')" class="py-1.5 bg-amber-50 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 hover:bg-amber-100 rounded-lg font-bold text-base border border-amber-200 dark:border-amber-800">་ (ཚེག)</button>
+            <button onclick="insertTibetanChar('།')" class="py-1.5 bg-amber-50 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 hover:bg-amber-100 rounded-lg font-bold text-base border border-amber-200 dark:border-amber-800">། (ཤད)</button>
+            <button onclick="insertTibetanChar('ྱ')" class="py-1.5 bg-purple-50 dark:bg-purple-900/40 text-purple-700 dark:text-purple-200 hover:bg-purple-100 rounded-lg text-sm border border-purple-200 dark:border-purple-800">ྱ</button>
+            <button onclick="insertTibetanChar('ྲ')" class="py-1.5 bg-purple-50 dark:bg-purple-900/40 text-purple-700 dark:text-purple-200 hover:bg-purple-100 rounded-lg text-sm border border-purple-200 dark:border-purple-800">ྲ</button>
+            <button onclick="insertTibetanChar('ླ')" class="py-1.5 bg-purple-50 dark:bg-purple-900/40 text-purple-700 dark:text-purple-200 hover:bg-purple-100 rounded-lg text-sm border border-purple-200 dark:border-purple-800">ླ</button>
+        </div>
+
+        <!-- 30 Tibetan Consonants Grid -->
+        <div id="consonants-grid" class="grid grid-cols-8 gap-1.5 text-center">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Bottom Action Row -->
+        <div class="grid grid-cols-4 gap-2 mt-2.5 pt-2 border-t border-gray-200 dark:border-gray-700 text-xs sm:text-sm">
+            <button onclick="insertTibetanChar('་')" class="col-span-2 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg font-medium">
+                བར་སྟོང་ / ཚེག (་)
+            </button>
+            <button onclick="backspaceTibetanChar()" class="py-2 bg-red-50 dark:bg-red-900/40 text-red-600 dark:text-red-300 hover:bg-red-100 rounded-lg font-medium">
+                ⌫ ཕྱིར་བསུབ།
+            </button>
+            <button onclick="executeSearch(); toggleKeyboard();" class="py-2 bg-gBlue text-white hover:bg-blue-600 rounded-lg font-medium">
+                འཚོལ་གཤེར།
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ==================== VOICE SEARCH MODAL ==================== -->
+    <div id="voice-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#2d2e30] rounded-3xl max-w-md w-full p-8 text-center shadow-2xl relative">
+            <button onclick="closeVoiceModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500">✕</button>
+            
+            <p id="voice-status-text" class="text-lg font-medium text-gray-800 dark:text-gray-100 mb-8">
+                གསུང་གདངས་ཉན་བཞིན་ཡོད། བོད་སྐད་ཐོག་གསུང་རོགས།
+            </p>
+
+            <div class="relative inline-flex items-center justify-center my-4">
+                <div class="voice-pulse w-20 h-20 rounded-full bg-gRed text-white flex items-center justify-center shadow-lg">
+                    <svg class="w-9 h-9 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"/>
+                        <path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V22h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <p id="voice-transcript" class="mt-6 text-base text-gBlue font-medium min-h-[2rem]">
+                ...
+            </p>
+
+            <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+                <p class="text-xs text-gray-400 mb-2">ཡང་ན་གཤམ་གྱི་དཔེ་མཚོན་སྐད་གདངས་གནོན་རོགས།</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button onclick="simulateVoiceQuery('ཕོ་བྲང་པོ་ཏ་ལ།')" class="text-xs px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">«ཕོ་བྲང་པོ་ཏ་ལ།»</button>
+                    <button onclick="simulateVoiceQuery('བོད་སྨན་རིག་པ།')" class="text-xs px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200">«བོད་སྨན་རིག་པ།»</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== FULL ARTICLE READER MODAL ==================== -->
+    <div id="article-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white dark:bg-[#242528] rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700">
+            
+            <!-- Reader Top Bar -->
+            <div class="px-6 py-4 bg-gray-50 dark:bg-[#1e1f22] border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 truncate">
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-medium" id="modal-category-badge">རིག་མཛོད།</span>
+                    <span id="modal-url" class="truncate">https://bo.wikipedia.org/wiki/...</span>
+                </div>
+                <button onclick="closeArticleModal()" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 transition shrink-0" title="སྒོ་རྒྱག་པ།">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Reader Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <div id="modal-illustration" class="w-full h-44 sm:h-56 rounded-2xl overflow-hidden flex items-center justify-center"></div>
+                
+                <h2 id="modal-title" class="tibetan-title text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white"></h2>
+                
+                <div id="modal-meta" class="flex flex-wrap gap-3 text-xs text-gray-500 dark:text-gray-400 pb-3 border-b border-gray-100 dark:border-gray-800"></div>
+
+                <div id="modal-content" class="text-base sm:text-lg text-gray-700 dark:text-gray-200 space-y-4 leading-loose"></div>
+            </div>
+
+            <!-- Reader Footer -->
+            <div class="px-6 py-3.5 bg-gray-50 dark:bg-[#1e1f22] border-t border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <button onclick="copyArticleSummary()" class="text-xs sm:text-sm px-4 py-2 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    📋 ནང་དོན་འདྲ་བཤུས།
+                </button>
+                <button onclick="closeArticleModal()" class="text-xs sm:text-sm px-5 py-2 rounded-xl bg-gBlue text-white hover:bg-blue-600 transition font-medium">
+                    སྒོ་རྒྱག་པ།
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== GENERAL INFO / TOAST MESSAGE ==================== -->
+    <div id="info-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#2d2e30] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 dark:border-gray-700">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="info-modal-title" class="tibetan-title text-xl font-bold text-gray-900 dark:text-white"></h3>
+                <button onclick="closeInfoModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500">✕</button>
+            </div>
+            <p id="info-modal-body" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed mb-5"></p>
+            <div class="text-right">
+                <button onclick="closeInfoModal()" class="px-5 py-2 bg-gBlue text-white rounded-xl text-sm font-medium hover:bg-blue-600 transition">
+                    ལགས་སོ།
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-5 py-2.5 rounded-full shadow-lg text-sm z-50 transition-opacity">
+    </div>
+
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /**
+         * Rich Built-in Tibetan Knowledge Base (བོད་ཀྱི་ཤེས་བྱའི་མཛོད།)
+         */
+        const TIBETAN_DATABASE = [
+            {
+                id: 'potala',
+                title: 'ཕོ་བྲང་པོ་ཏ་ལ། - བོད་ཀྱི་ལོ་རྒྱུས་དང་འཛུགས་སྐྲུན་སྒྱུ་རྩལ་གྱི་མཚོན་རྟགས།',
+                shortTitle: 'ཕོ་བྲང་པོ་ཏ་ལ།',
+                keywords: ['ཕོ་བྲང་པོ་ཏ་ལ', 'པོ་ཏ་ལ', 'དམར་པོ་རི', 'སྲོང་བཙན་སྒམ་པོ', 'ལྷ་ས', 'ཕོ་བྲང'],
+                url: 'https://bo.tibsearch.org/encyclopedia/potala-palace',
+                source: 'བོད་ཀྱི་རིག་མཛོད་ཆེན་མོ།',
+                category: 'encyclopedia',
+                date: 'སྤྱི་ལོ་ ༦༣༧ ལོར་ཐོག་མར་བཞེངས།',
+                snippet: 'ཕོ་བྲང་པོ་ཏ་ལ་ནི་བོད་རང་སྐྱོང་ལྗོངས་ཀྱི་ལྟེ་བ་ལྷ་ས་གྲོང་ཁྱེར་གྱི་དམར་པོ་རིའི་སྟེང་དུ་ཆགས་ཡོད། ཐོག་མར་དུས་རབས་བདུན་པར་ཆོས་རྒྱལ་སྲོང་བཙན་སྒམ་པོས་བཞེངས་ཤིང་། ཕྱིས་སུ་རྒྱལ་དབང་ལྔ་པ་ཆེན་པོས་རྒྱ་བསྐྱེད་མཛད།',
+                fullText: [
+                    'ཕོ་བྲང་པོ་ཏ་ལ་ནི་བོད་ཀྱི་གྲོང་ཁྱེར་ལྷ་སའི་ནུབ་བྱང་ཕྱོགས་ཀྱི་དམར་པོ་རིའི་སྟེང་དུ་བརྗིད་ཆགས་སེ་འགྱིང་བའི་གནའ་བོའི་ཕོ་བྲང་ཆེན་པོ་ཞིག་ཡིན། རྒྱ་མཚོའི་ངོས་ལས་མཐོ་ཚད་སྨི་ ༣,༧༠༠ ལྷག་ཙམ་ཡོད་པ་དང་། འཛམ་གླིང་ཐོག་གི་ས་བབ་མཐོ་ཤོས་ཀྱི་གནའ་བོའི་ཕོ་བྲང་འཛུགས་སྐྲུན་ཞིག་ཡིན།',
+                    'ལོ་རྒྱུས་ཐོག་སྤྱི་ལོ་ ༦༣༧ ལོར་བོད་ཀྱི་ཆོས་རྒྱལ་སྲོང་བཙན་སྒམ་པོས་རྒྱ་བཟའ་ཀོང་ཇོ་དང་བལ་བཟའ་ཁྲི་བཙུན་རྣམ་གཉིས་ལ་བཞུགས་གནས་སུ་ཕོ་བྲང་ཐོག་མར་བཞེངས། དེ་རྗེས་སྤྱི་ལོ་ ༡༦༤༥ ལོར་ཏཱ་ལའི་བླ་མ་སྐུ་ཕྲེང་ལྔ་པ་ངག་དབང་བློ་བཟང་རྒྱ་མཚོས་ཕོ་བྲང་དཀར་པོ་བཞེངས་འགོ་བཙུགས་ཤིང་། སྡེ་སྲིད་སངས་རྒྱས་རྒྱ་མཚོས་ཕོ་བྲང་དམར་པོ་བཞེངས་གྲུབ་མཛད།',
+                    'ཕོ་བྲང་འདིའི་ནང་རིན་ཐང་བྲལ་བའི་ལྡེབས་རིས་དང་། གསེར་ཟངས་ཀྱི་སྐུ་བརྙན། གནའ་བོའི་བཀའ་བསྟན་གསེར་བྲིས་མ་སོགས་རིག་དངོས་མང་པོ་བཞུགས་ཡོད་པ་དང་། སྤྱི་ལོ་ ༡༩༩༤ ལོར་མཉམ་འབྲེལ་རྒྱལ་ཚོགས་ཀྱིས་འཛམ་གླིང་རིག་གནས་ཤུལ་བཞག་གི་མིང་ཐོར་བཀོད།'
+                ],
+                knowledgePanel: {
+                    title: 'ཕོ་བྲང་པོ་ཏ་ལ།',
+                    subtitle: 'འཛམ་གླིང་རིག་གནས་ཤུལ་བཞག',
+                    description: 'བོད་ཀྱི་ལྷ་ས་གྲོང་ཁྱེར་དམར་པོ་རིའི་སྟེང་ཆགས་པའི་གནའ་བོའི་རྡོ་ཤིང་འཛུགས་སྐྲུན་གྱི་སྒྱུ་རྩལ་ཕོ་བྲང་ཆེན་པོ།',
+                    facts: [
+                        { label: 'ཆགས་ཡུལ།', value: 'ལྷ་ས་གྲོང་ཁྱེར། དམར་པོ་རི།' },
+                        { label: 'ཐོག་མར་བཞེངས་དུས།', value: 'དུས་རབས་ ༧ པ། (སྤྱི་ལོ་ ༦༣༧)' },
+                        { label: 'བཞེངས་མཁན།', value: 'ཆོས་རྒྱལ་སྲོང་བཙན་སྒམ་པོ།' },
+                        { label: 'མཐོ་ཚད།', value: 'སྨི་ ༡༡༧ ཙམ། (ཐོག་བརྩེགས་ ༡༣)' }
+                    ],
+                    gradient: 'from-red-600 via-amber-600 to-yellow-500',
+                    icon: '🏯'
+                }
+            },
+            {
+                id: 'history',
+                title: 'བོད་ཀྱི་ལོ་རྒྱུས་སྤྱི་བཤད། - བཙན་པོའི་རྒྱལ་རབས་ནས་དེང་རབས་བར།',
+                shortTitle: 'བོད་ཀྱི་ལོ་རྒྱུས།',
+                keywords: ['བོད་ཀྱི་ལོ་རྒྱུས', 'ལོ་རྒྱུས', 'བཙན་པོ', 'གཉའ་ཁྲི་བཙན་པོ', 'སྲོང་བཙན་སྒམ་པོ', 'ཁྲི་སྲོང་ལྡེ་བཙན'],
+                url: 'https://bo.tibsearch.org/history/tibetan-history',
+                source: 'བོད་ཀྱི་ལོ་རྒྱུས་ཞིབ་འཇུག་ཁང་།',
+                category: 'encyclopedia',
+                date: 'གནའ་རབས་ནས་ད་བར།',
+                snippet: 'བོད་ཀྱི་ལོ་རྒྱུས་ནི་ལོ་ངོ་སྟོང་ཕྲག་མང་པོའི་ཡར་སྔོན་ནས་བྱུང་ཞིང་། གཉའ་ཁྲི་བཙན་པོ་ནས་བཟུང་བཙན་པོའི་རྒྱལ་རབས་བཞི་བཅུ་ཞེ་གཉིས་བྱུང་བ་དང་། དུས་རབས་བདུན་པར་བོད་ཡིག་གསར་གཏོད་མཛད།',
+                fullText: [
+                    'བོད་མི་རིགས་ནི་འཛམ་གླིང་གི་ཡང་རྩེ་མདོ་དབུས་མཐོ་སྒང་དུ་གནའ་སྔ་མོ་ནས་འཚོ་སྡོད་བྱས་པའི་གདོད་མའི་མི་རིགས་ཤིག་ཡིན། གནའ་རྫས་རྟོག་ཞིབ་པས་རྙེད་པའི་ཁ་རུབ་རིག་གནས་སོགས་ལས་ལོ་ངོ་ལྔ་སྟོང་གི་སྔོན་ནས་བོད་མིས་སོ་ནམ་དང་འབྲོག་ལས་གཉེར་བ་ར་སྤྲོད་བྱུང་ཡོད།',
+                    'སྤྱི་ལོའི་སྔོན་གྱི་དུས་རབས་གཉིས་པ་ཙམ་ལ་ཡར་ཀླུང་ཁུལ་དུ་གཉའ་ཁྲི་བཙན་པོ་བྱོན་ནས་བོད་ཀྱི་བཙན་པོའི་རྒྱལ་རབས་ཐོག་མར་དབུ་བརྙེས། དུས་རབས་བདུན་པར་ཆོས་རྒྱལ་སྲོང་བཙན་སྒམ་པོས་བོད་ཁམས་གཅིག་གྱུར་མཛད་ཅིང་། ཐོན་མི་སམ་བྷོ་ཊ་རྒྱ་གར་དུ་མངགས་ནས་བོད་ཡིག་གསར་གཏོད་དང་ཁྲིམས་སྲོལ་གཏན་འབེབས་མཛད།',
+                    'ཆོས་རྒྱལ་ཁྲི་སྲོང་ལྡེ་བཙན་དང་ཁྲི་རལ་པ་ཅན་གྱི་སྐབས་སུ་བོད་ཀྱི་ཆབ་སྲིད་དང་དཔལ་འབྱོར། རིག་གནས་བཅས་དར་རྒྱས་ཆེན་པོ་བྱུང་སྟེ་བསམ་ཡས་གཙུག་ལག་ཁང་བཞེངས་ཤིང་རྒྱ་གར་གྱི་ནང་ཆོས་དང་རིག་གནས་མང་པོ་བོད་སྐད་དུ་བསྒྱུར།'
+                ],
+                knowledgePanel: {
+                    title: 'བོད་ཀྱི་ལོ་རྒྱུས།',
+                    subtitle: 'མདོ་དབུས་མཐོ་སྒང་གི་ཤེས་རིག',
+                    description: 'གཉའ་ཁྲི་བཙན་པོ་ནས་བཟུང་བཙན་པོའི་རྒྱལ་རབས་དང་ཆོས་སྲིད་རིག་གནས་ཀྱི་འཕེལ་རིམ་ལོ་རྒྱུས།',
+                    facts: [
+                        { label: 'ཐོག་མའི་བཙན་པོ།', value: 'གཉའ་ཁྲི་བཙན་པོ།' },
+                        { label: 'ཆོས་རྒྱལ་མེས་དབོན་རྣམ་གསུམ།', value: 'སྲོང་བཙན། ཁྲི་སྲོང་། རལ་པ་ཅན།' },
+                        { label: 'ཡི་གེ་གསར་གཏོད།', value: 'དུས་རབས་ ༧ པ། (ཐོན་མི་སམ་བྷོ་ཊ།)' },
+                        { label: 'རྒྱལ་ས་གཙོ་བོ།', value: 'ཡར་ཀླུང་། ལྷ་ས།' }
+                    ],
+                    gradient: 'from-blue-600 via-indigo-600 to-purple-600',
+                    icon: '📜'
+                }
+            },
+            {
+                id: 'medicine',
+                title: 'བོད་སྨན་རིག་པ། (གསོ་བ་རིག་པ།) - རྒྱུད་བཞིའི་ལྟ་གྲུབ་དང་སྨན་བཅོས།',
+                shortTitle: 'བོད་སྨན་རིག་པ།',
+                keywords: ['བོད་སྨན་རིག་པ', 'བོད་སྨན', 'གསོ་བ་རིག་པ', 'རྒྱུད་བཞི', 'གཡུ་ཐོག་ཡོན་ཏན་མགོན་པོ', 'སྨན'],
+                url: 'https://bo.tibsearch.org/science/tibetan-medicine',
+                source: 'བོད་ལྗོངས་གསོ་རིག་སློབ་གླིང་།',
+                category: 'encyclopedia',
+                date: 'ལོ་ངོ་ ༢,༥༠༠ ལྷག་གི་ལོ་རྒྱུས།',
+                snippet: 'བོད་ཀྱི་གསོ་བ་རིག་པ་ནི་ལོ་ངོ་སྟོང་ཕྲག་དུ་མའི་རིང་མཐོ་སྒང་གི་མི་རིགས་ཀྱིས་ནད་རིགས་འགོག་བཅོས་བྱས་པའི་ཉམས་མྱོང་ལས་གྲུབ་པའི་ཚན་རིག་ཅིག་ཡིན། གཡུ་ཐོག་ཡོན་ཏན་མགོན་པོས་དཔལ་ལྡན་རྒྱུད་བཞི་མཛད།',
+                fullText: [
+                    'བོད་ཀྱི་གསོ་བ་རིག་པ་ནི་བོད་མི་རིགས་ཀྱི་སྲོལ་རྒྱུན་རིག་གནས་ཆེ་བ་ལྔའི་ཡ་གྱལ་ཞིག་ཡིན་ཞིང་། ལུས་སེམས་གཉིས་ཀྱི་འཕྲོད་བསྟེན་དང་རང་བྱུང་ཁམས་ཀྱི་འབྲེལ་བ་གཙོ་བོར་འཛིན་པའི་གསོ་རིག་མ་ལག་ཅིག་ཡིན།',
+                    'དུས་རབས་བརྒྱད་པའི་ནང་གསོ་རིག་མཁས་པ་ཆེན་པོ་གཡུ་ཐོག་ཡོན་ཏན་མགོན་པོས་བོད་རང་གི་གསོ་རིག་ཉམས་མྱོང་གཞིར་བཞག་ཐོག་རྒྱ་གར་དང་རྒྱ་ནག སྟག་གཟིག་སོགས་ཀྱི་གསོ་རིག་ལེགས་ཆ་བསྡུས་ནས་《དཔལ་ལྡན་རྒྱུད་བཞི》བརྩམས་གནང་མཛད།',
+                    'བོད་སྨན་གྱི་གཞི་རྩའི་རིགས་པ་ནི་ཉེས་པ་གསུམ་སྟེ་རླུང་དང་། མཁྲིས་པ། བད་ཀན་བཅས་ཀྱི་ཆ་སྙོམས་ལ་བརྟེན་ནས་ལུས་ཁམས་བདེ་ཐང་ཡོང་བར་བྱེད་པ་དང་། སྨན་རྫས་མང་ཆེ་བ་མཐོ་སྒང་གི་རང་བྱུང་སྔོ་སྨན་ལས་སྦྱོར་བ་ཡིན།'
+                ],
+                knowledgePanel: {
+                    title: 'བོད་ཀྱི་གསོ་བ་རིག་པ།',
+                    subtitle: 'སྲོལ་རྒྱུན་ཚན་རིག་དང་སྨན་བཅོས།',
+                    description: 'ཉེས་པ་གསུམ་（རླུང་མཁྲིས་བད་ཀན་）གྱི་རྣམ་གཞག་ལ་བརྟེན་ནས་ནད་གཞི་བརྟག་བཅོས་བྱེད་པའི་བོད་ཀྱི་སྲོལ་རྒྱུན་སྨན་གཞུང་།',
+                    facts: [
+                        { label: 'གཞུང་ལུགས་གཙོ་བོ།', value: 'དཔལ་ལྡན་རྒྱུད་བཞི།' },
+                        { label: 'སྲོལ་འབྱེད་མཁས་པ།', value: 'གཡུ་ཐོག་ཡོན་ཏན་མགོན་པོ།' },
+                        { label: 'གཞི་རྩའི་ཉེས་པ་གསུམ།', value: 'རླུང་། མཁྲིས་པ། བད་ཀན།' },
+                        { label: 'བརྟག་ཐབས་གཙོ་བོ།', value: 'ལྟ་བ། རེག་པ། དྲི་བ།' }
+                    ],
+                    gradient: 'from-emerald-600 via-teal-600 to-green-500',
+                    icon: '🌿'
+                }
+            },
+            {
+                id: 'grammar',
+                title: 'སུམ་ཅུ་པ་དང་རྟགས་ཀྱི་འཇུག་པ། - བོད་ཡིག་བརྡ་སྤྲོད་རིག་པ།',
+                shortTitle: 'སུམ་ཅུ་པ།',
+                keywords: ['སུམ་ཅུ་པ', 'བརྡ་སྤྲོད', 'རྟགས་འཇུག', 'ཐོན་མི་སམ་བྷོ་ཊ', 'བོད་ཡིག', 'དབྱངས་བཞི', 'གསལ་བྱེད'],
+                url: 'https://bo.tibsearch.org/language/sum-cu-pa',
+                source: 'བོད་ཀྱི་སྐད་ཡིག་ཞིབ་འཇུག་དྲ་བ།',
+                category: 'encyclopedia',
+                date: 'དུས་རབས་ ༧ པར་བརྩམས།',
+                snippet: 'ལུང་སྟོན་པ་རྩ་བ་སུམ་ཅུ་པ་ནི་དུས་རབས་བདུན་པར་སློབ་དཔོན་ཐོན་མི་སམ་བྷོ་ཊས་མཛད་པའི་བོད་ཡིག་བརྡ་སྤྲོད་ཀྱི་རྩ་བའི་གཞུང་ལུགས་ཆེན་པོ་ཞིག་ཡིན།',
+                fullText: [
+                    'བོད་ཀྱི་བརྡ་སྤྲོད་རིག་པའི་ཕྱི་མོ་《ལུང་སྟོན་པ་རྩ་བ་སུམ་ཅུ་པ》དང་《རྟགས་ཀྱི་འཇུག་པ》གཉིས་ནི་དུས་རབས་བདུན་པའི་ནང་སློབ་དཔོན་ཐོན་མི་སམ་བྷོ་ཊས་བརྩམས་གནང་མཛད་པ་ཡིན།',
+                    'སུམ་ཅུ་པའི་ནང་དུ་བོད་ཡིག་གི་དབྱངས་བཞི་（ཨི་ཨུ་ཨེ་ཨོ）དང་གསལ་བྱེད་སུམ་ཅུ་（ཀ་ནས་ཨ་བར）ངོས་བཟུང་བ་དང་། རྗེས་འཇུག་བཅུ་ལ་བརྟེན་ནས་སླར་བསྡུ་དང་། ལ་དོན། ཨི་ལྡན། རྒྱན་སྡུད། ལྷག་བཅས། འབྱེད་སྡུད། འབྱུང་ཁུངས། བོད་སྒྲ་བཅས་ཕྲད་རྣམ་དབྱེ་དང་བཅས་པའི་སྦྱོར་ཚུལ་གསལ་པོར་བསྟན་ཡོད།',
+                    'རྟགས་ཀྱི་འཇུག་པའི་ནང་དུ་མིང་གཞིའི་ཡི་གེ་རྣམས་ཕོ་མོ་མ་ནིང་སོགས་སུ་དབྱེ་བ་དང་། སྔོན་འཇུག་ལྔ་དང་རྗེས་འཇུག་བཅུ་གང་ལ་འཇུག་པ་དང་ཅིའི་ཕྱིར་འཇུག་པའི་ཚུལ་རྒྱས་པར་བསྟན་ཡོད།'
+                ],
+                knowledgePanel: {
+                    title: 'བོད་ཡིག་བརྡ་སྤྲོད། (སུམ་རྟགས།)',
+                    subtitle: 'བོད་སྐད་ཡིག་གི་རྩ་བའི་གཞུང་ལུགས།',
+                    description: 'ཐོན་མི་སམ་བྷོ་ཊས་མཛད་པའི་བོད་ཡིག་གི་སྦྱོར་ཀློག་དང་ཕྲད་རྣམ་དབྱེའི་རྩ་བའི་བསྟན་བཅོས།',
+                    facts: [
+                        { label: 'རྩོམ་པ་པོ།', value: 'སློབ་དཔོན་ཐོན་མི་སམ་བྷོ་ཊ།' },
+                        { label: 'དབྱངས་བཞི།', value: 'གི་གུ། ཞབས་ཀྱུ། འགྲེང་བུ། ན་རོ།' },
+                        { label: 'གསལ་བྱེད།', value: 'ཀ་ཁ་ག་ང་སོགས་ཡི་གེ་ ༣༠།' },
+                        { label: 'བརྩམས་དུས།', value: 'དུས་རབས་ ༧ པ།' }
+                    ],
+                    gradient: 'from-amber-500 via-orange-500 to-red-500',
+                    icon: '✍️'
+                }
+            },
+            {
+                id: 'everest',
+                title: 'ཇོ་མོ་གླང་མ། - འཛམ་གླིང་གི་རི་བོ་མཐོ་ཤོས། (མཐོ་ཚད་སྨི་ ༨,༨༤༨.༨༦)',
+                shortTitle: 'ཇོ་མོ་གླང་མ།',
+                keywords: ['ཇོ་མོ་གླང་མ', 'རི་བོ', 'ཧི་མ་ལ་ཡ', 'མཐོ་ཤོས', 'དིང་རི'],
+                url: 'https://bo.tibsearch.org/geography/mount-everest',
+                source: 'མཐོ་སྒང་ས་ཁམས་རིག་པ།',
+                category: 'encyclopedia',
+                date: 'རྒྱ་མཚོའི་ངོས་ལས་སྨི་ ༨,༨༤༨.༨༦',
+                snippet: 'ཇོ་མོ་གླང་མ་ནི་ཧི་མ་ལ་ཡའི་རི་རྒྱུད་ཀྱི་རི་རྩེ་གཙོ་བོ་ཡིན་ཞིང་། བོད་ལྗོངས་དིང་རི་རྫོང་དང་བལ་ཡུལ་གྱི་ས་མཚམས་སུ་ཆགས་ཡོད། འཛམ་གླིང་ཡོངས་ཀྱི་རི་བོ་མཐོ་ཤོས་ཡིན།',
+                fullText: [
+                    'ཇོ་མོ་གླང་མ་ནི་བོད་རང་སྐྱོང་ལྗོངས་གཞིས་ཀ་རྩེ་གྲོང་ཁྱེར་དིང་རི་རྫོང་དང་བལ་ཡུལ་གྱི་ས་མཚམས་སུ་ཆགས་པའི་ཧི་མ་ལ་ཡའི་རི་རྒྱུད་ཀྱི་རི་བོ་མཐོ་ཤོས་དེ་ཡིན། བོད་སྐད་དུ་"ཇོ་མོ་གླང་མ"ཞེས་པ་ནི་ས་གཞིའི་ལྷ་མོའམ་རླུང་གི་ལྷ་མོའི་གནས་རིའི་མཚན་ཡིན།',
+                    'སྤྱི་ལོ་ ༢༠༢༠ ལོར་གཏན་འབེབས་བྱས་པའི་གཞུང་འབྲེལ་ཚད་འཇལ་ལྟར་ན། ཇོ་མོ་གླང་མའི་མཐོ་ཚད་ལ་རྒྱ་མཚོའི་ངོས་ལས་སྨི་ ༨,༨༤༨.༨༦ ཡོད། རི་བོའི་བྱང་ངོས་སུ་རོང་བུ་དགོན་པ་དང་རོང་བུ་འཁྱགས་རོམ་ཆགས་ཡོད།',
+                    'ལོ་ལྟར་འཛམ་གླིང་རྒྱལ་ཁབ་ཁག་གི་རི་འཛེག་པ་མང་པོ་རི་བོ་འདིའི་རྩེ་མོར་འཛེག་པར་ཡོང་གི་ཡོད་ཅིང་། བོད་ཀྱི་རི་འཛེག་ལམ་ཁྲིད་པ་རྣམས་ནི་འཛམ་གླིང་ཐོག་སྐད་གྲགས་ཆེ་ཤོས་ཡིན།'
+                ],
+                knowledgePanel: {
+                    title: 'ཇོ་མོ་གླང་མ།',
+                    subtitle: 'འཛམ་གླིང་གི་རྩེ་མོ།',
+                    description: 'ཧི་མ་ལ་ཡའི་རི་རྒྱུད་དུ་ཆགས་པའི་འཛམ་གླིང་གི་རི་བོ་མཐོ་ཤོས།',
+                    facts: [
+                        { label: 'མཐོ་ཚད།', value: 'སྨི་ ༨,༨༤༨.༨༦' },
+                        { label: 'རི་རྒྱུད།', value: 'ཧི་མ་ལ་ཡའི་རི་རྒྱུད།' },
+                        { label: 'ཆགས་ཡུལ།', value: 'བོད་ལྗོངས་དིང་རི་རྫོང་དང་བལ་ཡུལ།' },
+                        { label: 'གནས་དགོན།', value: 'རོང་བུ་དགོན་པ།' }
+                    ],
+                    gradient: 'from-sky-500 via-blue-600 to-indigo-800',
+                    icon: '🏔️'
+                }
+            },
+            {
+                id: 'lhasa',
+                title: 'ལྷ་ས། - ཉི་འོད་གྲོང་ཁྱེར་དང་བོད་ཀྱི་རིག་གནས་ལྟེ་གནས།',
+                shortTitle: 'ལྷ་ས།',
+                keywords: ['ལྷ་ས', 'ཇོ་ཁང', 'བར་སྐོར', 'ཉི་འོད་གྲོང་ཁྱེར', 'ནོར་བུ་གླིང་ཁ', 'སྐྱིད་ཆུ'],
+                url: 'https://bo.tibsearch.org/places/lhasa',
+                source: 'བོད་ལྗོངས་ཡུལ་སྐོར་དང་རིག་གནས་དྲ་བ།',
+                category: 'encyclopedia',
+                date: 'ལོ་ངོ་ ༡,༣༠༠ ལྷག་གི་གྲོང་ཁྱེར།',
+                snippet: 'ལྷ་ས་ནི་བོད་རང་སྐྱོང་ལྗོངས་ཀྱི་ལྟེ་བའི་གྲོང་ཁྱེར་ཡིན་ཞིང་། ལོ་ངོ་ ༡,༣༠༠ ལྷག་གི་ལོ་རྒྱུས་ལྡན། ལོ་གཅིག་ལ་ཉི་འོད་ཕོག་ཡུན་ཆུ་ཚོད་ ༣,༠༠༠ ལྷག་ཡོད་པས་ཉི་འོད་གྲོང་ཁྱེར་ཞེས་འབོད།',
+                fullText: [
+                    'ལྷ་ས་ནི་སྐྱིད་ཆུའི་བྱང་ངོགས་སུ་ཆགས་པའི་བོད་ཀྱི་ཆབ་སྲིད་དང་། དཔལ་འབྱོར། རིག་གནས་བཅས་ཀྱི་ལྟེ་བ་ཡིན། དུས་རབས་བདུན་པར་ཆོས་རྒྱལ་སྲོང་བཙན་སྒམ་པོས་རྒྱལ་ས་ལྷ་སར་སྤོས་ཤིང་ར་ས་འཕྲུལ་སྣང་གཙུག་ལག་ཁང་（ཇོ་ཁང་）བཞེངས།',
+                    'ལྷ་སར་ཕོ་བྲང་པོ་ཏ་ལ་དང་། ཇོ་ཁང་། བར་སྐོར། ནོར་བུ་གླིང་ཁ འབྲས་སྤུངས་དགོན། སེ་ར་དགོན་སོགས་གནའ་ཤུལ་གྲགས་ཅན་མང་པོ་ཡོད།',
+                    'ལྷ་སའི་གནམ་གཤིས་དྭངས་ཤིང་དགུན་ཁར་དྲོ་བ་དང་དབྱར་ཁར་བསིལ་བ་ཡོད་པས་ཡུལ་སྐོར་སྤྲོ་འཆམ་པ་རྣམས་དགའ་པོ་བྱེད་སའི་གནས་མཆོག་ཅིག་ཡིན།'
+                ],
+                knowledgePanel: {
+                    title: 'ལྷ་ས་གྲོང་ཁྱེར།',
+                    subtitle: 'ཉི་འོད་གྲོང་ཁྱེར།',
+                    description: 'སྐྱིད་ཆུའི་འགྲམ་དུ་ཆགས་པའི་བོད་ཀྱི་ལོ་རྒྱུས་རིག་གནས་གྲོང་ཁྱེར་གྲགས་ཅན།',
+                    facts: [
+                        { label: 'མིང་གཞན།', value: 'ར་ས། ཉི་འོད་གྲོང་ཁྱེར།' },
+                        { label: 'ས་བབ་མཐོ་ཚད།', value: 'སྨི་ ༣,༦༥༠ ཙམ།' },
+                        { label: 'གཙང་པོ།', value: 'ལྷ་ས་སྐྱིད་ཆུ།' },
+                        { label: 'གནས་མཆོག་གཙོ་བོ།', value: 'པོ་ཏ་ལ། ཇོ་ཁང་། ནོར་བུ་གླིང་ཁ' }
+                    ],
+                    gradient: 'from-yellow-500 via-amber-500 to-orange-600',
+                    icon: '☀️'
+                }
+            },
+            {
+                id: 'gesar',
+                title: 'གླིང་གེ་སར་རྒྱལ་པོའི་སྒྲུང་། - འཛམ་གླིང་གི་དཔའ་བོའི་ལོ་རྒྱུས་སྙན་རྩོམ་རིང་ཤོས།',
+                shortTitle: 'གླིང་གེ་སར་རྒྱལ་པོའི་སྒྲུང་།',
+                keywords: ['གེ་སར', 'གླིང་གེ་སར', 'སྒྲུང', 'འབྲུག་མོ', 'རྩོམ་རིག', 'བོད་ཀྱི་རིག་གནས'],
+                url: 'https://bo.tibsearch.org/culture/king-gesar-epic',
+                source: 'བོད་ཀྱི་དམངས་ཁྲོད་རྩོམ་རིག་མཛོད།',
+                category: 'encyclopedia',
+                date: 'མཉམ་འབྲེལ་རྒྱལ་ཚོགས་ཀྱི་ངག་ཐོག་ཤུལ་བཞག',
+                snippet: 'གླིང་གེ་སར་རྒྱལ་པོའི་སྒྲུང་ནི་བོད་མི་རིགས་ཀྱིས་གསར་རྩོམ་བྱས་པའི་འཛམ་གླིང་ཐོག་གི་དཔའ་བོའི་སྙན་རྩོམ་རིང་ཤོས་དེ་ཡིན། འདིའི་ནང་གླིང་རྗེ་གེ་སར་གྱིས་བདུད་བཞི་བཏུལ་བའི་མཛད་རྗེས་བཀོད་ཡོད།',
+                fullText: [
+                    '《གླིང་གེ་སར་རྒྱལ་པོའི་སྒྲུང་》ནི་བོད་མི་རིགས་ཀྱི་ངག་ཐོག་རྩོམ་རིག་གི་ནོར་བུ་ཞིག་ཡིན་ཞིང་། ཤོ་ལོ་ཀ་ས་ཡ་གཅིག་ལྷག་ཡོད་པས་འཛམ་གླིང་གི་སྙན་རྩོམ་རིང་ཤོས་སུ་བརྩི།',
+                    'སྒྲུང་འདིའི་ནང་མི་ཡུལ་དུ་ནག་ཕྱོགས་བདུད་ཀྱིས་འཚེ་བ་བྱེད་སྐབས། གླིང་རྗེ་གེ་སར་རྒྱལ་པོས་རྟ་མཆོག་རྐྱང་རྒོད་འཕེར་པོ་བཅིབས་ནས་བདུད་ཀླུ་བཙན་དང་། ཧོར་གུར་དཀར། འཇང་ས་དམ། མོན་ཤིང་ཁྲི་སོགས་བཏུལ་ཏེ་འགྲོ་བ་བདེ་ལ་བཀོད་པའི་གཏམ་རྒྱུད་ངོ་མཚར་ཅན་བརྗོད་ཡོད།',
+                    'དེང་སང་ཡང་མདོ་ཁམས་ཁུལ་དུ་བབ་སྒྲུང་པ་མང་པོས་གེ་སར་གྱི་སྒྲུང་གྱེར་བཞིན་ཡོད་ལ། སྤྱི་ལོ་ ༢༠༠༩ ལོར་མཉམ་འབྲེལ་རྒྱལ་ཚོགས་ཀྱི་མིའི་རིགས་ཀྱི་མངོན་མིན་རིག་གནས་ཤུལ་བཞག་ཏུ་བདམས།'
+                ],
+                knowledgePanel: {
+                    title: 'གླིང་གེ་སར་རྒྱལ་པོའི་སྒྲུང་།',
+                    subtitle: 'འཛམ་གླིང་གི་སྙན་རྩོམ་རིང་ཤོས།',
+                    description: 'བོད་མི་རིགས་ཀྱི་དཔའ་བོའི་སྙན་རྩོམ་ཆེན་པོ་སྟེ། བདེན་པས་རྫུན་པ་བཏུལ་བའི་ལོ་རྒྱུས་རྩོམ་རིག',
+                    facts: [
+                        { label: 'མི་སྣ་གཙོ་བོ།', value: 'གླིང་རྗེ་གེ་སར། སེང་ལྕམ་འབྲུག་མོ།' },
+                        { label: 'རིང་ཚད།', value: 'ཤོ་ལོ་ཀ་ ༡,༠༠༠,༠༠༠ ལྷག' },
+                        { label: 'སྒྲུང་པའི་རིགས།', value: 'བབ་སྒྲུང་། འདོན་སྒྲུང་། ཐོས་སྒྲུང་།' },
+                        { label: 'ཤུལ་བཞག', value: 'འཛམ་གླིང་མངོན་མིན་རིག་གནས་ཤུལ་བཞག' }
+                    ],
+                    gradient: 'from-rose-600 via-red-600 to-amber-600',
+                    icon: '⚔️'
+                }
+            },
+            {
+                id: 'news-tech',
+                title: 'བོད་ཡིག་མིས་བཟོས་རིག་ནུས་ (AI) དང་གློག་ཀླད་ཡིག་གཟུགས་འཕེལ་རྒྱས།',
+                shortTitle: 'བོད་ཡིག་བརྡ་འཕྲིན་ལག་རྩལ།',
+                keywords: ['གསར་འགྱུར', 'ལག་རྩལ', 'གློག་ཀླད', 'བོད་ཡིག་མཐེབ་གཞོང', 'གློག་འཕྲིན', 'རིག་ནུས'],
+                url: 'https://bo.tibsearch.org/news/tibetan-ai-technology',
+                source: 'མཐོ་སྒང་བརྡ་འཕྲིན་གསར་འགྱུར།',
+                category: 'news',
+                date: 'ཆུ་ཚོད་ ༣ སྔོན་ལ།',
+                snippet: 'དེང་རབས་བརྡ་འཕྲིན་ལག་རྩལ་འཕེལ་རྒྱས་ཕྱིན་པ་དང་བསྟུན་ནས། བོད་ཡིག་གི་སྐད་གདངས་ངོས་འཛིན་དང་། ཡིག་སྒྱུར། འཚོལ་གཤེར་མ་ལག་བཅས་ལ་ཡར་རྒྱས་ཆེན་པོ་འགྲོ་བཞིན་ཡོད།',
+                fullText: [
+                    'ཉེ་བའི་ལོ་ཤས་རིང་བོད་ཀྱི་སྐད་ཡིག་དང་བརྡ་འཕྲིན་ལག་རྩལ་མཉམ་འབྲེལ་བྱས་ཏེ། ཁ་པར་དང་གློག་ཀླད་ཐོག་བོད་ཡིག་བཀོལ་སྤྱོད་བྱེད་རྒྱུ་སྟབས་བདེ་རུ་ཕྱིན་ཡོད།',
+                    'ལྷག་པར་དུ་བོད་ཡིག་གི་ཡིག་གཟུགས་མཛེས་པོ་ Noto Sans Tibetan དང་ Noto Serif Tibetan སོགས་དྲ་ཐོག་ཏུ་ཁྱབ་གདལ་བྱུང་བས། དྲ་ཚིགས་ཁག་ཏུ་བོད་ཡིག་གི་བརྩེགས་ཡིག་དང་དབྱངས་བཞི་གསལ་པོར་མཐོང་ཐུབ་པ་བྱུང་ཡོད།'
+                ],
+                knowledgePanel: null
+            },
+            {
+                id: 'video-culture',
+                title: 'བོད་ཀྱི་སྲོལ་རྒྱུན་ཞབས་བྲོ་དང་རོལ་དབྱངས་ཀྱི་སྒྱུ་རྩལ་ངོ་སྤྲོད། (བརྙན་འཕྲིན།)',
+                shortTitle: 'བོད་ཀྱི་རིག་གནས་བརྙན་འཕྲིན།',
+                keywords: ['བརྙན་འཕྲིན', 'བོད་ཀྱི་རིག་གནས', 'ཞབས་བྲོ', 'སྒྲ་སྙན', 'ལྷ་མོ'],
+                url: 'https://bo.tibsearch.org/videos/tibetan-performing-arts',
+                source: 'གངས་ལྗོངས་བརྙན་འཕྲིན་དྲ་བ།',
+                category: 'videos',
+                date: 'དུས་ཡུན་སྐར་མ་ ༡༨:༤༥',
+                snippet: 'བོད་ཀྱི་ཨ་ཅེ་ལྷ་མོ་དང་། སྒྲ་སྙན་ཞབས་བྲོ། སྐོར་བྲོ་སོགས་བོད་ཡུལ་སྟོད་སྨད་བར་གསུམ་གྱི་སྲོལ་རྒྱུན་ཟློས་གར་སྒྱུ་རྩལ་གྱི་དངོས་བཤུས་བརྙན་འཕྲིན།',
+                fullText: [
+                    'བོད་ཀྱི་ཟློས་གར་སྒྱུ་རྩལ་ནི་ལོ་རྒྱུས་ཡུན་རིང་ལྡན་ཞིང་། དེའི་ནང་ཐང་སྟོང་རྒྱལ་པོས་སྲོལ་གཏོད་མཛད་པའི་ཨ་ཅེ་ལྷ་མོའི་ཟློས་གར་དང་། དབུས་གཙང་གི་སྟོད་གཞས། ཁམས་ཀྱི་སྐོར་བྲོ། ཨ་མདོའི་རྡུང་ལེན་བཅས་རྣམ་གྲངས་ཕུན་སུམ་ཚོགས་པོ་ཡོད།',
+                    'བརྙན་འཕྲིན་འདིའི་ནང་དུ་སྒྲ་སྙན་དང་པི་ཝང་། གླིང་བུ་སོགས་བོད་ཀྱི་སྲོལ་རྒྱུན་རོལ་ཆས་རྣམས་ཀྱི་དཀྲོལ་གཏོང་སྒྱུ་རྩལ་ངོ་སྤྲོད་བྱས་ཡོད།'
+                ],
+                knowledgePanel: null
+            },
+            {
+                id: 'news-env',
+                title: 'མདོ་དབུས་མཐོ་སྒང་གི་སྣོད་བཅུད་ཁོར་ཡུག་སྲུང་སྐྱོབ་དང་གཙང་གསུམ་འབྱུང་ཡུལ།',
+                shortTitle: 'མཐོ་སྒང་ཁོར་ཡུག་སྲུང་སྐྱོབ།',
+                keywords: ['གསར་འགྱུར', 'ཁོར་ཡུག', 'གཙང་གསུམ་འབྱུང་ཡུལ', 'གཙོད', 'མཐོ་སྒང་'],
+                url: 'https://bo.tibsearch.org/news/plateau-environment',
+                source: 'མཐོ་སྒང་སྣོད་བཅུད་གསར་འགྱུར།',
+                category: 'news',
+                date: 'ཁ་སང་།',
+                snippet: 'ཨེ་ཤེ་ཡའི་ཆུ་མཛོད་དུ་འབོད་པའི་མདོ་དབུས་མཐོ་སྒང་གི་རྩྭ་ཐང་དང་། འཁྱགས་རོམ། རི་སྐྱེས་སྲོག་ཆགས་གཙོད་དང་གངས་གཟིག་སོགས་སྲུང་སྐྱོབ་བྱེད་པའི་གྲུབ་འབྲས་གསར་པ།',
+                fullText: [
+                    'མདོ་དབུས་མཐོ་སྒང་ནི་འབྲི་ཆུ་དང་། རྨ་ཆུ། རྫ་ཆུ་བཅས་གཙང་པོ་ཆེན་པོ་རྣམས་ཀྱི་འབྱུང་ཁུངས་ཡིན་པས་"ཨེ་ཤེ་ཡའི་ཆུ་མཛོད"ཅེས་འབོད།',
+                    'ལོ་རེ་བཞིན་སྣོད་བཅུད་སྲུང་སྐྱོབ་ལ་ཤུགས་སྣོན་བརྒྱབ་པ་བརྒྱུད། བོད་ཀྱི་རི་སྐྱེས་སྲོག་ཆགས་གཙོད་དང་རྐྱང་། ཁྲུང་ཁྲུང་སྐེ་ནག་བཅས་ཀྱི་གྲངས་འབོར་མངོན་གསལ་དོད་པོས་འཕར་ཡོད།'
+                ],
+                knowledgePanel: null
+            }
+        ];
+
+        /**
+         * 30 Tibetan Consonants (གསལ་བྱེད་སུམ་ཅུ།)
+         */
+        const TIBETAN_CONSONANTS = [
+            'ཀ', 'ཁ', 'ག', 'ང', 'ཅ', 'ཆ', 'ཇ', 'ཉ',
+            'ཏ', 'ཐ', 'ད', 'ན', 'པ', 'ཕ', 'བ', 'མ',
+            'ཙ', 'ཚ', 'ཛ', 'ཝ', 'ཞ', 'ཟ', 'འ', 'ཡ',
+            'ར', 'ལ', 'ཤ', 'ས', 'ཧ', 'ཨ'
+        ];
+
+        // Application State
+        let currentQuery = '';
+        let currentCategory = 'all';
+        let activeArticleModalData = null;
+
+        // Initialize UI on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderKeyboardConsonants();
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', (e) => {
+                const appsMenu = document.getElementById('home-apps-menu');
+                if (appsMenu && !appsMenu.contains(e.target) && !e.target.closest('button[title="ལག་ཆ་ཁག"]')) {
+                    appsMenu.classList.add('hidden');
+                }
+                const sugDrop = document.getElementById('home-suggestions-dropdown');
+                const homeInput = document.getElementById('home-search-input');
+                if (sugDrop && !sugDrop.contains(e.target) && e.target !== homeInput) {
+                    sugDrop.classList.add('hidden');
+                }
+            });
+        });
+
+        /**
+         * Sync Home & SERP Search Inputs and Clear Buttons
+         */
+        function handleInputSync(value) {
+            currentQuery = value;
+            const homeInput = document.getElementById('home-search-input');
+            const serpInput = document.getElementById('serp-search-input');
+            const homeClear = document.getElementById('home-clear-btn');
+            const serpClear = document.getElementById('serp-clear-btn');
+
+            if (homeInput.value !== value) homeInput.value = value;
+            if (serpInput.value !== value) serpInput.value = value;
+
+            if (value.trim().length > 0) {
+                homeClear.classList.remove('hidden');
+                serpClear.classList.remove('hidden');
+                renderAutocompleteSuggestions(value);
+            } else {
+                homeClear.classList.add('hidden');
+                serpClear.classList.add('hidden');
+                document.getElementById('home-suggestions-dropdown').classList.add('hidden');
+            }
+        }
+
+        function clearSearchInput() {
+            handleInputSync('');
+            const isSerpVisible = !document.getElementById('serp-view').classList.contains('hidden');
+            if (isSerpVisible) {
+                document.getElementById('serp-search-input').focus();
+            } else {
+                document.getElementById('home-search-input').focus();
+            }
+        }
+
+        /**
+         * Autocomplete Suggestions on Home Input
+         */
+        function renderAutocompleteSuggestions(query) {
+            const dropdown = document.getElementById('home-suggestions-dropdown');
+            const cleanQ = query.replace(/།/g, '').trim();
+            if (!cleanQ) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            const matches = TIBETAN_DATABASE.filter(item => 
+                item.shortTitle.includes(cleanQ) || 
+                item.title.includes(cleanQ) ||
+                item.keywords.some(k => k.includes(cleanQ))
+            ).slice(0, 5);
+
+            if (matches.length === 0) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            dropdown.innerHTML = matches.map(item => `
+                <button onclick="triggerQuickSearch('${item.shortTitle}')" class="w-full px-4 py-2.5 text-left hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-3 text-sm sm:text-base text-gray-800 dark:text-gray-100 transition">
+                    <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <span>${item.shortTitle}</span>
+                </button>
+            `).join('');
+            dropdown.classList.remove('hidden');
+        }
+
+        /**
+         * Execute Search & Transition to SERP View
+         */
+        function executeSearch(customQuery = null) {
+            if (customQuery !== null) {
+                handleInputSync(customQuery);
+            }
+            const queryToSearch = currentQuery.trim() || 'བོད་ཀྱི་ལོ་རྒྱུས།';
+            handleInputSync(queryToSearch);
+
+            document.getElementById('home-suggestions-dropdown').classList.add('hidden');
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('serp-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            renderSearchResults(queryToSearch);
+        }
+
+        function triggerQuickSearch(topic) {
+            currentCategory = 'all';
+            updateTabUI('all');
+            executeSearch(topic);
+        }
+
+        function goToImagesTab() {
+            currentCategory = 'images';
+            updateTabUI('images');
+            executeSearch(currentQuery.trim() || 'ཕོ་བྲང་པོ་ཏ་ལ།');
+        }
+
+        function goHome() {
+            document.getElementById('serp-view').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * I'm Feeling Lucky (བསོད་ནམས་བརྟག་པ།)
+         */
+        function feelingLucky() {
+            const randomIndex = Math.floor(Math.random() * TIBETAN_DATABASE.length);
+            const chosen = TIBETAN_DATABASE[randomIndex];
+            triggerQuickSearch(chosen.shortTitle);
+            setTimeout(() => {
+                openArticleModal(chosen.id);
+            }, 250);
+        }
+
+        /**
+         * Category Tab Switching
+         */
+        function switchCategory(cat) {
+            currentCategory = cat;
+            updateTabUI(cat);
+            renderSearchResults(currentQuery || 'བོད་ཀྱི་ལོ་རྒྱུས།');
+        }
+
+        function updateTabUI(activeCat) {
+            const tabs = ['all', 'images', 'news', 'videos', 'encyclopedia'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (!el) return;
+                if (t === activeCat) {
+                    el.classList.remove('border-transparent', 'text-gray-600', 'dark:text-gray-400');
+                    el.classList.add('border-gBlue', 'text-gBlue', 'font-medium');
+                } else {
+                    el.classList.add('border-transparent', 'text-gray-600', 'dark:text-gray-400');
+                    el.classList.remove('border-gBlue', 'text-gBlue', 'font-medium');
+                }
+            });
+        }
+
+        /**
+         * Render Filtered Search Results + Knowledge Panel
+         */
+        function renderSearchResults(query) {
+            const resultsContainer = document.getElementById('results-container');
+            const kpContainer = document.getElementById('knowledge-panel-container');
+            const statsEl = document.getElementById('results-stats');
+
+            const cleanQuery = query.replace(/[།་]/g, '').trim();
+
+            // Score & Filter Database Items
+            let scored = TIBETAN_DATABASE.map(item => {
+                let score = 0;
+                const cleanTitle = item.title.replace(/[།་]/g, '');
+                const cleanShort = item.shortTitle.replace(/[།་]/g, '');
+
+                if (cleanShort === cleanQuery) score += 100;
+                else if (cleanShort.includes(cleanQuery) || cleanQuery.includes(cleanShort)) score += 60;
+                if (cleanTitle.includes(cleanQuery)) score += 40;
+                if (item.keywords.some(k => k.replace(/[།་]/g, '').includes(cleanQuery) || cleanQuery.includes(k.replace(/[།་]/g, '')))) score += 50;
+                if (item.snippet.replace(/[།་]/g, '').includes(cleanQuery)) score += 20;
+
+                return { item, score };
+            });
+
+            // Filter by category if not 'all'
+            if (currentCategory !== 'all') {
+                scored = scored.filter(s => s.item.category === currentCategory);
+            }
+
+            // Sort by relevance
+            scored.sort((a, b) => b.score - a.score);
+
+            let matchedItems = scored.filter(s => s.score > 0).map(s => s.item);
+            let isFallback = false;
+
+            // Smart fallback if no exact Tibetan match is found
+            if (matchedItems.length === 0) {
+                isFallback = true;
+                matchedItems = currentCategory === 'all' 
+                    ? TIBETAN_DATABASE.slice(0, 5) 
+                    : TIBETAN_DATABASE.filter(i => i.category === currentCategory);
+            }
+
+            // Update Result Stats
+            const randomTime = (Math.random() * 0.18 + 0.05).toFixed(2);
+            statsEl.textContent = `«${query}» ཡི་འཚོལ་ཞིབ་གྲུབ་འབྲས་ཁག་ ${matchedItems.length} རྙེད་སོང་། (དུས་ཡུན་སྐར་ཆ་ ${randomTime})`;
+
+            // Handle Images Tab Special Grid Layout
+            if (currentCategory === 'images') {
+                kpContainer.innerHTML = '';
+                resultsContainer.className = 'lg:col-span-12';
+                const imageCards = (matchedItems.length > 0 ? matchedItems : TIBETAN_DATABASE).map(item => {
+                    const grad = item.knowledgePanel ? item.knowledgePanel.gradient : 'from-blue-500 to-indigo-600';
+                    const icon = item.knowledgePanel ? item.knowledgePanel.icon : '🏔️';
+                    return `
+                        <div onclick="openArticleModal('${item.id}')" class="group cursor-pointer rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#2d2e30] shadow-xs hover:shadow-md transition">
+                            <div class="h-44 bg-gradient-to-br ${grad} flex flex-col items-center justify-center text-white p-4 relative overflow-hidden">
+                                <span class="text-5xl mb-2 group-hover:scale-110 transition-transform">${icon}</span>
+                                <span class="text-sm font-semibold text-center drop-shadow">${item.shortTitle}</span>
+                            </div>
+                            <div class="p-3">
+                                <p class="text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 truncate">${item.title}</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">${item.source}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                resultsContainer.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        ${imageCards}
+                    </div>
+                `;
+                return;
+            }
+
+            // Standard List Layout
+            resultsContainer.className = 'lg:col-span-7 space-y-7';
+
+            let fallbackBanner = '';
+            if (isFallback) {
+                fallbackBanner = `
+                    <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-sm text-amber-900 dark:text-amber-200">
+                        <p class="font-medium">«${query}» དང་ཐད་ཀར་མཐུན་པའི་གྲུབ་འབྲས་ཏག་ཏག་མ་རྙེད་པས། འབྲེལ་ཡོད་བོད་ཀྱི་ཤེས་བྱའི་མཛོད་ཁག་གཤམ་དུ་བཀོད་ཡོད།</p>
+                    </div>
+                `;
+            }
+
+            const resultsHTML = matchedItems.map(item => `
+                <article class="group">
+                    <!-- Source & Breadcrumb URL -->
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <div class="w-7 h-7 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-sm shrink-0">
+                            ${item.knowledgePanel ? item.knowledgePanel.icon : '📄'}
+                        </div>
+                        <div class="leading-tight overflow-hidden">
+                            <div class="text-xs sm:text-sm text-gray-800 dark:text-gray-200 font-medium">${item.source}</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 truncate">${item.url}</div>
+                        </div>
+                    </div>
+
+                    <!-- Clickable Result Title -->
+                    <h3 onclick="openArticleModal('${item.id}')" class="tibetan-title text-lg sm:text-xl font-semibold text-[#1a0dab] dark:text-[#8ab4f8] group-hover:underline cursor-pointer mb-1">
+                        ${item.title}
+                    </h3>
+
+                    <!-- Snippet & Meta -->
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <span class="text-xs text-gray-400 dark:text-gray-500 mr-1.5">${item.date} —</span>
+                        ${item.snippet}
+                    </p>
+                </article>
+            `).join('');
+
+            resultsContainer.innerHTML = fallbackBanner + resultsHTML;
+
+            // Render Knowledge Panel (ཤེས་བྱའི་ངོ་སྤྲོད།) if top match has one
+            const topWithKP = matchedItems.find(i => i.knowledgePanel !== null);
+            if (topWithKP && topWithKP.knowledgePanel) {
+                const kp = topWithKP.knowledgePanel;
+                const factsHTML = kp.facts.map(f => `
+                    <div class="py-2 border-t border-gray-100 dark:border-gray-700/70 flex justify-between gap-4 text-xs sm:text-sm">
+                        <span class="font-semibold text-gray-700 dark:text-gray-300 shrink-0">${f.label}</span>
+                        <span class="text-gray-600 dark:text-gray-400 text-right">${f.value}</span>
+                    </div>
+                `).join('');
+
+                kpContainer.innerHTML = `
+                    <div class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#28292c] overflow-hidden shadow-xs">
+                        <!-- Visual Header Banner -->
+                        <div class="h-36 bg-gradient-to-r ${kp.gradient} p-5 flex items-center justify-between text-white">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">ཤེས་བྱའི་ངོ་སྤྲོད།</span>
+                                <h2 class="tibetan-title text-2xl font-bold mt-2">${kp.title}</h2>
+                                <p class="text-xs sm:text-sm text-white/90">${kp.subtitle}</p>
+                            </div>
+                            <span class="text-5xl drop-shadow-md">${kp.icon}</span>
+                        </div>
+
+                        <!-- Description & Key Facts -->
+                        <div class="p-5">
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+                                ${kp.description}
+                            </p>
+                            <div class="mb-4">
+                                ${factsHTML}
+                            </div>
+                            <button onclick="openArticleModal('${topWithKP.id}')" class="w-full py-2.5 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-gBlue dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-sm font-medium transition">
+                                རྩོམ་ཡིག་ཆ་ཚང་ཀློག་པ། →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                kpContainer.innerHTML = '';
+            }
+        }
+
+        /**
+         * Article Reader Modal Controls
+         */
+        function openArticleModal(articleId) {
+            const article = TIBETAN_DATABASE.find(a => a.id === articleId);
+            if (!article) return;
+
+            activeArticleModalData = article;
+            document.getElementById('modal-title').textContent = article.title;
+            document.getElementById('modal-url').textContent = article.url;
+            
+            const catLabels = {
+                encyclopedia: 'རིག་མཛོད།',
+                news: 'གསར་འགྱུར།',
+                videos: 'བརྙན་འཕྲིན།',
+                images: 'པར་རིས།'
+            };
+            document.getElementById('modal-category-badge').textContent = catLabels[article.category] || 'རིག་མཛོད།';
+            document.getElementById('modal-meta').innerHTML = `
+                <span>🏛️ ཁུངས། ${article.source}</span>
+                <span>•</span>
+                <span>📅 ${article.date}</span>
+            `;
+
+            const grad = article.knowledgePanel ? article.knowledgePanel.gradient : 'from-blue-600 via-indigo-600 to-purple-600';
+            const icon = article.knowledgePanel ? article.knowledgePanel.icon : '📖';
+            document.getElementById('modal-illustration').className = `w-full h-40 sm:h-48 rounded-2xl bg-gradient-to-r ${grad} flex flex-col items-center justify-center text-white p-4`;
+            document.getElementById('modal-illustration').innerHTML = `
+                <span class="text-5xl sm:text-6xl mb-2">${icon}</span>
+                <span class="tibetan-title text-lg sm:text-xl font-bold">${article.shortTitle}</span>
+            `;
+
+            document.getElementById('modal-content').innerHTML = article.fullText.map(p => `<p>${p}</p>`).join('');
+            document.getElementById('article-modal').classList.remove('hidden');
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+        }
+
+        function copyArticleSummary() {
+            if (!activeArticleModalData) return;
+            const textToCopy = `${activeArticleModalData.title}\n\n${activeArticleModalData.fullText.join('\n\n')}`;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            showToast('ནང་དོན་འདྲ་བཤུས་བྱས་ཟིན།');
+        }
+
+        /**
+         * Virtual Tibetan Keyboard Logic
+         */
+        function renderKeyboardConsonants() {
+            const grid = document.getElementById('consonants-grid');
+            grid.innerHTML = TIBETAN_CONSONANTS.map(char => `
+                <button onclick="insertTibetanChar('${char}')" class="py-1.5 sm:py-2 bg-gray-50 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg text-base sm:text-lg font-medium border border-gray-200 dark:border-gray-700 transition">
+                    ${char}
+                </button>
+            `).join('');
+        }
+
+        function toggleKeyboard() {
+            const kb = document.getElementById('tibetan-keyboard');
+            kb.classList.toggle('hidden');
+        }
+
+        function insertTibetanChar(char) {
+            const isSerpVisible = !document.getElementById('serp-view').classList.contains('hidden');
+            const activeInput = isSerpVisible 
+                ? document.getElementById('serp-search-input') 
+                : document.getElementById('home-search-input');
+
+            const start = activeInput.selectionStart || activeInput.value.length;
+            const end = activeInput.selectionEnd || activeInput.value.length;
+            const text = activeInput.value;
+            const updated = text.slice(0, start) + char + text.slice(end);
+            
+            handleInputSync(updated);
+            activeInput.focus();
+            activeInput.setSelectionRange(start + char.length, start + char.length);
+        }
+
+        function backspaceTibetanChar() {
+            const isSerpVisible = !document.getElementById('serp-view').classList.contains('hidden');
+            const activeInput = isSerpVisible 
+                ? document.getElementById('serp-search-input') 
+                : document.getElementById('home-search-input');
+
+            const text = activeInput.value;
+            if (text.length > 0) {
+                handleInputSync(text.slice(0, -1));
+            }
+            activeInput.focus();
+        }
+
+        /**
+         * Voice Search Simulation Modal
+         */
+        let voiceTimer = null;
+        function openVoiceModal() {
+            document.getElementById('voice-modal').classList.remove('hidden');
+            document.getElementById('voice-status-text').textContent = 'གསུང་གདངས་ཉན་བཞིན་ཡོད། བོད་སྐད་ཐོག་གསུང་རོགས།';
+            document.getElementById('voice-transcript').textContent = '...';
+
+            clearTimeout(voiceTimer);
+            voiceTimer = setTimeout(() => {
+                document.getElementById('voice-transcript').textContent = '«ཕོ་བྲང་པོ་ཏ་ལ།»';
+                setTimeout(() => {
+                    closeVoiceModal();
+                    triggerQuickSearch('ཕོ་བྲང་པོ་ཏ་ལ།');
+                }, 900);
+            }, 2200);
+        }
+
+        function simulateVoiceQuery(phrase) {
+            clearTimeout(voiceTimer);
+            document.getElementById('voice-transcript').textContent = `«${phrase}»`;
+            setTimeout(() => {
+                closeVoiceModal();
+                triggerQuickSearch(phrase);
+            }, 600);
+        }
+
+        function closeVoiceModal() {
+            clearTimeout(voiceTimer);
+            document.getElementById('voice-modal').classList.add('hidden');
+        }
+
+        /**
+         * Dark / Light Mode Toggle (ཉིན་མོ་ / མཚན་མོ།)
+         */
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            
+            document.getElementById('theme-icon-home').textContent = isDark ? '☀️' : '🌙';
+            document.getElementById('theme-label-home').textContent = isDark ? 'ཉིན་མོ།' : 'མཚན་མོ།';
+            document.getElementById('theme-icon-serp').textContent = isDark ? '☀️' : '🌙';
+            
+            showToast(isDark ? 'མཚན་མོའི་མདོག་གཞིར་བསྒྱུར་ཟིན།' : 'ཉིན་མོའི་མདོག་གཞིར་བསྒྱུར་ཟིན།');
+        }
+
+        /**
+         * Apps Grid Dropdown & Info Modals
+         */
+        function toggleAppsMenu(menuId) {
+            document.getElementById(menuId).classList.toggle('hidden');
+        }
+
+        function openInfoModal(type) {
+            const titleEl = document.getElementById('info-modal-title');
+            const bodyEl = document.getElementById('info-modal-body');
+
+            const contentMap = {
+                about: {
+                    title: 'བོད་འཚོལ་དྲ་བའི་ངོ་སྤྲོད།',
+                    body: '«བོད་འཚོལ།» ནི་བོད་ཡིག་ཐོག་བོད་ཀྱི་ལོ་རྒྱུས་དང་། རིག་གནས། གསོ་བ་རིག་པ། བརྡ་སྤྲོད། ས་ཁམས་བཅས་ཀྱི་ཤེས་བྱ་ཁག་སྟབས་བདེ་ངང་འཚོལ་ཞིབ་ཐུབ་པའི་དེང་རབས་བོད་ཡིག་འཚོལ་གཤེར་དྲ་བ་ཞིག་ཡིན།'
+                },
+                guide: {
+                    title: 'འཚོལ་ཐབས་ལམ་སྟོན།',
+                    body: 'འཚོལ་ཞིབ་སྒྲོམ་ནང་བོད་ཡིག་གི་མིང་ཚིག་བྲིས་ནས་ Enter གནོན་པའམ་ «འཚོལ་གཤེར།» མཐེབ་གནོན་རོགས། གལ་ཏེ་ཁྱེད་ཀྱི་གློག་ཀླད་ནང་བོད་ཡིག་མཐེབ་གཞོང་མེད་ན། འཚོལ་སྒྲོམ་གཡས་ངོས་ཀྱི་མཐེབ་གཞོང་རྟགས་ ⌨️ གནོན་ནས་ཐད་ཀར་འབྲི་ཐུབ།'
+                },
+                profile: {
+                    title: 'སྤྱོད་མཁན་ཐོ་ཁོངས།',
+                    body: 'བཀྲ་ཤིས་བདེ་ལེགས། ཁྱེད་ཀྱིས་ད་ལྟ་མགྲོན་པོའི་ཐོ་ཁོངས་ཐོག་ནས་ «བོད་འཚོལ།» བཀོལ་སྤྱོད་གནང་བཞིན་ཡོད། ཁྱེད་ཀྱི་འཚོལ་ཞིབ་གསང་དོན་ཆ་ཚང་སྲུང་སྐྱོབ་བྱས་ཡོད།'
+                },
+                privacy: {
+                    title: 'གསང་དོན་སྲུང་སྐྱོབ།',
+                    body: 'ང་ཚོས་སྤྱོད་མཁན་གྱི་སྒེར་གྱི་གནས་ཚུལ་དང་འཚོལ་ཞིབ་ལོ་རྒྱུས་གཞན་ལ་ཕྱིར་སྒྲོག་གཏན་ནས་མི་བྱེད།'
+                },
+                terms: {
+                    title: 'བཀོལ་སྤྱོད་ཆ་རྐྱེན།',
+                    body: 'དྲ་ཚིགས་འདིའི་ནང་འཁོད་པའི་ཤེས་བྱའི་མཛོད་ཁག་ནི་སློབ་སྦྱོང་དང་རིག་གནས་ཁྱབ་སྤེལ་ཁོ་ནའི་ཆེད་དུ་བཀོད་སྒྲིག་བྱས་པ་ཡིན།'
+                }
+            };
+
+            const info = contentMap[type] || contentMap.about;
+            titleEl.textContent = info.title;
+            bodyEl.textContent = info.body;
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
