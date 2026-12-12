@@ -1,0 +1,2879 @@
+<!DOCTYPE html>
+<html lang="bo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས། — Tibetan Excel Spreadsheet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for crisp Tibetan rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jomolhari&family=Noto+Sans+Tibetan:wght@400;500;600;700&family=Noto+Serif+Tibetan:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style id="custom-uploaded-fonts-style"></style>
+  <style>
+    :root {
+      --excel-green: #107C41;
+      --excel-green-dark: #0B5A2F;
+      --excel-green-light: #E8F5EE;
+      --grid-border: #D4D4D4;
+      --header-bg: #F3F3F3;
+      --ribbon-bg: #F8F9FA;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Tibetan', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #F3F3F3;
+      color: #1F2328;
+      user-select: none;
+    }
+
+    .tibetan-font {
+      font-family: 'Noto Sans Tibetan', 'Jomolhari', 'Microsoft Himalaya', sans-serif;
+    }
+
+    /* Mac Excel Ribbon & Toolbar Styling */
+    .ribbon-tab {
+      position: relative;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #424242;
+      cursor: pointer;
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+    .ribbon-tab:hover {
+      color: #107C41;
+    }
+    .ribbon-tab.active {
+      color: #107C41;
+      font-weight: 700;
+    }
+    .ribbon-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 8px;
+      right: 8px;
+      height: 2.5px;
+      background-color: #107C41;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      padding: 4px 6px;
+      font-size: 12px;
+      color: #242424;
+      transition: background-color 0.12s, border-color 0.12s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .tool-btn:hover:not(:disabled) {
+      background-color: #EAEAEA;
+    }
+    .tool-btn.active {
+      background-color: #DDF3E4;
+      border-color: #9ED6B5;
+      color: #107C41;
+    }
+    .tool-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .ribbon-divider {
+      width: 1px;
+      height: 44px;
+      background-color: #E0E0E0;
+      margin: 0 6px;
+      flex-shrink: 0;
+    }
+
+    /* Grid Scroll Container */
+    .grid-viewport {
+      flex: 1;
+      overflow: auto;
+      position: relative;
+      background: #FFFFFF;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 11px;
+      height: 11px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F1F1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C1C1C1;
+      border-radius: 6px;
+      border: 2px solid #F1F1F1;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A0A0A0;
+    }
+
+    /* Spreadsheet Table */
+    table.excel-grid {
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      transform-origin: top left;
+    }
+
+    th.corner-cell {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 30;
+      width: 46px;
+      min-width: 46px;
+      height: 26px;
+      background: #F3F3F3;
+      border-right: 1px solid #C8C8C8;
+      border-bottom: 1px solid #C8C8C8;
+    }
+    th.corner-cell::after {
+      content: '';
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 0 8px 8px;
+      border-color: transparent transparent #B0B0B0 transparent;
+    }
+
+    th.col-hdr {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 26px;
+      background: #F3F3F3;
+      border-right: 1px solid #D4D4D4;
+      border-bottom: 1px solid #C8C8C8;
+      font-family: 'Inter', 'Noto Sans Tibetan', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #444444;
+      text-align: center;
+      padding: 0;
+    }
+    th.col-hdr.selected-hdr {
+      background: #E1EFE6;
+      color: #107C41;
+      font-weight: 700;
+      border-bottom: 2px solid #107C41;
+    }
+
+    th.row-hdr {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      width: 46px;
+      min-width: 46px;
+      background: #F3F3F3;
+      border-right: 1px solid #C8C8C8;
+      border-bottom: 1px solid #D4D4D4;
+      font-family: 'Inter', 'Noto Sans Tibetan', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #444444;
+      text-align: center;
+      padding: 0;
+    }
+    th.row-hdr.selected-hdr {
+      background: #E1EFE6;
+      color: #107C41;
+      font-weight: 700;
+      border-right: 2px solid #107C41;
+    }
+
+    /* Resizers */
+    .col-resizer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100%;
+      cursor: col-resize;
+      z-index: 25;
+    }
+    .col-resizer:hover, .col-resizer.active {
+      background-color: #107C41;
+    }
+
+    .row-resizer {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 4px;
+      cursor: row-resize;
+      z-index: 25;
+    }
+    .row-resizer:hover, .row-resizer.active {
+      background-color: #107C41;
+    }
+
+    /* Grid Cells */
+    td.grid-cell {
+      border-right: 1px solid var(--grid-border);
+      border-bottom: 1px solid var(--grid-border);
+      padding: 2px 6px;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: cell;
+      position: relative;
+      vertical-align: middle;
+      background-color: #FFFFFF;
+    }
+
+    .no-gridlines td.grid-cell {
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+    }
+
+    td.grid-cell.wrap-text {
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    td.grid-cell.in-range {
+      background-color: rgba(16, 124, 65, 0.09) !important;
+    }
+
+    td.grid-cell.active-cell {
+      outline: 2px solid #107C41;
+      outline-offset: -2px;
+      z-index: 10;
+    }
+
+    /* Excel Fill Handle */
+    #fill-handle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background-color: #107C41;
+      border: 1px solid #FFFFFF;
+      cursor: crosshair;
+      z-index: 18;
+      display: none;
+    }
+
+    /* Floating Cell Editor */
+    #inline-editor {
+      position: absolute;
+      z-index: 25;
+      border: 2px solid #107C41;
+      background: #FFFFFF;
+      padding: 2px 6px;
+      font-size: 13px;
+      line-height: 1.65;
+      outline: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+      display: none;
+    }
+
+    /* Print Styles */
+    @media print {
+      #mac-titlebar, #ribbon-area, #formula-bar, #bottom-sheet-bar, #status-bar, #toast-area, #fill-handle {
+        display: none !important;
+      }
+      body, html, #app-shell, .grid-viewport {
+        overflow: visible !important;
+        height: auto !important;
+      }
+      th.col-hdr, th.row-hdr, th.corner-cell {
+        position: static !important;
+      }
+      td.grid-cell.active-cell {
+        outline: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app-shell" class="flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- 1. MAC EXCEL TOP WINDOW BAR -->
+  <header id="mac-titlebar" class="bg-[#F3F3F3] border-b border-[#E0E0E0] px-3 py-1.5 flex items-center justify-between shrink-0">
+    <!-- Left: Window Dots & Quick Access Toolbar -->
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:flex items-center gap-1.5 mr-1">
+        <span class="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]"></span>
+        <span class="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]"></span>
+        <span class="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]"></span>
+      </div>
+
+      <!-- Quick Access Icons -->
+      <div class="flex items-center gap-1 text-slate-600">
+        <button onclick="openFontUploaderModal()" title="བོད་ཡིག་ཡིག་གཟུགས་ཡར་འཇུག་ཆས། (Tibetan Font Uploader)"
+          class="tool-btn px-2 py-1 bg-emerald-50 border-emerald-200 text-[#107C41] font-semibold flex items-center gap-1">
+          <span class="text-xs font-bold">ཀཁ</span>
+          <span class="hidden md:inline text-[11px]">ཡིག་གཟུགས་ཡར་འཇུག</span>
+        </button>
+
+        <button onclick="saveWorkbookToStorage(true)" title="ཉར་ཚགས། (Save - Ctrl+S)" class="tool-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h9l3 3v13a2 2 0 01-2 2z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 21v-6h6v6M9 3v4h5"/>
+          </svg>
+        </button>
+
+        <button onclick="undoAction()" id="qat-undo" title="ཕྱིར་འཐེན། (Undo - Ctrl+Z)" class="tool-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h10.5a5.5 5.5 0 015.5 5.5v0a5.5 5.5 0 01-5.5 5.5H11"/>
+          </svg>
+        </button>
+
+        <button onclick="redoAction()" id="qat-redo" title="བསྐྱར་བཟོ། (Redo - Ctrl+Y)" class="tool-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 14l5-5-5-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 9H9.5A5.5 5.5 0 004 14.5v0A5.5 5.5 0 009.5 20H13"/>
+          </svg>
+        </button>
+
+        <button onclick="window.print()" title="པར་འདེབས། (Print)" class="tool-btn hidden sm:inline-flex">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8" rx="1"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center: Editable Document Title -->
+    <div class="flex items-center gap-1.5 max-w-[45%]">
+      <span class="w-4 h-4 rounded bg-[#107C41] text-white text-[10px] font-bold flex items-center justify-center shrink-0">X</span>
+      <input id="doc-title-input" type="text" value="བོད་ཡིག་རྩིས་ཐོ་_༢༠༢༦"
+        onchange="updateDocTitle(this.value)"
+        class="bg-transparent hover:bg-white/70 focus:bg-white text-center text-xs sm:text-sm font-semibold text-slate-700 px-2 py-0.5 rounded border border-transparent focus:border-slate-300 outline-none truncate w-full" />
+    </div>
+
+    <!-- Right: Share Pill Button & Search -->
+    <div class="flex items-center gap-2">
+      <button onclick="openShareExportModal()" class="bg-[#107C41] hover:bg-[#0B5A2F] text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-xs transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/>
+        </svg>
+        <span>མཉམ་སྤྱོད།</span>
+      </button>
+      <button onclick="openFindReplaceModal()" title="འཚོལ་བ་དང་བརྗེ་བ། (Find & Replace)" class="tool-btn text-slate-600">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. RIBBON TABS & TOOLBAR AREA -->
+  <section id="ribbon-area" class="bg-white border-b border-[#D4D4D4] shrink-0">
+    <!-- Ribbon Tab Strip -->
+    <nav class="bg-[#F3F3F3] px-3 flex items-center gap-1 overflow-x-auto border-b border-[#E5E5E5]">
+      <button onclick="selectRibbonTab('home')" id="rtab-home" class="ribbon-tab active">གཙོ་ངོས།</button>
+      <button onclick="selectRibbonTab('insert')" id="rtab-insert" class="ribbon-tab">བསྣན་འཇུག</button>
+      <button onclick="selectRibbonTab('draw')" id="rtab-draw" class="ribbon-tab">རི་མོ།</button>
+      <button onclick="selectRibbonTab('layout')" id="rtab-layout" class="ribbon-tab">ཤོག་ངོས་བཀོད་སྒྲིག</button>
+      <button onclick="selectRibbonTab('formulas')" id="rtab-formulas" class="ribbon-tab">རྩིས་གཞི།</button>
+      <button onclick="selectRibbonTab('data')" id="rtab-data" class="ribbon-tab">གཞི་གྲངས།</button>
+      <button onclick="selectRibbonTab('review')" id="rtab-review" class="ribbon-tab">བསྐྱར་ཞིབ།</button>
+      <button onclick="selectRibbonTab('view')" id="rtab-view" class="ribbon-tab">མཐོང་སྣང་།</button>
+    </nav>
+
+    <!-- RIBBON PANEL: HOME (གཙོ་ངོས།) -->
+    <div id="rpanel-home" class="ribbon-panel bg-[#FAFAFA] px-3 py-1.5 flex items-center gap-1 overflow-x-auto min-h-[64px]">
+      
+      <!-- Group 1: Clipboard -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="pasteClipboard()" title="སྦྱར་བ། (Paste)" class="tool-btn flex-col px-2 py-1 gap-0.5">
+          <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+          <span class="text-[11px] leading-tight">སྦྱར་བ།</span>
+        </button>
+        <div class="flex flex-col gap-0.5">
+          <button onclick="cutSelection()" title="དྲས་པ། (Cut - Ctrl+X)" class="tool-btn py-0.5 px-1.5 justify-start gap-1 text-[11px]">
+            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>
+          </button>
+          <button onclick="copySelection()" title="འདྲ་བཤུས། (Copy - Ctrl+C)" class="tool-btn py-0.5 px-1.5 justify-start gap-1 text-[11px]">
+            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          </button>
+          <button onclick="activateFormatPainter()" id="btn-format-painter" title="རྣམ་གཞག་འདྲ་བཤུས། (Format Painter)" class="tool-btn py-0.5 px-1.5 justify-start gap-1 text-[11px]">
+            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zM12 11v10"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ribbon-divider"></div>
+
+      <!-- Group 2: Font & Tibetan Font Uploader -->
+      <div class="flex flex-col gap-1 shrink-0">
+        <!-- Top row: Font Family, Upload Font Button, Font Size, A^ Av -->
+        <div class="flex items-center gap-1">
+          <select id="font-family-select" onchange="handleFontSelectChange(this.value)" title="ཡིག་གཟུགས་འདེམས་པ། (Tibetan Font Family)"
+            class="h-6 text-xs bg-white border border-slate-300 rounded px-1.5 w-36 outline-none focus:border-[#107C41] tibetan-font">
+            <!-- Populated dynamically with built-in + uploaded fonts -->
+          </select>
+
+          <button onclick="openFontUploaderModal()" title="བོད་ཡིག་ཡིག་གཟུགས་གསར་པ་ཡར་འཇུག་བྱེད་པ། (.ttf, .otf, .woff)"
+            class="h-6 px-2 rounded bg-[#E8F5EE] hover:bg-[#D2ECDD] text-[#107C41] border border-[#9ED6B5] text-[11px] font-semibold flex items-center gap-1 transition">
+            <span>+ ཡིག་གཟུགས་ཡར་འཇུག</span>
+          </button>
+
+          <select id="font-size-select" onchange="setCellStyle('fontSize', Number(this.value))" title="ཡིག་ཚད། (Font Size)"
+            class="h-6 text-xs bg-white border border-slate-300 rounded px-1 w-14 outline-none focus:border-[#107C41]">
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13" selected>13</option>
+            <option value="14">14</option>
+            <option value="16">16</option>
+            <option value="18">18</option>
+            <option value="20">20</option>
+            <option value="24">24</option>
+            <option value="28">28</option>
+            <option value="36">36</option>
+          </select>
+
+          <button onclick="stepFontSize(2)" title="ཡིག་ཚད་ཆེ་རུ་གཏོང་བ། (Increase Font Size)" class="tool-btn h-6 px-1.5 font-semibold text-xs">A<sup class="text-[9px]">▲</sup></button>
+          <button onclick="stepFontSize(-2)" title="ཡིག་ཚད་ཆུང་དུ་གཏོང་བ། (Decrease Font Size)" class="tool-btn h-6 px-1.5 text-xs">A<sup class="text-[8px]">▼</sup></button>
+        </div>
+
+        <!-- Bottom row: B, I, U, Borders, Fill Color, Font Color -->
+        <div class="flex items-center gap-1">
+          <button onclick="toggleCellStyle('bold')" id="btn-bold" title="སྦོམ་པོ། (Bold - Ctrl+B)" class="tool-btn h-6 w-6 font-bold">B</button>
+          <button onclick="toggleCellStyle('italic')" id="btn-italic" title="གསེག་ཡིག (Italic - Ctrl+I)" class="tool-btn h-6 w-6 italic font-serif">I</button>
+          <button onclick="toggleCellStyle('underline')" id="btn-underline" title="འོག་ཐིག (Underline - Ctrl+U)" class="tool-btn h-6 w-6 underline">U</button>
+
+          <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+          <!-- Cell Borders Dropdown -->
+          <select id="border-select" onchange="applyBorderStyle(this.value); this.value='';" title="མཐའ་ཐིག (Borders)"
+            class="h-6 text-[11px] bg-white border border-slate-300 rounded px-1 outline-none cursor-pointer">
+            <option value="">⊞ མཐའ་ཐིག</option>
+            <option value="all">མཐའ་ཐིག་ཚང་མ། (All Borders)</option>
+            <option value="outer">ཕྱི་མཐའི་ཐིག (Outer Box)</option>
+            <option value="bottom">འོག་ཐིག་གཅིག (Bottom Border)</option>
+            <option value="double-bottom">འོག་ཐིག་ཉིས་བརྩེགས། (Double Bottom)</option>
+            <option value="none">མཐའ་ཐིག་མེད་པ། (No Border)</option>
+          </select>
+
+          <!-- Fill Color -->
+          <label title="རྒྱབ་ལྗོངས་ཚོན་མདོག (Fill Color)" class="tool-btn h-6 px-1.5 gap-1 cursor-pointer border border-slate-200 bg-white">
+            <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 01.707.293l6 6a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6A1 1 0 0110 2z"/><path d="M16 14a2 2 0 11-4 0c0-1.105 2-3 2-3s2 1.895 2 3z"/></svg>
+            <input type="color" value="#FEF08A" onchange="setCellStyle('bg', this.value)" class="w-4 h-4 border-0 p-0 bg-transparent cursor-pointer" />
+          </label>
+          <button onclick="setCellStyle('bg', '')" title="རྒྱབ་ཚོན་སུབ་པ། (No Fill)" class="tool-btn h-6 px-1 text-[10px] text-slate-500">✕</button>
+
+          <!-- Font Color -->
+          <label title="ཡི་གེའི་ཚོན་མདོག (Font Color)" class="tool-btn h-6 px-1.5 gap-1 cursor-pointer border border-slate-200 bg-white">
+            <span class="font-bold text-xs text-red-600 underline">A</span>
+            <input type="color" value="#107C41" onchange="setCellStyle('color', this.value)" class="w-4 h-4 border-0 p-0 bg-transparent cursor-pointer" />
+          </label>
+        </div>
+      </div>
+
+      <div class="ribbon-divider"></div>
+
+      <!-- Group 3: Alignment, Wrap Text, Merge & Center -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex flex-col gap-1">
+          <!-- Vertical Align -->
+          <div class="flex items-center gap-0.5">
+            <button onclick="setCellStyle('vAlign', 'top')" id="btn-valign-top" title="སྟེང་སྙོམས། (Top Align)" class="tool-btn h-6 w-6">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16M8 8h8M6 12h12"/></svg>
+            </button>
+            <button onclick="setCellStyle('vAlign', 'middle')" id="btn-valign-middle" title="དཀྱིལ་སྙོམས། (Middle Align)" class="tool-btn h-6 w-6">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 8h12M4 12h16M8 16h8"/></svg>
+            </button>
+            <button onclick="setCellStyle('vAlign', 'bottom')" id="btn-valign-bottom" title="འོག་སྙོམས། (Bottom Align)" class="tool-btn h-6 w-6">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 12h12M8 16h8M4 20h16"/></svg>
+            </button>
+          </div>
+          <!-- Horizontal Align -->
+          <div class="flex items-center gap-0.5">
+            <button onclick="setCellStyle('align', 'left')" id="btn-align-left" title="གཡོན་སྙོམས། (Align Left)" class="tool-btn h-6 w-6">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+            </button>
+            <button onclick="setCellStyle('align', 'center')" id="btn-align-center" title="དབུས་སྙོམས། (Center)" class="tool-btn h-6 w-6">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M5 18h14"/></svg>
+            </button>
+            <button onclick="setCellStyle('align', 'right')" id="btn-align-right" title="གཡས་སྙོམས། (Align Right)" class="tool-btn h-6 w-6">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M6 18h14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <button onclick="toggleCellStyle('wrap')" id="btn-wrap-text" title="ཡིག་ཕྲེང་བསྐོར་བ། (Wrap Text)" class="tool-btn h-6 px-2 justify-start gap-1 text-[11px]">
+            <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 6h16M4 12h13a3 3 0 010 6H13m0 0l2-2m-2 2l2 2M4 18h5"/></svg>
+            <span>ཡིག་ཕྲེང་བསྐོར་བ།</span>
+          </button>
+          <button onclick="toggleMergeCells()" id="btn-merge-cells" title="ཟླ་སྒྲིལ་དང་དཀྱིལ་སྒྲིག (Merge & Center)" class="tool-btn h-6 px-2 justify-start gap-1 text-[11px]">
+            <svg class="w-3.5 h-3.5 text-[#107C41]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M8 12h8M10 9l-2 3 2 3M14 9l2 3-2 3"/></svg>
+            <span>ཟླ་སྒྲིལ་དཀྱིལ་སྒྲིག</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ribbon-divider"></div>
+
+      <!-- Group 4: Number Format & Tibetan Numerals -->
+      <div class="flex flex-col gap-1 shrink-0">
+        <div class="flex items-center gap-1">
+          <select id="num-format-select" onchange="setCellStyle('numFmt', this.value)" title="ཨང་གྲངས་རྣམ་གཞག (Number Format)"
+            class="h-6 text-xs bg-white border border-slate-300 rounded px-1.5 w-28 outline-none focus:border-[#107C41]">
+            <option value="general">སྤྱིར་བཏང་། (General)</option>
+            <option value="number">ཨང་གྲངས། (0.00)</option>
+            <option value="currency">དངུལ་ལོར། (₹ / སྒོར།)</option>
+            <option value="percent">བརྒྱ་ཆ། (%)</option>
+            <option value="date">ཚེས་གྲངས།</option>
+          </select>
+
+          <button onclick="toggleTibetanDigitsMode()" id="btn-tibetan-digits" title="ཨང་གྲངས་བོད་ཨང་ (༠-༩) དུ་སྟོན་པ།"
+            class="h-6 px-2 rounded border border-slate-300 bg-white hover:bg-emerald-50 text-[11px] font-bold text-[#107C41] transition">
+            ༡༢༣ བོད་ཨང་།
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button onclick="setCellStyle('numFmt', 'currency')" title="དངུལ་ལོར་རྣམ་གཞག (Currency)" class="tool-btn h-6 px-1.5 font-semibold text-xs">སྒོར།</button>
+          <button onclick="setCellStyle('numFmt', 'percent')" title="བརྒྱ་ཆ། (Percent)" class="tool-btn h-6 px-1.5 font-semibold text-xs">%</button>
+          <button onclick="setCellStyle('numFmt', 'comma')" title="སྟོང་རྟགས། (Comma Style)" class="tool-btn h-6 px-1.5 font-bold text-xs">,</button>
+          <button onclick="adjustDecimals(1)" title="བཅུ་ཆ་སྣོན་པ། (Increase Decimal)" class="tool-btn h-6 px-1.5 text-[11px]">.0→.00</button>
+          <button onclick="adjustDecimals(-1)" title="བཅུ་ཆ་འཕྲི་བ། (Decrease Decimal)" class="tool-btn h-6 px-1.5 text-[11px]">.00→.0</button>
+        </div>
+      </div>
+
+      <div class="ribbon-divider"></div>
+
+      <!-- Group 5: Styles (Conditional Formatting, Format as Table, Cell Styles) -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="openConditionalFormatModal()" class="tool-btn flex-col px-2 py-1 gap-0.5">
+          <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>
+          <span class="text-[10px] leading-tight">ཆ་རྐྱེན་རྣམ་གཞག</span>
+        </button>
+
+        <button onclick="applyTablePreset()" class="tool-btn flex-col px-2 py-1 gap-0.5">
+          <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11M16 9v11"/></svg>
+          <span class="text-[10px] leading-tight">རེའུ་མིག་རྣམ་གཞག</span>
+        </button>
+
+        <select onchange="applyCellStylePreset(this.value); this.value='';" class="h-7 text-[11px] bg-white border border-slate-300 rounded px-1.5 outline-none cursor-pointer">
+          <option value="">དྲ་མིག་བཟོ་ལྟ།</option>
+          <option value="title">ཁ་བྱང་ཆེན་པོ། (Title)</option>
+          <option value="header">མགོ་བརྗོད། (Header Green)</option>
+          <option value="total">ཁྱོན་བསྡོམས། (Total Row)</option>
+          <option value="good">ལེགས་པོ། (Good Green)</option>
+          <option value="bad">ཉེན་བརྡ། (Alert Red)</option>
+          <option value="clear">རྣམ་གཞག་གཙང་སེལ། (Clear Style)</option>
+        </select>
+      </div>
+
+      <div class="ribbon-divider"></div>
+
+      <!-- Group 6: Cells & Editing (Insert, Delete, AutoSum, Sort, Find) -->
+      <div class="flex items-center gap-1 shrink-0">
+        <div class="flex flex-col gap-0.5">
+          <button onclick="insertRow()" class="tool-btn py-0.5 px-1.5 justify-start gap-1 text-[11px]">
+            <span class="text-[#107C41] font-bold">+</span><span>ཕྲེང་བསྣན།</span>
+          </button>
+          <button onclick="insertCol()" class="tool-btn py-0.5 px-1.5 justify-start gap-1 text-[11px]">
+            <span class="text-[#107C41] font-bold">+</span><span>སྟར་བསྣན།</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <button onclick="deleteRow()" class="tool-btn py-0.5 px-1.5 justify-start gap-1 text-[11px]">
+            <span class="text-rose-600 font-bold">−</span><span>ཕྲེང་བསུབ།</span>
+          </button>
+          <button onclick="deleteCol()" class="tool-btn py-0.5 px-1.5 justify-start gap-1 text-[11px]">
+            <span class="text-rose-600 font-bold">−</span><span>སྟར་བསུབ།</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-0.5 ml-1">
+          <div class="flex items-center">
+            <button onclick="insertFormulaAction('SUM')" class="tool-btn py-0.5 px-2 bg-emerald-50 border-emerald-200 text-[#107C41] font-semibold text-[11px] gap-1">
+              <span>Σ རང་འགུལ་བསྡོམས།</span>
+            </button>
+            <select onchange="if(this.value){insertFormulaAction(this.value); this.value='';}" class="h-6 text-[11px] bg-white border border-slate-300 rounded-r px-0.5 outline-none">
+              <option value="">▼</option>
+              <option value="SUM">བསྡོམས་འབོར། (SUM)</option>
+              <option value="AVERAGE">ཆ་སྙོམས། (AVERAGE)</option>
+              <option value="COUNT">གྲངས་འབོར། (COUNT)</option>
+              <option value="MAX">མང་ཤོས། (MAX)</option>
+              <option value="MIN">ཉུང་ཤོས། (MIN)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="sortActiveColumn('asc')" class="tool-btn py-0.5 px-1.5 text-[11px]">A→Z དབྱེ་འབྱེད།</button>
+            <button onclick="openFindReplaceModal()" class="tool-btn py-0.5 px-1.5 text-[11px]">འཚོལ་བརྗེ།</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIBBON PANEL: INSERT (བསྣན་འཇུག) -->
+    <div id="rpanel-insert" class="ribbon-panel hidden bg-[#FAFAFA] px-3 py-2 flex items-center gap-2 overflow-x-auto min-h-[64px]">
+      <button onclick="openChartModal('bar')" class="tool-btn flex-col px-3 py-1 gap-1 border border-slate-200 bg-white">
+        <span class="text-base">📊</span>
+        <span class="text-[11px] font-medium">ཀ་རིས་དཔེ་རིས། (Bar Chart)</span>
+      </button>
+      <button onclick="openChartModal('line')" class="tool-btn flex-col px-3 py-1 gap-1 border border-slate-200 bg-white">
+        <span class="text-base">📈</span>
+        <span class="text-[11px] font-medium">ཐིག་རིས་དཔེ་རིས། (Line Chart)</span>
+      </button>
+      <button onclick="openChartModal('pie')" class="tool-btn flex-col px-3 py-1 gap-1 border border-slate-200 bg-white">
+        <span class="text-base">🥧</span>
+        <span class="text-[11px] font-medium">སྒོར་རིས་དཔེ་རིས། (Pie Chart)</span>
+      </button>
+      <div class="ribbon-divider"></div>
+      <button onclick="insertRow()" class="tool-btn px-3 py-1.5 bg-white border border-slate-200 gap-1.5">
+        <span class="text-[#107C41] font-bold">+</span><span>ཕྲེང་གསར་བསྣན། (Insert Row)</span>
+      </button>
+      <button onclick="insertCol()" class="tool-btn px-3 py-1.5 bg-white border border-slate-200 gap-1.5">
+        <span class="text-[#107C41] font-bold">+</span><span>སྟར་པ་གསར་བསྣན། (Insert Col)</span>
+      </button>
+      <button onclick="insertTodayDate()" class="tool-btn px-3 py-1.5 bg-white border border-slate-200 gap-1.5">
+        <span>📅 དེ་རིང་གི་ཚེས་གྲངས་འཇུག་པ།</span>
+      </button>
+    </div>
+
+    <!-- RIBBON PANEL: DRAW (རི་མོ།) -->
+    <div id="rpanel-draw" class="ribbon-panel hidden bg-[#FAFAFA] px-3 py-2 flex items-center gap-3 overflow-x-auto min-h-[64px]">
+      <span class="text-xs font-semibold text-slate-600">རྟགས་འགོད་ཚོན་མདོག (Quick Highlight Pens):</span>
+      <button onclick="setCellStyle('bg', '#FEF08A')" class="tool-btn px-3 py-1.5 bg-[#FEF08A] border border-amber-300 font-medium">སེར་པོས་རྟགས་འགོད།</button>
+      <button onclick="setCellStyle('bg', '#BBF7D0')" class="tool-btn px-3 py-1.5 bg-[#BBF7D0] border border-emerald-300 font-medium">ལྗང་ཁུས་རྟགས་འགོད།</button>
+      <button onclick="setCellStyle('bg', '#BFDBFE')" class="tool-btn px-3 py-1.5 bg-[#BFDBFE] border border-blue-300 font-medium">སྔོན་པོས་རྟགས་འགོད།</button>
+      <button onclick="setCellStyle('bg', '#FECACA')" class="tool-btn px-3 py-1.5 bg-[#FECACA] border border-rose-300 font-medium">དམར་པོས་རྟགས་འགོད།</button>
+      <button onclick="setCellStyle('bg', '')" class="tool-btn px-3 py-1.5 bg-white border border-slate-300">སུབ་བྱེད། (Eraser)</button>
+    </div>
+
+    <!-- RIBBON PANEL: PAGE LAYOUT (ཤོག་ངོས་བཀོད་སྒྲིག) -->
+    <div id="rpanel-layout" class="ribbon-panel hidden bg-[#FAFAFA] px-3 py-2 flex items-center gap-3 overflow-x-auto min-h-[64px]">
+      <button onclick="toggleGridlines()" class="tool-btn px-3 py-1.5 bg-white border border-slate-200 gap-1.5">
+        <span>⊞ དྲ་ཐིག་སྟོན་/སྦེད། (Toggle Gridlines)</span>
+      </button>
+      <button onclick="autoFitAllColumns()" class="tool-btn px-3 py-1.5 bg-white border border-slate-200 gap-1.5">
+        <span>↔ སྟར་ཞེང་རང་འགུལ་སྙོམས་སྒྲིག (AutoFit Columns)</span>
+      </button>
+      <button onclick="window.print()" class="tool-btn px-3 py-1.5 bg-[#107C41] text-white hover:bg-[#0B5A2F] gap-1.5">
+        <span>🖨️ ཤོག་ངོས་པར་འདེབས། (Print Sheet)</span>
+      </button>
+    </div>
+
+    <!-- RIBBON PANEL: FORMULAS (རྩིས་གཞི།) -->
+    <div id="rpanel-formulas" class="ribbon-panel hidden bg-[#FAFAFA] px-3 py-2 flex items-center gap-2 overflow-x-auto min-h-[64px]">
+      <button onclick="insertFormulaAction('SUM')" class="tool-btn px-2.5 py-1.5 bg-emerald-50 border-emerald-200 text-[#107C41] font-semibold">∑ =SUM (བསྡོམས་འབོར།)</button>
+      <button onclick="insertFormulaAction('AVERAGE')" class="tool-btn px-2.5 py-1.5 bg-white border-slate-200">=AVERAGE (ཆ་སྙོམས།)</button>
+      <button onclick="insertFormulaAction('COUNT')" class="tool-btn px-2.5 py-1.5 bg-white border-slate-200">=COUNT (གྲངས་འབོར།)</button>
+      <button onclick="insertFormulaAction('MAX')" class="tool-btn px-2.5 py-1.5 bg-white border-slate-200">=MAX (མང་ཤོས།)</button>
+      <button onclick="insertFormulaAction('MIN')" class="tool-btn px-2.5 py-1.5 bg-white border-slate-200">=MIN (ཉུང་ཤོས།)</button>
+      <button onclick="startInlineEdit('=IF(')" class="tool-btn px-2.5 py-1.5 bg-white border-slate-200">=IF (ཆ་རྐྱེན།)</button>
+      <div class="ribbon-divider"></div>
+      <button onclick="toggleShowFormulas()" id="btn-show-formulas" class="tool-btn px-3 py-1.5 bg-white border-slate-200">
+        <span>ƒx རྩིས་གཞི་ངོ་མ་སྟོན་པ། (Show Formulas)</span>
+      </button>
+    </div>
+
+    <!-- RIBBON PANEL: DATA (གཞི་གྲངས།) -->
+    <div id="rpanel-data" class="ribbon-panel hidden bg-[#FAFAFA] px-3 py-2 flex items-center gap-2 overflow-x-auto min-h-[64px]">
+      <button onclick="sortActiveColumn('asc')" class="tool-btn px-3 py-1.5 bg-white border-slate-200">↓ ཆུང་ནས་ཆེ་རིམ་སྒྲིག (Sort A-Z)</button>
+      <button onclick="sortActiveColumn('desc')" class="tool-btn px-3 py-1.5 bg-white border-slate-200">↑ ཆེ་ནས་ཆུང་རིམ་སྒྲིག (Sort Z-A)</button>
+      <div class="ribbon-divider"></div>
+      <button onclick="exportCSV()" class="tool-btn px-3 py-1.5 bg-white border-slate-200">⬇️ CSV ཕབ་ལེན། (Export CSV)</button>
+      <button onclick="triggerCSVImport()" class="tool-btn px-3 py-1.5 bg-white border-slate-200">⬆️ CSV ནང་འཇུག (Import CSV)</button>
+      <button onclick="loadSampleBudgetData()" class="tool-btn px-3 py-1.5 bg-amber-50 border-amber-200 text-amber-800">📋 དཔེ་མཚོན་རྩིས་ཐོ་འཇུག་པ།</button>
+    </div>
+
+    <!-- RIBBON PANEL: REVIEW (བསྐྱར་ཞིབ།) -->
+    <div id="rpanel-review" class="ribbon-panel hidden bg-[#FAFAFA] px-3 py-2 flex items-center gap-2 overflow-x-auto min-h-[64px]">
+      <button onclick="openFindReplaceModal()" class="tool-btn px-3 py-1.5 bg-white border-slate-200">🔍 ཡིག་འབྲུ་འཚོལ་བརྗེ། (Find & Replace)</button>
+      <button onclick="openHelpModal()" class="tool-btn px-3 py-1.5 bg-white border-slate-200">ℹ️ མགྱོགས་མཐེབ་དང་ལམ་སྟོན། (Guide)</button>
+    </div>
+
+    <!-- RIBBON PANEL: VIEW (མཐོང་སྣང་།) -->
+    <div id="rpanel-view" class="ribbon-panel hidden bg-[#FAFAFA] px-3 py-2 flex items-center gap-3 overflow-x-auto min-h-[64px]">
+      <button onclick="toggleGridlines()" class="tool-btn px-3 py-1.5 bg-white border-slate-200">⊞ དྲ་ཐིག་སྟོན་/སྦེད། (Gridlines)</button>
+      <button onclick="toggleFreezeTopRow()" id="btn-freeze-row" class="tool-btn px-3 py-1.5 bg-white border-slate-200">❄️ ཕྲེང་དང་པོ་བརྟན་འཇོག (Freeze Top Row)</button>
+      <button onclick="setZoomLevel(100)" class="tool-btn px-3 py-1.5 bg-white border-slate-200">100% ཆེ་ཆུང་སླར་གསོ།</button>
+    </div>
+  </section>
+
+  <!-- 3. FORMULA BAR -->
+  <div id="formula-bar" class="bg-white border-b border-[#D4D4D4] px-2 py-1 flex items-center gap-1.5 shrink-0">
+    <!-- Cell Name Box -->
+    <input id="name-box" type="text" value="A1" title="རེའུ་མིག་གནས་ཡུལ། (Cell Reference)"
+      onkeydown="if(event.key==='Enter'){jumpToCellRef(this.value);}"
+      class="w-20 h-6 text-center font-mono text-xs font-semibold bg-white border border-slate-300 rounded px-1.5 text-slate-700 outline-none focus:border-[#107C41]" />
+
+    <!-- Cancel (X), Confirm (✓), fx buttons -->
+    <div class="flex items-center border border-slate-200 rounded bg-slate-50 px-1 h-6 gap-1">
+      <button onclick="cancelFormulaBarEdit()" title="འདོར་བ། (Cancel)" class="text-slate-400 hover:text-rose-600 text-xs font-bold px-1">✕</button>
+      <button onclick="commitFormulaBarEdit()" title="གཏན་འཁེལ། (Enter)" class="text-slate-400 hover:text-[#107C41] text-xs font-bold px-1">✓</button>
+      <div class="w-px h-3.5 bg-slate-300"></div>
+      <button onclick="openFormulaHelperModal()" title="རྩིས་གཞི་འདེམས་པ། (Insert Function)" class="text-[#107C41] font-serif italic font-bold text-xs px-1 hover:bg-emerald-50 rounded">fx</button>
+    </div>
+
+    <!-- Main Formula / Text Input -->
+    <input id="formula-input" type="text" placeholder="འདིར་བོད་ཡིག་དང་། ཨང་གྲངས། རྩིས་གཞི་ (=SUM(C4:C9)) འབྲི་རོགས།..."
+      class="flex-1 h-6 text-xs sm:text-sm px-2 border border-transparent focus:border-[#107C41] rounded outline-none tibetan-font" />
+  </div>
+
+  <!-- 4. MAIN SPREADSHEET GRID -->
+  <main id="grid-viewport" class="grid-viewport">
+    <table id="excel-grid" class="excel-grid">
+      <thead id="grid-thead"></thead>
+      <tbody id="grid-tbody"></tbody>
+    </table>
+
+    <!-- Active cell bottom-right fill handle -->
+    <div id="fill-handle" title="མར་འཐེན་ནས་རང་འགུལ་ཁ་སྐོང་བྱེད་པ། (Drag to Auto-Fill)"></div>
+
+    <!-- Floating Inline Cell Editor -->
+    <input id="inline-editor" type="text" autocomplete="off" />
+  </main>
+
+  <!-- 5. BOTTOM SHEET TABS BAR (Matching Excel Bottom Tabs) -->
+  <div id="bottom-sheet-bar" class="bg-[#F3F3F3] border-t border-[#D4D4D4] px-2 py-0.5 flex items-center justify-between shrink-0 h-8">
+    <div class="flex items-center gap-1 overflow-x-auto">
+      <!-- Sheet navigation arrows -->
+      <div class="flex items-center text-slate-500 text-xs pr-1">
+        <button onclick="scrollSheetTabs(-100)" class="px-1.5 py-0.5 hover:bg-slate-200 rounded">◀</button>
+        <button onclick="scrollSheetTabs(100)" class="px-1.5 py-0.5 hover:bg-slate-200 rounded">▶</button>
+      </div>
+
+      <!-- Sheet Tabs List -->
+      <div id="sheet-tabs-container" class="flex items-center gap-1"></div>
+
+      <!-- Add New Sheet '+' button -->
+      <button onclick="addNewSheet()" title="ཤོག་ལེབ་གསར་པ་སྣོན་པ། (New Sheet)"
+        class="ml-1 w-6 h-6 rounded-full hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center transition">
+        +
+      </button>
+    </div>
+
+    <div class="hidden md:flex items-center gap-3 text-[11px] text-slate-500 pr-2">
+      <span>མིང་བརྗེ་བར་ཐེངས་གཉིས་བསྣུན། (Double-click tab to rename)</span>
+    </div>
+  </div>
+
+  <!-- 6. BOTTOM EXCEL STATUS BAR -->
+  <footer id="status-bar" class="bg-[#F3F3F3] border-t border-[#E0E0E0] px-3 py-1 flex items-center justify-between text-[11px] text-slate-600 shrink-0">
+    <!-- Left Status -->
+    <div class="flex items-center gap-3">
+      <span id="status-ready-text" class="font-medium text-slate-700">གྲ་སྒྲིག་ཡོད། (Ready)</span>
+      <span class="hidden sm:inline text-slate-400">|</span>
+      <span id="active-font-badge" class="hidden sm:inline text-[#107C41] font-medium">ཡིག་གཟུགས།: Noto Sans Tibetan</span>
+    </div>
+
+    <!-- Center-Right Live Selection Aggregations & Zoom -->
+    <div class="flex items-center gap-4">
+      <div id="stat-avg-box" class="hidden">ཆ་སྙོམས།: <strong id="stat-avg-val" class="text-slate-900">0</strong></div>
+      <div id="stat-count-box" class="hidden">གྲངས་འབོར།: <strong id="stat-count-val" class="text-slate-900">0</strong></div>
+      <div id="stat-sum-box" class="hidden">བསྡོམས།: <strong id="stat-sum-val" class="text-[#107C41]">0</strong></div>
+
+      <!-- Zoom Controls -->
+      <div class="flex items-center gap-1.5 pl-2 border-l border-slate-300">
+        <button onclick="changeZoom(-10)" title="ཆུང་དུ་གཏོང་བ།" class="hover:text-slate-900 font-bold px-1">−</button>
+        <input id="zoom-slider" type="range" min="60" max="150" value="100" oninput="setZoomLevel(Number(this.value))"
+          class="w-16 sm:w-20 accent-[#107C41] cursor-pointer h-1" />
+        <button onclick="changeZoom(10)" title="ཆེ་རུ་གཏོང་བ།" class="hover:text-slate-900 font-bold px-1">+</button>
+        <span id="zoom-label" class="w-9 text-right font-mono">100%</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Hidden File Inputs for Tibetan Font Upload & CSV Import -->
+<input type="file" id="font-file-input" accept=".ttf,.otf,.woff,.woff2" multiple class="hidden" onchange="handleFontFilesSelected(this.files)" />
+<input type="file" id="csv-file-input" accept=".csv,.txt" class="hidden" onchange="handleCSVFileSelected(this.files)" />
+
+<!-- UNIVERSAL MODAL DIALOG -->
+<div id="app-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-[1px] hidden items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden flex flex-col max-h-[88vh]">
+    <div class="bg-[#107C41] text-white px-4 py-2.5 flex items-center justify-between shrink-0">
+      <h3 id="app-modal-title" class="font-bold text-sm sm:text-base">ཁ་བྱང་།</h3>
+      <button onclick="closeAppModal()" class="text-white/80 hover:text-white text-xl leading-none px-1.5">&times;</button>
+    </div>
+    <div id="app-modal-body" class="p-4 sm:p-5 overflow-y-auto text-sm text-slate-700 space-y-4"></div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION AREA -->
+<div id="toast-area" class="fixed bottom-10 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+<script>
+/**
+ * ============================================================================
+ * བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས། (Tibetan Excel Spreadsheet + Tibetan Font Uploader)
+ * ============================================================================
+ */
+
+const ROWS_COUNT = 60;
+const COLS_COUNT = 26;
+const DEFAULT_COL_W = 122;
+const DEFAULT_ROW_H = 30; // Generous height for Tibetan stacked consonants & vowels
+const STORAGE_KEY = 'tibetan_excel_workbook_v2';
+const FONTS_STORAGE_KEY = 'tibetan_excel_custom_fonts_v1';
+
+const TIB_DIGITS = ['༠', '༡', '༢', '༣', '༤', '༥', '༦', '༧', '༨', '༩'];
+
+// Built-in Tibetan Web & System Fonts
+const BUILTIN_FONTS = [
+  { name: 'Noto Sans Tibetan', label: 'Noto Sans Tibetan (དེང་རབས།)' },
+  { name: 'Noto Serif Tibetan', label: 'Noto Serif Tibetan (དབུ་ཅན།)' },
+  { name: 'Jomolhari', label: 'Jomolhari (ཇོ་མོ་ལྷ་རི།)' },
+  { name: 'Microsoft Himalaya', label: 'Microsoft Himalaya' },
+  { name: 'Monlam Uni OuChan2', label: 'Monlam Uni OuChan2 (སྨོན་ལམ།)' },
+  { name: 'Inter', label: 'Inter / English' }
+];
+
+let customFonts = []; // { id, name, label, dataUrl }
+
+let workbook = {
+  title: 'བོད་ཡིག་རྩིས་ཐོ་_༢༠༢༦',
+  sheets: [],
+  activeSheetIdx: 0
+};
+
+let selection = { startRow: 0, startCol: 0, endRow: 0, endCol: 0 };
+let isSelectingRange = false;
+let isFillDragging = false;
+let fillTargetEndRow = null;
+let isEditingCell = false;
+
+let showTibetanDigits = false;
+let showFormulasMode = false;
+let showGridlines = true;
+let freezeTopRow = false;
+let zoomPercent = 100;
+
+let clipboardBuffer = null; // { mode: 'copy'|'cut', rows: number, cols: number, data: [][] }
+let formatPainterStyle = null;
+
+let undoHistory = [];
+let redoHistory = [];
+
+// DOM References
+const theadEl = document.getElementById('grid-thead');
+const tbodyEl = document.getElementById('grid-tbody');
+const gridTableEl = document.getElementById('excel-grid');
+const gridViewportEl = document.getElementById('grid-viewport');
+const formulaInputEl = document.getElementById('formula-input');
+const nameBoxEl = document.getElementById('name-box');
+const inlineEditorEl = document.getElementById('inline-editor');
+const fillHandleEl = document.getElementById('fill-handle');
+
+// --- HELPER UTILITIES ---
+
+function colToLetters(col) {
+  let s = '';
+  let n = col;
+  while (n >= 0) {
+    s = String.fromCharCode((n % 26) + 65) + s;
+    n = Math.floor(n / 26) - 1;
+  }
+  return s;
+}
+
+function lettersToCol(letters) {
+  let col = 0;
+  const up = letters.toUpperCase();
+  for (let i = 0; i < up.length; i++) {
+    col = col * 26 + (up.charCodeAt(i) - 64);
+  }
+  return col - 1;
+}
+
+function parseCellCoord(ref) {
+  const m = String(ref).trim().toUpperCase().match(/^([A-Z]+)(\d+)$/);
+  if (!m) return null;
+  const col = lettersToCol(m[1]);
+  const row = parseInt(m[2], 10) - 1;
+  if (row < 0 || col < 0 || row >= ROWS_COUNT || col >= COLS_COUNT) return null;
+  return { row, col };
+}
+
+function formatCoord(r, c) {
+  return `${colToLetters(c)}${r + 1}`;
+}
+
+function tibToAscii(str) {
+  if (typeof str !== 'string') return String(str ?? '');
+  return str.replace(/[༠-༩]/g, ch => String(ch.charCodeAt(0) - 0x0F20));
+}
+
+function asciiToTib(val) {
+  return String(val).replace(/[0-9]/g, d => TIB_DIGITS[parseInt(d, 10)]);
+}
+
+function extractNum(val) {
+  if (typeof val === 'number') return isNaN(val) ? null : val;
+  if (typeof val !== 'string') return null;
+  const cleaned = tibToAscii(val).replace(/[₹$,\s%]/g, '').trim();
+  if (!cleaned) return null;
+  const num = Number(cleaned);
+  return isNaN(num) ? null : num;
+}
+
+function showToast(msg) {
+  const area = document.getElementById('toast-area');
+  const el = document.createElement('div');
+  el.className = 'bg-slate-800 text-white text-xs px-3.5 py-2 rounded-lg shadow-lg border border-slate-700 flex items-center gap-2 transition-opacity duration-300';
+  el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span><span>${msg}</span>`;
+  area.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 300);
+  }, 2400);
+}
+
+// --- TIBETAN FONT UPLOADER ENGINE ---
+
+function initFontSystem() {
+  try {
+    const saved = localStorage.getItem(FONTS_STORAGE_KEY);
+    if (saved) {
+      customFonts = JSON.parse(saved);
+      customFonts.forEach(font => registerFontFace(font.name, font.dataUrl));
+    }
+  } catch (e) {
+    console.warn('Could not load saved custom fonts:', e);
+  }
+  refreshFontDropdown();
+}
+
+function registerFontFace(fontFamilyName, dataUrl) {
+  const styleTag = document.getElementById('custom-uploaded-fonts-style');
+  const safeName = fontFamilyName.replace(/"/g, '');
+  styleTag.textContent += `
+    @font-face {
+      font-family: "${safeName}";
+      src: url("${dataUrl}");
+      font-display: swap;
+    }
+  `;
+  // Also register via FontFace API if supported
+  if (window.FontFace) {
+    const ff = new FontFace(safeName, `url(${dataUrl})`);
+    ff.load().then(loaded => document.fonts.add(loaded)).catch(() => {});
+  }
+}
+
+function refreshFontDropdown() {
+  const select = document.getElementById('font-family-select');
+  const currentVal = select.value || 'Noto Sans Tibetan';
+  select.innerHTML = '';
+
+  if (customFonts.length > 0) {
+    const customGroup = document.createElement('optgroup');
+    customGroup.label = '★ ཡར་འཇུག་བྱས་པའི་བོད་ཡིག་ཡིག་གཟུགས། (Uploaded Fonts)';
+    customFonts.forEach(f => {
+      const opt = document.createElement('option');
+      opt.value = f.name;
+      opt.textContent = `${f.name} (གསར་འཇུག)`;
+      opt.style.fontFamily = `"${f.name}", "Noto Sans Tibetan"`;
+      customGroup.appendChild(opt);
+    });
+    select.appendChild(customGroup);
+  }
+
+  const builtinGroup = document.createElement('optgroup');
+  builtinGroup.label = 'སྔོན་སྒྲིག་ཡིག་གཟུགས། (Built-in Fonts)';
+  BUILTIN_FONTS.forEach(f => {
+    const opt = document.createElement('option');
+    opt.value = f.name;
+    opt.textContent = f.label;
+    builtinGroup.appendChild(opt);
+  });
+  select.appendChild(builtinGroup);
+
+  const uploadOpt = document.createElement('option');
+  uploadOpt.value = '__UPLOAD_NEW__';
+  uploadOpt.textContent = '+ བོད་ཡིག་ཡིག་གཟུགས་གསར་པ་ཡར་འཇུག...';
+  select.appendChild(uploadOpt);
+
+  select.value = currentVal;
+}
+
+function handleFontSelectChange(val) {
+  if (val === '__UPLOAD_NEW__') {
+    openFontUploaderModal();
+    updateToolbarFromActiveCell();
+    return;
+  }
+  setCellStyle('fontFamily', val);
+  document.getElementById('active-font-badge').textContent = `ཡིག་གཟུགས།: ${val}`;
+}
+
+function openFontUploaderModal() {
+  const uploadedListHtml = customFonts.length === 0
+    ? `<div class="text-xs text-slate-400 italic py-2 text-center">ད་ལྟ་ཡར་འཇུག་བྱས་པའི་ཡིག་གཟུགས་མེད། (.ttf, .otf, .woff ཡིག་ཆ་ཡར་འཇུག་བྱེད་ཆོག)</div>`
+    : customFonts.map((f, idx) => `
+        <div class="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="flex flex-col">
+            <span class="font-bold text-slate-800 text-xs">${f.name}</span>
+            <span style="font-family: '${f.name}', 'Noto Sans Tibetan';" class="text-base text-[#107C41] mt-0.5">
+              བཀྲ་ཤིས་བདེ་ལེགས། ༄༅། །བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས། ༡༢༣༤༥༦༧༨༩༠
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="applyUploadedFontToSheet('${f.name}')" class="px-2.5 py-1 rounded bg-[#107C41] hover:bg-[#0B5A2F] text-white text-xs font-medium">
+              ཤོག་ངོས་ཡོངས་ལ་སྤྱོད།
+            </button>
+            <button onclick="applyUploadedFontToSelection('${f.name}')" class="px-2.5 py-1 rounded bg-emerald-100 hover:bg-emerald-200 text-[#107C41] text-xs font-medium">
+              བདམས་པར་སྤྱོད།
+            </button>
+            <button onclick="removeCustomFont(${idx})" title="སུབ་པ།" class="px-2 py-1 rounded hover:bg-rose-100 text-rose-600 text-xs">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+  openAppModal('བོད་ཡིག་ཡིག་གཟུགས་ཡར་འཇུག་ཆས། (Tibetan Font Uploader)', `
+    <div class="space-y-4">
+      <p class="text-xs text-slate-600 leading-relaxed">
+        ཁྱེད་ཀྱི་གློག་ཀླད་ནང་ཡོད་པའི་བོད་ཡིག་ཡིག་གཟུགས་ (དཔེར་ན། <strong>སྨོན་ལམ་ Monlam</strong>, <strong>སམ་བྷོ་ཊ་ Sambhota</strong>, <strong>Himalaya</strong>, <strong>Dedris</strong> སོགས་ <code>.ttf</code>, <code>.otf</code>, <code>.woff</code>, <code>.woff2</code>) ཡར་འཇུག་བྱས་ནས་རྩིས་ཐོའི་ནང་ཐད་ཀར་བེད་སྤྱོད་གཏོང་ཐུབ།
+      </p>
+
+      <!-- Drag & Drop / File Picker Zone -->
+      <div id="font-drop-zone"
+        onclick="document.getElementById('font-file-input').click()"
+        ondragover="event.preventDefault(); this.classList.add('border-[#107C41]', 'bg-emerald-50');"
+        ondragleave="this.classList.remove('border-[#107C41]', 'bg-emerald-50');"
+        ondrop="event.preventDefault(); this.classList.remove('border-[#107C41]', 'bg-emerald-50'); handleFontFilesSelected(event.dataTransfer.files);"
+        class="border-2 border-dashed border-slate-300 hover:border-[#107C41] rounded-xl p-6 text-center cursor-pointer transition bg-slate-50/70">
+        <div class="text-2xl mb-1 text-[#107C41] font-bold">ཀཁགང • ⬆️</div>
+        <div class="font-bold text-slate-800 text-sm">ཡིག་གཟུགས་ཡིག་ཆ་འདིར་འཇོག་པའམ་བསྣུན་ནས་འདེམས་རོགས།</div>
+        <div class="text-xs text-slate-500 mt-1">རྒྱབ་སྐྱོར་ཡོད་པའི་རྣམ་གཞག: .TTF, .OTF, .WOFF, .WOFF2</div>
+      </div>
+
+      <!-- Uploaded Fonts List & Live Preview -->
+      <div>
+        <h4 class="font-bold text-xs text-slate-700 mb-2">ཡར་འཇུག་བྱས་ཟིན་པའི་ཡིག་གཟུགས་ཁག (Installed Tibetan Fonts):</h4>
+        <div class="space-y-2 max-h-56 overflow-y-auto">
+          ${uploadedListHtml}
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+function handleFontFilesSelected(fileList) {
+  if (!fileList || fileList.length === 0) return;
+  Array.from(fileList).forEach(file => {
+    const cleanName = file.name.replace(/\.(ttf|otf|woff2?|eot)$/i, '').replace(/[^a-zA-Z0-9\u0F00-\u0FFF _-]/g, '').trim() || 'TibetanCustomFont';
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const dataUrl = e.target.result;
+      registerFontFace(cleanName, dataUrl);
+
+      // Avoid duplicates
+      const existingIdx = customFonts.findIndex(f => f.name === cleanName);
+      if (existingIdx >= 0) {
+        customFonts[existingIdx].dataUrl = dataUrl;
+      } else {
+        customFonts.push({ name: cleanName, dataUrl });
+      }
+
+      try {
+        localStorage.setItem(FONTS_STORAGE_KEY, JSON.stringify(customFonts));
+      } catch (err) {
+        showToast('ཡིག་གཟུགས་ཡིག་ཆ་ཆེ་དྲགས་པས་ད་ལྟའི་ལས་རིམ་ཁོ་ནར་ཉར་ཡོད།');
+      }
+
+      refreshFontDropdown();
+      setCellStyle('fontFamily', cleanName);
+      document.getElementById('font-family-select').value = cleanName;
+      document.getElementById('active-font-badge').textContent = `ཡིག་གཟུགས།: ${cleanName}`;
+      showToast(`བོད་ཡིག་ཡིག་གཟུགས་ «${cleanName}» ཡར་འཇུག་ལེགས་གྲུབ་བྱུང་།`);
+
+      // Refresh modal if open
+      if (!document.getElementById('app-modal').classList.contains('hidden')) {
+        openFontUploaderModal();
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function applyUploadedFontToSelection(fontName) {
+  setCellStyle('fontFamily', fontName);
+  document.getElementById('font-family-select').value = fontName;
+  document.getElementById('active-font-badge').textContent = `ཡིག་གཟུགས།: ${fontName}`;
+  closeAppModal();
+  showToast(`བདམས་པའི་རེའུ་མིག་ལ་ «${fontName}» སྤྱད་ཟིན།`);
+}
+
+function applyUploadedFontToSheet(fontName) {
+  pushUndo();
+  const sheet = getActiveSheet();
+  sheet.defaultFont = fontName;
+  Object.values(sheet.cells).forEach(cell => {
+    if (!cell.style) cell.style = {};
+    cell.style.fontFamily = fontName;
+  });
+  document.getElementById('font-family-select').value = fontName;
+  document.getElementById('active-font-badge').textContent = `ཡིག་གཟུགས།: ${fontName}`;
+  renderGrid();
+  closeAppModal();
+  showToast(`ཤོག་ངོས་ཡོངས་ལ་ «${fontName}» སྤྱད་ཟིན།`);
+}
+
+function removeCustomFont(idx) {
+  customFonts.splice(idx, 1);
+  try {
+    localStorage.setItem(FONTS_STORAGE_KEY, JSON.stringify(customFonts));
+  } catch (e) {}
+  refreshFontDropdown();
+  openFontUploaderModal();
+}
+
+// --- SHEET DATA MODEL ---
+
+function createBlankSheet(name) {
+  return {
+    name,
+    defaultFont: 'Noto Sans Tibetan',
+    colWidths: Array(COLS_COUNT).fill(DEFAULT_COL_W),
+    rowHeights: Array(ROWS_COUNT).fill(DEFAULT_ROW_H),
+    cells: {}, // "r,c" -> { raw: string, style: {} }
+    merges: [] // { startRow, startCol, endRow, endCol }
+  };
+}
+
+function getActiveSheet() {
+  return workbook.sheets[workbook.activeSheetIdx];
+}
+
+function getCell(sheet, r, c) {
+  return sheet.cells[`${r},${c}`] || { raw: '', style: {} };
+}
+
+function setCellRaw(sheet, r, c, raw) {
+  const key = `${r},${c}`;
+  if (!sheet.cells[key]) {
+    sheet.cells[key] = { raw, style: {} };
+  } else {
+    sheet.cells[key].raw = raw;
+  }
+  if (sheet.cells[key].raw === '' && Object.keys(sheet.cells[key].style || {}).length === 0) {
+    delete sheet.cells[key];
+  }
+}
+
+// --- UNDO / REDO ---
+
+function pushUndo() {
+  undoHistory.push(JSON.stringify(getActiveSheet()));
+  if (undoHistory.length > 40) undoHistory.shift();
+  redoHistory = [];
+  updateUndoRedoUI();
+}
+
+function undoAction() {
+  if (undoHistory.length === 0) return;
+  redoHistory.push(JSON.stringify(getActiveSheet()));
+  workbook.sheets[workbook.activeSheetIdx] = JSON.parse(undoHistory.pop());
+  renderAll();
+  showToast('ཕྱིར་འཐེན་བྱས་ཟིན། (Undo)');
+}
+
+function redoAction() {
+  if (redoHistory.length === 0) return;
+  undoHistory.push(JSON.stringify(getActiveSheet()));
+  workbook.sheets[workbook.activeSheetIdx] = JSON.parse(redoHistory.pop());
+  renderAll();
+  showToast('བསྐྱར་བཟོ་བྱས་ཟིན། (Redo)');
+}
+
+function updateUndoRedoUI() {
+  document.getElementById('qat-undo').disabled = undoHistory.length === 0;
+  document.getElementById('qat-redo').disabled = redoHistory.length === 0;
+}
+
+// --- FORMULA ENGINE ---
+
+function evaluateCell(sheet, r, c, visited = new Set()) {
+  const key = `${r},${c}`;
+  if (visited.has(key)) return { value: '#CIRC!', error: true, isNum: false };
+
+  const cell = getCell(sheet, r, c);
+  const raw = String(cell.raw ?? '').trim();
+  if (!raw) return { value: '', error: false, isNum: false };
+
+  if (!raw.startsWith('=')) {
+    const n = extractNum(raw);
+    if (n !== null && /^[+-]?[0-9༠-༩,.]+$/.test(raw)) {
+      return { value: n, error: false, isNum: true };
+    }
+    return { value: raw, error: false, isNum: false };
+  }
+
+  const nextVisited = new Set(visited);
+  nextVisited.add(key);
+
+  try {
+    let expr = tibToAscii(raw.slice(1)).trim();
+
+    // Handle IF(cond, trueVal, falseVal)
+    const ifMatch = expr.match(/^IF\s*\(([^,]+),([^,]+),([^)]+)\)$/i);
+    if (ifMatch) {
+      const condStr = resolveCellRefsInExpr(sheet, ifMatch[1], nextVisited);
+      const condResult = Function(`"use strict"; return (${condStr});`)();
+      const chosenBranch = condResult ? ifMatch[2].trim() : ifMatch[3].trim();
+      if ((chosenBranch.startsWith('"') && chosenBranch.endsWith('"')) || (chosenBranch.startsWith("'") && chosenBranch.endsWith("'"))) {
+        return { value: chosenBranch.slice(1, -1), error: false, isNum: false };
+      }
+      const resolvedBranch = resolveCellRefsInExpr(sheet, chosenBranch, nextVisited);
+      const val = Function(`"use strict"; return (${resolvedBranch});`)();
+      return { value: val, error: false, isNum: typeof val === 'number' };
+    }
+
+    // Expand SUM, AVERAGE, AVG, COUNT, MAX, MIN
+    for (let pass = 0; pass < 3; pass++) {
+      if (!/\b(SUM|AVERAGE|AVG|COUNT|MAX|MIN)\s*\(/i.test(expr)) break;
+      expr = expr.replace(/\b(SUM|AVERAGE|AVG|COUNT|MAX|MIN)\s*\(([^()]*)\)/gi, (_, fn, args) => {
+        const vals = collectRangeNumbers(sheet, args, nextVisited);
+        const f = fn.toUpperCase();
+        if (f === 'COUNT') return String(vals.length);
+        if (vals.length === 0) {
+          if (f === 'SUM') return '0';
+          throw new Error('#DIV/0!');
+        }
+        if (f === 'SUM') return String(vals.reduce((a, b) => a + b, 0));
+        if (f === 'AVERAGE' || f === 'AVG') return String(vals.reduce((a, b) => a + b, 0) / vals.length);
+        if (f === 'MAX') return String(Math.max(...vals));
+        if (f === 'MIN') return String(Math.min(...vals));
+        return '0';
+      });
+    }
+
+    expr = resolveCellRefsInExpr(sheet, expr, nextVisited);
+
+    if (!/^[0-9+\-*/().<>=!\s]+$/.test(expr)) {
+      return { value: '#ERROR!', error: true, isNum: false };
+    }
+
+    const res = Function(`"use strict"; return (${expr});`)();
+    if (typeof res === 'boolean') return { value: res ? 'TRUE' : 'FALSE', error: false, isNum: false };
+    if (typeof res !== 'number' || !isFinite(res)) return { value: '#DIV/0!', error: true, isNum: false };
+
+    const clean = Math.round(res * 1000000) / 1000000;
+    return { value: clean, error: false, isNum: true };
+  } catch (err) {
+    const msg = err?.message?.startsWith('#') ? err.message : '#ERROR!';
+    return { value: msg, error: true, isNum: false };
+  }
+}
+
+function resolveCellRefsInExpr(sheet, expr, visited) {
+  return expr.replace(/\b([A-Za-z]+\d+)\b/g, (m) => {
+    const coord = parseCellCoord(m);
+    if (!coord) throw new Error('#NAME?');
+    const ev = evaluateCell(sheet, coord.row, coord.col, visited);
+    if (ev.error) throw new Error(ev.value);
+    if (ev.value === '' || ev.value === null) return '0';
+    if (typeof ev.value === 'number') return String(ev.value);
+    const num = extractNum(ev.value);
+    if (num !== null) return String(num);
+    throw new Error('#VALUE!');
+  });
+}
+
+function collectRangeNumbers(sheet, argsStr, visited) {
+  const list = [];
+  const parts = argsStr.split(',').map(s => s.trim()).filter(Boolean);
+  for (const part of parts) {
+    if (part.includes(':')) {
+      const [s1, s2] = part.split(':');
+      const c1 = parseCellCoord(s1);
+      const c2 = parseCellCoord(s2);
+      if (!c1 || !c2) throw new Error('#REF!');
+      for (let r = Math.min(c1.row, c2.row); r <= Math.max(c1.row, c2.row); r++) {
+        for (let c = Math.min(c1.col, c2.col); c <= Math.max(c1.col, c2.col); c++) {
+          const ev = evaluateCell(sheet, r, c, visited);
+          if (ev.error) throw new Error(ev.value);
+          if (ev.isNum && typeof ev.value === 'number') list.push(ev.value);
+        }
+      }
+    } else {
+      const coord = parseCellCoord(part);
+      if (coord) {
+        const ev = evaluateCell(sheet, coord.row, coord.col, visited);
+        if (ev.error) throw new Error(ev.value);
+        if (ev.isNum && typeof ev.value === 'number') list.push(ev.value);
+      } else {
+        const n = extractNum(part);
+        if (n !== null) list.push(n);
+      }
+    }
+  }
+  return list;
+}
+
+function formatCellOutput(ev, style = {}, raw = '') {
+  if (showFormulasMode && raw.startsWith('=')) return raw;
+  if (ev.error) return ev.value;
+  if (ev.value === '') return '';
+
+  let out = '';
+  if (ev.isNum && typeof ev.value === 'number') {
+    const decimals = typeof style.decimals === 'number' ? style.decimals : null;
+    const fmt = style.numFmt || 'general';
+
+    if (fmt === 'percent') {
+      const pct = ev.value * 100;
+      const d = decimals !== null ? decimals : 1;
+      out = pct.toFixed(d) + '%';
+    } else if (fmt === 'currency') {
+      const d = decimals !== null ? decimals : 2;
+      out = '₹ ' + ev.value.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    } else if (fmt === 'number' || fmt === 'comma') {
+      const d = decimals !== null ? decimals : (fmt === 'number' ? 2 : 0);
+      out = ev.value.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    } else {
+      out = decimals !== null
+        ? ev.value.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+        : ev.value.toLocaleString('en-US', { maximumFractionDigits: 4 });
+    }
+  } else {
+    out = String(ev.value);
+  }
+
+  return showTibetanDigits ? asciiToTib(out) : out;
+}
+
+// --- MERGE HELPERS ---
+
+function findMergeContaining(sheet, r, c) {
+  return (sheet.merges || []).find(m => r >= m.startRow && r <= m.endRow && c >= m.startCol && c <= m.endCol);
+}
+
+// --- RENDERING ENGINE ---
+
+function renderGrid() {
+  const sheet = getActiveSheet();
+
+  // Header Row
+  let theadHtml = '<tr><th class="corner-cell" onclick="selectAllCells()"></th>';
+  for (let c = 0; c < COLS_COUNT; c++) {
+    const w = sheet.colWidths[c] || DEFAULT_COL_W;
+    theadHtml += `<th class="col-hdr" data-col="${c}" style="width:${w}px;min-width:${w}px;max-width:${w}px;">${colToLetters(c)}<div class="col-resizer" data-col="${c}"></div></th>`;
+  }
+  theadHtml += '</tr>';
+  theadEl.innerHTML = theadHtml;
+
+  // Body Rows
+  const frag = document.createDocumentFragment();
+  for (let r = 0; r < ROWS_COUNT; r++) {
+    const tr = document.createElement('tr');
+    const rh = sheet.rowHeights[r] || DEFAULT_ROW_H;
+    tr.style.height = `${rh}px`;
+
+    const th = document.createElement('th');
+    th.className = 'row-hdr';
+    th.dataset.row = r;
+    th.style.height = `${rh}px`;
+    if (freezeTopRow && r === 0) {
+      th.style.position = 'sticky';
+      th.style.top = '26px';
+      th.style.zIndex = '25';
+    }
+    th.innerHTML = `${showTibetanDigits ? asciiToTib(r + 1) : (r + 1)}<div class="row-resizer" data-row="${r}"></div>`;
+    tr.appendChild(th);
+
+    for (let c = 0; c < COLS_COUNT; c++) {
+      const merge = findMergeContaining(sheet, r, c);
+      if (merge && (r !== merge.startRow || c !== merge.startCol)) {
+        continue; // Covered by top-left merged cell
+      }
+
+      const td = document.createElement('td');
+      td.className = 'grid-cell';
+      td.dataset.row = r;
+      td.dataset.col = c;
+
+      if (merge) {
+        td.rowSpan = merge.endRow - merge.startRow + 1;
+        td.colSpan = merge.endCol - merge.startCol + 1;
+      }
+
+      if (freezeTopRow && r === 0) {
+        td.style.position = 'sticky';
+        td.style.top = '26px';
+        td.style.zIndex = '12';
+      }
+
+      const cell = getCell(sheet, r, c);
+      const st = cell.style || {};
+      const ev = evaluateCell(sheet, r, c);
+      td.textContent = formatCellOutput(ev, st, cell.raw || '');
+
+      // Apply Styles
+      const fontFam = st.fontFamily || sheet.defaultFont || 'Noto Sans Tibetan';
+      td.style.fontFamily = `"${fontFam}", "Noto Sans Tibetan", "Inter", sans-serif`;
+      if (st.fontSize) td.style.fontSize = `${st.fontSize}px`;
+      if (st.bold) td.style.fontWeight = '700';
+      if (st.italic) td.style.fontStyle = 'italic';
+      if (st.underline) td.style.textDecoration = 'underline';
+      if (st.color) td.style.color = st.color;
+      if (st.bg) td.style.backgroundColor = st.bg;
+      if (st.vAlign) td.style.verticalAlign = st.vAlign;
+      if (st.wrap) td.classList.add('wrap-text');
+
+      if (st.align) {
+        td.style.textAlign = st.align;
+      } else if (ev.isNum) {
+        td.style.textAlign = 'right';
+      } else {
+        td.style.textAlign = 'left';
+      }
+
+      // Borders
+      if (st.border === 'all') {
+        td.style.border = '1px solid #334155';
+      } else if (st.border === 'bottom') {
+        td.style.borderBottom = '2px solid #334155';
+      } else if (st.border === 'double-bottom') {
+        td.style.borderBottom = '3px double #0F172A';
+      } else if (st.border === 'top') {
+        td.style.borderTop = '1px solid #334155';
+      }
+
+      if (ev.error) {
+        td.style.color = '#DC2626';
+        td.style.fontWeight = '700';
+      }
+
+      tr.appendChild(td);
+    }
+    frag.appendChild(tr);
+  }
+
+  tbodyEl.innerHTML = '';
+  tbodyEl.appendChild(frag);
+
+  bindResizers();
+  updateSelectionUI();
+}
+
+function updateSelectionUI() {
+  const sheet = getActiveSheet();
+  const rMin = Math.min(selection.startRow, selection.endRow);
+  const rMax = Math.max(selection.startRow, selection.endRow);
+  const cMin = Math.min(selection.startCol, selection.endCol);
+  const cMax = Math.max(selection.startCol, selection.endCol);
+
+  let activeTd = null;
+
+  tbodyEl.querySelectorAll('td.grid-cell').forEach(td => {
+    const r = Number(td.dataset.row);
+    const c = Number(td.dataset.col);
+    const isAct = (r === selection.startRow && c === selection.startCol);
+    const inRng = (r >= rMin && r <= rMax && c >= cMin && c <= cMax);
+    td.classList.toggle('active-cell', isAct);
+    td.classList.toggle('in-range', inRng && !isAct);
+    if (isAct) activeTd = td;
+  });
+
+  theadEl.querySelectorAll('th.col-hdr').forEach(th => {
+    const c = Number(th.dataset.col);
+    th.classList.toggle('selected-hdr', c >= cMin && c <= cMax);
+  });
+
+  tbodyEl.querySelectorAll('th.row-hdr').forEach(th => {
+    const r = Number(th.dataset.row);
+    th.classList.toggle('selected-hdr', r >= rMin && r <= rMax);
+  });
+
+  // Position Fill Handle on active cell bottom-right
+  if (activeTd && !isEditingCell) {
+    const scale = zoomPercent / 100;
+    fillHandleEl.style.display = 'block';
+    fillHandleEl.style.left = `${(activeTd.offsetLeft + activeTd.offsetWidth) * scale - 4}px`;
+    fillHandleEl.style.top = `${(activeTd.offsetTop + activeTd.offsetHeight) * scale - 4}px`;
+  } else {
+    fillHandleEl.style.display = 'none';
+  }
+
+  // Name box & Formula bar
+  const refStr = (rMin === rMax && cMin === cMax)
+    ? formatCoord(rMin, cMin)
+    : `${formatCoord(rMin, cMin)}:${formatCoord(rMax, cMax)}`;
+  nameBoxEl.value = refStr;
+
+  const activeCell = getCell(sheet, selection.startRow, selection.startCol);
+  formulaInputEl.value = activeCell.raw || '';
+
+  updateToolbarFromActiveCell();
+  updateStatusBarStats(sheet, rMin, rMax, cMin, cMax);
+}
+
+function updateToolbarFromActiveCell() {
+  const sheet = getActiveSheet();
+  const cell = getCell(sheet, selection.startRow, selection.startCol);
+  const st = cell.style || {};
+
+  const fontSel = document.getElementById('font-family-select');
+  const fam = st.fontFamily || sheet.defaultFont || 'Noto Sans Tibetan';
+  if ([...fontSel.options].some(o => o.value === fam)) {
+    fontSel.value = fam;
+  }
+  document.getElementById('active-font-badge').textContent = `ཡིག་གཟུགས།: ${fam}`;
+
+  document.getElementById('font-size-select').value = st.fontSize || 13;
+  document.getElementById('btn-bold').classList.toggle('active', !!st.bold);
+  document.getElementById('btn-italic').classList.toggle('active', !!st.italic);
+  document.getElementById('btn-underline').classList.toggle('active', !!st.underline);
+  document.getElementById('btn-wrap-text').classList.toggle('active', !!st.wrap);
+
+  ['left', 'center', 'right'].forEach(a => {
+    document.getElementById(`btn-align-${a}`).classList.toggle('active', st.align === a);
+  });
+  ['top', 'middle', 'bottom'].forEach(v => {
+    document.getElementById(`btn-valign-${v}`).classList.toggle('active', st.vAlign === v);
+  });
+
+  document.getElementById('num-format-select').value = st.numFmt || 'general';
+}
+
+function updateStatusBarStats(sheet, rMin, rMax, cMin, cMax) {
+  const nums = [];
+  let nonEmpty = 0;
+
+  for (let r = rMin; r <= rMax; r++) {
+    for (let c = cMin; c <= cMax; c++) {
+      const ev = evaluateCell(sheet, r, c);
+      if (ev.value !== '' && !ev.error) nonEmpty++;
+      if (ev.isNum && typeof ev.value === 'number') nums.push(ev.value);
+    }
+  }
+
+  const avgBox = document.getElementById('stat-avg-box');
+  const cntBox = document.getElementById('stat-count-box');
+  const sumBox = document.getElementById('stat-sum-box');
+
+  if (nonEmpty > 1) {
+    cntBox.classList.remove('hidden');
+    document.getElementById('stat-count-val').textContent = showTibetanDigits ? asciiToTib(nonEmpty) : nonEmpty;
+  } else {
+    cntBox.classList.add('hidden');
+  }
+
+  if (nums.length > 1) {
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const avg = Math.round((sum / nums.length) * 100) / 100;
+    const sumStr = (Math.round(sum * 100) / 100).toLocaleString('en-US');
+    const avgStr = avg.toLocaleString('en-US');
+    document.getElementById('stat-sum-val').textContent = showTibetanDigits ? asciiToTib(sumStr) : sumStr;
+    document.getElementById('stat-avg-val').textContent = showTibetanDigits ? asciiToTib(avgStr) : avgStr;
+    sumBox.classList.remove('hidden');
+    avgBox.classList.remove('hidden');
+  } else {
+    sumBox.classList.add('hidden');
+    avgBox.classList.add('hidden');
+  }
+}
+
+// --- SHEET TABS RENDERING ---
+
+function renderSheetTabs() {
+  const container = document.getElementById('sheet-tabs-container');
+  container.innerHTML = '';
+
+  workbook.sheets.forEach((sh, idx) => {
+    const active = idx === workbook.activeSheetIdx;
+    const tab = document.createElement('div');
+    tab.className = active
+      ? 'px-3 py-1 bg-white text-[#107C41] font-bold text-xs border-b-2 border-[#107C41] shadow-2xs rounded-t cursor-pointer flex items-center gap-1.5 whitespace-nowrap'
+      : 'px-3 py-1 bg-transparent hover:bg-slate-200/70 text-slate-600 font-medium text-xs rounded-t cursor-pointer flex items-center gap-1.5 whitespace-nowrap transition';
+
+    const label = document.createElement('span');
+    label.textContent = sh.name;
+    tab.appendChild(label);
+
+    if (workbook.sheets.length > 1 && active) {
+      const delBtn = document.createElement('button');
+      delBtn.textContent = '×';
+      delBtn.title = 'ཤོག་ལེབ་འདི་བསུབ་པ།';
+      delBtn.className = 'text-slate-400 hover:text-rose-600 font-bold ml-1';
+      delBtn.onclick = (e) => {
+        e.stopPropagation();
+        deleteSheet(idx);
+      };
+      tab.appendChild(delBtn);
+    }
+
+    tab.onclick = () => switchSheet(idx);
+    tab.ondblclick = () => promptRenameSheet(idx);
+    container.appendChild(tab);
+  });
+}
+
+function switchSheet(idx) {
+  if (isEditingCell) commitInlineEditor();
+  workbook.activeSheetIdx = idx;
+  selection = { startRow: 0, startCol: 0, endRow: 0, endCol: 0 };
+  undoHistory = [];
+  redoHistory = [];
+  renderAll();
+}
+
+function addNewSheet() {
+  if (isEditingCell) commitInlineEditor();
+  const n = workbook.sheets.length + 1;
+  const sh = createBlankSheet(`ཤོག་ལེབ་ ${asciiToTib(n)}`);
+  workbook.sheets.push(sh);
+  switchSheet(workbook.sheets.length - 1);
+  showToast(`ཤོག་ལེབ་གསར་པ་ «${sh.name}» བསྣན་ཟིན།`);
+}
+
+function deleteSheet(idx) {
+  if (workbook.sheets.length <= 1) return;
+  workbook.sheets.splice(idx, 1);
+  workbook.activeSheetIdx = Math.max(0, idx - 1);
+  renderAll();
+}
+
+function promptRenameSheet(idx) {
+  const sh = workbook.sheets[idx];
+  openAppModal('ཤོག་ལེབ་མིང་བརྗེ་བ། (Rename Sheet)', `
+    <div class="space-y-3">
+      <input id="rename-tab-inp" type="text" value="${sh.name}" class="w-full px-3 py-2 border border-slate-300 rounded-lg outline-none focus:border-[#107C41] tibetan-font" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeAppModal()" class="px-3 py-1.5 rounded bg-slate-100 text-xs">འདོར་བ།</button>
+        <button onclick="const v=document.getElementById('rename-tab-inp').value.trim(); if(v){workbook.sheets[${idx}].name=v; renderSheetTabs(); saveWorkbookToStorage(false);} closeAppModal();"
+          class="px-4 py-1.5 rounded bg-[#107C41] text-white text-xs font-semibold">གཏན་འཁེལ།</button>
+      </div>
+    </div>
+  `);
+  setTimeout(() => document.getElementById('rename-tab-inp')?.focus(), 50);
+}
+
+function scrollSheetTabs(delta) {
+  document.getElementById('sheet-tabs-container').parentElement.scrollLeft += delta;
+}
+
+function renderAll() {
+  renderSheetTabs();
+  renderGrid();
+  updateUndoRedoUI();
+}
+
+// --- INLINE EDITING & FORMULA BAR ---
+
+function startInlineEdit(initialText = null) {
+  const sheet = getActiveSheet();
+  const r = selection.startRow;
+  const c = selection.startCol;
+  const td = tbodyEl.querySelector(`td.grid-cell[data-row="${r}"][data-col="${c}"]`);
+  if (!td) return;
+
+  isEditingCell = true;
+  fillHandleEl.style.display = 'none';
+  const cell = getCell(sheet, r, c);
+  const scale = zoomPercent / 100;
+
+  inlineEditorEl.style.display = 'block';
+  inlineEditorEl.style.left = `${td.offsetLeft * scale}px`;
+  inlineEditorEl.style.top = `${td.offsetTop * scale}px`;
+  inlineEditorEl.style.width = `${Math.max(td.offsetWidth * scale, 150)}px`;
+  inlineEditorEl.style.height = `${td.offsetHeight * scale}px`;
+  inlineEditorEl.style.fontFamily = td.style.fontFamily;
+
+  inlineEditorEl.value = initialText !== null ? initialText : (cell.raw || '');
+  formulaInputEl.value = inlineEditorEl.value;
+  inlineEditorEl.focus();
+  if (initialText === null) inlineEditorEl.select();
+}
+
+function commitInlineEditor(dir = null) {
+  if (!isEditingCell) return;
+  const sheet = getActiveSheet();
+  const r = selection.startRow;
+  const c = selection.startCol;
+  const newVal = inlineEditorEl.value;
+  const oldVal = getCell(sheet, r, c).raw || '';
+
+  isEditingCell = false;
+  inlineEditorEl.style.display = 'none';
+
+  if (newVal !== oldVal) {
+    pushUndo();
+    setCellRaw(sheet, r, c, newVal);
+    saveWorkbookToStorage(false);
+  }
+
+  if (dir === 'down') moveSelection(1, 0);
+  else if (dir === 'right') moveSelection(0, 1);
+
+  renderGrid();
+}
+
+function cancelInlineEditor() {
+  isEditingCell = false;
+  inlineEditorEl.style.display = 'none';
+  updateSelectionUI();
+}
+
+inlineEditorEl.addEventListener('input', () => {
+  formulaInputEl.value = inlineEditorEl.value;
+});
+
+inlineEditorEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    commitInlineEditor('down');
+  } else if (e.key === 'Tab') {
+    e.preventDefault();
+    commitInlineEditor('right');
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    cancelInlineEditor();
+  }
+});
+
+function commitFormulaBarEdit() {
+  const sheet = getActiveSheet();
+  const r = selection.startRow;
+  const c = selection.startCol;
+  const oldVal = getCell(sheet, r, c).raw || '';
+  if (formulaInputEl.value !== oldVal) {
+    pushUndo();
+    setCellRaw(sheet, r, c, formulaInputEl.value);
+    saveWorkbookToStorage(false);
+  }
+  isEditingCell = false;
+  inlineEditorEl.style.display = 'none';
+  renderGrid();
+}
+
+function cancelFormulaBarEdit() {
+  isEditingCell = false;
+  inlineEditorEl.style.display = 'none';
+  updateSelectionUI();
+}
+
+formulaInputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    commitFormulaBarEdit();
+    moveSelection(1, 0);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    cancelFormulaBarEdit();
+    formulaInputEl.blur();
+  }
+});
+
+// --- MOUSE INTERACTIONS, FILL HANDLE & RESIZERS ---
+
+tbodyEl.addEventListener('mousedown', (e) => {
+  const td = e.target.closest('td.grid-cell');
+  if (!td) return;
+  if (isEditingCell) commitInlineEditor();
+
+  const r = Number(td.dataset.row);
+  const c = Number(td.dataset.col);
+
+  // Format Painter application on click
+  if (formatPainterStyle) {
+    pushUndo();
+    const sheet = getActiveSheet();
+    const key = `${r},${c}`;
+    if (!sheet.cells[key]) sheet.cells[key] = { raw: '', style: {} };
+    sheet.cells[key].style = JSON.parse(JSON.stringify(formatPainterStyle));
+    formatPainterStyle = null;
+    document.getElementById('btn-format-painter').classList.remove('active');
+    renderGrid();
+    return;
+  }
+
+  if (e.shiftKey) {
+    selection.endRow = r;
+    selection.endCol = c;
+  } else {
+    selection = { startRow: r, startCol: c, endRow: r, endCol: c };
+    isSelectingRange = true;
+  }
+  updateSelectionUI();
+});
+
+tbodyEl.addEventListener('mouseover', (e) => {
+  const td = e.target.closest('td.grid-cell');
+  if (!td) return;
+  const r = Number(td.dataset.row);
+  const c = Number(td.dataset.col);
+
+  if (isSelectingRange) {
+    selection.endRow = r;
+    selection.endCol = c;
+    updateSelectionUI();
+  } else if (isFillDragging) {
+    fillTargetEndRow = r;
+    selection.endRow = Math.max(selection.startRow, r);
+    updateSelectionUI();
+  }
+});
+
+fillHandleEl.addEventListener('mousedown', (e) => {
+  e.stopPropagation();
+  isFillDragging = true;
+  fillTargetEndRow = selection.endRow;
+});
+
+window.addEventListener('mouseup', () => {
+  if (isFillDragging && fillTargetEndRow !== null && fillTargetEndRow > selection.startRow) {
+    executeAutoFillDown(selection.startRow, selection.startCol, fillTargetEndRow);
+  }
+  isSelectingRange = false;
+  isFillDragging = false;
+  fillTargetEndRow = null;
+});
+
+tbodyEl.addEventListener('dblclick', (e) => {
+  if (e.target.closest('td.grid-cell')) startInlineEdit();
+});
+
+theadEl.addEventListener('click', (e) => {
+  if (e.target.classList.contains('col-resizer')) return;
+  const th = e.target.closest('th.col-hdr');
+  if (!th) return;
+  if (isEditingCell) commitInlineEditor();
+  const c = Number(th.dataset.col);
+  selection = { startRow: 0, startCol: c, endRow: ROWS_COUNT - 1, endCol: c };
+  updateSelectionUI();
+});
+
+tbodyEl.addEventListener('click', (e) => {
+  if (e.target.classList.contains('row-resizer')) return;
+  const th = e.target.closest('th.row-hdr');
+  if (!th) return;
+  if (isEditingCell) commitInlineEditor();
+  const r = Number(th.dataset.row);
+  selection = { startRow: r, startCol: 0, endRow: r, endCol: COLS_COUNT - 1 };
+  updateSelectionUI();
+});
+
+function selectAllCells() {
+  selection = { startRow: 0, startCol: 0, endRow: ROWS_COUNT - 1, endCol: COLS_COUNT - 1 };
+  updateSelectionUI();
+}
+
+/** Auto-Fill Down Logic (increments numbers, Tibetan digits, or shifts formula row references) */
+function executeAutoFillDown(startR, col, endR) {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const srcCell = getCell(sheet, startR, col);
+  const raw = srcCell.raw || '';
+
+  for (let r = startR + 1; r <= endR; r++) {
+    const offset = r - startR;
+    let newRaw = raw;
+
+    if (raw.startsWith('=')) {
+      // Shift relative row numbers inside formula (e.g. =C4*D4 -> =C5*D5)
+      newRaw = raw.replace(/\b([A-Za-z]+)(\d+)\b/g, (_, colLet, rowNumStr) => {
+        return `${colLet}${parseInt(rowNumStr, 10) + offset}`;
+      });
+    } else if (/^[༠-༩]+$/.test(raw)) {
+      const base = parseInt(tibToAscii(raw), 10);
+      newRaw = asciiToTib(base + offset);
+    } else if (/^\d+$/.test(raw)) {
+      newRaw = String(parseInt(raw, 10) + offset);
+    }
+
+    setCellRaw(sheet, r, col, newRaw);
+    if (srcCell.style && Object.keys(srcCell.style).length > 0) {
+      sheet.cells[`${r},${col}`].style = JSON.parse(JSON.stringify(srcCell.style));
+    }
+  }
+  saveWorkbookToStorage(false);
+  renderGrid();
+  showToast('རང་འགུལ་ཁ་སྐོང་བྱས་ཟིན། (Auto-Filled)');
+}
+
+function bindResizers() {
+  theadEl.querySelectorAll('.col-resizer').forEach(el => {
+    el.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      const c = Number(el.dataset.col);
+      const sheet = getActiveSheet();
+      const startX = e.pageX;
+      const startW = sheet.colWidths[c] || DEFAULT_COL_W;
+      el.classList.add('active');
+
+      const onMove = (ev) => {
+        const w = Math.max(48, startW + (ev.pageX - startX));
+        sheet.colWidths[c] = w;
+        const th = theadEl.querySelector(`th.col-hdr[data-col="${c}"]`);
+        if (th) { th.style.width = `${w}px`; th.style.minWidth = `${w}px`; th.style.maxWidth = `${w}px`; }
+      };
+      const onUp = () => {
+        el.classList.remove('active');
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        saveWorkbookToStorage(false);
+      };
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+  });
+
+  tbodyEl.querySelectorAll('.row-resizer').forEach(el => {
+    el.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      const r = Number(el.dataset.row);
+      const sheet = getActiveSheet();
+      const startY = e.pageY;
+      const startH = sheet.rowHeights[r] || DEFAULT_ROW_H;
+      el.classList.add('active');
+
+      const onMove = (ev) => {
+        const h = Math.max(22, startH + (ev.pageY - startY));
+        sheet.rowHeights[r] = h;
+        const th = tbodyEl.querySelector(`th.row-hdr[data-row="${r}"]`);
+        if (th && th.parentElement) { th.style.height = `${h}px`; th.parentElement.style.height = `${h}px`; }
+      };
+      const onUp = () => {
+        el.classList.remove('active');
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        saveWorkbookToStorage(false);
+      };
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+  });
+}
+
+// --- KEYBOARD SHORTCUTS ---
+
+function moveSelection(dR, dC, extend = false) {
+  if (extend) {
+    selection.endRow = Math.max(0, Math.min(ROWS_COUNT - 1, selection.endRow + dR));
+    selection.endCol = Math.max(0, Math.min(COLS_COUNT - 1, selection.endCol + dC));
+  } else {
+    const r = Math.max(0, Math.min(ROWS_COUNT - 1, selection.startRow + dR));
+    const c = Math.max(0, Math.min(COLS_COUNT - 1, selection.startCol + dC));
+    selection = { startRow: r, startCol: c, endRow: r, endCol: c };
+  }
+  const td = tbodyEl.querySelector(`td.grid-cell[data-row="${selection.startRow}"][data-col="${selection.startCol}"]`);
+  if (td) td.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  updateSelectionUI();
+}
+
+window.addEventListener('keydown', (e) => {
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (isEditingCell) return;
+
+  if (e.ctrlKey || e.metaKey) {
+    const k = e.key.toLowerCase();
+    if (k === 'z') { e.preventDefault(); undoAction(); return; }
+    if (k === 'y') { e.preventDefault(); redoAction(); return; }
+    if (k === 'c') { e.preventDefault(); copySelection(); return; }
+    if (k === 'x') { e.preventDefault(); cutSelection(); return; }
+    if (k === 'v') { e.preventDefault(); pasteClipboard(); return; }
+    if (k === 'b') { e.preventDefault(); toggleCellStyle('bold'); return; }
+    if (k === 'i') { e.preventDefault(); toggleCellStyle('italic'); return; }
+    if (k === 'u') { e.preventDefault(); toggleCellStyle('underline'); return; }
+    if (k === 's') { e.preventDefault(); saveWorkbookToStorage(true); return; }
+  }
+
+  switch (e.key) {
+    case 'ArrowUp': e.preventDefault(); moveSelection(-1, 0, e.shiftKey); break;
+    case 'ArrowDown': e.preventDefault(); moveSelection(1, 0, e.shiftKey); break;
+    case 'ArrowLeft': e.preventDefault(); moveSelection(0, -1, e.shiftKey); break;
+    case 'ArrowRight': e.preventDefault(); moveSelection(0, 1, e.shiftKey); break;
+    case 'Tab': e.preventDefault(); moveSelection(0, e.shiftKey ? -1 : 1); break;
+    case 'Enter': case 'F2': e.preventDefault(); startInlineEdit(); break;
+    case 'Delete': case 'Backspace': e.preventDefault(); clearSelectedRange(); break;
+    default:
+      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        startInlineEdit(e.key);
+      }
+      break;
+  }
+});
+
+// --- TOOLBAR ACTIONS (CLIPBOARD, STYLES, MERGE, NUMBERS, FORMULAS) ---
+
+function forEachSelectedCell(cb) {
+  const sheet = getActiveSheet();
+  const rMin = Math.min(selection.startRow, selection.endRow);
+  const rMax = Math.max(selection.startRow, selection.endRow);
+  const cMin = Math.min(selection.startCol, selection.endCol);
+  const cMax = Math.max(selection.startCol, selection.endCol);
+
+  for (let r = rMin; r <= rMax; r++) {
+    for (let c = cMin; c <= cMax; c++) {
+      const k = `${r},${c}`;
+      if (!sheet.cells[k]) sheet.cells[k] = { raw: '', style: {} };
+      cb(sheet.cells[k], r, c);
+    }
+  }
+}
+
+function setCellStyle(prop, val) {
+  pushUndo();
+  forEachSelectedCell(cell => {
+    if (val === '' || val === null) delete cell.style[prop];
+    else cell.style[prop] = val;
+  });
+  saveWorkbookToStorage(false);
+  renderGrid();
+}
+
+function toggleCellStyle(prop) {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const active = getCell(sheet, selection.startRow, selection.startCol);
+  const nextVal = !(active.style && active.style[prop]);
+  forEachSelectedCell(cell => { cell.style[prop] = nextVal; });
+  saveWorkbookToStorage(false);
+  renderGrid();
+}
+
+function stepFontSize(delta) {
+  const sheet = getActiveSheet();
+  const active = getCell(sheet, selection.startRow, selection.startCol);
+  const cur = active.style?.fontSize || 13;
+  const next = Math.max(9, Math.min(48, cur + delta));
+  setCellStyle('fontSize', next);
+}
+
+function adjustDecimals(delta) {
+  pushUndo();
+  forEachSelectedCell(cell => {
+    const cur = typeof cell.style.decimals === 'number' ? cell.style.decimals : 2;
+    cell.style.decimals = Math.max(0, Math.min(6, cur + delta));
+  });
+  renderGrid();
+}
+
+function applyBorderStyle(mode) {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const rMin = Math.min(selection.startRow, selection.endRow);
+  const rMax = Math.max(selection.startRow, selection.endRow);
+  const cMin = Math.min(selection.startCol, selection.endCol);
+  const cMax = Math.max(selection.startCol, selection.endCol);
+
+  for (let r = rMin; r <= rMax; r++) {
+    for (let c = cMin; c <= cMax; c++) {
+      const k = `${r},${c}`;
+      if (!sheet.cells[k]) sheet.cells[k] = { raw: '', style: {} };
+      if (mode === 'none') delete sheet.cells[k].style.border;
+      else if (mode === 'outer') {
+        if (r === rMax) sheet.cells[k].style.border = 'bottom';
+        else if (r === rMin) sheet.cells[k].style.border = 'top';
+      } else {
+        sheet.cells[k].style.border = mode;
+      }
+    }
+  }
+  saveWorkbookToStorage(false);
+  renderGrid();
+}
+
+function toggleMergeCells() {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const rMin = Math.min(selection.startRow, selection.endRow);
+  const rMax = Math.max(selection.startRow, selection.endRow);
+  const cMin = Math.min(selection.startCol, selection.endCol);
+  const cMax = Math.max(selection.startCol, selection.endCol);
+
+  const existingIdx = sheet.merges.findIndex(m => m.startRow === rMin && m.startCol === cMin);
+  if (existingIdx >= 0) {
+    sheet.merges.splice(existingIdx, 1);
+    renderGrid();
+    showToast('ཟླ་སྒྲིལ་ཕྱིར་འཐེན་བྱས་ཟིན། (Unmerged)');
+    return;
+  }
+
+  if (rMin === rMax && cMin === cMax) {
+    showToast('ཟླ་སྒྲིལ་བྱེད་པར་རེའུ་མིག་གཉིས་ཡན་འདེམས་རོགས།');
+    return;
+  }
+
+  sheet.merges.push({ startRow: rMin, startCol: cMin, endRow: rMax, endCol: cMax });
+  const topLeft = getCell(sheet, rMin, cMin);
+  if (!sheet.cells[`${rMin},${cMin}`]) sheet.cells[`${rMin},${cMin}`] = topLeft;
+  sheet.cells[`${rMin},${cMin}`].style.align = 'center';
+  sheet.cells[`${rMin},${cMin}`].style.vAlign = 'middle';
+  saveWorkbookToStorage(false);
+  renderGrid();
+  showToast('ཟླ་སྒྲིལ་དང་དཀྱིལ་སྒྲིག་བྱས་ཟིན། (Merged & Centered)');
+}
+
+function copySelection() {
+  const sheet = getActiveSheet();
+  const rMin = Math.min(selection.startRow, selection.endRow);
+  const rMax = Math.max(selection.startRow, selection.endRow);
+  const cMin = Math.min(selection.startCol, selection.endCol);
+  const cMax = Math.max(selection.startCol, selection.endCol);
+
+  const data = [];
+  for (let r = rMin; r <= rMax; r++) {
+    const rowArr = [];
+    for (let c = cMin; c <= cMax; c++) {
+      rowArr.push(JSON.parse(JSON.stringify(getCell(sheet, r, c))));
+    }
+    data.push(rowArr);
+  }
+  clipboardBuffer = { mode: 'copy', data };
+  showToast('འདྲ་བཤུས་བྱས་ཟིན། (Copied)');
+}
+
+function cutSelection() {
+  copySelection();
+  clipboardBuffer.mode = 'cut';
+  clearSelectedRange();
+  showToast('དྲས་ཟིན། (Cut)');
+}
+
+function pasteClipboard() {
+  if (!clipboardBuffer) return;
+  pushUndo();
+  const sheet = getActiveSheet();
+  clipboardBuffer.data.forEach((rowArr, dr) => {
+    rowArr.forEach((cellObj, dc) => {
+      const tr = selection.startRow + dr;
+      const tc = selection.startCol + dc;
+      if (tr < ROWS_COUNT && tc < COLS_COUNT) {
+        sheet.cells[`${tr},${tc}`] = JSON.parse(JSON.stringify(cellObj));
+      }
+    });
+  });
+  saveWorkbookToStorage(false);
+  renderGrid();
+  showToast('སྦྱར་ཟིན། (Pasted)');
+}
+
+function activateFormatPainter() {
+  const sheet = getActiveSheet();
+  const cell = getCell(sheet, selection.startRow, selection.startCol);
+  formatPainterStyle = JSON.parse(JSON.stringify(cell.style || {}));
+  document.getElementById('btn-format-painter').classList.add('active');
+  showToast('རྣམ་གཞག་འདྲ་བཤུས་གྲ་སྒྲིག་ཡོད། རེའུ་མིག་གཞན་ཞིག་ལ་བསྣུན་རོགས།');
+}
+
+function clearSelectedRange() {
+  pushUndo();
+  const sheet = getActiveSheet();
+  forEachSelectedCell((_, r, c) => setCellRaw(sheet, r, c, ''));
+  saveWorkbookToStorage(false);
+  renderGrid();
+}
+
+function toggleTibetanDigitsMode() {
+  showTibetanDigits = !showTibetanDigits;
+  document.getElementById('btn-tibetan-digits').classList.toggle('bg-emerald-100', showTibetanDigits);
+  renderGrid();
+  showToast(showTibetanDigits ? 'བོད་ཨང་ (༠-༩) སྟོན་བཞིན་ཡོད།' : 'ཨང་གྲངས་དཀྱུས་མ་ (0-9) སྟོན་བཞིན་ཡོད།');
+}
+
+function toggleShowFormulas() {
+  showFormulasMode = !showFormulasMode;
+  document.getElementById('btn-show-formulas').classList.toggle('active', showFormulasMode);
+  renderGrid();
+}
+
+function toggleGridlines() {
+  showGridlines = !showGridlines;
+  gridTableEl.classList.toggle('no-gridlines', !showGridlines);
+}
+
+function toggleFreezeTopRow() {
+  freezeTopRow = !freezeTopRow;
+  document.getElementById('btn-freeze-row').classList.toggle('active', freezeTopRow);
+  renderGrid();
+}
+
+function setZoomLevel(val) {
+  zoomPercent = Math.max(60, Math.min(150, val));
+  document.getElementById('zoom-slider').value = zoomPercent;
+  document.getElementById('zoom-label').textContent = `${zoomPercent}%`;
+  gridTableEl.style.transform = `scale(${zoomPercent / 100})`;
+  updateSelectionUI();
+}
+
+function changeZoom(delta) {
+  setZoomLevel(zoomPercent + delta);
+}
+
+function jumpToCellRef(ref) {
+  const c = parseCellCoord(ref);
+  if (c) {
+    selection = { startRow: c.row, startCol: c.col, endRow: c.row, endCol: c.col };
+    moveSelection(0, 0);
+  }
+}
+
+// --- STYLES PRESETS & CONDITIONAL FORMATTING ---
+
+function applyCellStylePreset(preset) {
+  if (!preset) return;
+  pushUndo();
+  forEachSelectedCell(cell => {
+    if (preset === 'clear') {
+      cell.style = {};
+    } else if (preset === 'title') {
+      cell.style = { bold: true, fontSize: 16, color: '#107C41' };
+    } else if (preset === 'header') {
+      cell.style = { bold: true, bg: '#107C41', color: '#FFFFFF', align: 'center' };
+    } else if (preset === 'total') {
+      cell.style = { bold: true, bg: '#E8F5EE', color: '#0B5A2F', border: 'double-bottom' };
+    } else if (preset === 'good') {
+      cell.style = { bg: '#DCFCE7', color: '#166534' };
+    } else if (preset === 'bad') {
+      cell.style = { bg: '#FEE2E2', color: '#991B1B' };
+    }
+  });
+  saveWorkbookToStorage(false);
+  renderGrid();
+}
+
+function applyTablePreset() {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const rMin = Math.min(selection.startRow, selection.endRow);
+  const rMax = Math.max(selection.startRow, selection.endRow);
+  const cMin = Math.min(selection.startCol, selection.endCol);
+  const cMax = Math.max(selection.startCol, selection.endCol);
+
+  for (let r = rMin; r <= rMax; r++) {
+    for (let c = cMin; c <= cMax; c++) {
+      const k = `${r},${c}`;
+      if (!sheet.cells[k]) sheet.cells[k] = { raw: '', style: {} };
+      if (r === rMin) {
+        sheet.cells[k].style = { ...sheet.cells[k].style, bold: true, bg: '#107C41', color: '#FFFFFF', border: 'all' };
+      } else {
+        const zebra = (r - rMin) % 2 === 0 ? '#F0FDF4' : '#FFFFFF';
+        sheet.cells[k].style = { ...sheet.cells[k].style, bg: zebra, border: 'all' };
+      }
+    }
+  }
+  saveWorkbookToStorage(false);
+  renderGrid();
+  showToast('རེའུ་མིག་རྣམ་གཞག་བཀོད་ཟིན། (Formatted as Table)');
+}
+
+function openConditionalFormatModal() {
+  openAppModal('ཆ་རྐྱེན་རྣམ་གཞག (Conditional Formatting)', `
+    <div class="space-y-3">
+      <p class="text-xs text-slate-600">བདམས་པའི་རེའུ་མིག་ནང་གི་ཨང་གྲངས་གཞིར་བཟུང་ཚོན་མདོག་རང་འགུལ་འགོད་པ།:</p>
+      <div class="flex items-center gap-2">
+        <select id="cf-op" class="border border-slate-300 rounded px-2 py-1.5 text-xs">
+          <option value="gt">ཆེ་བ། (Greater than >)</option>
+          <option value="lt">ཆུང་བ། (Less than <)</option>
+          <option value="eq">འདྲ་མཉམ། (Equal to =)</option>
+        </select>
+        <input id="cf-val" type="number" value="1000" class="border border-slate-300 rounded px-2 py-1.5 text-xs w-28" />
+        <select id="cf-color" class="border border-slate-300 rounded px-2 py-1.5 text-xs">
+          <option value="green">ལྗང་ཁུ། (Green Highlight)</option>
+          <option value="red">དམར་པོ། (Red Alert)</option>
+          <option value="yellow">སེར་པོ། (Yellow Note)</option>
+        </select>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="runConditionalFormat()" class="px-4 py-1.5 rounded bg-[#107C41] text-white text-xs font-semibold">ལག་བསྟར། (Apply)</button>
+      </div>
+    </div>
+  `);
+}
+
+function runConditionalFormat() {
+  const op = document.getElementById('cf-op').value;
+  const threshold = Number(document.getElementById('cf-val').value);
+  const colorChoice = document.getElementById('cf-color').value;
+  const palette = {
+    green: { bg: '#DCFCE7', color: '#166534' },
+    red: { bg: '#FEE2E2', color: '#991B1B' },
+    yellow: { bg: '#FEF9C3', color: '#854D0E' }
+  }[colorChoice];
+
+  pushUndo();
+  const sheet = getActiveSheet();
+  forEachSelectedCell((cell, r, c) => {
+    const ev = evaluateCell(sheet, r, c);
+    if (ev.isNum && typeof ev.value === 'number') {
+      const match = (op === 'gt' && ev.value > threshold) || (op === 'lt' && ev.value < threshold) || (op === 'eq' && ev.value === threshold);
+      if (match) {
+        cell.style.bg = palette.bg;
+        cell.style.color = palette.color;
+      }
+    }
+  });
+  closeAppModal();
+  renderGrid();
+}
+
+// --- ROW / COL INSERT & DELETE, SORT, FORMULAS ---
+
+function insertRow() {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const at = Math.min(selection.startRow, selection.endRow);
+  const nextCells = {};
+  Object.entries(sheet.cells).forEach(([k, v]) => {
+    const [r, c] = k.split(',').map(Number);
+    nextCells[r >= at ? `${r + 1},${c}` : k] = v;
+  });
+  sheet.cells = nextCells;
+  renderGrid();
+  showToast('ཕྲེང་གསར་པ་བསྣན་ཟིན།');
+}
+
+function deleteRow() {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const at = Math.min(selection.startRow, selection.endRow);
+  const nextCells = {};
+  Object.entries(sheet.cells).forEach(([k, v]) => {
+    const [r, c] = k.split(',').map(Number);
+    if (r === at) return;
+    nextCells[r > at ? `${r - 1},${c}` : k] = v;
+  });
+  sheet.cells = nextCells;
+  renderGrid();
+  showToast('ཕྲེང་བསུབ་ཟིན།');
+}
+
+function insertCol() {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const at = Math.min(selection.startCol, selection.endCol);
+  const nextCells = {};
+  Object.entries(sheet.cells).forEach(([k, v]) => {
+    const [r, c] = k.split(',').map(Number);
+    nextCells[c >= at ? `${r},${c + 1}` : k] = v;
+  });
+  sheet.cells = nextCells;
+  renderGrid();
+  showToast('སྟར་པ་གསར་པ་བསྣན་ཟིན།');
+}
+
+function deleteCol() {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const at = Math.min(selection.startCol, selection.endCol);
+  const nextCells = {};
+  Object.entries(sheet.cells).forEach(([k, v]) => {
+    const [r, c] = k.split(',').map(Number);
+    if (c === at) return;
+    nextCells[c > at ? `${r},${c - 1}` : k] = v;
+  });
+  sheet.cells = nextCells;
+  renderGrid();
+  showToast('སྟར་པ་བསུབ་ཟིན།');
+}
+
+function insertFormulaAction(fn) {
+  const sheet = getActiveSheet();
+  const rMin = Math.min(selection.startRow, selection.endRow);
+  const rMax = Math.max(selection.startRow, selection.endRow);
+  const cMin = Math.min(selection.startCol, selection.endCol);
+  const cMax = Math.max(selection.startCol, selection.endCol);
+
+  if (rMin !== rMax || cMin !== cMax) {
+    const targetR = Math.min(ROWS_COUNT - 1, rMax + 1);
+    const rangeStr = `${formatCoord(rMin, cMin)}:${formatCoord(rMax, cMax)}`;
+    pushUndo();
+    setCellRaw(sheet, targetR, cMin, `=${fn}(${rangeStr})`);
+    selection = { startRow: targetR, startCol: cMin, endRow: targetR, endCol: cMin };
+    renderGrid();
+  } else {
+    let top = selection.startRow - 1;
+    while (top >= 0 && evaluateCell(sheet, top, selection.startCol).isNum) top--;
+    if (top + 1 <= selection.startRow - 1) {
+      const rangeStr = `${formatCoord(top + 1, selection.startCol)}:${formatCoord(selection.startRow - 1, selection.startCol)}`;
+      pushUndo();
+      setCellRaw(sheet, selection.startRow, selection.startCol, `=${fn}(${rangeStr})`);
+      renderGrid();
+    } else {
+      startInlineEdit(`=${fn}(`);
+    }
+  }
+}
+
+function sortActiveColumn(dir) {
+  pushUndo();
+  const sheet = getActiveSheet();
+  const col = selection.startCol;
+  const rMin = Math.min(selection.startRow, selection.endRow);
+  const rMax = Math.max(selection.startRow, selection.endRow);
+  const startR = rMin === rMax ? 0 : rMin;
+  const endR = rMin === rMax ? ROWS_COUNT - 1 : rMax;
+
+  const nonEmptyRows = [];
+  for (let r = startR; r <= endR; r++) {
+    let hasData = false;
+    const rowMap = {};
+    for (let c = 0; c < COLS_COUNT; c++) {
+      const cell = getCell(sheet, r, c);
+      if (cell.raw !== '') hasData = true;
+      rowMap[c] = JSON.parse(JSON.stringify(cell));
+    }
+    if (hasData) {
+      const sortVal = evaluateCell(sheet, r, col).value;
+      nonEmptyRows.push({ sortVal, rowMap });
+    }
+  }
+
+  nonEmptyRows.sort((a, b) => {
+    const va = a.sortVal;
+    const vb = b.sortVal;
+    if (typeof va === 'number' && typeof vb === 'number') {
+      return dir === 'asc' ? va - vb : vb - va;
+    }
+    return dir === 'asc'
+      ? String(va).localeCompare(String(vb), 'bo')
+      : String(vb).localeCompare(String(va), 'bo');
+  });
+
+  nonEmptyRows.forEach((item, idx) => {
+    const targetR = startR + idx;
+    for (let c = 0; c < COLS_COUNT; c++) {
+      sheet.cells[`${targetR},${c}`] = item.rowMap[c];
+    }
+  });
+  renderGrid();
+  showToast('དབྱེ་འབྱེད་གོ་རིམ་བསྒྲིགས་ཟིན།');
+}
+
+function insertTodayDate() {
+  pushUndo();
+  const today = new Date().toISOString().slice(0, 10);
+  setCellRaw(getActiveSheet(), selection.startRow, selection.startCol, today);
+  renderGrid();
+}
+
+function autoFitAllColumns() {
+  const sheet = getActiveSheet();
+  for (let c = 0; c < COLS_COUNT; c++) {
+    let maxLen = 6;
+    for (let r = 0; r < ROWS_COUNT; r++) {
+      const txt = evaluateCell(sheet, r, c).value;
+      if (txt !== '') maxLen = Math.max(maxLen, String(txt).length);
+    }
+    sheet.colWidths[c] = Math.min(340, Math.max(85, maxLen * 11));
+  }
+  renderGrid();
+  showToast('སྟར་ཞེང་རང་འགུལ་སྙོམས་སྒྲིག་བྱས་ཟིན།');
+}
+
+// --- RIBBON TABS SWITCHING ---
+
+function selectRibbonTab(tab) {
+  document.querySelectorAll('.ribbon-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(`rtab-${tab}`).classList.add('active');
+  document.querySelectorAll('.ribbon-panel').forEach(el => el.classList.add('hidden'));
+  document.getElementById(`rpanel-${tab}`).classList.remove('hidden');
+}
+
+// --- CHART MODAL (SVG VISUALIZATION) ---
+
+function openChartModal(type) {
+  const sheet = getActiveSheet();
+  const rMin = Math.min(selection.startRow, selection.endRow);
+  const rMax = Math.max(selection.startRow, selection.endRow);
+  const cMin = Math.min(selection.startCol, selection.endCol);
+  const cMax = Math.max(selection.startCol, selection.endCol);
+
+  const items = [];
+  const valCol = cMax > cMin ? cMax : cMin;
+  const labelCol = cMin;
+
+  for (let r = rMin; r <= rMax; r++) {
+    const ev = evaluateCell(sheet, r, valCol);
+    if (ev.isNum && typeof ev.value === 'number') {
+      const lbl = cMax > cMin ? String(evaluateCell(sheet, r, labelCol).value || formatCoord(r, valCol)) : formatCoord(r, valCol);
+      items.push({ label: lbl, value: ev.value });
+    }
+  }
+
+  if (items.length === 0) {
+    showToast('དཔེ་རིས་བཟོ་བར་ཨང་གྲངས་ཡོད་པའི་རེའུ་མིག་ཁག་ཅིག་འདེམས་རོགས།');
+    return;
+  }
+
+  const maxVal = Math.max(...items.map(i => i.value), 1);
+  const colors = ['#107C41', '#2563EB', '#D97706', '#DC2626', '#7C3AED', '#0891B2'];
+  let svgHtml = '';
+
+  if (type === 'bar') {
+    const barW = Math.min(48, Math.floor(420 / items.length));
+    svgHtml = `<svg viewBox="0 0 500 260" class="w-full h-64 bg-slate-50 rounded-lg border border-slate-200 p-2">`;
+    items.forEach((it, idx) => {
+      const h = Math.round((it.value / maxVal) * 170);
+      const x = 45 + idx * (barW + 18);
+      const y = 205 - h;
+      svgHtml += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${colors[idx % colors.length]}" />`;
+      svgHtml += `<text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" font-size="11" fill="#1E293B">${it.value}</text>`;
+      svgHtml += `<text x="${x + barW / 2}" y="225" text-anchor="middle" font-size="10" fill="#475569">${it.label.slice(0, 8)}</text>`;
+    });
+    svgHtml += `</svg>`;
+  } else if (type === 'line') {
+    svgHtml = `<svg viewBox="0 0 500 260" class="w-full h-64 bg-slate-50 rounded-lg border border-slate-200 p-2">`;
+    const stepX = items.length > 1 ? 400 / (items.length - 1) : 200;
+    const pts = items.map((it, idx) => {
+      const x = 50 + idx * stepX;
+      const y = 200 - Math.round((it.value / maxVal) * 160);
+      return { x, y, ...it };
+    });
+    const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+    svgHtml += `<path d="${pathD}" fill="none" stroke="#107C41" stroke-width="3" />`;
+    pts.forEach(p => {
+      svgHtml += `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#107C41" />`;
+      svgHtml += `<text x="${p.x}" y="${p.y - 9}" text-anchor="middle" font-size="11" fill="#1E293B">${p.value}</text>`;
+      svgHtml += `<text x="${p.x}" y="225" text-anchor="middle" font-size="10" fill="#475569">${p.label.slice(0, 8)}</text>`;
+    });
+    svgHtml += `</svg>`;
+  } else {
+    const total = items.reduce((s, i) => s + Math.max(0, i.value), 0) || 1;
+    let startAngle = 0;
+    svgHtml = `<svg viewBox="0 0 460 250" class="w-full h-64 bg-slate-50 rounded-lg border border-slate-200 p-2">`;
+    items.forEach((it, idx) => {
+      const slice = (Math.max(0, it.value) / total) * Math.PI * 2;
+      const endAngle = startAngle + slice;
+      const x1 = 130 + 85 * Math.cos(startAngle);
+      const y1 = 125 + 85 * Math.sin(startAngle);
+      const x2 = 130 + 85 * Math.cos(endAngle);
+      const y2 = 125 + 85 * Math.sin(endAngle);
+      const largeArc = slice > Math.PI ? 1 : 0;
+      svgHtml += `<path d="M130,125 L${x1},${y1} A85,85 0 ${largeArc},1 ${x2},${y2} Z" fill="${colors[idx % colors.length]}" />`;
+      svgHtml += `<rect x="250" y="${25 + idx * 24}" width="12" height="12" rx="2" fill="${colors[idx % colors.length]}" />`;
+      svgHtml += `<text x="270" y="${35 + idx * 24}" font-size="11" fill="#1E293B">${it.label.slice(0, 12)}: ${it.value}</text>`;
+      startAngle = endAngle;
+    });
+    svgHtml += `</svg>`;
+  }
+
+  openAppModal('གྲངས་ཐོའི་དཔེ་རིས། (Data Chart)', svgHtml);
+}
+
+// --- FIND & REPLACE, SHARE / EXPORT, FORMULA HELPER ---
+
+function openFindReplaceModal() {
+  openAppModal('འཚོལ་བ་དང་བརྗེ་བ། (Find & Replace)', `
+    <div class="space-y-3">
+      <div>
+        <label class="block text-xs font-semibold mb-1">འཚོལ་བྱའི་ཡིག་འབྲུ། (Find):</label>
+        <input id="find-str" type="text" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm tibetan-font" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1">བརྗེ་བྱའི་ཡིག་འབྲུ། (Replace with):</label>
+        <input id="replace-str" type="text" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm tibetan-font" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="executeFindNext()" class="px-3 py-1.5 rounded bg-slate-200 hover:bg-slate-300 text-xs font-semibold">འཚོལ་བ། (Find Next)</button>
+        <button onclick="executeReplaceAll()" class="px-3 py-1.5 rounded bg-[#107C41] hover:bg-[#0B5A2F] text-white text-xs font-semibold">ཚང་མ་བརྗེ་བ། (Replace All)</button>
+      </div>
+    </div>
+  `);
+}
+
+function executeFindNext() {
+  const q = document.getElementById('find-str').value;
+  if (!q) return;
+  const sheet = getActiveSheet();
+  for (let r = 0; r < ROWS_COUNT; r++) {
+    for (let c = 0; c < COLS_COUNT; c++) {
+      if (r === selection.startRow && c <= selection.startCol) continue;
+      const raw = getCell(sheet, r, c).raw || '';
+      if (raw.includes(q)) {
+        selection = { startRow: r, startCol: c, endRow: r, endCol: c };
+        moveSelection(0, 0);
+        showToast(`རེའུ་མིག་ ${formatCoord(r, c)} ནང་རྙེད་བྱུང་།`);
+        return;
+      }
+    }
+  }
+  showToast('ཡིག་འབྲུ་དེ་རྙེད་མ་སོང་།');
+}
+
+function executeReplaceAll() {
+  const q = document.getElementById('find-str').value;
+  const rep = document.getElementById('replace-str').value;
+  if (!q) return;
+  pushUndo();
+  const sheet = getActiveSheet();
+  let count = 0;
+  Object.values(sheet.cells).forEach(cell => {
+    if (cell.raw && cell.raw.includes(q)) {
+      cell.raw = cell.raw.split(q).join(rep);
+      count++;
+    }
+  });
+  closeAppModal();
+  renderGrid();
+  showToast(`ཁྱོན་རེའུ་མིག་ ${count} བརྗེས་ཟིན།`);
+}
+
+function openFormulaHelperModal() {
+  openAppModal('རྩིས་གཞི་འདེམས་པ། (Insert Function)', `
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <button onclick="closeAppModal(); insertFormulaAction('SUM');" class="p-3 rounded-lg border border-slate-200 hover:border-[#107C41] text-left">
+        <div class="font-bold text-[#107C41]">=SUM(A1:A5)</div>
+        <div class="text-slate-500 mt-0.5">བསྡོམས་འབོར་རྩིས་རྒྱག་པ།</div>
+      </button>
+      <button onclick="closeAppModal(); insertFormulaAction('AVERAGE');" class="p-3 rounded-lg border border-slate-200 hover:border-[#107C41] text-left">
+        <div class="font-bold text-[#107C41]">=AVERAGE(A1:A5)</div>
+        <div class="text-slate-500 mt-0.5">ཆ་སྙོམས་རྩིས་རྒྱག་པ།</div>
+      </button>
+      <button onclick="closeAppModal(); insertFormulaAction('COUNT');" class="p-3 rounded-lg border border-slate-200 hover:border-[#107C41] text-left">
+        <div class="font-bold text-[#107C41]">=COUNT(A1:A5)</div>
+        <div class="text-slate-500 mt-0.5">ཨང་གྲངས་ཡོད་པའི་གྲངས་འབོར།</div>
+      </button>
+      <button onclick="closeAppModal(); insertFormulaAction('MAX');" class="p-3 rounded-lg border border-slate-200 hover:border-[#107C41] text-left">
+        <div class="font-bold text-[#107C41]">=MAX(A1:A5)</div>
+        <div class="text-slate-500 mt-0.5">ཨང་གྲངས་མང་ཤོས་འཚོལ་བ།</div>
+      </button>
+      <button onclick="closeAppModal(); insertFormulaAction('MIN');" class="p-3 rounded-lg border border-slate-200 hover:border-[#107C41] text-left">
+        <div class="font-bold text-[#107C41]">=MIN(A1:A5)</div>
+        <div class="text-slate-500 mt-0.5">ཨང་གྲངས་ཉུང་ཤོས་འཚོལ་བ།</div>
+      </button>
+      <button onclick="closeAppModal(); startInlineEdit('=IF(C4>1000, \"མང་པོ།\", \"ཉུང་ཉུང་།\")');" class="p-3 rounded-lg border border-slate-200 hover:border-[#107C41] text-left">
+        <div class="font-bold text-[#107C41]">=IF(ཆ་རྐྱེན, བདེན, རྫུན)</div>
+        <div class="text-slate-500 mt-0.5">ཆ་རྐྱེན་ལྟར་གྲུབ་འབྲས་སྟོན་པ།</div>
+      </button>
+    </div>
+  `);
+}
+
+function openShareExportModal() {
+  openAppModal('མཉམ་སྤྱོད་དང་ཕབ་ལེན། (Share & Export)', `
+    <div class="space-y-3">
+      <button onclick="exportCSV(); closeAppModal();" class="w-full p-3 rounded-lg border border-slate-200 hover:border-[#107C41] hover:bg-emerald-50/40 flex items-center justify-between text-left">
+        <div>
+          <div class="font-bold text-slate-800 text-sm">CSV ཡིག་ཆར་ཕབ་ལེན། (UTF-8 BOM)</div>
+          <div class="text-xs text-slate-500">Microsoft Excel དང་ Numbers ནང་བོད་ཡིག་གསལ་པོར་ཁ་ཕྱེ་ཐུབ།</div>
+        </div>
+        <span class="text-[#107C41] font-bold">⬇️ .CSV</span>
+      </button>
+      <button onclick="exportJSONBackup(); closeAppModal();" class="w-full p-3 rounded-lg border border-slate-200 hover:border-[#107C41] hover:bg-emerald-50/40 flex items-center justify-between text-left">
+        <div>
+          <div class="font-bold text-slate-800 text-sm">རྩིས་ཐོའི་རྒྱབ་ཉར་ཡིག་ཆ། (JSON Workbook Backup)</div>
+          <div class="text-xs text-slate-500">ཚོན་མདོག་དང་། རྩིས་གཞི། ཤོག་ལེབ་ཚང་མ་ཉར་ཚགས་བྱེད།</div>
+        </div>
+        <span class="text-blue-600 font-bold">⬇️ .JSON</span>
+      </button>
+      <button onclick="closeAppModal(); window.print();" class="w-full p-3 rounded-lg border border-slate-200 hover:border-[#107C41] hover:bg-emerald-50/40 flex items-center justify-between text-left">
+        <div>
+          <div class="font-bold text-slate-800 text-sm">PDF བཟོ་བའམ་པར་འདེབས། (Print / Save as PDF)</div>
+          <div class="text-xs text-slate-500">ཤོག་ངོས་གཙང་མར་པར་འདེབས་བྱེད་པ།</div>
+        </div>
+        <span class="text-slate-700 font-bold">🖨️ Print</span>
+      </button>
+    </div>
+  `);
+}
+
+function openHelpModal() {
+  openAppModal('བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས་ཀྱི་ལམ་སྟོན།', `
+    <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
+      <li><strong>བོད་ཡིག་ཡིག་གཟུགས་ཡར་འཇུག:</strong> གཙོ་ངོས་ཀྱི་ <code>+ ཡིག་གཟུགས་ཡར་འཇུག</code> མཐེབ་གནོན་བརྒྱུད་སྨོན་ལམ་དང་སམ་བྷོ་ཊ་ཡིག་གཟུགས་ (<code>.ttf, .otf</code>) ཡར་འཇུག་བྱེད་ཐུབ།</li>
+      <li><strong>རྩིས་རྒྱག་ཐབས།:</strong> <code>=SUM(C4:C9)</code>, <code>=AVERAGE(...)</code>, <code>=COUNT(...)</code>, <code>=MAX(...)</code>, <code>=MIN(...)</code>, <code>=IF(...)</code> བཅས་བོད་ཨང་དང་དབྱིན་ཨང་གཉིས་ཀར་རྩིས་རྒྱག་ཐུབ།</li>
+      <li><strong>རང་འགུལ་ཁ་སྐོང་ (Fill Handle):</strong> བདམས་པའི་རེའུ་མིག་གི་གཡས་འོག་གི་གྲུ་བཞི་ལྗང་ཁུ་དེ་མར་འཐེན་ན་ཨང་གྲངས་དང་རྩིས་གཞི་རང་འགུལ་གྱིས་ཁ་སྐོང་བྱེད།</li>
+    </ul>
+  `);
+}
+
+function openAppModal(title, bodyHtml) {
+  document.getElementById('app-modal-title').textContent = title;
+  document.getElementById('app-modal-body').innerHTML = bodyHtml;
+  const m = document.getElementById('app-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closeAppModal() {
+  const m = document.getElementById('app-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+// --- SAVE, EXPORT, IMPORT & SAMPLE DATA ---
+
+function updateDocTitle(val) {
+  workbook.title = val.trim() || 'བོད་ཡིག་རྩིས་ཐོ་_༢༠༢༦';
+  saveWorkbookToStorage(false);
+}
+
+function saveWorkbookToStorage(notify = false) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(workbook));
+    if (notify) showToast('རྩིས་ཐོ་ཉར་ཚགས་བྱས་ཟིན། (Saved)');
+  } catch (e) {}
+}
+
+function exportCSV() {
+  const sheet = getActiveSheet();
+  let maxR = 0, maxC = 0;
+  Object.keys(sheet.cells).forEach(k => {
+    const [r, c] = k.split(',').map(Number);
+    if (r > maxR) maxR = r;
+    if (c > maxC) maxC = c;
+  });
+
+  const rows = [];
+  for (let r = 0; r <= maxR; r++) {
+    const cols = [];
+    for (let c = 0; c <= maxC; c++) {
+      const v = String(evaluateCell(sheet, r, c).value ?? '');
+      cols.push(v.includes(',') || v.includes('"') ? `"${v.replace(/"/g, '""')}"` : v);
+    }
+    rows.push(cols.join(','));
+  }
+
+  const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${workbook.title}_${sheet.name}.csv`;
+  a.click();
+  showToast('CSV ཡིག་ཆ་ཕབ་ལེན་བྱས་ཟིན།');
+}
+
+function exportJSONBackup() {
+  const blob = new Blob([JSON.stringify(workbook, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${workbook.title}.json`;
+  a.click();
+}
+
+function triggerCSVImport() {
+  document.getElementById('csv-file-input').click();
+}
+
+function handleCSVFileSelected(files) {
+  if (!files || !files[0]) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    pushUndo();
+    const sheet = getActiveSheet();
+    sheet.cells = {};
+    const lines = e.target.result.split(/\r?\n/);
+    lines.forEach((line, r) => {
+      if (r >= ROWS_COUNT) return;
+      line.split(',').forEach((val, c) => {
+        if (c < COLS_COUNT && val.trim() !== '') {
+          setCellRaw(sheet, r, c, val.replace(/^"|"$/g, ''));
+        }
+      });
+    });
+    renderGrid();
+    showToast('CSV ཡིག་ཆ་ནང་འཇུག་བྱས་ཟིན།');
+  };
+  reader.readAsText(files[0]);
+}
+
+function loadSampleBudgetData() {
+  const sh1 = createBlankSheet('རྩིས་ཐོ་དང་པོ།');
+  sh1.colWidths[0] = 65;
+  sh1.colWidths[1] = 220;
+  sh1.colWidths[2] = 110;
+  sh1.colWidths[3] = 130;
+  sh1.colWidths[4] = 145;
+  sh1.colWidths[5] = 180;
+
+  sh1.cells['0,0'] = { raw: '༢༠༢༦ ལོའི་ཟླ་རེའི་ཡོང་འབབ་དང་འགྲོ་སོང་རྩིས་ཐོ།', style: { bold: true, fontSize: 15, color: '#107C41' } };
+  sh1.merges.push({ startRow: 0, startCol: 0, endRow: 0, endCol: 5 });
+
+  const headers = ['ཨང་།', 'རྣམ་གྲངས་ཞིབ་ཕྲ།', 'གྲངས་འབོར།', 'རེའི་རིན་གོང་།', 'བསྡོམས་རིན།', 'ཟུར་མཆན།'];
+  headers.forEach((h, c) => {
+    sh1.cells[`2,${c}`] = { raw: h, style: { bold: true, bg: '#107C41', color: '#FFFFFF', align: 'center', border: 'all' } };
+  });
+
+  const sampleRows = [
+    ['༡', 'ལས་ཁུངས་ཁང་གླ་དང་གློག་རིན།', '1', '12500', '=C4*D4', 'ཟླ་རེའི་གཏན་འཇགས།'],
+    ['༢', 'དཔེ་དེབ་དང་ཡིག་ཆས་མཁོ་སྒྲུབ།', '15', '340', '=C5*D5', 'སློབ་གཉེར་ཁང་།'],
+    ['༣', 'ཚོགས་འདུའི་ཇ་དང་ཞལ་ཏོག', '8', '450', '=C6*D6', 'གཟའ་འཁོར་ལས་རིམ།'],
+    ['༤', 'དྲ་རྒྱ་དང་འཕྲིན་གཏོང་གླ་ཆ།', '2', '1800', '=C7*D7', 'ལས་ཁུངས་དྲ་བ།'],
+    ['༥', 'འགྲིམ་འགྲུལ་དང་གཞུང་དོན་འགྲོ་གྲོན།', '6', '650', '=C8*D8', 'ཕྱོགས་བསྐྱོད་ལས་དོན།']
+  ];
+
+  sampleRows.forEach((row, idx) => {
+    const r = 3 + idx;
+    row.forEach((val, c) => {
+      sh1.cells[`${r},${c}`] = {
+        raw: val,
+        style: {
+          align: c === 0 ? 'center' : (c >= 2 && c <= 4 ? 'right' : 'left'),
+          bold: c === 4,
+          numFmt: (c === 3 || c === 4) ? 'currency' : 'general',
+          border: 'all'
+        }
+      };
+    });
+  });
+
+  sh1.cells['8,1'] = { raw: 'ཁྱོན་བསྡོམས་འགྲོ་སོང་། (Total)', style: { bold: true, bg: '#E8F5EE', color: '#107C41', border: 'double-bottom' } };
+  sh1.cells['8,2'] = { raw: '=SUM(C4:C8)', style: { bold: true, bg: '#E8F5EE', border: 'double-bottom' } };
+  sh1.cells['8,4'] = { raw: '=SUM(E4:E8)', style: { bold: true, bg: '#E8F5EE', color: '#107C41', numFmt: 'currency', border: 'double-bottom' } };
+
+  sh1.cells['9,1'] = { raw: 'ཆ་སྙོམས་འགྲོ་སོང་། (Average)', style: { bold: true, bg: '#F8FAFC' } };
+  sh1.cells['9,4'] = { raw: '=AVERAGE(E4:E8)', style: { bold: true, bg: '#F8FAFC', numFmt: 'currency' } };
+
+  const sh2 = createBlankSheet('ཤོག་ལེབ་ ༢');
+  workbook.sheets = [sh1, sh2];
+  workbook.activeSheetIdx = 0;
+  renderAll();
+  showToast('དཔེ་མཚོན་རྩིས་ཐོ་བཅུག་ཟིན།');
+}
+
+// --- INITIALIZATION ---
+
+window.onload = function () {
+  initFontSystem();
+
+  let loaded = false;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.sheets) && parsed.sheets.length > 0) {
+        workbook = parsed;
+        document.getElementById('doc-title-input').value = workbook.title || 'བོད་ཡིག་རྩིས་ཐོ་_༢༠༢༦';
+        loaded = true;
+      }
+    }
+  } catch (e) {}
+
+  if (!loaded) {
+    loadSampleBudgetData();
+  } else {
+    renderAll();
+  }
+};
+</script>
+</body>
+</html>
