@@ -222,52 +222,6 @@
     <canvas id="live-tech-bg-canvas" aria-hidden="true"></canvas>
 
     <!-- =====================================================================
-         FULL-SCREEN WELCOME SPLASH OVERLAY (Dismisses on Tap / Click)
-         ===================================================================== -->
-    <div id="welcome-splash-overlay"
-         onclick="dismissWelcomeSplash()"
-         ontouchstart="dismissWelcomeSplash()"
-         role="dialog"
-         aria-modal="true"
-         aria-label="བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།"
-         class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950 cursor-pointer select-none transition-opacity duration-500 opacity-100 p-4">
-
-        <!-- Large Full-Clarity Animated GIF Background -->
-        <img src="https://ai.tibet-corner.ch/Gemini_Generated_Gif_ljzwixljzwixljzw.gif"
-             alt="བོད་ཡིག་དྲ་བའི་དགའ་བསུའི་འགུལ་རིས།"
-             onerror="this.style.display='none'"
-             class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-100">
-
-        <!-- Fully Transparent Container: Only Logo & Welcome Text Visible -->
-        <div class="relative z-10 max-w-2xl w-full text-center flex flex-col items-center gap-4 px-5 py-8 bg-transparent">
-            <img id="splash-brand-logo"
-                 src="https://ai.tibet-corner.ch/bodyig_one_logo.png"
-                 alt="bodyig.one"
-                 class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-amber-300 shadow-2xl bg-slate-900">
-
-            <span class="inline-block px-3.5 py-1 text-amber-200 text-xs sm:text-sm font-bold tracking-wide [text-shadow:_0_2px_10px_rgb(0_0_0_/_95%)]"
-                  data-i18n="splash.badge">
-                ༄༅། །བོད་ཡིག་དྲ་བ། · bodyig.one
-            </span>
-
-            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold text-amber-200 leading-tight [text-shadow:_0_3px_14px_rgb(0_0_0_/_98%)]"
-                data-i18n="splash.title">
-                བོད་ཡིག་དྲ་བར་བྱོན་པར་དགའ་བསུ་ཞུ།
-            </h1>
-
-            <p class="text-sm sm:text-base text-white max-w-lg leading-relaxed font-semibold [text-shadow:_0_2px_10px_rgb(0_0_0_/_98%)]"
-               data-i18n="splash.subtitle">
-                བོད་ཀྱི་སྐད་ཡིག་དང་མཉེན་ཆས། སློབ་སྦྱོང་རྩེད་རིགས་བཅས་ཀྱི་སྟེགས་བུར་ཕེབས་པར་དགའ་བསུ་ཞུ།
-            </p>
-
-            <div class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg animate-pulse">
-                <span>👆</span>
-                <span data-i18n="splash.tapHint">དྲ་ངོས་འདིར་ཐུག་ཙམ་བྱས་ན་ཡལ་ནས་ནང་དོན་ལ་འཛུལ་ཐུབ།</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
          TOP UTILITY BAR (Sticky Top: Combined Language + Date + Day/Night + Settings)
          ===================================================================== -->
     <header class="sticky top-0 z-50 glossy-navy-bar text-white px-3 sm:px-5 py-2">
@@ -469,7 +423,7 @@
                 <button type="button" onclick="switchView('software')" id="nav-btn-software"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
                     <span class="flex items-center gap-2.5"><span>💻</span><span data-i18n="nav.software">མཉེན་ཆས།</span></span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">12</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">11</span>
                 </button>
                 <button type="button" onclick="switchView('games')" id="nav-btn-games"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
@@ -742,15 +696,6 @@
                         </h4>
                         <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Sushi Mania</span>
                     </a>
-
-                    <!-- Matrix Item 12 -->
-                    <a href="https://bodyig.one/app/aitools.html" target="_blank" rel="noopener noreferrer"
-                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
-                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft12.title">
-                            རིག་ནུས་ལག་ཆ་ཀུན་འདུས།
-                        </h4>
-                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">AI Tools Suite</span>
-                    </a>
                 </div>
             </section>
 
@@ -766,7 +711,7 @@
                     </p>
                 </div>
 
-                <!-- 12 Software Cards Grid -->
+                <!-- 11 Software Cards Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     <!-- Software 1 -->
                     <a href="https://bodyig.one/app/office.html" target="_blank" rel="noopener noreferrer"
@@ -951,23 +896,6 @@
                         </div>
                         <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
                             <span data-i18n="soft11.footerNote">བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                        </div>
-                    </a>
-
-                    <!-- Software 12 -->
-                    <a href="https://bodyig.one/app/aitools.html" target="_blank" rel="noopener noreferrer"
-                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft12.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
-                                <span class="text-maroon font-bold text-sm">↗</span>
-                            </div>
-                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft12.title">རིག་ནུས་ལག་ཆ་ཀུན་འདུས།</h3>
-                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft12.desc">བོད་ཡིག་དང་འབྲེལ་བའི་མིས་བཟོས་རིག་ནུས་（AI）ཀྱི་ལག་ཆ་སྣ་ཚོགས་གཅིག་ཏུ་བསྡུས་པའི་མཉེན་ཆས་མ་ལག་ཅིག་ཡིན།</p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
-                            <span data-i18n="soft12.footerNote">རིག་ནུས་ལག་ཆ་ཀུན་འདུས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
                             <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
                     </a>
@@ -1674,13 +1602,11 @@
         function setSiteLogo(logoUrl, activeBtnId) {
             const brandLogo = document.getElementById('site-brand-logo');
             const heroLogo = document.getElementById('site-hero-logo');
-            const splashLogo = document.getElementById('splash-brand-logo');
             const footerLogo = document.getElementById('site-footer-logo');
             const faviconLink = document.querySelector('link[rel="icon"]');
 
             if (brandLogo) brandLogo.src = logoUrl;
             if (heroLogo) heroLogo.src = logoUrl;
-            if (splashLogo) splashLogo.src = logoUrl;
             if (footerLogo) footerLogo.src = logoUrl;
             if (faviconLink) faviconLink.href = logoUrl;
 
@@ -2909,28 +2835,6 @@
             renderVisitorStats();
             renderTopTodayDate();
         }, 60 * 1000);
-
-        // Welcome Splash Dismiss on Tap / Click / Key
-        let splashDismissed = false;
-        function dismissWelcomeSplash() {
-            if (splashDismissed) return;
-            splashDismissed = true;
-            const overlay = document.getElementById('welcome-splash-overlay');
-            if (!overlay) return;
-            overlay.classList.remove('opacity-100');
-            overlay.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
-                if (overlay && overlay.parentNode) {
-                    overlay.remove();
-                }
-            }, 520);
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (!splashDismissed && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
-                dismissWelcomeSplash();
-            }
-        });
 
         // Initialize on load
         try {
