@@ -469,7 +469,7 @@
                 <button type="button" onclick="switchView('software')" id="nav-btn-software"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
                     <span class="flex items-center gap-2.5"><span>💻</span><span data-i18n="nav.software">མཉེན་ཆས།</span></span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">11</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-sans font-bold">12</span>
                 </button>
                 <button type="button" onclick="switchView('games')" id="nav-btn-games"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition">
@@ -642,126 +642,122 @@
                     </button>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <!-- Software 1: Tibetan Office Suite with W Icon -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-start justify-between gap-2 mb-2">
-                                <div class="flex items-center gap-2.5">
-                                    <!-- W Office Document Icon -->
-                                    <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 shadow-2xs">
-                                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                            <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#2563EB"/>
-                                            <path d="M14 2v5h5" fill="#93C5FD"/>
-                                            <text x="11.5" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="9.5">W</text>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft1.badge">
-                                            པར་གཞི་ ༣ · རིན་མེད།
-                                        </span>
-                                        <h4 class="text-base font-bold text-ink mt-0.5" data-i18n="soft1.title">བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས།</h4>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft1.desc">
-                                དྲ་ཐོག་ནས་ཐད་ཀར་བོད་ཡིག་ཡིག་ཆ་འབྲི་བ་དང་། སྨོན་ལམ་ཡིག་གཟུགས་སྣ་ཚོགས་སྒྲིག་པ། PDF དང་ Word ཡིག་ཆར་ཕྱིར་འདོན་བྱེད་ཐུབ་པའི་གཞུང་ལས་མཉེན་ཆས་ཆ་ཚང་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft1.footerNote">བོད་ཡིག་ཡིག་ཆ་གསར་བཟོ་དང་སྒྲིག་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/office.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                <!-- Clean Centered 4-Column Product Matrix Grid (Inspired by Screenshot Layout) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
+                    <!-- Matrix Item 1 -->
+                    <a href="https://bodyig.one/app/office.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft1.title">
+                            བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Tibetan Office Suite</span>
+                    </a>
 
-                    <!-- Software 2: Manjushri Mo Divination -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🔮</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft2.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h4 class="text-base font-bold text-ink mt-0.5" data-i18n="soft2.title">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་འདེབས་མཉེན་ཆས།</h4>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft2.desc">
-                                འཇམ་མགོན་མི་ཕམ་རིན་པོ་ཆེས་མཛད་པའི་འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་ཡིག་གཞིར་བཟུང་སྟེ་དྲ་ཐོག་ནས་བརྟག་པ་ཞུ་བདེ་བའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft2.footerNote">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་བརྟག་ཞུ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/manjushimo.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.viewDetails">ཞིབ་ཕྲ་གཟིགས།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Matrix Item 2 -->
+                    <a href="https://bodyig.one/software/manjushimo.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft2.title">
+                            འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་འདེབས་མཉེན་ཆས།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Manjushri Mo Divination</span>
+                    </a>
 
-                    <!-- Software 3: Photo Editor / ID Photo Maker -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-lg shrink-0">🪪</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft3.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h4 class="text-base font-bold text-ink mt-0.5" data-i18n="soft3.title">མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་པར་བཟོ་མཉེན་ཆས།</h4>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft3.desc">
-                                ཨ་རི་དང་ཡོ་རོབ་རྒྱ་གར་རྒྱ་ནག་སོགས་ཀྱི་མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་ཕྱེད་པར་བཟོ་བྱེད་ཀྱི་དྲ་ཐོག་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft3.footerNote">མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་ཕྱེད་པར་བཟོ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/idphotomaker.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Matrix Item 3 -->
+                    <a href="https://bodyig.one/software/idphotomaker.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft3.title">
+                            མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་པར་བཟོ་མཉེན་ཆས།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Visa & ID Photo Maker</span>
+                    </a>
 
-                    <!-- Software 4: Tibetan Birth Year & Astrology Calculator -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-lg shrink-0">☸️</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft4.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h4 class="text-base font-bold text-ink mt-0.5" data-i18n="soft4.title">རང་གི་སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཚུལ།</h4>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft4.desc">
-                                རང་ཉིད་ཀྱི་སྐྱེས་ལོ་ཟླ་ཚེས་བཅུག་པ་བརྒྱུད་བོད་ཀྱི་ལོ་རྟགས་དང་། འབྱུང་བ། སྤར་ཁ། སྨེ་བ་བཅས་རང་འགུལ་གྱིས་བརྩི་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft4.footerNote">རང་གི་ལོ་རྟགས་དང་སྤར་སྨེ་བརྟག་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/astrology.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Matrix Item 4 -->
+                    <a href="https://bodyig.one/software/astrology.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft4.title">
+                            རང་གི་སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཚུལ།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Tibetan Astrology Calculator</span>
+                    </a>
+
+                    <!-- Matrix Item 5 -->
+                    <a href="https://bodyig.one/app/tib-excel.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft11.title">
+                            བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Tibetan Spreadsheet</span>
+                    </a>
+
+                    <!-- Matrix Item 6 -->
+                    <a href="https://bodyig.one/app/daily_vocabulary.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft9.title">
+                            ཉིན་རེའི་རྒྱུན་སྤྱོད་ཐ་སྙད་ཚིག་མཛོད།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Daily Vocabulary Dictionary</span>
+                    </a>
+
+                    <!-- Matrix Item 7 -->
+                    <a href="https://bodyig.one/app/dalailama90.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft8.title">
+                            ༧གོང་ས་མཆོག་གི་དགུང་ལོ་དང་སྦྱར་ནས་མཛད་རྣམ་འདྲི་བ།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">H.H. Dalai Lama Biography Q&A</span>
+                    </a>
+
+                    <!-- Matrix Item 8 -->
+                    <a href="https://bodyig.one/app/tibetan_cook_book.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft10.title">
+                            བོད་ཀྱི་བཞེས་ལག་ལག་དེབ།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Tibetan Cook Book</span>
+                    </a>
+
+                    <!-- Matrix Item 9 -->
+                    <a href="https://bodyig.one/app/scheduler.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft6.title">
+                            དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Schedule Planner</span>
+                    </a>
+
+                    <!-- Matrix Item 10 -->
+                    <a href="https://bodyig.one/app/sicherheits.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft7.title">
+                            བདེ་འཇགས་ལམ་སྟོན།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Safety Guide</span>
+                    </a>
+
+                    <!-- Matrix Item 11 -->
+                    <a href="https://bodyig.one/app/nori_roll.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n-html="soft5.title">
+                            <span class="text-ink">སུ་ཤི་</span><span class="text-maroon">མ་ནི་ཡ།</span> སུ་ཤི་བཟོ་ཐབས།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">Sushi Mania</span>
+                    </a>
+
+                    <!-- Matrix Item 12 -->
+                    <a href="https://bodyig.one/app/aitools.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h4 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="soft12.title">
+                            རིག་ནུས་ལག་ཆ་ཀུན་འདུས།
+                        </h4>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1 tracking-wide">AI Tools Suite</span>
+                    </a>
                 </div>
             </section>
 
             <!-- VIEW 2: SOFTWARE (མཉེན་ཆས།) -->
             <section id="view-software" class="hidden flex-col gap-4">
-                <div class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs">
-                    <h2 class="text-lg sm:text-xl font-bold text-maroon flex items-center gap-2">
+                <div class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs text-center">
+                    <h2 class="text-lg sm:text-2xl font-bold text-maroon flex items-center justify-center gap-2">
                         <span>💻</span>
                         <span data-i18n="nav.software">མཉེན་ཆས།</span>
                     </h2>
@@ -770,625 +766,310 @@
                     </p>
                 </div>
 
+                <!-- 12 Software Cards Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     <!-- Software 1 -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <a href="https://bodyig.one/app/office.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 shadow-2xs">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#2563EB"/>
-                                        <path d="M14 2v5h5" fill="#93C5FD"/>
-                                        <text x="11.5" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="9.5">W</text>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft1.badge">
-                                        པར་གཞི་ ༣ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft1.title">བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft1.badge">པར་གཞི་ ༣ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft1.desc">
-                                དྲ་ཐོག་ནས་ཐད་ཀར་བོད་ཡིག་ཡིག་ཆ་འབྲི་བ་དང་། སྨོན་ལམ་ཡིག་གཟུགས་སྣ་ཚོགས་སྒྲིག་པ། PDF དང་ Word ཡིག་ཆར་ཕྱིར་འདོན་བྱེད་ཐུབ་པའི་གཞུང་ལས་མཉེན་ཆས་ཆ་ཚང་ཞིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft1.title">བོད་ཡིག་གཞུང་ལས་མཉེན་ཆས།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft1.desc">དྲ་ཐོག་ནས་ཐད་ཀར་བོད་ཡིག་ཡིག་ཆ་འབྲི་བ་དང་། སྨོན་ལམ་ཡིག་གཟུགས་སྣ་ཚོགས་སྒྲིག་པ། PDF དང་ Word ཡིག་ཆར་ཕྱིར་འདོན་བྱེད་ཐུབ་པའི་གཞུང་ལས་མཉེན་ཆས་ཆ་ཚང་ཞིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft1.footerNote">བོད་ཡིག་ཡིག་ཆ་གསར་བཟོ་དང་སྒྲིག་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/office.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft1.footerNote">བོད་ཡིག་ཡིག་ཆ་གསར་བཟོ་དང་སྒྲིག་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
                     <!-- Software 2 -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <a href="https://bodyig.one/software/manjushimo.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🔮</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft2.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft2.title">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་འདེབས་མཉེན་ཆས།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft2.badge">པར་གཞི་ ༢ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft2.desc">
-                                འཇམ་མགོན་མི་ཕམ་རིན་པོ་ཆེས་མཛད་པའི་འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་ཡིག་གཞིར་བཟུང་སྟེ་དྲ་ཐོག་ནས་བརྟག་པ་ཞུ་བདེ་བའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft2.title">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་འདེབས་མཉེན་ཆས།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft2.desc">འཇམ་མགོན་མི་ཕམ་རིན་པོ་ཆེས་མཛད་པའི་འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་ཡིག་གཞིར་བཟུང་སྟེ་དྲ་ཐོག་ནས་བརྟག་པ་ཞུ་བདེ་བའི་མཉེན་ཆས་ཤིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft2.footerNote">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་བརྟག་ཞུ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/manjushimo.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.viewDetails">ཞིབ་ཕྲ་གཟིགས།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft2.footerNote">འཇམ་དཔལ་དབྱངས་ཀྱི་མོ་བརྟག་ཞུ་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
                     <!-- Software 3 -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <a href="https://bodyig.one/software/idphotomaker.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-lg shrink-0">🪪</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft3.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft3.title">མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་པར་བཟོ་མཉེན་ཆས།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft3.badge">པར་གཞི་ ༢ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft3.desc">
-                                ཨ་རི་དང་ཡོ་རོབ་རྒྱ་གར་རྒྱ་ནག་སོགས་ཀྱི་མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་ཕྱེད་པར་བཟོ་བྱེད་ཀྱི་དྲ་ཐོག་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft3.title">མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་པར་བཟོ་མཉེན་ཆས།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft3.desc">ཨ་རི་དང་ཡོ་རོབ་རྒྱ་གར་རྒྱ་ནག་སོགས་ཀྱི་མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་ཕྱེད་པར་བཟོ་བྱེད་ཀྱི་དྲ་ཐོག་མཉེན་ཆས་ཤིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft3.footerNote">མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་ཕྱེད་པར་བཟོ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/idphotomaker.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft3.footerNote">མཐོང་མཆན་དང་ལག་ཁྱེར་གྱི་ཕྱེད་པར་བཟོ་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
                     <!-- Software 4 -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <a href="https://bodyig.one/software/astrology.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-lg shrink-0">☸️</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft4.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft4.title">རང་གི་སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཚུལ།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft4.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft4.desc">
-                                རང་ཉིད་ཀྱི་སྐྱེས་ལོ་ཟླ་ཚེས་བཅུག་པ་བརྒྱུད་བོད་ཀྱི་ལོ་རྟགས་དང་། འབྱུང་བ། སྤར་ཁ། སྨེ་བ་བཅས་རང་འགུལ་གྱིས་བརྩི་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft4.title">རང་གི་སྐྱེས་ཚེས་ལ་བརྟེན་ནས་ལོ་རྟགས་སོགས་བརྟག་ཚུལ།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft4.desc">རང་ཉིད་ཀྱི་སྐྱེས་ལོ་ཟླ་ཚེས་བཅུག་པ་བརྒྱུད་བོད་ཀྱི་ལོ་རྟགས་དང་། འབྱུང་བ། སྤར་ཁ། སྨེ་བ་བཅས་རང་འགུལ་གྱིས་བརྩི་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft4.footerNote">རང་གི་ལོ་རྟགས་དང་སྤར་སྨེ་བརྟག་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/astrology.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft4.footerNote">རང་གི་ལོ་རྟགས་དང་སྤར་སྨེ་བརྟག་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <!-- Software 5: Sushi Mania / How to Make Sushi -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <!-- Software 5 -->
+                    <a href="https://bodyig.one/app/nori_roll.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-lg shrink-0">🍱</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft5.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n-html="soft5.title"><span class="text-ink">སུ་ཤི་</span><span class="text-maroon">མ་ནི་ཡ།</span> སུ་ཤི་བཟོ་ཐབས།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft5.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft5.desc">
-                                མཉེན་ཆས་འདི་ནི་སུ་ཤི་གསར་པ་ཁ་ཤས་ཤིག་ད་ནས་བཟོ་འགོ་འཛུགས་དགོས་པའི་དེ་སྟབས་བདེ་ཡོང་ཆེད་བཟོས་པ་ཞིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n-html="soft5.title"><span class="text-ink">སུ་ཤི་</span><span class="text-maroon">མ་ནི་ཡ།</span> སུ་ཤི་བཟོ་ཐབས།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft5.desc">མཉེན་ཆས་འདི་ནི་སུ་ཤི་གསར་པ་ཁ་ཤས་ཤིག་ད་ནས་བཟོ་འགོ་འཛུགས་དགོས་པའི་དེ་སྟབས་བདེ་ཡོང་ཆེད་བཟོས་པ་ཞིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft5.footerNote">སུ་ཤི་བཟོ་ཐབས་ཀྱི་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/nori_roll.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft5.footerNote">སུ་ཤི་བཟོ་ཐབས་ཀྱི་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <!-- Software 6: Scheduler (དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས།) -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <!-- Software 6 -->
+                    <a href="https://bodyig.one/app/scheduler.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-lg shrink-0">📅</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft6.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft6.title">དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft6.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft6.desc">
-                                ཉིན་རེའི་ལས་རིམ་དང་ཚོགས་འདུ། དུས་བཅད་བཅས་གོ་རིམ་ལྡན་པར་བཀོད་སྒྲིག་དང་དྲན་སྐུལ་བྱེད་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft6.title">དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft6.desc">ཉིན་རེའི་ལས་རིམ་དང་ཚོགས་འདུ། དུས་བཅད་བཅས་གོ་རིམ་ལྡན་པར་བཀོད་སྒྲིག་དང་དྲན་སྐུལ་བྱེད་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft6.footerNote">དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/scheduler.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft6.footerNote">དུས་ཚོད་བཀོད་སྒྲིག་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <!-- Software 7: Safety Guide (བདེ་འཇགས་ལམ་སྟོན།) -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <!-- Software 7 -->
+                    <a href="https://bodyig.one/app/sicherheits.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg shrink-0">🛡️</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft7.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft7.title">བདེ་འཇགས་ལམ་སྟོན།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft7.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft7.desc">
-                                ངོས་རང་གི་ལས་གནས་སུ་བདེ་འཇགས་སྐོར་གྱི་ཟབ་སྦྱོང་སྐབས་རང་གི་སྐད་ཡིག་ཐོག་ནས་སྦྱོང་ན་གོ་བ་གཏིང་ཟབ་དང་ངེས་ཤེས་གཏན་པོ་ཡོང་གི་འདུག་པས་མཉེན་ཆས་འདི་བཟོས་པ་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft7.title">བདེ་འཇགས་ལམ་སྟོན།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft7.desc">ངོས་རང་གི་ལས་གནས་སུ་བདེ་འཇགས་སྐོར་གྱི་ཟབ་སྦྱོང་སྐབས་རང་གི་སྐད་ཡིག་ཐོག་ནས་སྦྱོང་ན་གོ་བ་གཏིང་ཟབ་དང་ངེས་ཤེས་གཏན་པོ་ཡོང་གི་འདུག་པས་མཉེན་ཆས་འདི་བཟོས་པ་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft7.footerNote">བདེ་འཇགས་ལམ་སྟོན་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/sicherheits.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft7.footerNote">བདེ་འཇགས་ལམ་སྟོན་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <!-- Software 8: H.H. the Dalai Lama Age & Biography Q&A -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <!-- Software 8 -->
+                    <a href="https://bodyig.one/app/dalailama90.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🪷</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft8.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft8.title">༧གོང་ས་མཆོག་གི་དགུང་ལོ་དང་སྦྱར་ནས་མཛད་རྣམ་འདྲི་བ།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft8.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft8.desc">
-                                ༧གོང་ས་༸སྐྱབས་མགོན་ཆེན་པོ་མཆོག་གི་དགུང་ལོ་རྩི་བ་དང་། གལ་ཆེའི་མཛད་རྣམ་གྱི་དྲི་བ་དྲིས་ལན་བཅས་སྟབས་བདེར་བརྟག་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft8.title">༧གོང་ས་མཆོག་གི་དགུང་ལོ་དང་སྦྱར་ནས་མཛད་རྣམ་འདྲི་བ།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft8.desc">༧གོང་ས་༸སྐྱབས་མགོན་ཆེན་པོ་མཆོག་གི་དགུང་ལོ་རྩི་བ་དང་། གལ་ཆེའི་མཛད་རྣམ་གྱི་དྲི་བ་དྲིས་ལན་བཅས་སྟབས་བདེར་བརྟག་ཐུབ་པའི་མཉེན་ཆས་ཤིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft8.footerNote">༧གོང་ས་མཆོག་གི་དགུང་ལོ་དང་མཛད་རྣམ་འདྲི་བའི་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/dalailama90.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft8.footerNote">༧གོང་ས་མཆོག་གི་དགུང་ལོ་དང་མཛད་རྣམ་འདྲི་བའི་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <!-- Software 9: Daily Vocabulary Dictionary -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <!-- Software 9 -->
+                    <a href="https://bodyig.one/app/daily_vocabulary.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-lg shrink-0">📖</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft9.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft9.title">ཉིན་རེའི་རྒྱུན་སྤྱོད་ཐ་སྙད་ཚིག་མཛོད།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft9.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft9.desc">
-                                ཉིན་རེའི་འཚོ་བའི་ནང་རྒྱུན་དུ་བེད་སྤྱོད་གཏོང་བའི་བོད་ཡིག་གི་ཐ་སྙད་དང་ཚིག་གྲུབ་ཁག་སྟབས་བདེར་འཚོལ་ཞིབ་དང་སྦྱོང་ཐུབ་པའི་ཚིག་མཛོད་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft9.title">ཉིན་རེའི་རྒྱུན་སྤྱོད་ཐ་སྙད་ཚིག་མཛོད།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft9.desc">ཉིན་རེའི་འཚོ་བའི་ནང་རྒྱུན་དུ་བེད་སྤྱོད་གཏོང་བའི་བོད་ཡིག་གི་ཐ་སྙད་དང་ཚིག་གྲུབ་ཁག་སྟབས་བདེར་འཚོལ་ཞིབ་དང་སྦྱོང་ཐུབ་པའི་ཚིག་མཛོད་མཉེན་ཆས་ཤིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft9.footerNote">ཉིན་རེའི་རྒྱུན་སྤྱོད་ཐ་སྙད་ཚིག་མཛོད་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/daily_vocabulary.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft9.footerNote">ཉིན་རེའི་རྒྱུན་སྤྱོད་ཐ་སྙད་ཚིག་མཛོད་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <!-- Software 10: Tibetan Cook Book -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <!-- Software 10 -->
+                    <a href="https://bodyig.one/app/tibetan_cook_book.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🍲</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft10.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft10.title">བོད་ཀྱི་བཞེས་ལག་ལག་དེབ།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft10.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft10.desc">
-                                བོད་ཀྱི་སྲོལ་རྒྱུན་ཞལ་ཟས་དང་བཞེས་ལག་སྣ་ཚོགས་གཡོས་སྦྱོར་བྱེད་ཐབས་གསལ་པོར་བཀོད་པའི་དྲ་ཐོག་ལག་དེབ་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft10.title">བོད་ཀྱི་བཞེས་ལག་ལག་དེབ།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft10.desc">བོད་ཀྱི་སྲོལ་རྒྱུན་ཞལ་ཟས་དང་བཞེས་ལག་སྣ་ཚོགས་གཡོས་སྦྱོར་བྱེད་ཐབས་གསལ་པོར་བཀོད་པའི་དྲ་ཐོག་ལག་དེབ་མཉེན་ཆས་ཤིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft10.footerNote">བོད་ཀྱི་བཞེས་ལག་ལག་དེབ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/tibetan_cook_book.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-maroon hover:text-white text-maroon border border-borderwarm text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft10.footerNote">བོད་ཀྱི་བཞེས་ལག་ལག་དེབ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <!-- Software 11: Tibetan Excel Spreadsheet -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <!-- Software 11 -->
+                    <a href="https://bodyig.one/app/tib-excel.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg shrink-0">📊</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="soft11.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="soft11.title">བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས།</h3>
-                                </div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft11.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="soft11.desc">
-                                བོད་ཡིག་དང་བོད་པའི་ཨང་ཀིའི་ཐོག་ནས་རེའུ་མིག་དང་རྩིས་ཐོ། དཔལ་འབྱོར་དང་གྲངས་ཀའི་བསྡོམས་རྩིས་སྟབས་བདེར་བཟོ་ཐུབ་པའི་དྲ་ཐོག་རྩིས་ཐོ་མཉེན་ཆས་ཤིག་ཡིན།
-                            </p>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft11.title">བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft11.desc">བོད་ཡིག་དང་བོད་པའི་ཨང་ཀིའི་ཐོག་ནས་རེའུ་མིག་དང་རྩིས་ཐོ། དཔལ་འབྱོར་དང་གྲངས་ཀའི་བསྡོམས་རྩིས་སྟབས་བདེར་བཟོ་ཐུབ་པའི་དྲ་ཐོག་རྩིས་ཐོ་མཉེན་ཆས་ཤིག་ཡིན།</p>
                         </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="soft11.footerNote">བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/tib-excel.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
-                                <span>↗</span>
-                            </a>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft11.footerNote">བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
                         </div>
-                    </article>
+                    </a>
+
+                    <!-- Software 12 -->
+                    <a href="https://bodyig.one/app/aitools.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:border-maroon hover:shadow-md transition flex flex-col justify-between gap-2.5">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-light text-maroon text-[11px] font-bold" data-i18n="soft12.badge">པར་གཞི་ ༡ · རིན་མེད།</span>
+                                <span class="text-maroon font-bold text-sm">↗</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-ink group-hover:text-maroon transition" data-i18n="soft12.title">རིག་ནུས་ལག་ཆ་ཀུན་འདུས།</h3>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed" data-i18n="soft12.desc">བོད་ཡིག་དང་འབྲེལ་བའི་མིས་བཟོས་རིག་ནུས་（AI）ཀྱི་ལག་ཆ་སྣ་ཚོགས་གཅིག་ཏུ་བསྡུས་པའི་མཉེན་ཆས་མ་ལག་ཅིག་ཡིན།</p>
+                        </div>
+                        <div class="pt-2 border-t border-borderwarm/70 flex items-center justify-between text-xs font-bold text-maroon">
+                            <span data-i18n="soft12.footerNote">རིག་ནུས་ལག་ཆ་ཀུན་འདུས་སྤྱོད་འདོད་ན་འདིར་གནོན།</span>
+                            <span class="shrink-0 ml-2" data-i18n="common.openApp">མཉེན་ཆས་སྤྱོད་པ།</span>
+                        </div>
+                    </a>
                 </div>
             </section>
 
             <!-- VIEW 3: GAMES (རྩེད་རིགས།) -->
             <section id="view-games" class="hidden flex-col gap-4">
-                <div class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs">
-                    <h2 class="text-lg sm:text-xl font-bold text-maroon flex items-center gap-2">
-                        <span>🎮</span>
-                        <span data-i18n="nav.games">རྩེད་རིགས།</span>
+                <div class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs text-center">
+                    <h2 class="text-lg sm:text-2xl font-bold text-sky-800 dark:text-sky-300 flex items-center justify-center gap-2">
+                        <span data-i18n="nav.games">བོད་ཡིག་དྲ་བའི་རྩེད་རིགས་མཛོད།</span>
                     </h2>
                     <p class="text-xs sm:text-sm text-muted mt-1" data-i18n="games.subtitle">
                         བོད་ཡིག་སློབ་སྦྱོང་དང་རིག་རྩལ་སྦྱོང་བརྡར་གྱི་རྩེད་རིགས་ཁག
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <!-- Game 1: Tibetan Learning Game -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">📚</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="game2.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="game2.title">བོད་ཡིག་སློབ་སྦྱོང་རྩེད་ཆས།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="game2.desc">
-                                རྩེད་མོ་འདི་རྒན་གཞོན་བར་གསུམ་སོ་སོར་རན་པའི་བོད་ཡིག་སྦྱོར་ཀློག་དང་ཐ་སྙད་སློབ་སྦྱོང་བྱེད་སའི་རྩེད་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="game2.ctaNote">བོད་ཡིག་སྦྱོར་ཀློག་རྩེད་ཆས་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/software/learntibetan.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                <!-- Clean 4-Column Matrix Grid for Games -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
+                    <!-- Game 1 -->
+                    <a href="https://bodyig.one/software/learntibetan.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="game2.title">བོད་ཡིག་སློབ་སྦྱོང་རྩེད་ཆས།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Tibetan Learning Game</span>
+                    </a>
 
-                    <!-- Game 2: Consonant Jewels Matching -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-lg shrink-0">💎</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="game1.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="game1.title">གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="game1.desc">
-                                བོད་ཡིག་གསལ་བྱེད་སུམ་ཅུ་དང་དབྱངས་བཞི་རྣམས་ནོར་བུ་མཉམ་སྒྲིག་གི་རྩེད་མོའི་ལམ་ནས་ངོས་འཛིན་དང་བྱང་ཆ་ཡོང་བའི་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="game1.ctaNote">གསལ་བྱེད་སུམ་ཅུའི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/tibetan_jewels.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 2 -->
+                    <a href="https://bodyig.one/game/tibetan_jewels.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="game1.title">གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Consonant Jewels Matching</span>
+                    </a>
 
-                    <!-- Game 3: Making Momos -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-lg shrink-0">🥟</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameMomo.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameMomo.title">མོག་མོག་བཟོ་བ།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameMomo.desc">
-                                རྩེད་མོ་འདི་ཟ་ཁང་དུ་སྐུ་མགྲོན་གྱིས་གང་མངགས་པའི་མོག་མོག་བཟོས་ནས་སྐུ་མགྲོན་ལ་མ་ནོར་བར་སྤྲོད་དགོས་པའི་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameMomo.ctaNote">མོག་མོག་བཟོ་བའི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/momo_game.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 3 -->
+                    <a href="https://bodyig.one/game/momo_game.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="gameMomo.title">མོག་མོག་བཟོ་བ།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Making Momos</span>
+                    </a>
 
-                    <!-- Game 4: Memory Strengthening Game -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-lg shrink-0">🧠</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="game3.badge">
-                                        པར་གཞི་ ༢ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="game3.title">དྲན་པ་བརྟན་པོ་བཟོ་བའི་རྩེད་ཆས།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="game3.desc">
-                                རྩེད་རིགས་མི་འདྲ་བ་བཅུ་བཞི་གདམ་ཁ་ཡོད་པའི་དྲན་ཤེས་དང་རིག་པ་རྣོ་རུ་གཏོང་བའི་བློ་རིག་སྦྱོང་བརྡར་གྱི་རྩེད་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="game3.ctaNote">དྲན་པ་བརྟན་པོ་བཟོ་བའི་རྩེད་ཆས་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/tibetan_memory_trainer-2.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 4 -->
+                    <a href="https://bodyig.one/game/tibetan_memory_trainer-2.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="game3.title">དྲན་པ་བརྟན་པོ་བཟོ་བའི་རྩེད་ཆས།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Memory Strengthening Game</span>
+                    </a>
 
-                    <!-- Game 5: Sushi Master Chef -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-lg shrink-0">🍣</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameSushi.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameSushi.title">སུ་ཤི་མ་བྱན།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameSushi.desc">
-                                རྩེད་མོ་འདི་ཟ་ཁང་དུ་སྐུ་མགྲོན་གྱིས་མངགས་པའི་སུ་ཤི་ཞལ་ཟས་རིགས་སྣ་ཚོགས་མགྱོགས་མྱུར་དང་མ་ནོར་བར་བཟོས་ནས་སྤྲོད་དགོས་པའི་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameSushi.ctaNote">སུ་ཤི་མ་བྱན་གྱི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/sushi_chef.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 5 -->
+                    <a href="https://bodyig.one/game/sushi_chef.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="gameSushi.title">སུ་ཤི་མ་བྱན།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Sushi Master Chef</span>
+                    </a>
 
-                    <!-- Game 6: 3-6-9 Tibetan Sudoku -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🔢</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameSudoku.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameSudoku.title">གསུམ་དྲུག་དགུ།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameSudoku.desc">
-                                རྩེད་མོ་འདི་སུ་ཌོ་ཀུ་ (Sudoku) ལ་དཔེར་བླངས་ནས་བོད་ཡིག་ཨང་ཀི་དང་གསལ་བྱེད་རྣམས་གྲལ་ཐིག་དང་སྒྲོམ་གཞིའི་ནང་མ་འདྲེས་པར་སྒྲིག་དགོས་པའི་བློ་རིག་རྩེད་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameSudoku.ctaNote">གསུམ་དྲུག་དགུ་རྩེད་ཆས་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/sudoku.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 6 -->
+                    <a href="https://bodyig.one/game/sudoku.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="gameSudoku.title">གསུམ་དྲུག་དགུ།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">3-6-9 Tibetan Sudoku</span>
+                    </a>
 
-                    <!-- Game 7: Patterned (རི་མོ་སྒྲིག་པ།) -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-lg shrink-0">🧩</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gamePattern.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gamePattern.title">རི་མོ་སྒྲིག་པ།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gamePattern.desc">
-                                རྩེད་མོ་འདི་རི་མོ་དང་མཚོན་རྟགས་ཁག་གོ་རིམ་དང་མཚུངས་ཆོས་ལྟར་སྒྲིག་དགོས་པའི་བློ་རིག་སྦྱོང་བརྡར་གྱི་རྩེད་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gamePattern.ctaNote">རི་མོ་སྒྲིག་པའི་རྩེད་ཆས་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/patterned.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 7 -->
+                    <a href="https://bodyig.one/game/patterned.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="gamePattern.title">རི་མོ་སྒྲིག་པ།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Pattern Puzzle</span>
+                    </a>
 
-                    <!-- Game 8: Tibetan Lego Journey (བོད་པའི་ལེ་གོ་འགྲུལ་བཞུད།) -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-lg shrink-0">🧱</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameLego.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameLego.title">བོད་པའི་ལེ་གོ་འགྲུལ་བཞུད།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameLego.desc">
-                                རྩེད་མོ་འདི་ལེ་གོ་ (Lego) བཟོ་རྩལ་གྱི་ལམ་ནས་བོད་ཡུལ་གྱི་ས་ཁུལ་དང་རིག་གཞུང་གི་འགྲུལ་བཞུད་ཉམས་སུ་མྱོང་བའི་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameLego.ctaNote">བོད་པའི་ལེ་གོ་འགྲུལ་བཞུད་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/tibetan_lego_journey.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 8 -->
+                    <a href="https://bodyig.one/game/tibetan_lego_journey.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="gameLego.title">བོད་པའི་ལེ་གོ་འགྲུལ་བཞུད།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Tibetan Lego Journey</span>
+                    </a>
 
-                    <!-- Game 9: Family Tree (ཁྱིམ་བརྒྱུད་རི་མོ།) -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg shrink-0">🌳</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameFamily.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameFamily.title">ཁྱིམ་བརྒྱུད་རི་མོ།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameFamily.desc">
-                                རང་ཉིད་ཀྱི་ཁྱིམ་བརྒྱུད་དང་གཉེན་ཉེའི་འབྲེལ་བ་རྣམས་གསལ་པོར་བཀོད་ཅིང་བོད་པའི་གཉེན་ཉེའི་འབོད་སྟངས་སྦྱོང་བའི་རི་མོ་སྒྲིག་ཆས་ཤིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameFamily.ctaNote">ཁྱིམ་བརྒྱུད་རི་མོ་སྒྲིག་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/app/family_tree.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 9 -->
+                    <a href="https://bodyig.one/app/family_tree.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="gameFamily.title">ཁྱིམ་བརྒྱུད་རི་མོ།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Family Tree Builder</span>
+                    </a>
 
-                    <!-- Game 10: Snake & Ladders (སྦྲུལ་དང་སྐས་འཛེགས་རྩེད་མོ།) -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-lime-50 border border-lime-200 flex items-center justify-center text-lg shrink-0">🐍</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameSnake.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameSnake.title">སྦྲུལ་དང་སྐས་འཛེགས་རྩེད་མོ།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameSnake.desc">
-                                ཤོ་འཕེན་ནས་སྐས་འཛེགས་བརྒྱུད་ཡར་འཛེགས་པ་དང་སྦྲུལ་ལ་གཡོལ་ནས་མཐའ་མའི་དམིགས་ཡུལ་དུ་སླེབས་དགོས་པའི་སྤྲོ་སྣང་ལྡན་པའི་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameSnake.ctaNote">སྦྲུལ་དང་སྐས་འཛེགས་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/snake_ladders.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 10 -->
+                    <a href="https://bodyig.one/game/snake_ladders.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="gameSnake.title">སྦྲུལ་དང་སྐས་འཛེགས་རྩེད་མོ།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Snakes and Ladders</span>
+                    </a>
 
-                    <!-- Game 11: Thirty Consonants & Animals (ཀ་མེད་སུམ་ཅུ་དང་སྲོག་ཆགས།) -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg shrink-0">🦁</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameTibal.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameTibal.title">ཀ་མེད་སུམ་ཅུ་དང་སྲོག་ཆགས།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameTibal.desc">
-                                བོད་ཡིག་གསལ་བྱེད་སུམ་ཅུ་དང་སྲོག་ཆགས་ཀྱི་མིང་དང་པར་རིས་སྦྱར་ནས་བྱིས་པ་དང་སློབ་གཉེར་བ་རྣམས་ལ་བོད་ཡིག་སློབ་སྦྱོང་བྱེད་བདེ་བའི་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameTibal.ctaNote">ཀ་མེད་སུམ་ཅུ་དང་སྲོག་ཆགས་རྩེད་མོ་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/tibol.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 11 -->
+                    <a href="https://bodyig.one/game/tibol.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="gameTibal.title">ཀ་མེད་སུམ་ཅུ་དང་སྲོག་ཆགས།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">30 Consonants &amp; Animals</span>
+                    </a>
 
-                    <!-- Game 12: Kha2ma (ཁ་གཉིས་མ། — རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི།) -->
-                    <article class="bg-surface rounded-2xl border border-borderwarm p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center gap-2.5 mb-2">
-                                <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center text-lg shrink-0">⚪⚫</div>
-                                <div>
-                                    <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-i18n="gameKha2ma.badge">
-                                        པར་གཞི་ ༡ · རིན་མེད།
-                                    </span>
-                                    <h3 class="text-base font-bold text-ink mt-0.5" data-i18n="gameKha2ma.title">ཁ་གཉིས་མ།</h3>
-                                </div>
-                            </div>
-                            <p class="text-xs sm:text-sm text-muted leading-relaxed" data-i18n="gameKha2ma.desc">
-                                རྡོ་དཀར་གཉིས་དང་རྡོ་ནག་ཉེར་བཞི་བཅས་བེད་སྤྱད་ནས་འགུལ་སྐྱོད་དང་འཐབ་རྩལ་གྱི་ལམ་ནས་རྩེ་བའི་བོད་ཀྱི་སྲོལ་རྒྱུན་རིག་རྩལ་རྩེད་མོ་ཞིག་ཡིན།
-                            </p>
-                        </div>
-                        <div class="pt-2 border-t border-borderwarm flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-maroon font-medium truncate" data-i18n="gameKha2ma.ctaNote">ཁ་གཉིས་མའི་རྩེད་མོ་འདི་རྩེ་འདོད་ན་འདིར་གནོན།</span>
-                            <a href="https://bodyig.one/game/kha2ma.html" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-bold transition shrink-0">
-                                <span data-i18n="common.playNow">རྩེད་མོ་རྩེ་བ།</span>
-                                <span>↗</span>
-                            </a>
-                        </div>
-                    </article>
+                    <!-- Game 12 -->
+                    <a href="https://bodyig.one/game/kha2ma.html" target="_blank" rel="noopener noreferrer"
+                       class="group bg-surface rounded-xl border border-borderwarm/90 px-4 py-5 shadow-[0_4px_14px_rgba(30,27,24,0.06)] hover:shadow-[0_8px_22px_rgba(122,28,28,0.14)] hover:border-maroon/50 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[104px]">
+                        <h3 class="text-base sm:text-[17px] font-bold text-ink group-hover:text-maroon transition leading-snug" data-i18n="gameKha2ma.title">ཁ་གཉིས་མ།</h3>
+                        <span class="text-[11px] font-sans text-muted/90 mt-1">Kha2ma Board Game</span>
+                    </a>
                 </div>
             </section>
 
@@ -2095,6 +1776,10 @@
                 "soft11.title": "བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས།",
                 "soft11.desc": "བོད་ཡིག་དང་བོད་པའི་ཨང་ཀིའི་ཐོག་ནས་རེའུ་མིག་དང་རྩིས་ཐོ། དཔལ་འབྱོར་དང་གྲངས་ཀའི་བསྡོམས་རྩིས་སྟབས་བདེར་བཟོ་ཐུབ་པའི་དྲ་ཐོག་རྩིས་ཐོ་མཉེན་ཆས་ཤིག་ཡིན།",
                 "soft11.footerNote": "བོད་ཡིག་རྩིས་ཐོ་མཉེན་ཆས་སྤྱོད་འདོད་ན་འདིར་གནོན།",
+                "soft12.badge": "པར་གཞི་ ༡ · རིན་མེད།",
+                "soft12.title": "རིག་ནུས་ལག་ཆ་ཀུན་འདུས།",
+                "soft12.desc": "བོད་ཡིག་དང་འབྲེལ་བའི་མིས་བཟོས་རིག་ནུས་（AI）ཀྱི་ལག་ཆ་སྣ་ཚོགས་གཅིག་ཏུ་བསྡུས་པའི་མཉེན་ཆས་མ་ལག་ཅིག་ཡིན།",
+                "soft12.footerNote": "རིག་ནུས་ལག་ཆ་ཀུན་འདུས་སྤྱོད་འདོད་ན་འདིར་གནོན།",
                 "games.subtitle": "བོད་ཡིག་སློབ་སྦྱོང་དང་རིག་རྩལ་སྦྱོང་བརྡར་གྱི་རྩེད་རིགས་ཁག",
                 "game1.badge": "པར་གཞི་ ༡ · རིན་མེད།",
                 "game1.title": "གསལ་བྱེད་ནོར་བུ་མཉམ་སྒྲིག",
@@ -2291,6 +1976,10 @@
                 "soft11.title": "Tibetische Tabellenkalkulation (Excel)",
                 "soft11.desc": "Eine Online-Tabellenkalkulation für Tabellen, Listen und Berechnungen mit tibetischer Schrift und Zahlen.",
                 "soft11.footerNote": "Klicken Sie hier, um die tibetische Tabellenkalkulation zu öffnen:",
+                "soft12.badge": "Version 1 · Kostenlos",
+                "soft12.title": "KI-Werkzeugsammlung (AI Tools)",
+                "soft12.desc": "Eine umfassende Sammlung moderner KI-Werkzeuge für die tibetische Sprache und tägliche Aufgaben.",
+                "soft12.footerNote": "Klicken Sie hier, um die KI-Werkzeugsammlung zu öffnen:",
                 "games.subtitle": "Lernspiele für tibetische Schrift, Gedächtnis und Geschicklichkeit",
                 "game1.badge": "Version 1 · Kostenlos",
                 "game1.title": "Konsonanten-Juwelen Matching",
@@ -2487,6 +2176,10 @@
                 "soft11.title": "Tibetan Spreadsheet (Excel)",
                 "soft11.desc": "An online spreadsheet tool for tables, lists, and calculations supporting Tibetan script and numerals.",
                 "soft11.footerNote": "Click here to open the Tibetan Spreadsheet app:",
+                "soft12.badge": "Version 1 · Free",
+                "soft12.title": "AI Tools Suite",
+                "soft12.desc": "An all-in-one collection of artificial intelligence tools tailored for Tibetan language and productivity.",
+                "soft12.footerNote": "Click here to open the AI Tools Suite:",
                 "games.subtitle": "Educational and skill-building games for Tibetan learners",
                 "game1.badge": "Version 1 · Free",
                 "game1.title": "Consonant Jewels Matching",
